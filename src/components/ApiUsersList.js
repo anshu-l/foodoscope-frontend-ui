@@ -6,68 +6,6 @@ import axios from '../api/axios';
 
 export default function ApiUsersList({apiName, apiUserData, apiID}) {
 	const { getToken, logout } = useAuth();
-
-	// useEffect(() => {
-	// 	// console.log("Fetching of user data happening")
-	// 	try { 
-
-	// 		const fetchApiUserData = async () => {
-	// 			const token = await getToken()
-	// 			const result = await axios.get(`/users?apiName=${apiName}`, 
-	// 				{
-	// 					headers: {
-	// 					// add the authorization 
-	// 					'Authorization': `Bearer ${token}` 
-	// 					}
-	// 				}
-	// 			).catch(async error => 
-  //         {
-  //           if (error.response.status === 401 || error.response.status === 400) {
-	// 						await devLogin();
-	// 						fetchApiUserData();
-  //           }
-  //         }  
-  //       );
-	// 			setApiUserData(result.data.users);
-	// 			console.log(apiName);
-	// 		};
-	// 		fetchApiUserData();
-	// 	}
-	// 	catch {
-	// 		console.log("ERROR: While fetching ApiUsersList from server")
-	// 	}
-
-	// 	return () => {
-  //     return void setApiUserData([])
-  //   }
-  // }, [apiName]);
-	
-	// // NOTE - Change the value of result.data.user
-	// useEffect(() => {
-	// 	// fetch user data
-	// 	const fetchUserData = async () => {
-	// 		const usersList = Object.values(rawData.users);
-	// 		for (let user of usersList) {
-	// 			const result = await axios.get(`users/userId`, // replace this with correct call
-	// 				{
-	// 					headers: {
-	// 					'Authorization': `Bearer ${token}`
-	// 					}
-	// 				}
-	// 			);
-	// 			// CHANGE this value
-	// 			refinedData.push(result.data.user);
-	// 		}
-	// 	}
-
-
-	// 	// for every user in rawData, fetch their user data using axios
-	// 	// stored this information in refinedData object
-	// 	if (Object.keys(rawData).length !== 0) {
-	// 		fetchUserData();
-	// 	}
-	// }, [rawData])
-
 	// console.log(apiUserData);
 	
 	const unsubscribe = function (userID, subID, apiName) {
@@ -103,8 +41,8 @@ export default function ApiUsersList({apiName, apiUserData, apiID}) {
 
 	return (
 		<div className="w-full">
-			<div className="text-2xl mb-6">
-				API name: <span className="font-bold">{apiName}</span>
+			<div className="mb-6">
+				<p className='text-2xl'>API name: <span className="font-bold">{apiName}</span></p>
 			</div>
 			<Table hoverable={true} className="w-full">
 				

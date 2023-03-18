@@ -3,12 +3,12 @@ import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import UserDashboard from './pages/UserDashboard'
 import AdminDashboard from './pages/AdminDashboard'
-import PrivateRoute from "./components/PrivateRoute";
 import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
 import { useAuth } from "./context/AuthContext";
 import { useEffect } from "react";
 import { createBrowserHistory } from 'history';
+import PrivateRoute from "./functions/PrivateRoute";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL

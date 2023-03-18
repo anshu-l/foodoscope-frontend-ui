@@ -83,9 +83,28 @@ export function AuthProvider({ children }) {
 				}
 			}
 		)
-		console.log(response.data.user);
+		// console.log(response.data.user);
 		localStorage.setItem('userInfo', JSON.stringify(response.data.user) );
 	}	
+
+
+	async function authenticateUser() {
+		const response = await axios.get('/profile', 
+			{
+				headers: {
+					'Authorization': `Bearer ${getToken()}`
+				}
+			}
+		).catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+			}  
+		);
+
+		return 'user' in response.data;
+	}
 
 	// check whether profile is valid
 	// and return if valid
@@ -119,6 +138,7 @@ export function AuthProvider({ children }) {
 	let value = {
 		getToken,
 		getProfile,
+		authenticateUser,
 		login,
 		logout,
 		signup,
