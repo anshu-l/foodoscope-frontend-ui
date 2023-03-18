@@ -45,7 +45,7 @@ export default function DeleteEntityModal({ entity, apiID, planName='', updateAp
 	const deletePlan = async(entity, apiID, planName) => {
 		// console.log(`apis/${apiID}/plans`);
 		try {
-			const response = await axios.get(`apis/${apiID}/plans`,
+			const response = await axios.delete(`apis/${apiID}/plans`,
 				{
 					headers: {
 					'Authorization': `Bearer ${getToken()}`

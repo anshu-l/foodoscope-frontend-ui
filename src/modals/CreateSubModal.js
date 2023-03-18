@@ -119,7 +119,7 @@ export default function CreateSubModal({ apiList }) {
 								
 								<div>
 									<Label
-										htmlFor="API"
+										htmlFor="api"
 										value="Select API Name"
 										className="mb-2"
 									/>
@@ -137,7 +137,7 @@ export default function CreateSubModal({ apiList }) {
 
 								<div>
 									<Label
-										htmlFor="Plans"
+										htmlFor="plan"
 										value="Select Plans"
 										className="mb-2"
 									/>
@@ -158,13 +158,13 @@ export default function CreateSubModal({ apiList }) {
 
 								<div>
 									<Label
-										htmlFor="Type"
+										htmlFor="type"
 										value="Select Subscription Type"
 										className="mb-2"
 									/>
 									<Select
 										onChange={(event) => handleSelection(event, setTypeSelect)}
-										id="plan"
+										id="type"
 										required={true}					
 									>
 										<option value={''} className='text-gray-600'>-</option>

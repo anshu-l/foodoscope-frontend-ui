@@ -5,6 +5,7 @@ import { Table, Button } from 'flowbite-react';
 import axios from '../api/axios';
 import CreateSubModal from '../modals/CreateSubModal';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
+import ManageAPIModal from '../modals/ManageAPIModal';
 
 export default function ApiCatalog({apisList}) {
 	const { getToken, logout } = useAuth();
@@ -12,12 +13,16 @@ export default function ApiCatalog({apisList}) {
 	
 	return (
 		<div className="w-full flex flex-col gap-10">
+			<div className='flex flex-row justify-between mb-4'>
+				<p className='text-2xl font-semibold'>API Catalog</p>
+				<ManageAPIModal action='Create'/>
+			</div>
 			{	apisList.map(api => (
 				<div key={api._id}>
 					<div className="flex flex-row justify-between mb-6">
 						<p className='text-xl'>API name: <span className="font-bold">{api.name}</span></p>
 						<div className="flex flex-row gap-4">
-							<CreateSubModal />
+							<ManageAPIModal action='Edit' apiID={api._id}/>
 							<DeleteEntityModal entity={'API'} apiID={api._id}/>
 						</div>
 					</div>

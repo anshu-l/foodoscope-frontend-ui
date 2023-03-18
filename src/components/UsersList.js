@@ -154,7 +154,7 @@ export default function UsersList() {
 
 	return (
 		<div className="w-full">
-			<div className="text-2xl mb-6">
+			<div className="text-2xl font-semibold mb-6">
 				All Users
 			</div>
 			<Table hoverable={true} className="w-full">
