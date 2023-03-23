@@ -4,26 +4,26 @@ import Modal from 'react-modal';
 import { Modal as ModalUI, Button, Label, Select, Alert } from 'flowbite-react';
 import axios from '../api/axios';
 
-export default function CreateSubModal({ apiList }) {
+export default function CreateSubModal({ user, apisList, handleUpdates }) {
 	const [showModal, setShowModal] = useState(false);
 	const [apiSelect, setApiSelect] = useState('');
 	const [planSelect, setPlanSelect] = useState('');
 	const [typeSelect, setTypeSelect] = useState('');
-	const { getToken, getProfile, logout } = useAuth();
+	const { getToken, logout } = useAuth();
 	const [error, showError] = useState(false);
 
-	const getApi = (apiList, apiSelect) => {
-		return apiList.find(api => api.name == apiSelect)
+	const getApi = (apisList, apiSelect) => {
+		return apisList.find(api => api.name == apiSelect)
 	}
 
-	const getApiPlans = (apiList, apiSelect) => {
-		return getApi(apiList, apiSelect)?.plans;
+	const getApiPlans = (apisList, apiSelect) => {
+		return getApi(apisList, apiSelect)?.plans;
 	}
 
-	const getApiTypes = (apiList, apiSelect, planSelect) => {
+	const getApiTypes = (apisList, apiSelect, planSelect) => {
 		// check if the given api subscription type supports the selected plan
-		const apiPlan = getApiPlans(apiList, apiSelect)[planSelect];
-		// console.log(getApiPlans(apiList, apiSelect));
+		const apiPlan = getApiPlans(apisList, apiSelect)[planSelect];
+		// console.log(getApiPlans(apisList, apiSelect));
 		let type = [];
 		if ('duration' in apiPlan) type.push('duration');
 		if ('tokens' in apiPlan) type.push('tokens');
@@ -45,25 +45,24 @@ export default function CreateSubModal({ apiList }) {
 	}
 
 	const handleSubmission = async () => {
-		if (!apiSelect || !planSelect) showError(true);
+		if (!apiSelect || !planSelect || !typeSelect) showError(true);
 		else {
-
-			const data = {
-				'apiName': apiSelect,
-				'planName': planSelect,
-				'subscriptionType': typeSelect
-			}
-
+			const token = await getToken();
 			try {
-				const response = await axios.get(`/users/${getProfile()._id}/subscriptions`, 
-					{
-						headers: {
-						'Authorization': `Bearer ${getToken()}`
-						},
-						data
+				const response = await axios.patch(`/users/${user._id}/subscriptions`, 
+					
+						{
+							'apiName': apiSelect,
+							'planName': planSelect,
+							'subscriptionType': typeSelect
+						}, {
+							headers: {
+								'Authorization': `Bearer ${token}`
+							}
 					}
 				).catch(async error => 
 					{
+						console.log(error);
 						if (error.response.status === 401) {
 							logout();
 						}
@@ -73,11 +72,12 @@ export default function CreateSubModal({ apiList }) {
 						}
 					}  
 				);
-				
-				// on sucessful submission, close modal
+
+				// on sucessful submission, close modal, update userList
 				if (response.status == 200) {
 					resetValues();
 					setShowModal(false);
+					handleUpdates()
 				}
 			}
 			catch {
@@ -129,7 +129,7 @@ export default function CreateSubModal({ apiList }) {
 										required={true}					
 									>
 										<option value={''} className='text-gray-600'>-</option>
-										{apiList.map(api => (
+										{apisList.map(api => (
 											<option value={api.name} key={api._id}>{api.name}</option>
 										))}
 									</Select>
@@ -147,9 +147,9 @@ export default function CreateSubModal({ apiList }) {
 										required={true}					
 									>
 										<option value={''} className='text-gray-600'>-</option>
-										{ apiSelect && Object.keys(getApiPlans(apiList, apiSelect)).length && 
+										{ apiSelect && Object.keys(getApiPlans(apisList, apiSelect)).length && 
 										// if an api has been selected and there are plans for it
-											Object.keys(getApiPlans(apiList, apiSelect)).map(planName => (
+											Object.keys(getApiPlans(apisList, apiSelect)).map(planName => (
 												<option value={planName} key={planName}>{planName}</option>
 											))
 										}
@@ -168,9 +168,9 @@ export default function CreateSubModal({ apiList }) {
 										required={true}					
 									>
 										<option value={''} className='text-gray-600'>-</option>
-										{ planSelect && getApiTypes(apiList, apiSelect, planSelect).length && 
+										{ planSelect && getApiTypes(apisList, apiSelect, planSelect).length && 
 										// if an api has been selected and there are plans for it
-											getApiTypes(apiList, apiSelect, planSelect).map(type => (
+											getApiTypes(apisList, apiSelect, planSelect).map(type => (
 												<option value={type} key={type}>{type}</option>
 											))
 										}

@@ -54,9 +54,11 @@ export default function Navigation() {
                     {userInfo.email}
                   </span>
                 </Dropdown.Header>
-                <Dropdown.Item>
-                  Dashboard
-                </Dropdown.Item>
+                { !(('isAdmin' in userInfo) || userInfo.isModerator) && 
+                  <Dropdown.Item>
+                    Dashboard
+                  </Dropdown.Item>
+                }
                 <Dropdown.Item>
                   Profile Settings
                 </Dropdown.Item>
@@ -81,27 +83,49 @@ export default function Navigation() {
               </Link>
             </div>
         }
-
-        <Navbar.Collapse>
-          <Navbar.Link
-            href="/navbars"
-            active={true}
-          >
-            Home
-          </Navbar.Link>
-          <Navbar.Link href="/navbars">
-            About
-          </Navbar.Link>
-          <Navbar.Link href="/navbars">
-            Services
-          </Navbar.Link>
-          <Navbar.Link href="/navbars">
-            Pricing
-          </Navbar.Link>
-          <Navbar.Link href="/navbars">
-            Contact
-          </Navbar.Link>
-        </Navbar.Collapse>
+        
+        { userInfo && (('isAdmin' in userInfo) || userInfo.isModerator) ?
+          <Navbar.Collapse>
+            <Navbar.Link>
+              <Link to="/">
+                Home
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to="/admin" className="underline underline-offset-4 hover:text-orange-700">
+                Go to Dashboard
+              </Link>
+            </Navbar.Link>
+          </Navbar.Collapse>
+          :
+          <Navbar.Collapse>
+            <Navbar.Link>
+              <Link to="/">
+                Home
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to="/notfound">
+                About
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to="/notfound">
+                Services
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to="/notfound">
+                Pricing
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to="/notfound">
+                Contact
+              </Link>
+            </Navbar.Link>
+          </Navbar.Collapse>
+        }
       </Navbar>
 	)
 }

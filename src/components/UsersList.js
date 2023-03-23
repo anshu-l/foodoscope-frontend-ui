@@ -4,44 +4,13 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router-dom";
 import axios from '../api/axios';
 import CreateSubModal from '../modals/CreateSubModal';
+import DeleteEntityModal from '../modals/DeleteEntityModal';
 
-export default function UsersList() {
-	const [users, setUsers] = useState([])
-	const [apiList, setApiList] = useState([])
+export default function UsersList({users, apisList, handleUpdates}) {
 	const { getToken, getProfile, logout } = useAuth();
 	const navigate = useNavigate();
 	const userInfo = getProfile();
 	// console.log(userInfo, 'UsersList');
-
-	const fetchUsers = async () => {
-		const token = await getToken()
-		const result = await axios.get('/users', 
-			{
-				headers: {
-				'Authorization': `Bearer ${token}`
-				}
-			}
-		).catch(async error => 
-			{
-				if (error.response.status === 401) {
-					logout();
-				}
-			}  
-		);
-
-		// filter that removes the current user and admin 
-		// from the list of users to be displayed
-		let returnedUserData = result.data.users;
-		returnedUserData = returnedUserData.filter(obj => !('isAdmin' in obj) && obj._id != userInfo._id)
-		setUsers(returnedUserData);
-	};
-
-	const fetchApi = async () => {
-		const result = await axios.get('/apis');
-		// console.log(result.data.apis);
-		setApiList(result.data.apis);
-	}
-
 
 	const manageModerator = async function (userID, isMod) {
 		// sets or removes a user as Moderator
@@ -51,12 +20,12 @@ export default function UsersList() {
 				const token = await getToken()
 				const result = await axios.patch(`/users/${userID}`, 
 					{
+						'isModerator': isMod
+					},
+					{
 						headers: {
 						'Authorization': `Bearer ${token}`
 						},
-						data: {
-							'isModerator': isMod
-						}
 					}
 				).catch(async error => 
           {
@@ -67,37 +36,10 @@ export default function UsersList() {
         );
 			};
 			await manageMod();
-			await fetchUsers();				// after successfully making moderator
+			await handleUpdates();
 		}
 		catch {
 			console.log("ERROR: While making moderator")
-		}
-	}
-
-	
-	const deleteUser = function (userID) {
-		try { 
-			const deleteUsr = async () => {
-				const token = await getToken()
-				const result = await axios.delete(`/users/${userID}`, 
-					{
-						headers: {
-						'Authorization': `Bearer ${token}`
-						},
-					}
-				).catch(async error => 
-          {
-            if (error.response.status === 401) {
-							logout();
-            }
-          }  
-        );
-			};
-			deleteUsr();
-			fetchUsers();				// after successfully making moderator
-		}
-		catch {
-			console.log("ERROR: While deleting user")
 		}
 	}
 
@@ -139,18 +81,6 @@ export default function UsersList() {
 		}
 		return false;
 	}
-
-
-	useEffect(() => {
-		// console.log("Fetching of user data happening")
-		try {
-			fetchUsers();
-			fetchApi();
-		}
-		catch {
-			console.log("ERROR: While fetching UsersList/API's from server")
-		}
-  }, []);
 
 	return (
 		<div className="w-full">
@@ -217,7 +147,7 @@ export default function UsersList() {
 								<Table.Cell>
 									<div className='flex flex-row gap-2'>
 										{ showCreateSubButton(userInfo, user) &&
-											<CreateSubModal apiList={apiList}/>
+											<CreateSubModal user={user} apisList={apisList} handleUpdates={handleUpdates} />
 										}
 										{ manageModeratorButton(userInfo, user) &&
 											<Button 
@@ -231,12 +161,7 @@ export default function UsersList() {
 											</Button>
 										}
 										{ showDeleteUserButton(userInfo, user) &&
-											<Button 
-												size="sm" color="light" 
-												className="border-2 border-red-700 text-red-700 hover:text-white hover:bg-red-700 " 
-											>
-												Delete User
-											</Button>
+											<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
 										}
 									</div>
 								</Table.Cell>

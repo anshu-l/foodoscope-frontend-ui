@@ -6,8 +6,9 @@ import axios from '../api/axios';
 import CreateSubModal from '../modals/CreateSubModal';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 import ManageAPIModal from '../modals/ManageAPIModal';
+import ManagePlanModal from '../modals/ManagePlanModal';
 
-export default function ApiCatalog({apisList}) {
+export default function ApiCatalog({apisList, handleUpdates}) {
 	const { getToken, logout } = useAuth();
 	// console.log(apisList);
 	
@@ -22,8 +23,9 @@ export default function ApiCatalog({apisList}) {
 					<div className="flex flex-row justify-between mb-6">
 						<p className='text-xl'>API name: <span className="font-bold">{api.name}</span></p>
 						<div className="flex flex-row gap-4">
-							<ManageAPIModal action='Edit' apiID={api._id}/>
-							<DeleteEntityModal entity={'API'} apiID={api._id}/>
+							<ManagePlanModal action='Create' apiID={api._id} handleUpdates={handleUpdates}/>
+							<ManageAPIModal action='Edit' apiID={api._id} handleUpdates={handleUpdates}/>
+							<DeleteEntityModal entity={'API'} apiID={api._id} handleUpdates={handleUpdates}/>
 						</div>
 					</div>
 					<Table hoverable={true} className="w-full">
@@ -74,14 +76,8 @@ export default function ApiCatalog({apisList}) {
 											{apiPlans[plan].tokens}
 										</Table.Cell>
 										<Table.Cell className='flex flex-row gap-4'>
-											<Button 
-												size="sm" color="light"
-												// onClick={() => manageModerator(user._id, !user.isModerator)} 
-												className="border-2 border-blue-600 text-blue-600 hover:text-white hover:bg-blue-600 " 
-											>
-												Edit Plan
-											</Button>
-											<DeleteEntityModal entity={'plan'} apiID={api._id} planName={plan}/>
+											<ManagePlanModal action='Edit' apiID={api._id} currPlanName={plan} planInfo={apiPlans[plan]} handleUpdates={handleUpdates}/>
+											<DeleteEntityModal entity={'plan'} apiID={api._id} planName={plan} handleUpdates={handleUpdates}/>
 										</Table.Cell>
 									</Table.Row>
 								))

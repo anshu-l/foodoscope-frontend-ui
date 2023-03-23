@@ -3,41 +3,9 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router-dom";
 import { Table, Button } from 'flowbite-react';
 import axios from '../api/axios';
+import DeleteEntityModal from '../modals/DeleteEntityModal';
 
-export default function ApiUsersList({apiName, apiUserData, apiID}) {
-	const { getToken, logout } = useAuth();
-	// console.log(apiUserData);
-	
-	const unsubscribe = function (userID, subID, apiName) {
-		try {
-      const unsub = async () => {
-        const token = getToken()
-        const result = await axios.delete(`/users/${userID}/subscriptions/${subID}`, 
-          {
-            headers: {
-            // add the authorization 
-            'Authorization': `Bearer ${token}` 
-            },
-						data: {
-							apiName
-						}
-          }
-        ).catch(async error => 
-          {
-            if (error.response.status === 401) {
-              // Unauthorized, token invalid
-							logout();
-            }
-          }  
-        );
-      };
-      unsub();
-    }
-    catch {
-      console.log("ERROR: While fetching ApiUsersList from server")
-    }
-	}
-	
+export default function ApiUsersList({apiName, apiUsersData, apiID, handleUpdates}) {
 
 	return (
 		<div className="w-full">
@@ -73,15 +41,15 @@ export default function ApiUsersList({apiName, apiUserData, apiID}) {
 				{
 					(() => 
 					{
-						if ((apiUserData).length == 0) {
+						if ((apiUsersData).length == 0) {
 							return <Table.Row className="bg-white dark:border-gray-700 dark:bg-gray-800">
 								<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
 									No Record Found
 								</Table.Cell>
 							</Table.Row>
 						}
-						return apiUserData.map(user => (
-							user.subscriptions[apiName].map(sub => 
+						return apiUsersData.map(user => {
+							return user.subscriptions[apiName].map(sub => 
 								<Table.Row key={user._id} className="bg-white dark:border-gray-700 dark:bg-gray-800">
 								<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
 									{user.email}
@@ -99,17 +67,17 @@ export default function ApiUsersList({apiName, apiUserData, apiID}) {
 									{sub['duration']}
 								</Table.Cell>
 								<Table.Cell>
-									<Button 
-										size="sm" color="light" 
-										onClick={() => unsubscribe(user._id, sub._id, apiName)}
-										className="border-2 border-red-700 text-red-700 hover:text-white hover:bg-red-700" 
-									>
-										Unsubscribe
-									</Button>
+									<DeleteEntityModal 
+										entity='subscription' 
+										userID={user._id} 
+										subID={sub._id} 
+										apiName={apiName} 
+										handleUpdates={handleUpdates}
+									/> 
 								</Table.Cell>
 							</Table.Row>
 							)
-						))
+						})
 					})()
 				}
 				</Table.Body>

@@ -5,13 +5,12 @@ import { Modal as ModalUI, Button, Alert, Label, TextInput } from 'flowbite-reac
 import axios from '../api/axios';
 
 // entity is a string
-export default function ManageAPIModal({ action, apiID='', updateApiList='', updateUserList=''}) {
+export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 	const [showModal, setShowModal] = useState(false);
 	const [name, setName] = useState('');
 	const [url, setUrl] = useState('');
 	const { getToken, getProfile, logout } = useAuth();
 	const [error, showError] = useState(false);
-	const color = (action == 'Create') ? 'blue' : 'yellow';
 
 	const resetValues = () => {
 		setName('');
@@ -31,15 +30,15 @@ export default function ManageAPIModal({ action, apiID='', updateApiList='', upd
 	const handleSubmission = async (action, apiID) => {
 		if (action == 'Create') {
 			try {
-				const response = await axios.post('/apis/', 
+				const data = {
+					name,
+					url
+				}
+				const response = await axios.post('/apis/', data,
 					{
 						headers: {
 						'Authorization': `Bearer ${getToken()}`
 						},
-						data: {
-							name,
-							url
-						}
 					}
 				).catch(async error => 
 					{
@@ -59,6 +58,7 @@ export default function ManageAPIModal({ action, apiID='', updateApiList='', upd
 				if (response.status == 200) {
 					resetValues();
 					setShowModal(false);
+					handleUpdates();
 				}
 			}
 			catch {
@@ -67,17 +67,18 @@ export default function ManageAPIModal({ action, apiID='', updateApiList='', upd
 		}
 		else if (action == 'Edit') {
 			try {
-				const response = await axios.patch(`/apis/${apiID}`, 
+				const data = {
+					name,
+					url
+				}
+				// console.log(data);
+				// console.log(apiID);
+				const response = await axios.patch(`/apis/${apiID}`, data,
 					{
 						headers: {
 						'Authorization': `Bearer ${getToken()}`
-						},
-						data: {
-							name,
-							url
-						}
 					}
-				).catch(async error => 
+				}).catch(async error => 
 					{
 						if (error.response.status === 401) {
 							logout();
@@ -95,6 +96,7 @@ export default function ManageAPIModal({ action, apiID='', updateApiList='', upd
 				if (response.status == 200) {
 					resetValues();
 					setShowModal(false);
+					handleUpdates();
 				}
 			}
 			catch {

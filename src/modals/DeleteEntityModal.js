@@ -5,14 +5,40 @@ import { Modal as ModalUI, Button, Alert } from 'flowbite-react';
 import axios from '../api/axios';
 
 // entity is a string
-export default function DeleteEntityModal({ entity, apiID, planName='', updateApiList='', updateUserList=''}) {
+export default function DeleteEntityModal({ entity, userID='', apiID='', apiName='', subID='', planName='', handleUpdates}) {
 	const [showModal, setShowModal] = useState(false);
-	const { getToken, getProfile, logout } = useAuth();
+	const { getToken, logout } = useAuth();
 	const [error, showError] = useState(false);
+
+	const deleteUser = async (userID) => {
+		try { 
+			const deleteUsr = async () => {
+				const token = await getToken()
+				const result = await axios.delete(`/users/${userID}`, 
+					{
+						headers: {
+						'Authorization': `Bearer ${token}`
+						},
+					}
+				).catch(async error => 
+          {
+            if (error.response.status === 401) {
+							logout();
+            }
+          }  
+        );
+			};
+			deleteUsr();
+		}
+		catch {
+			console.log("ERROR: While deleting user")
+		}
+	}
+
 
 	const deleteAPI = async (entity, apiID) => {
 		try {
-			const response = await axios.get(`/apis/${apiID}`, 
+			const response = await axios.delete(`/apis/${apiID}`, 
 				{
 					headers: {
 					'Authorization': `Bearer ${getToken()}`
@@ -77,13 +103,55 @@ export default function DeleteEntityModal({ entity, apiID, planName='', updateAp
 		}
 	}
 
+	const deleteSubscription = async (userID, subID, apiName) => {
+		try {
+      const unsub = async () => {
+        const token = getToken()
+        const result = await axios.delete(`/users/${userID}/subscriptions/${subID}`, 
+          {
+            headers: {
+            // add the authorization 
+            'Authorization': `Bearer ${token}` 
+            },
+						data: {
+							apiName
+						}
+          }
+        ).catch(async error => 
+          {
+            if (error.response.status === 401) {
+              // Unauthorized, token invalid
+							logout();
+            }
+          }  
+        );
+      };
+      unsub();
+    }
+    catch {
+      console.log("ERROR: While fetching ApiUsersList from server")
+    }
+	}
 
-	const handleDeletion = async (entity, apiID, planName) => {
-			// console.log(apiID, planName);
-			if (planName) deletePlan(entity, apiID, planName);
-			else deleteAPI(entity, apiID);
-			
-			// make updates
+
+	const handleDeletion = async (entity, userID, apiID, apiName, subID, planName, handleUpdates) => {
+			switch (entity) {
+				case 'plan':
+					deletePlan(entity, apiID, planName);
+					break;
+				case 'API':
+					deleteAPI(entity, apiID);
+					break;
+				case 'user':
+					deleteUser(userID);
+					break;
+				case 'subscription':
+					deleteSubscription(userID, subID, apiName);
+					break;
+				default:
+					console.log("ERROR: in handleDeletion");
+			}
+			handleUpdates();
 	}
 
 	return (
@@ -118,7 +186,7 @@ export default function DeleteEntityModal({ entity, apiID, planName='', updateAp
 								<div className="flex justify-center gap-4">
 									<Button
 										color="failure"
-										onClick={() => handleDeletion(entity, apiID, planName)}
+										onClick={() => handleDeletion(entity, userID, apiID, apiName, subID, planName, handleUpdates)}
 									>
 										Yes, delete this {entity}
 									</Button>

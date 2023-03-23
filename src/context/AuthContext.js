@@ -49,7 +49,7 @@ export function AuthProvider({ children }) {
 
 
 	async function signup(data) {
-		const response = await axios.post('/register', JSON.stringify(data), 
+		const response = await axios.post('/register', JSON.stringify(data),
 			{
 				headers: { 
 					'Content-Type': 'application/json', 
@@ -59,7 +59,8 @@ export function AuthProvider({ children }) {
 			}
 		)
 
-		storeToken(response.data.token)
+		storeToken(response.data.token);
+		await fetchProfile();
 		return response;
 	}
 
