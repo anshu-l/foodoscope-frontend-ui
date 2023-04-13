@@ -1,6 +1,6 @@
 import React from 'react'
 import { Navbar, Dropdown, Avatar, Button, Badge } from 'flowbite-react';
-import logo from '../assets/logo.jpeg'
+import logo from '../assets/logo.png'
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
 

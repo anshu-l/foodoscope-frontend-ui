@@ -16,7 +16,7 @@ export const history = createBrowserHistory({
 
 function App() {
   return (
-    <div className="h-screen">
+    <div className="">
       <Routes>
         <Route element={<PrivateRoute/>}>
           <Route path="user" element={ <UserDashboard/> } exact/>

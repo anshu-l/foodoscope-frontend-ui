@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Label, TextInput, Checkbox, Button, Alert } from 'flowbite-react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo.jpeg';
+import logo from '../assets/logo.png';
 import { useNavigate, Link } from "react-router-dom";
 
 const LoginPage = () => {
