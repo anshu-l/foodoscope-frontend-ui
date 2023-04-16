@@ -14,9 +14,9 @@ export function AuthProvider({ children }) {
 	async function login(data) {
 		const response = await axios.post('/login', JSON.stringify(data), 
 			{
-				headers: { 
+				headers: {
 					'Content-Type': 'application/json', 
-					'Access-Control-Allow-Origin': '*'
+					'Access-Control-Allow-Origin': "*"
 				},
 				// withCredentials: true
 			}
@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
 	// 	console.log("devLogin has triggered");
 	// 	// const data = {'email': 'mansi@iiitd.ac.in', 'password': 'CoSyLab'};
 	// 	const data = {'email': 'bagler@iiitd.ac.in', 'password': 'petelgeuse247'};
-	// 	const response = await axios.post('/login', JSON.stringify(data), 
+	// 	const response = await axios.post('/login/', JSON.stringify(data), 
 	// 		{
 	// 			headers: { 
 	// 				'Content-Type': 'application/json', 
@@ -122,7 +122,7 @@ export function AuthProvider({ children }) {
 	function logout() {
 		localStorage.removeItem('jwtToken');
 		localStorage.removeItem('userInfo');
-		navigate('/login');
+		navigate('/login/');
 	}
 		// withCredentials: true
 
