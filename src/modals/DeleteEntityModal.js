@@ -133,6 +133,38 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
     }
 	}
 
+	const deleteRequest = async (userID) => {
+		// Deletes user request for tokens
+		
+		try {
+      const delReq = async () => {
+        const token = getToken()
+        const result = await axios.put(`/users/${userID}`, 
+          {
+            headers: {
+            // add the authorization 
+            'Authorization': `Bearer ${token}` 
+            },
+						data: {
+							'status': false
+						}
+          }
+        ).catch(async error => 
+          {
+            if (error.response.status === 401) {
+              // Unauthorized, token invalid
+							logout();
+            }
+          }  
+        );
+      };
+      delReq();
+    }
+    catch {
+      console.log("ERROR: While deleting user's request for tokens from server")
+    }
+	}
+
 
 	const handleDeletion = async (entity, userID, apiID, apiName, subID, planName, handleUpdates) => {
 			switch (entity) {
@@ -148,6 +180,9 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
 				case 'subscription':
 					deleteSubscription(userID, subID, apiName);
 					break;
+				case 'request':
+					deleteRequest(userID);
+					break;
 				default:
 					console.log("ERROR: in handleDeletion");
 			}
@@ -157,7 +192,7 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
 	return (
 		<>
 			<Button 
-				size="sm" color="light" 
+				size="sm" color="failure" 
 				className="border-2 border-red-700 text-red-700 hover:text-white hover:bg-red-700"
 				onClick={() => {setShowModal(true)}} 
 			>

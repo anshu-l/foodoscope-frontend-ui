@@ -84,47 +84,62 @@ export default function Navigation() {
             </div>
         }
         
-        { userInfo && (('isAdmin' in userInfo) || userInfo.isModerator) ?
-          <Navbar.Collapse>
-            <Navbar.Link>
-              <Link to="/">
-                Home
-              </Link>
-            </Navbar.Link>
-            <Navbar.Link>
-              <Link to="/admin" className="underline underline-offset-4 hover:text-orange-700">
-                Go to Dashboard
-              </Link>
-            </Navbar.Link>
-          </Navbar.Collapse>
-          :
-          <Navbar.Collapse>
-            <Navbar.Link>
-              <Link to="/">
-                Home
-              </Link>
-            </Navbar.Link>
-            <Navbar.Link>
-              <Link to="/notfound">
-                About
-              </Link>
-            </Navbar.Link>
-            <Navbar.Link>
-              <Link to="/notfound">
-                Services
-              </Link>
-            </Navbar.Link>
-            <Navbar.Link>
-              <Link to="/notfound">
-                Pricing
-              </Link>
-            </Navbar.Link>
-            <Navbar.Link>
-              <Link to="/notfound">
-                Contact
-              </Link>
-            </Navbar.Link>
-          </Navbar.Collapse>
+        { (() => {
+            if (userInfo && (('isAdmin' in userInfo) || userInfo.isModerator)) {
+              return <Navbar.Collapse>
+                <Navbar.Link>
+                  <Link to="/">
+                    Home
+                  </Link>
+                </Navbar.Link>
+                <Navbar.Link>
+                  <Link to="/admin" className="underline underline-offset-4 hover:text-orange-700">
+                    Go to Dashboard
+                  </Link>
+                </Navbar.Link>
+              </Navbar.Collapse>
+            } 
+
+            else if (userInfo) {
+              return <Navbar.Collapse>
+                <Navbar.Link>
+                  <Link to="/">
+                    Home
+                  </Link>
+                </Navbar.Link>
+                <Navbar.Link>
+                  <Link to="/user" className="underline underline-offset-4 hover:text-orange-700">
+                    Go to Dashboard
+                  </Link>
+                </Navbar.Link>
+              </Navbar.Collapse>
+            }
+
+            else {
+              return <Navbar.Collapse>
+                <Navbar.Link>
+                  <Link to="/">
+                    Home
+                  </Link>
+                </Navbar.Link>
+                <Navbar.Link>
+                  <Link to="/">
+                    About
+                  </Link>
+                </Navbar.Link>
+                <Navbar.Link>
+                  <Link to="/">
+                    Services
+                  </Link>
+                </Navbar.Link>
+                <Navbar.Link>
+                  <Link to="/">
+                    Contact
+                  </Link>
+                </Navbar.Link>
+              </Navbar.Collapse>
+            }
+          })()
         }
       </Navbar>
 	)

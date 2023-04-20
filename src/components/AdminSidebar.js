@@ -1,7 +1,7 @@
 import React from 'react'
 import { Sidebar } from 'flowbite-react';
 
-export default function AdminSidebar({ apisList, handleFetchApiUsers, handleShowType }) {
+export default function AdminSidebar({ handleShowType }) {
 	return (
 		<div className="w-fit h-full border-r-2">
 			<Sidebar 
@@ -10,41 +10,20 @@ export default function AdminSidebar({ apisList, handleFetchApiUsers, handleShow
 				<Sidebar.Items>
 					<Sidebar.ItemGroup>
 						<Sidebar.Item 
+							className='hover:cursor-pointer'
 							onClick={() => {
 								handleShowType(0);
 							}}
 						>
-							All Users
+							<span className='text-lg text-orange-600'>Pending Requests</span>
 						</Sidebar.Item>
-						<Sidebar.Collapse
-							label="Users by API"
-						>
-							{
-								(apisList.length == 0)
-								? <Sidebar.Item className="text-gray-600">
-										No API's found
-									</Sidebar.Item>
-								: apisList.map(api => (
-									<Sidebar.Item 
-										key={api._id} 
-										onClick={() => {
-											handleFetchApiUsers(api);
-											handleShowType(1);
-										}}
-									>
-										{api.name}
-									</Sidebar.Item>
-								))
-							}
-						</Sidebar.Collapse>
-					</Sidebar.ItemGroup>
-					<Sidebar.ItemGroup>
-						<Sidebar.Item
+						<Sidebar.Item 
+							className='hover:cursor-pointer'
 							onClick={() => {
-								handleShowType(2);
+								handleShowType(1);
 							}}
 						>
-							API Catalog
+							<span className='text-lg'>All Users</span>
 						</Sidebar.Item>
 					</Sidebar.ItemGroup>
 				</Sidebar.Items>

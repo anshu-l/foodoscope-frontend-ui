@@ -1,38 +1,33 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useNavigate } from "react-router-dom";
 import Navigation from '../components/Navigation';
 import AdminSidebar from '../components/AdminSidebar';
 import UsersList from '../components/UsersList';
-import ApiUsersList from '../components/ApiUsersList';
+import PendingList from '../components/PendingList';
 import axios from '../api/axios';
-import { useNavigate } from "react-router-dom";
-import ApiCatalog from '../components/ApiCatalog';
-// import DUMMY_API_DATA from '../json/DUMMY_API_DATA.json';
 
 const AdminDashboard = () => {
   // showType - what to show on the right panel
-  // 0 -> list of users (UsersList)
-  // 1 -> list of users of a particular api (ApiUsersList)
-  // 2 -> list of apis (ApiCatalog)
-  const [showType, setShowType] = useState(0);
+  // 0 -> list of users who have request to buy (or get) X amount of tokens (PendingList)
+  // 1 -> list of users (UsersList)
+  const [showType, setShowType] = useState(1);
 
-  // state variables
-  const [users, setUsers] = useState([])                // list of users
-  const [apisList, setApisList] = useState([]);         // list of apis
-  const [apiInfo, setApiInfo] = useState({})            // selected api info (selcted from sidebar)
-  const [apiUsersData, setApiUserData] = useState([])   // list of users of selected api
+  // STATE VARIABLES
+  const [pendingTokenRequests, setPendingTokenRequests] = useState([])          // list of users with pending token requests
+  const [users, setUsers] = useState([])                                        // list of users
 
-  // misc
+  // MISC
   const { getToken, getProfile, logout } = useAuth();
   const navigate = useNavigate();
   const userInfo = getProfile();
 
-  const fetchApiList = async () => {
-    const result = await axios.get('/apis');
-    setApisList(result.data.apis);
-  }
+
+  // FETCHING FUNCTIONS
+  // these funcitons fetch the information for state variables above
 
   const fetchUsers = async () => {
+    // fetches the list of users that have registered on the platform
 		const token = await getToken()
 		const result = await axios.get('/users', 
 			{
@@ -58,29 +53,36 @@ const AdminDashboard = () => {
     setUsers(returnedUserData);
 	};
 
-  const fetchApiUserData = async (api) => {
-    const token = getToken();
-    const result = await axios.get(`/users?apiName=${api.name}`, 
-      {
-        headers: {
-        // add the authorization 
-        'Authorization': `Bearer ${token}` 
+  const fetchPendingTokenRequests = async () => {
+    // fetches the list of users that have requested for tokens
+		const token = await getToken()
+		const result = await axios.get('/users?requests=true', 
+			{
+				headers: {
+				'Authorization': `Bearer ${token}`
+				}
+			}
+		).catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+        else {
+          console.log('there is an error');
         }
-      }
-    ).catch(async error => 
-      {
-        if (error.response.status === 401) {
-          logout();
-        }
-      }  
-    );
-    setApiUserData(result.data.users);
-    // console.log(apisListVal.name, result.data.users);
-  };
+			}  
+		);
+    
+    // filter that removes the all users who don't have request tokens
+		// from the list of users to be displayed
+		let returnedUserData = result.data.users;
+		returnedUserData = returnedUserData.filter(obj => ('requestTokens' in obj))
+    setPendingTokenRequests(returnedUserData);
+	};
 
   useEffect(() => {
-    // fetch the list of API's
-    // store the response in array and pass to AdminSidebar
+    // calls fetchPendingTokenRequests and fetchUsers function
+
     try {
       // check if person is an admin/moderator or not
       // don't let access page otherwise
@@ -88,51 +90,34 @@ const AdminDashboard = () => {
       if (!userInfo.isModerator) {
         navigate('/user')
       }
-      fetchApiList();
+      fetchPendingTokenRequests();
       fetchUsers();
     }
     catch {
       console.log("ERROR: While fetching API list")
     }
-    return () => {
-      return void setApisList([])
-    }
   }, [])
 
   
   const handleShowType = (val) => {
+    // sets the show type
+    // show type has been defined at the start of the file
     setShowType(val);
   }
 
-  const handleFetchApiUsers = (value) => {
-    if (value) {
-      try {
-        fetchApiUserData(value);
-      }
-      catch {
-        console.log("ERROR: While fetching ApiUsersList from server")
-      }
-    }
-
-    setApiInfo(value);
-  }
 
   const handleUpdates = async () => {
-    // do a one time update of users and api users by fetching
-    console.log('Updates are triggered');
-    await fetchUsers();
-    await fetchApiUserData(apiInfo);
-    await fetchApiList();
+    // does a one time update of useState variables
+    fetchUsers();
+    fetchPendingTokenRequests();
   }
 
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-screen">
       <Navigation/>
       <div className="flex grow overflow-hidden ">
-        <AdminSidebar 
-          apisList={apisList} 
-          handleFetchApiUsers={handleFetchApiUsers} 
+        <AdminSidebar  
           handleShowType={handleShowType}
         />
         <div className='p-6 w-full h-full overflow-y-scroll'>
@@ -140,21 +125,13 @@ const AdminDashboard = () => {
             (() => {
               switch(showType) {
               case 0:
-                return <UsersList 
-                          users={users} 
-                          apisList={apisList} 
+                return <PendingList
+                          pendingTokenRequests={pendingTokenRequests}
                           handleUpdates={handleUpdates}
                         />
               case 1:
-                return <ApiUsersList 
-                          apiName={apiInfo.name} 
-                          apiUsersData={apiUsersData} 
-                          apiID={apiInfo._id} 
-                          handleUpdates={handleUpdates}
-                        />
-              case 2:
-                return <ApiCatalog 
-                          apisList={apisList} 
+                return <UsersList 
+                          users={users} 
                           handleUpdates={handleUpdates}
                         />
               default:

@@ -9,6 +9,7 @@ import { useAuth } from "./context/AuthContext";
 import { useEffect } from "react";
 import { createBrowserHistory } from 'history';
 import PrivateRoute from "./functions/PrivateRoute";
+import VerificationPage from "./pages/VerificationPage";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL
@@ -16,7 +17,7 @@ export const history = createBrowserHistory({
 
 function App() {
   return (
-    <div className="">
+    <div>
       <Routes>
         <Route element={<PrivateRoute/>}>
           <Route path="user" element={ <UserDashboard/> } exact/>
@@ -25,6 +26,7 @@ function App() {
         <Route path="/" element={ <LandingPage/> } />
         <Route path="login" element={ <LoginPage/> } />
         <Route path="signup" element={ <SignupPage/> } />
+        <Route path="verify" element={ <VerificationPage/> } />
         <Route path="notfound" element={ <NotFound/> } />
         <Route path="*" element={<NotFound/>} />
       </Routes>

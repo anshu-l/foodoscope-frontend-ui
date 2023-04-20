@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react'
 import { Table, Button } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router-dom";
@@ -6,7 +5,7 @@ import axios from '../api/axios';
 import CreateSubModal from '../modals/CreateSubModal';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 
-export default function UsersList({users, apisList, handleUpdates}) {
+export default function UsersList({users, handleUpdates}) {
 	const { getToken, getProfile, logout } = useAuth();
 	const navigate = useNavigate();
 	const userInfo = getProfile();
@@ -56,121 +55,103 @@ export default function UsersList({users, apisList, handleUpdates}) {
 		return true;
 	}
 
-	const showCreateSubButton = function(user, listedUser) {
-		// if user is admin, show edit button on all other users
-		// if user is moderator, only show edit button if the
-		// listed user is not moderator
-		if (('isAdmin' in user && user.isAdmin)) {
-			return true;
-		}
-		if ('isModerator' in user && user.isModerator) {
-			return !('isModerator' in listedUser && listedUser.isModerator);
-		}
-		return true;
-	}
+	const manageModeratorState = function(user, listedUser) {
+		// returns
+		// 0 -> don't show the button
+		// 1 -> show create moderator
+		// 2 -> show remove moderator 
 
-	const manageModeratorButton = function(user, listedUser) {
 		if ('isAdmin' in user && user.isAdmin) {	// only admin can manage moderator
 			// if current user is moderator
 			// show option to remove
 			// else show option to add as moderator
 			if ('isModerator' in listedUser && listedUser.isModerator) {
-				return 'Remove Moderator';
+				return 2;
 			}
-			return 'Make Moderator';
+			return 1;
 		}
-		return false;
+		return 0;
 	}
 
 	return (
-		<div className="w-full">
+		<div className="w-full h-full">
 			<div className="text-2xl font-semibold mb-6">
 				All Users
 			</div>
-			<Table hoverable={true} className="w-full">
-				
-				{/* Table Head */}
-				<Table.Head>
-					<Table.HeadCell>
-						Type
-					</Table.HeadCell>
-					<Table.HeadCell>
-						User email
-					</Table.HeadCell>
-					<Table.HeadCell>
-						Subscribed API's
-					</Table.HeadCell>
-					<Table.HeadCell>
-						<span className="sr-only">
-							CreateSub
-						</span>
-					</Table.HeadCell>
-				</Table.Head>
-				
-				{/* Table Body */}
-				<Table.Body className="divide-y">
-				{
-					(() => 
-					{
-						if ((users).length == 0) {
-							return <Table.Row className="bg-white dark:border-gray-700 dark:bg-gray-800">
-								<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-									No Record Found
-								</Table.Cell>
-							</Table.Row>
+
+			{ (users).length == 0 ?
+					<div className='flex items-center justify-center h-full w-full text-gray-500'>
+						<p className='text-2xl'>No Record Found</p>
+					</div>
+				:
+				<Table hoverable={true} className="w-full">	
+					{/* Table Head */}
+					<Table.Head>
+						<Table.HeadCell>
+							Type
+						</Table.HeadCell>
+						<Table.HeadCell>
+							Verification Status
+						</Table.HeadCell>
+						<Table.HeadCell>
+							User email
+						</Table.HeadCell>
+						<Table.HeadCell>
+							Tokens Remaining
+						</Table.HeadCell>
+						<Table.HeadCell>
+							<span className="sr-only">
+								CreateSub
+							</span>
+						</Table.HeadCell>
+					</Table.Head>
+					
+					{/* Table Body */}
+					<Table.Body className="divide-y">
+						{ users.map(user => (
+								<Table.Row key={user._id} className="bg-white dark:border-gray-700 dark:bg-gray-800">
+									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+										{	
+											user.isModerator ? 
+											<p className='font-medium text-pink-500'>Moderator</p> 
+											: 
+											<p className='font-medium text-blue-600'>User</p> 
+										}
+									</Table.Cell>
+									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+										{user.verified ? 
+											<p className='font-medium text-green-600'>Verified</p> 
+											: 
+											<p className='font-medium text-red-600'>Not Verified</p> 
+										}
+									</Table.Cell>
+									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+										{user.email}
+									</Table.Cell>
+									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+										{user.tokens}
+									</Table.Cell>
+									<Table.Cell>
+										<div className='flex flex-row gap-2'>
+											{ manageModeratorState(userInfo, user) &&
+												<Button 
+													size="sm" color={manageModeratorState(userInfo, user) == 1 ? 'purple' : 'warning'}
+													onClick={() => manageModerator(user._id, !user.isModerator)} 
+												>
+													{ manageModeratorState(userInfo, user) == 1 ? 'Make Moderator' : 'Remove Moderator' }
+												</Button>
+											}
+											{ showDeleteUserButton(userInfo, user) && manageModeratorState(userInfo, user) == 1 &&
+												<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
+											}
+										</div>
+									</Table.Cell>
+								</Table.Row>
+							))
 						}
-						return users.map(user => (
-							<Table.Row key={user._id} className="bg-white dark:border-gray-700 dark:bg-gray-800">
-								<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-									{	
-										(() => {
-											if (user.isAdmin) return 'Admin';
-											if (user.isModerator) return 'Moderator';
-											return 'User';
-										})()
-									}
-								</Table.Cell>
-								<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-									{user.email}
-								</Table.Cell>
-								<Table.Cell>
-									{
-										(() => {
-											const subscriptionsName = Object.keys(user.subscriptions);
-											if (subscriptionsName.length === 0) {
-												return 'None';
-											} 
-											return <span className="text-black">{subscriptionsName.join(', ')}</span> 
-										})()
-									}
-								</Table.Cell>
-								<Table.Cell>
-									<div className='flex flex-row gap-2'>
-										{ showCreateSubButton(userInfo, user) &&
-											<CreateSubModal user={user} apisList={apisList} handleUpdates={handleUpdates} />
-										}
-										{ manageModeratorButton(userInfo, user) &&
-											<Button 
-												size="sm" color="light"
-												onClick={() => manageModerator(user._id, !user.isModerator)} 
-												className="border-2 border-orange-600 text-orange-600 hover:text-white hover:bg-orange-600 " 
-											>
-												{
-													manageModeratorButton(userInfo, user)
-												}
-											</Button>
-										}
-										{ showDeleteUserButton(userInfo, user) &&
-											<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
-										}
-									</div>
-								</Table.Cell>
-							</Table.Row>
-						))
-					})()
-				}
-				</Table.Body>
-			</Table>
+					</Table.Body>
+				</Table>
+			}
 
 		</div>
 	)
