@@ -10,15 +10,16 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
 	const navigate = useNavigate();
 	const userInfo = getProfile();
 
-	const acceptRequest = async (userID) => {
+	const acceptRequest = async (userID, requestTokens) => {
 		// Deletes user request for tokens
 		
 		try {
-      const accReq = async () => {
+      const accReq = async (requestTokens) => {
         const token = getToken()
         const result = await axios.put(`/users/${userID}`, 
 					{
-						'status': 'true'
+						'status': 'true',
+						'requestTokens': requestTokens
 					},
           {
             headers: {
@@ -36,8 +37,8 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
           }  
         );
       };
-      accReq();
-			handleUpdates();
+      await accReq(requestTokens);
+			await handleUpdates();
     }
     catch {
       console.log("ERROR: While deleting user's request for tokens from server")
@@ -85,7 +86,7 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
 									<div className='flex flex-row gap-2'>
 										<Button 
 											size="sm" color="success"
-											onClick={() => acceptRequest(user._id)} 
+											onClick={() => acceptRequest(user._id, user.requestTokens)} 
 										>
 											Accept request
 										</Button>

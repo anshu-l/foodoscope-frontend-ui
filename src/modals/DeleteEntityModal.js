@@ -26,6 +26,7 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 							logout();
             }
 						else {
+							console.log(error);
 							showError(true);
 						}
           }  
@@ -50,15 +51,15 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
       const delReq = async () => {
         const token = getToken()
         const result = await axios.put(`/users/${userID}`, 
-          {
-            headers: {
-            // add the authorization 
-            'Authorization': `Bearer ${token}` 
-            },
-						data: {
-							'status': false
+					{
+						'status': 'false'
+					},
+					{
+						headers: {
+						// add the authorization 
+						'Authorization': `Bearer ${token}` 
 						}
-          }
+					}
         ).catch(async error => 
           {
             if (error.response.status === 401) {
@@ -90,7 +91,7 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 		try {
       const delAPI = async () => {
         const token = getToken()
-        const result = await axios.delete(`/profile/key`, 
+        const result = await axios.put(`/profile/key`, 
           {
             headers: {
             // add the authorization 
@@ -121,18 +122,18 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 	const handleDeletion = async (entity, userID, handleUpdates) => {
 			switch (entity) {
 				case 'user':
-					deleteUser(userID);
+					await deleteUser(userID);
 					break;
 				case 'request':
-					deleteRequest(userID);
+					await deleteRequest(userID);
 					break;
 				case 'key':
-					deleteAPIKey(userID);
+					await deleteAPIKey(userID);
 					break;
 				default:
 					console.log("ERROR: in handleDeletion");
 			}
-			handleUpdates();
+			await handleUpdates();
 			setShowModal(false);
 	}
 

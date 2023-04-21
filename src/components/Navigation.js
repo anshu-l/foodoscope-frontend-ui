@@ -54,15 +54,6 @@ export default function Navigation() {
                     {userInfo.email}
                   </span>
                 </Dropdown.Header>
-                { !(('isAdmin' in userInfo) || userInfo.isModerator) && 
-                  <Dropdown.Item>
-                    Dashboard
-                  </Dropdown.Item>
-                }
-                <Dropdown.Item>
-                  Profile Settings
-                </Dropdown.Item>
-                <Dropdown.Divider />
                 <Dropdown.Item className='text-red-600' onClick={logout}>
                   Log out
                 </Dropdown.Item>

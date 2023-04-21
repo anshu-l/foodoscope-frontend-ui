@@ -18,7 +18,7 @@ export default function LandingPage() {
 				<div className="flex items-center justify-center w-full h-full bg-gray-900/60">
 					<div className="text-center">
 						<h1 className="text-3xl font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-orange-400">Food</span></h1>
-						<p class="mt-4 text-xl text-white">
+						<p className="mt-4 text-xl text-white">
 							With CoSyLab API's for Computational Gastronomy
 		        </p>
 						<button className="w-9/12 px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
@@ -29,7 +29,7 @@ export default function LandingPage() {
 			<section className="bg-white dark:bg-gray-900">
 				<div className="container px-6 py-14 md:pt-20 md:pb-8 mx-auto">
 					<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">explore our set of <br/> awesome <span className="underline decoration-orange-500">API's</span></h1>
-					<p class="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
+					<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
 						We provide you with comprehensive and up to date API's to carter to your varying research needs
 					</p>
 					<div className="grid grid-cols-1 gap-8 mt-8 xl:mt-12 xl:gap-12 md:grid-cols-3">
@@ -46,7 +46,7 @@ export default function LandingPage() {
 					<div className="xl:items-center xl:-mx-8 xl:flex">
 						<div className="flex flex-col items-center xl:items-start xl:mx-8">
 							<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">Start from <span className="underline decoration-orange-500">free</span></h1>
-							<p class="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
+							<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
 								Start with generous amount free tokens. If you need more tokens, <br/> you can simply pay-as-you-go with our flexible pricing plans!
 							</p>
 						</div>
@@ -104,17 +104,17 @@ export default function LandingPage() {
 					<div className="lg:flex lg:items-center lg:-mx-6">
 						<div className="lg:w-1/2 lg:mx-6">
 							<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">Contact us for more <span className="underline decoration-orange-500">Info</span></h1>
-							<p class="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
+							<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
 								Start with generous amount free tokens. If you need more tokens, <br/> you can simply pay-as-you-go with our flexible pricing plans!
 							</p>
-							<div class="mt-6 flex flex-col items-center md:items-start text-center md:text-left space-y-8 md:mt-8">
+							<div className="mt-6 flex flex-col items-center md:items-start text-center md:text-left space-y-8 md:mt-8">
 								
-								<p class="flex flex-col md:flex-row items-center md:items-start -mx-2 gap-2 md:gap-0">
-									<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-2 text-orange-500 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+								<p className="flex flex-col md:flex-row items-center md:items-start -mx-2 gap-2 md:gap-0">
+									<svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 mx-2 text-orange-500 dark:text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
 										<path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
 										<path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
 									</svg>
-									<span class="mx-2 text-gray-700 w-52 dark:text-gray-400">
+									<span className="mx-2 text-gray-700 w-52 dark:text-gray-400">
 										RnD Block, IIIT Delhi, Near Govindpuri Metro Station
 									</span>
 								</p>
@@ -182,10 +182,7 @@ export default function LandingPage() {
 								{ state.succeeded &&
 									<Alert color="success" className="mt-6">
 										<span>
-											<span className="font-medium">
-												Info alert!
-											</span>
-											{' '}Your message was sent successfully!
+											Your message was sent successfully!
 										</span>
 									</Alert>
 								}

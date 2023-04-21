@@ -11,7 +11,8 @@ export function useAuth() {
 export function AuthProvider({ children }) {
 	const navigate = useNavigate();
 
-	async function login(data) {
+	async function login(data, captchaToken) {
+		data = {...data, captchaToken}
 		const response = await axios.post('/login', JSON.stringify(data), 
 			{
 				headers: {
@@ -48,22 +49,19 @@ export function AuthProvider({ children }) {
 	// }
 
 
-	async function signup(data) {
+	async function signup(data, captchaToken) {
+		data = {...data, captchaToken}
 		const response = await axios.post('/register', JSON.stringify(data),
 			{
 				headers: { 
 					'Content-Type': 'application/json', 
 					'Access-Control-Allow-Origin': "*"
 				},
-				// withCredentials: true
 			}
 		)
-
-		storeToken(response.data.token);
-		await fetchProfile();
+		console.log(response);
 		return response;
 	}
-
 	
 	function storeToken(token) {
 		localStorage.setItem("jwtToken", token);
@@ -83,7 +81,11 @@ export function AuthProvider({ children }) {
 					'Authorization': `Bearer ${getToken()}`
 				}
 			}
-		)
+		).catch( async error => {
+			if (error.response.status == 401) {
+				logout();
+			}
+		})
 		// console.log(response.data.user);
 		localStorage.setItem('userInfo', JSON.stringify(response.data.user) );
 	}	

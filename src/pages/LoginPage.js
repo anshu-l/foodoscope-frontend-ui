@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import ReCAPTCHA from "react-google-recaptcha";
 import { Label, TextInput, Checkbox, Button, Alert } from 'flowbite-react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
 import { useNavigate, Link } from "react-router-dom";
 import AuthorizationPage from './AuthorizationPage';
+import axios from 'axios';
 
 const LoginPage = () => {
   const {login, getProfile} = useAuth();
@@ -12,6 +14,7 @@ const LoginPage = () => {
   const [submitError, setSubmitError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const recaptchaRef = useRef(null);
 
   const { 
     register, 
@@ -35,11 +38,17 @@ const LoginPage = () => {
   const onSubmit = async (data) => {
     try {
       // console.log(data);
-      setLoading(true); // to avoid multiple submission
-      const response = await login(data);
+      setLoading(true);                   // to avoid multiple submission
+      const captchaToken = recaptchaRef.current.getValue()       
+      recaptchaRef.current.reset();
+      const response = await login(data, captchaToken);
       setLoading(false);
-      setSuccess(true);
-      reset();
+      
+      if (response.status == 200) {
+        setSuccess(true);
+        reset();
+      }
+      
       navigateAccordingToRole();
     }
     catch (err) {
@@ -48,10 +57,13 @@ const LoginPage = () => {
         setSubmitError('No response from server');
       }
       else if (err.response?.status == 400) {
-        setSubmitError('Missing username or password');
+        setSubmitError('Missing username or password, or captcha needs to be completed');
       }
       else if (err.response?.status == 401) {
-        setSubmitError('User unauthorized, please recheck credentials');
+        setSubmitError('Unauthorized access, please recheck credentials');
+      }
+      else if (err.response?.status == 406) {
+        setSubmitError('Please verify your account through email');
       }
       else {
         setSubmitError('Unable to login, please try again');
@@ -62,6 +74,7 @@ const LoginPage = () => {
   const onError = async () => {
     console.log("Func: onError, FIle: LoginPage.js")
   }
+
 
   useEffect (() => {
     // if user is previously logged in
@@ -138,24 +151,18 @@ const LoginPage = () => {
           {/* {console.log(submitError)} */}
           {submitError &&  
             <Alert color="failure">
-              <span>
-                <span className="font-medium">
-                  Info alert!
-                </span>
-                {' ' + submitError}.
-              </span>
+              {submitError}
             </Alert>
           }
-          <div className="flex items-center gap-2">
-            <Checkbox id="remember" />
-            <Label htmlFor="remember">
-              Remember me
-            </Label>
-          </div>
 
           <Button type="submit" disabled={loading}>
             Submit
           </Button>
+
+          <ReCAPTCHA
+            ref={recaptchaRef}
+            sitekey='6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap'
+          />
 
           <Label className="mt-4 text-center">
             Don't have an account?

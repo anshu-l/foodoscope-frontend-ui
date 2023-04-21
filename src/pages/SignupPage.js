@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
-import { Label, TextInput, Checkbox, Button, Alert } from 'flowbite-react';
+import React, { useState, useRef } from 'react';
+import ReCAPTCHA from "react-google-recaptcha";
+import { Label, TextInput, Spinner, Checkbox, Button, Alert } from 'flowbite-react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import AuthorizationPage from './AuthorizationPage';
+import Validate from '../components/Validate';
 
 const SignupPage = () => {
   const {signup} = useAuth();
-  const [success, setSuccess] = useState(false);
+  const [showValidate, setShowValidate] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
+  const recaptchaRef = useRef(null);
 
   const { 
     register, 
@@ -21,25 +24,31 @@ const SignupPage = () => {
     watch
   } = useForm();
   
+
   const onSubmit = async (data) => {
     try {
       const modifiedData = {...data};
       delete modifiedData['confirm_password']
       
-      setLoading(true); // to avoid multiple submission
-      const response = await signup(modifiedData)
+      setLoading(true);                                                         // to avoid multiple submission
+      // handle captcha
+      const captchaToken = recaptchaRef.current.getValue()        
+      recaptchaRef.current.reset();
+      const response = await signup(modifiedData, captchaToken)
       setLoading(false);
 
-      setSuccess(true);
-      navigate('/user');
-      reset();
+      if (response.status == 200) {
+        setShowValidate(true);
+        reset();
+      }
+
     }
     catch (err) {
       if (!err?.response) {
         setSubmitError('No response from server');
       }
       else if (err.response?.status == 400) {
-        setSubmitError('Missing username or password');
+        setSubmitError('Missing username, password or reCaptcha has not been completed');
       }
       else if (err.response?.status == 401) {
         setSubmitError('User unauthorized, please recheck credentials');
@@ -47,6 +56,7 @@ const SignupPage = () => {
       else {
         setSubmitError('Unable to register, please try again');
       }
+      setLoading(false);
     }
   }
 
@@ -62,6 +72,16 @@ const SignupPage = () => {
         <img src={logo} className="w-24 mb-12"></img>
         <form className="flex flex-col gap-4 w-4/5" onSubmit={handleSubmit(onSubmit, onError)}>
           
+          {/* Error handling */}
+          {submitError !== '' ? 
+            (<Alert color="failure">
+              {submitError}
+            </Alert>) :
+            null
+          }
+
+          {showValidate && <Validate email={email}/>}
+
           {/* Email */}
           <div>
             <div className="mb-2 block">
@@ -88,6 +108,7 @@ const SignupPage = () => {
                   pattern: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/
                 }
               )}
+              onChange={(event) => setEmail(event.target.value)}
             />
           </div>
           
@@ -151,35 +172,20 @@ const SignupPage = () => {
               )}
             />
           </div>
-          {submitError !== '' ? 
-            (<Alert color="failure">
-              <span>
-                <span className="font-medium">
-                  Info alert!
-                </span>
-                {' ' + submitError}.
-              </span>
-            </Alert>) :
-            null
-          }
+          
+          <ReCAPTCHA
+            ref={recaptchaRef}
+            sitekey='6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap'
+          />
 
-          <div className="flex items-center gap-2">
-            <Checkbox id="agree" />
-            <Label htmlFor="agree">
-              I agree with the{' '}
-              <a
-                href="/terms"
-                className="text-blue-600 hover:underline dark:text-blue-500"
-              >
-                terms and conditions
-              </a>
-            </Label>
-          </div>
-          
-          <Button type="submit" disabled={loading}>
-            Submit
+          <Button type="submit" disabled={loading} className='mt-4'>
+            {loading ?
+             <><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Submitting</span></>
+             :
+             'Submit'
+            }
           </Button>
-          
+
           <Label className="mt-4 text-center">
               Already have an account?
               <Link

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Navigation from '../components/Navigation';
 import { useNavigate } from "react-router-dom";
-import { Alert, Badge, Button, TextInput } from 'flowbite-react';
+import { Alert, Badge, Button, TextInput, Spinner } from 'flowbite-react';
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 import GenerateAPIModal from '../modals/GenerateAPIKeyModal';
@@ -10,18 +10,16 @@ import GenerateAPIModal from '../modals/GenerateAPIKeyModal';
 const UserDashboard = () => {
   const { fetchProfile, getProfile, getToken, logout } = useAuth();
   const [ showError, setShowError ] = useState(false);
-	const [loading, setLoading] = useState(false);
+	const [ loading, setLoading ] = useState(false);
+	const [ fetchSuccess, setFetchSuccess ] = useState(false);
   const [ userInfo, setUserInfo ] = useState(getProfile());
-  const [ requestedTokens, setRequestedTokens ] = useState(('requestTokens' in userInfo) ? userInfo.requestTokens: '');
+  const [ requestedTokens, setRequestedTokens ] = useState((userInfo && 'requestTokens' in userInfo) ? userInfo.requestTokens: '');
   const navigate = useNavigate();
-	console.log(userInfo);
-	console.log(requestedTokens);
 
 	const handleSubmission = async () => {
 		if (!requestedTokens) setShowError(true);
 		else {
 			setLoading(true);
-			console.log('is token request working?');
 			const token = await getToken();
 			try {
 				const response = await axios.put(`/profile/requests`, 
@@ -34,7 +32,6 @@ const UserDashboard = () => {
 					}
 				).catch(async error => 
 					{
-						console.log(error);
 						if (error.response.status === 401) {
 							logout();
 						}
@@ -47,9 +44,7 @@ const UserDashboard = () => {
 				);
 
 				// on sucessful submission, close modal, update userList
-				console.log(response);
 				if (response.status == 200) {
-					console.log('working');
 					handleUpdates();
 				}
 
@@ -68,104 +63,126 @@ const UserDashboard = () => {
     await fetchProfile();
 		const updatedUserInfo = getProfile();
 		setUserInfo(updatedUserInfo);
+		setRequestedTokens('');
+		setShowError(false);
   }
 	
 
-  useEffect( async () => {
-    if (userInfo.isModerator) {
-      navigate('/admin');
-    }  
-		await fetchProfile();
-		const updatedUserInfo = getProfile();
-		setUserInfo(updatedUserInfo);
-		setRequestedTokens(('requestTokens' in updatedUserInfo) ? updatedUserInfo.requestTokens: '')
+  useEffect(() => {
+		(async () => {
+			if (!userInfo) {
+				navigate('/login');
+			}
+			else if (userInfo.isModerator) {
+				navigate('/admin');
+			}  
+			else {
+				await fetchProfile();
+				const updatedUserInfo = getProfile();
+				setUserInfo(updatedUserInfo);
+				setRequestedTokens(('requestTokens' in updatedUserInfo) ? updatedUserInfo.requestTokens: '')
+				setFetchSuccess(true);
+			}
+		})()
   }, []);
 
   return (
-    <div className="flex flex-col w-full h-screen">
-      <Navigation/>
-      <div className="flex w-full h-full items-center justify-center grow">
-        <div className='flex flex-col gap-6 md:w-3/5'>
-					<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border'>
-						{ ('apiKey' in userInfo) ? 
-							<div className='flex items-center justify-between'>
-								<p className='text-gray-600 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
-								<DeleteEntityModal entity='key' handleUpdates={handleUpdates}/>
-							</div>
-							:
-							<div className='flex items-center justify-between'>
-								<p className='text-gray-600 w-3/4'>You don't have any API key as of now</p>
-								<GenerateAPIModal handleUpdates={handleUpdates}/>
-							</div>
-						}
-					</div>
-
-					<div className="flex md:flex-row gap-8 h-64 w-full">
-						
-						<div className="flex flex-col gap-4 py-8 px-10 rounded-md border">
-							<p className="text-2xl">Total tokens remaining</p>
-							<p className="text-6xl font-extrabold">{userInfo.tokens}</p>
-							{ requestedTokens && 
-								<Badge 
-									color='warning'
-									size='sm'
-									className='mt-4'
-								>
-									Pending request of {requestedTokens} tokens
-								</Badge>
+		<>
+		{ !fetchSuccess ?
+			<div className='flex items-center justify-center w-full h-screen'>
+				<Spinner aria-label="Left-aligned spinner example" size='lg'/>
+			</div>
+			:
+			<div className="flex flex-col w-full h-screen">
+				<Navigation/>
+				<div className="flex w-full h-full items-center justify-center grow">
+					<div className='flex flex-col gap-6 md:w-3/5'>
+						<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border'>
+							{ (userInfo && 'apiKey' in userInfo) ? 
+								<div className='flex items-center justify-between'>
+									<p className='text-gray-600 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
+									<DeleteEntityModal entity='key' handleUpdates={handleUpdates}/>
+								</div>
+								:
+								<div className='flex items-center justify-between'>
+									<p className='text-gray-600 w-3/4'>You don't have any API key as of now</p>
+									<GenerateAPIModal handleUpdates={handleUpdates}/>
+								</div>
 							}
 						</div>
 
-						<div className='flex items-center gap-12 grow py-8 px-10 rounded-md border'>
-							<div className='flex flex-col w-7/12 gap-2'>
-								{ !requestedTokens ? 
-									<>
-										<p className="text-lg font-medium text-blue-700 dark:text-white">Want to get more tokens?</p>
-										<p className='text-gray-600'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
-									</>
-									:
-									<>
-										<p className="text-lg font-medium text-blue-700 dark:text-white">You have a pending token request</p>
-										<p className='text-gray-600'>If you want to edit your request for tokens, kindly edit the value in input</p>
-									</>
+						<div className="flex md:flex-row gap-8 h-64 w-full">
+							
+							<div className="flex flex-col gap-4 py-8 px-10 rounded-md border">
+								<p className="text-2xl">Total tokens remaining</p>
+								<p className="text-6xl font-extrabold">{userInfo.tokens}</p>
+								{ ('requestTokens' in userInfo) && 
+									<Badge 
+										color='warning'
+										size='md'
+										className='mt-4 w-fit'
+									>
+										Requested {userInfo.requestTokens} tokens
+									</Badge>
 								}
+							</div>
 
-								{ showError &&
-										<Alert
-											color="failure"
-											className='mt-4'
-										>
-											<span>
-												<span className="font-medium">
-													Error!
-												</span>
-												{' '}While requesting tokens
-											</span>
-										</Alert>
+							<div className='flex items-center gap-12 grow py-8 px-10 rounded-md border'>
+								<div className='flex flex-col w-7/12 gap-2'>
+									{ !('requestTokens' in userInfo) ? 
+										<>
+											<p className="text-lg font-medium text-blue-700 dark:text-white">Want to get more tokens?</p>
+											<p className='text-gray-600'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
+										</>
+										:
+										<>
+											<p className="text-lg font-medium text-blue-700 dark:text-white">You have a pending token request</p>
+											<p className='text-gray-600'>If you want to edit your request for tokens, kindly edit the value in input</p>
+										</>
 									}
-							</div>
-							<div className='flex flex-col gap-4 items-end'>
-								<TextInput
-									id="tokens"
-									type="text"
-									placeholder={requestedTokens ? requestedTokens : 'Enter the token number'}
-									required={true}
-									onChange={(event) => setRequestedTokens(event.target.value)}
-								/>
-								<Button 
-									onClick={handleSubmission} 
-									disable={loading}
-								>
-									{loading ? 'Sending' : requestedTokens ? 'Update Request' : 'Request Tokens'}
-								</Button>
-							</div>
-						</div>
-					
-					</div>
-				</div>
 
-      </div>
-    </div>
+									{ showError &&
+											<Alert
+												color="failure"
+												className='mt-4'
+											>
+												<span>
+													<span className="font-medium">
+														Error!
+													</span>
+													{' '}While requesting tokens
+												</span>
+											</Alert>
+										}
+								</div>
+								<div className='flex flex-col gap-4 items-end'>
+									<TextInput
+										id="tokens"
+										type="text"
+										placeholder='Enter the token number'
+										value={requestedTokens}
+										required={true}
+										onChange={(event) => setRequestedTokens(event.target.value)}
+									/>
+									<Button 
+										onClick={handleSubmission} 
+										disabled={loading}
+									>
+										{loading ? 
+											<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Sending</span></>
+											: ('requestTokens' in userInfo) ? 'Update Request' : 'Request Tokens'
+										}
+									</Button>
+								</div>
+							</div>
+						
+						</div>
+					</div>
+
+				</div>
+			</div>
+		}
+		</>
   );
 }
 
