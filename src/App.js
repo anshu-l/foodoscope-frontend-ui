@@ -5,8 +5,6 @@ import UserDashboard from './pages/UserDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
-import { useAuth } from "./context/AuthContext";
-import { useEffect } from "react";
 import { createBrowserHistory } from 'history';
 import PrivateRoute from "./functions/PrivateRoute";
 import VerificationPage from "./pages/VerificationPage";

@@ -5,10 +5,10 @@ import { Modal as ModalUI, Button, Alert } from 'flowbite-react';
 import axios from '../api/axios';
 
 // entity is a string
-export default function DeleteEntityModal({ entity, userID='', apiID='', apiName='', subID='', planName='', handleUpdates}) {
+export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) {
 	const [showModal, setShowModal] = useState(false);
 	const { getToken, logout } = useAuth();
-	const [error, showError] = useState(false);
+	const [showError, setShowError] = useState(false);
 
 	const deleteUser = async (userID) => {
 		try { 
@@ -25,112 +25,22 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
             if (error.response.status === 401) {
 							logout();
             }
+						else {
+							showError(true);
+						}
           }  
         );
+
+				if (result.status == 200) {
+					setShowError(false);
+					showModal(false);
+				}
 			};
 			deleteUsr();
 		}
 		catch {
 			console.log("ERROR: While deleting user")
 		}
-	}
-
-
-	const deleteAPI = async (entity, apiID) => {
-		try {
-			const response = await axios.delete(`/apis/${apiID}`, 
-				{
-					headers: {
-					'Authorization': `Bearer ${getToken()}`
-					},
-				}
-			).catch(async error => 
-				{
-					if (error.response.status === 401) {
-						logout();
-					}
-					else {
-						// show error in case there is
-						showError(true);
-					}
-				}  
-			);
-			
-			// on sucessful submission, close modal
-			if (response.status == 200) {
-				// resetValues();
-				setShowModal(false);
-			}
-		}
-		catch {
-			console.log(`ERROR: While deleting ${entity}`)
-		}
-	}
-
-	
-	const deletePlan = async(entity, apiID, planName) => {
-		// console.log(`apis/${apiID}/plans`);
-		try {
-			const response = await axios.delete(`apis/${apiID}/plans`,
-				{
-					headers: {
-					'Authorization': `Bearer ${getToken()}`
-					},
-					data : {
-						planName
-					}
-				}
-			).catch(async error => 
-				{
-					if (error.response.status === 401) {
-						logout();
-					}
-					else {
-						// show error in case there is
-						showError(true);
-					}
-				}  
-			);
-			
-			// on sucessful submission, close modal
-			if (response.status == 200) {
-				// resetValues();
-				setShowModal(false);
-			}
-		}
-		catch {
-			console.log(`ERROR: While deleting ${entity}`)
-		}
-	}
-
-	const deleteSubscription = async (userID, subID, apiName) => {
-		try {
-      const unsub = async () => {
-        const token = getToken()
-        const result = await axios.delete(`/users/${userID}/subscriptions/${subID}`, 
-          {
-            headers: {
-            // add the authorization 
-            'Authorization': `Bearer ${token}` 
-            },
-						data: {
-							apiName
-						}
-          }
-        ).catch(async error => 
-          {
-            if (error.response.status === 401) {
-              // Unauthorized, token invalid
-							logout();
-            }
-          }  
-        );
-      };
-      unsub();
-    }
-    catch {
-      console.log("ERROR: While fetching ApiUsersList from server")
-    }
 	}
 
 	const deleteRequest = async (userID) => {
@@ -155,8 +65,17 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
               // Unauthorized, token invalid
 							logout();
             }
+						else {
+							setShowError(true);
+							console.log(error);
+						}
           }  
         );
+
+				if (result.status == 200) {
+					setShowError(false);
+					setShowModal(false);
+				}
       };
       delReq();
     }
@@ -165,28 +84,56 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
     }
 	}
 
+	const deleteAPIKey = async () => {
+		// Deletes user request for tokens
+		
+		try {
+      const delAPI = async () => {
+        const token = getToken()
+        const result = await axios.delete(`/profile/key`, 
+          {
+            headers: {
+            // add the authorization 
+            'Authorization': `Bearer ${token}` 
+            }
+          }
+        ).catch(async error => 
+          {
+            if (error.response.status == 401) {
+              // Unauthorized, token invalid
+							logout();
+            }
+						else {
+							console.log(error);
+							setShowError(true);
+						}
+          }  
+        );
+      };
+      delAPI();
+    }
+    catch {
+      console.log("ERROR: While deleting API key from the server")
+    }
+	}
 
-	const handleDeletion = async (entity, userID, apiID, apiName, subID, planName, handleUpdates) => {
+
+	const handleDeletion = async (entity, userID, handleUpdates) => {
 			switch (entity) {
-				case 'plan':
-					deletePlan(entity, apiID, planName);
-					break;
-				case 'API':
-					deleteAPI(entity, apiID);
-					break;
 				case 'user':
 					deleteUser(userID);
 					break;
-				case 'subscription':
-					deleteSubscription(userID, subID, apiName);
-					break;
 				case 'request':
 					deleteRequest(userID);
+					break;
+				case 'key':
+					deleteAPIKey(userID);
 					break;
 				default:
 					console.log("ERROR: in handleDeletion");
 			}
 			handleUpdates();
+			setShowModal(false);
 	}
 
 	return (
@@ -210,7 +157,10 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
 						show={showModal}
 						size="md"
 						popup={true}
-						onClose={() => setShowModal(false)}
+						onClose={() => {
+							setShowError(false);
+							setShowModal(false);
+						}}
 					>
 						<ModalUI.Header />
 						<ModalUI.Body>
@@ -221,20 +171,23 @@ export default function DeleteEntityModal({ entity, userID='', apiID='', apiName
 								<div className="flex justify-center gap-4">
 									<Button
 										color="failure"
-										onClick={() => handleDeletion(entity, userID, apiID, apiName, subID, planName, handleUpdates)}
+										onClick={() => handleDeletion(entity, userID, handleUpdates)}
 									>
 										Yes, delete this {entity}
 									</Button>
 									<Button
 										color="gray"
-										onClick={() => setShowModal(false)}
+										onClick={() => {
+											setShowError(false);
+											setShowModal(false);
+										}}
 									>
 										No, cancel
 									</Button>
 								</div>
 							</div>
 
-							{ error &&
+							{ showError &&
 								<Alert
 									color="failure"
 									className='mt-12'

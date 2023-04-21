@@ -139,6 +139,7 @@ export function AuthProvider({ children }) {
 	let value = {
 		getToken,
 		getProfile,
+		fetchProfile,
 		authenticateUser,
 		login,
 		logout,

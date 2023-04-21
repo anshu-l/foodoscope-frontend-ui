@@ -3,7 +3,6 @@ import { Table, Button } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from "react-router-dom";
 import axios from '../api/axios';
-import CreateSubModal from '../modals/CreateSubModal';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 
 export default function PendingList({pendingTokenRequests, handleUpdates}) {

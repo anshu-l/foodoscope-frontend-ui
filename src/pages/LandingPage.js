@@ -15,7 +15,7 @@ export default function LandingPage() {
       <Navigation/>
 			
 			<section className="w-full bg-center bg-cover h-[42rem] bg-[url('assets/hero_background.jpg')]">
-				<div className="flex items-center justify-center w-full h-full bg-gray-900/40">
+				<div className="flex items-center justify-center w-full h-full bg-gray-900/60">
 					<div className="text-center">
 						<h1 className="text-3xl font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-orange-400">Food</span></h1>
 						<p class="mt-4 text-xl text-white">
