@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ReCAPTCHA from "react-google-recaptcha";
-import { Label, TextInput, Checkbox, Button, Alert } from 'flowbite-react';
+import { Label, TextInput, Checkbox, Button, Alert, Spinner } from 'flowbite-react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../context/AuthContext';
 import logo from '../assets/logo.png';
@@ -68,6 +68,8 @@ const LoginPage = () => {
       else {
         setSubmitError('Unable to login, please try again');
       }
+      setSuccess(false);
+      setLoading(false);
     }
   }
 
@@ -76,19 +78,11 @@ const LoginPage = () => {
   }
 
 
-  useEffect (() => {
-    // if user is previously logged in
-    // navigate them back according to role
-    if (getProfile()) {
-      navigateAccordingToRole();
-    }
-  }, [])
-
   // console.log(errors);
   
   return (
     <AuthorizationPage>
-      <div className='flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg'>
+      <div className='flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg'>
         <img src={logo} className="w-24 mb-12"></img>
 
         <form className="flex flex-col gap-4 w-4/5" onSubmit={handleSubmit(onSubmit, onError)}>
@@ -155,8 +149,12 @@ const LoginPage = () => {
             </Alert>
           }
 
-          <Button type="submit" disabled={loading}>
-            Submit
+          <Button type="submit" disabled={loading} className='mt-4'>
+            {loading ?
+             <><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Submitting</span></>
+             :
+             'Submit'
+            }
           </Button>
 
           <ReCAPTCHA

@@ -1,12 +1,10 @@
 import { Table, Button } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from "react-router-dom";
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 
 export default function UsersList({users, handleUpdates}) {
 	const { getToken, getProfile, logout } = useAuth();
-	const navigate = useNavigate();
 	const userInfo = getProfile();
 	// console.log(userInfo, 'UsersList');
 
@@ -74,7 +72,7 @@ export default function UsersList({users, handleUpdates}) {
 
 	return (
 		<div className="w-full h-full">
-			<div className="text-2xl font-semibold mb-6">
+			<div className="text-2xl font-semibold mb-6 dark:text-white">
 				All Users
 			</div>
 
@@ -132,7 +130,7 @@ export default function UsersList({users, handleUpdates}) {
 									</Table.Cell>
 									<Table.Cell>
 										<div className='flex flex-row gap-2'>
-											{ manageModeratorState(userInfo, user) &&
+											{ manageModeratorState(userInfo, user) > 0 &&
 												<Button 
 													size="sm" color={manageModeratorState(userInfo, user) == 1 ? 'purple' : 'warning'}
 													onClick={() => manageModerator(user._id, !user.isModerator)} 
@@ -140,7 +138,7 @@ export default function UsersList({users, handleUpdates}) {
 													{ manageModeratorState(userInfo, user) == 1 ? 'Make Moderator' : 'Remove Moderator' }
 												</Button>
 											}
-											{ showDeleteUserButton(userInfo, user) && manageModeratorState(userInfo, user) == 1 &&
+											{ showDeleteUserButton(userInfo, user) &&
 												<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
 											}
 										</div>

@@ -3,7 +3,7 @@ import { Sidebar } from 'flowbite-react';
 
 export default function AdminSidebar({ handleShowType }) {
 	return (
-		<div className="w-fit h-full border-r-2">
+		<div className="w-fit h-full border-r-2 dark:border-r-slate-600">
 			<Sidebar 
 				aria-label="Sidebar with multi-level dropdown"
 			>

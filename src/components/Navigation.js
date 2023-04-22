@@ -1,18 +1,19 @@
 import React from 'react'
-import { Navbar, Dropdown, Avatar, Button, Badge } from 'flowbite-react';
+import { Link } from "react-router-dom";
+import { Navbar, Dropdown, Avatar, Button, Badge, DarkThemeToggle, Flowbite } from 'flowbite-react';
 import logo from '../assets/logo.png'
 import { useAuth } from '../context/AuthContext';
-import { Link } from 'react-router-dom';
+import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
 
-export default function Navigation() {
+export default function Navigation({ stay }) {
   const {getProfile, logout} = useAuth();
   const userInfo = getProfile();
 
 	return (
 		<Navbar
-        fluid={true}
+        fluid={false}
         rounded={true}
-        className="border-b-2"
+        className={`w-full ${stay ? 'fixed': ''} z-10 border-b-2`}
       >
         <Navbar.Brand href="https://cosylab.iiitd.edu.in/">
           <img
@@ -27,6 +28,9 @@ export default function Navigation() {
         {
           userInfo 
           ? <div className="flex items-center gap-4 md:order-2">
+              <Flowbite>
+                <DarkThemeToggle />
+              </Flowbite>
               { (('isAdmin' in userInfo) || userInfo.isModerator) &&
                 <Badge
                   color={
@@ -54,7 +58,7 @@ export default function Navigation() {
                     {userInfo.email}
                   </span>
                 </Dropdown.Header>
-                <Dropdown.Item className='text-red-600' onClick={logout}>
+                <Dropdown.Item className='text-red-600 dark:text-red-600 font-bold' onClick={logout}>
                   Log out
                 </Dropdown.Item>
               </Dropdown>
@@ -62,6 +66,10 @@ export default function Navigation() {
             </div>
           
           : <div className="flex gap-1 md:gap-3 md:order-2">
+              <Flowbite>
+                <DarkThemeToggle />
+              </Flowbite>
+
               <Link to='/login'>
                 <Button color="light">
                   Login
@@ -84,9 +92,9 @@ export default function Navigation() {
                   </Link>
                 </Navbar.Link>
                 <Navbar.Link>
-                  <Link to="/admin" className="underline underline-offset-4 hover:text-orange-700">
+                  <SmoothLink to="/admin" className="underline underline-offset-4 hover:text-orange-700">
                     Go to Dashboard
-                  </Link>
+                  </SmoothLink>
                 </Navbar.Link>
               </Navbar.Collapse>
             } 
@@ -109,24 +117,24 @@ export default function Navigation() {
             else {
               return <Navbar.Collapse>
                 <Navbar.Link>
-                  <Link to="/">
+                  <SmoothLink to="/">
                     Home
-                  </Link>
+                  </SmoothLink>
                 </Navbar.Link>
                 <Navbar.Link>
-                  <Link to="/">
+                  <SmoothLink to="about" smooth={true} className='hover:cursor-pointer'>
                     About
-                  </Link>
+                  </SmoothLink>
                 </Navbar.Link>
                 <Navbar.Link>
-                  <Link to="/">
-                    Services
-                  </Link>
+                  <SmoothLink to="pricing" smooth={true} className='hover:cursor-pointer'>
+                    Pricing
+                  </SmoothLink>
                 </Navbar.Link>
                 <Navbar.Link>
-                  <Link to="/">
+                  <SmoothLink to="contact" smooth={true} className='hover:cursor-pointer'>
                     Contact
-                  </Link>
+                  </SmoothLink>
                 </Navbar.Link>
               </Navbar.Collapse>
             }

@@ -93,19 +93,20 @@ const UserDashboard = () => {
 				<Spinner aria-label="Left-aligned spinner example" size='lg'/>
 			</div>
 			:
-			<div className="flex flex-col w-full h-screen">
-				<Navigation/>
+			<div className="flex flex-col w-full h-screen dark:bg-slate-900">
+				<Navigation stay={true}/>
+				<div className='w-full h-14'></div>
 				<div className="flex w-full h-full items-center justify-center grow">
 					<div className='flex flex-col gap-6 md:w-3/5'>
-						<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border'>
+						<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border dark:border-slate-500'>
 							{ (userInfo && 'apiKey' in userInfo) ? 
 								<div className='flex items-center justify-between'>
-									<p className='text-gray-600 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
+									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
 									<DeleteEntityModal entity='key' handleUpdates={handleUpdates}/>
 								</div>
 								:
 								<div className='flex items-center justify-between'>
-									<p className='text-gray-600 w-3/4'>You don't have any API key as of now</p>
+									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You don't have any API key as of now</p>
 									<GenerateAPIModal handleUpdates={handleUpdates}/>
 								</div>
 							}
@@ -113,7 +114,7 @@ const UserDashboard = () => {
 
 						<div className="flex md:flex-row gap-8 h-64 w-full">
 							
-							<div className="flex flex-col gap-4 py-8 px-10 rounded-md border">
+							<div className="flex flex-col gap-4 py-8 px-10 rounded-md border dark:border-slate-500 dark:text-white">
 								<p className="text-2xl">Total tokens remaining</p>
 								<p className="text-6xl font-extrabold">{userInfo.tokens}</p>
 								{ ('requestTokens' in userInfo) && 
@@ -127,17 +128,17 @@ const UserDashboard = () => {
 								}
 							</div>
 
-							<div className='flex items-center gap-12 grow py-8 px-10 rounded-md border'>
+							<div className='flex items-center gap-12 grow py-8 px-10 rounded-md border dark:border-slate-500'>
 								<div className='flex flex-col w-7/12 gap-2'>
 									{ !('requestTokens' in userInfo) ? 
 										<>
 											<p className="text-lg font-medium text-blue-700 dark:text-white">Want to get more tokens?</p>
-											<p className='text-gray-600'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
+											<p className='text-gray-600 dark:text-gray-200'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
 										</>
 										:
 										<>
 											<p className="text-lg font-medium text-blue-700 dark:text-white">You have a pending token request</p>
-											<p className='text-gray-600'>If you want to edit your request for tokens, kindly edit the value in input</p>
+											<p className='text-gray-600 dark:text-gray-200'>If you want to edit your request for tokens, kindly edit the value in input</p>
 										</>
 									}
 

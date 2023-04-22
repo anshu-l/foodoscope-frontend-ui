@@ -5,6 +5,7 @@ import InfoCard from '../components/InfoCard';
 import fullLogo from '../assets/cosylab_logo_full.png';
 import { useForm, ValidationError } from '@formspree/react';
 import { Alert } from 'flowbite-react';
+import { Link, animateScroll as scroll } from "react-scroll";
 
 export default function LandingPage() {
 
@@ -12,7 +13,7 @@ export default function LandingPage() {
 
   return (
   	<main className="min-h-screen flex flex-col">
-      <Navigation/>
+      <Navigation stay={false}/>
 			
 			<section className="w-full bg-center bg-cover h-[42rem] bg-[url('assets/hero_background.jpg')]">
 				<div className="flex items-center justify-center w-full h-full bg-gray-900/60">
@@ -21,12 +22,14 @@ export default function LandingPage() {
 						<p className="mt-4 text-xl text-white">
 							With CoSyLab API's for Computational Gastronomy
 		        </p>
-						<button className="w-9/12 px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
+						<Link to='about' smooth={true}>
+							<button className="w-9/12 px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
+						</Link>
 					</div>
 				</div>
 			</section>
 
-			<section className="bg-white dark:bg-gray-900">
+			<section id='about' className="bg-white dark:bg-gray-900">
 				<div className="container px-6 py-14 md:pt-20 md:pb-8 mx-auto">
 					<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">explore our set of <br/> awesome <span className="underline decoration-orange-500">API's</span></h1>
 					<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
@@ -41,7 +44,7 @@ export default function LandingPage() {
 				</div>
 			</section>
 			
-			<section className="bg-white dark:bg-gray-900">
+			<section id='pricing' className="bg-white dark:bg-gray-900">
 				<div className="container px-6 pt-8 py-16 mx-auto">
 					<div className="xl:items-center xl:-mx-8 xl:flex">
 						<div className="flex flex-col items-center xl:items-start xl:mx-8">
@@ -67,9 +70,6 @@ export default function LandingPage() {
 										<p className="mt-1 text-gray-500 dark:text-gray-300">
 											Just signup on our platform
 										</p>
-										<button className="w-full px-4 py-2 mt-6 tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-500 focus:outline-none focus:bg-blue-500 focus:ring focus:ring-blue-300 focus:ring-opacity-80">
-											Start Now
-										</button>
 									</div>
 								</div>
 
@@ -87,9 +87,6 @@ export default function LandingPage() {
 										<p className="mt-1 text-gray-500 dark:text-gray-300">
 											Purchase as many tokens as you like
 										</p>
-										<button className="w-full px-4 py-2 mt-6 tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-500 focus:outline-none focus:bg-blue-500 focus:ring focus:ring-blue-300 focus:ring-opacity-80">
-											Start Now
-										</button>
 									</div>
 								</div>
 								
@@ -99,13 +96,13 @@ export default function LandingPage() {
 				</div>
 			</section>
 
-			<section className="bg-white dark:bg-gray-900">
+			<section id='contact' className="bg-white dark:bg-gray-900">
 				<div className="container px-6 py-12 mx-auto">
 					<div className="lg:flex lg:items-center lg:-mx-6">
 						<div className="lg:w-1/2 lg:mx-6">
 							<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">Contact us for more <span className="underline decoration-orange-500">Info</span></h1>
 							<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
-								Start with generous amount free tokens. If you need more tokens, <br/> you can simply pay-as-you-go with our flexible pricing plans!
+								We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our physical location!
 							</p>
 							<div className="mt-6 flex flex-col items-center md:items-start text-center md:text-left space-y-8 md:mt-8">
 								

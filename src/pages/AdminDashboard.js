@@ -22,6 +22,11 @@ const AdminDashboard = () => {
   const navigate = useNavigate();
   const userInfo = getProfile();
 
+  // REDIRECTION
+  // Redirect without Authorization
+  if (!userInfo.isModerator) {
+    navigate('/user')
+  }
 
   // FETCHING FUNCTIONS
   // these funcitons fetch the information for state variables above
@@ -82,14 +87,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     // calls fetchPendingTokenRequests and fetchUsers function
-
     try {
-      // check if person is an admin/moderator or not
-      // don't let access page otherwise
-
-      if (!userInfo.isModerator) {
-        navigate('/user')
-      }
       fetchPendingTokenRequests();
       fetchUsers();
     }
@@ -115,12 +113,13 @@ const AdminDashboard = () => {
 
   return (
     <div className="flex flex-col h-screen">
-      <Navigation/>
+      <Navigation stay={true}/>
+      <div className='w-full h-14'></div>
       <div className="flex grow overflow-hidden ">
         <AdminSidebar  
           handleShowType={handleShowType}
         />
-        <div className='p-6 w-full h-full overflow-y-scroll'>
+        <div className='p-6 w-full h-full overflow-y-scroll bg-white dark:bg-slate-800'>
           {
             (() => {
               switch(showType) {

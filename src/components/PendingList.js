@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react'
 import { Table, Button } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from "react-router-dom";
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 
 export default function PendingList({pendingTokenRequests, handleUpdates}) {
 	const { getToken, getProfile, logout } = useAuth();
-	const navigate = useNavigate();
 	const userInfo = getProfile();
 
 	const acceptRequest = async (userID, requestTokens) => {
@@ -47,7 +45,7 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
 
 	return (
 		<div className="w-full h-full">
-			<div className="text-2xl font-semibold mb-6">
+			<div className="text-2xl font-semibold mb-6 text-white">
 				Pending Requests
 			</div>
 
