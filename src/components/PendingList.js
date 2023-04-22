@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Table, Button, Alert } from 'flowbite-react';
+import { Table, Button, Alert, Spinner } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
@@ -9,7 +9,8 @@ import { faArrowsRotate, faDatabase } from "@fortawesome/free-solid-svg-icons";
 export default function PendingList() {
 	const { getToken, getProfile, logout } = useAuth();
 	const [ showError, setShowError ] = useState(false);
-	const [pendingTokenRequests, setPendingTokenRequests] = useState([])          // list of users with pending token requests
+	const [ pendingTokenRequests, setPendingTokenRequests ] = useState([])          // list of users with pending token requests
+	const [ loading, setLoading ] = useState(false)
 	const userInfo = getProfile();
 
 
@@ -39,8 +40,8 @@ export default function PendingList() {
 		returnedUserData = returnedUserData.filter(obj => ('requestTokens' in obj))
 		setPendingTokenRequests(returnedUserData);
 
-		// remove error, if any
-		if (showError) setShowError(false);
+		if (showError) setShowError(false);							// remove error, if any
+		if (loading) setLoading(false);									// set loading false, if it is true
 	};
 
 
@@ -151,9 +152,21 @@ export default function PendingList() {
 							</span>
 						</Alert>
 					}
-					<Button onClick={fetchPendingTokenRequests}>
-						<FontAwesomeIcon icon={faArrowsRotate} className='mr-2 text-white h-5 w-5'/>
-						Refresh
+					<Button 
+						onClick={() => {
+							fetchPendingTokenRequests();
+							setLoading(true);
+						}}
+						disabled={loading}
+					>
+						{loading ? 
+							<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Fetching</span></>
+							: 
+							<>
+								<FontAwesomeIcon icon={faArrowsRotate} className='mr-2 text-white h-5 w-5'/>
+								Refresh
+							</>
+						}
 					</Button>
 				</div>
 			</div>

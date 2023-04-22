@@ -6,6 +6,9 @@ import fullLogo from '../assets/cosylab_logo_full.png';
 import { useForm, ValidationError } from '@formspree/react';
 import { Alert } from 'flowbite-react';
 import { Link, animateScroll as scroll } from "react-scroll";
+import { TypeAnimation } from 'react-type-animation';
+import { Parallax } from 'react-scroll-parallax';
+import backImage from "../assets/hero_background.jpg";
 
 export default function LandingPage() {
 
@@ -14,21 +17,36 @@ export default function LandingPage() {
   return (
   	<main className="min-h-screen flex flex-col">
       <Navigation stay={false}/>
-			
-			<section className="w-full bg-center bg-cover h-[42rem] bg-[url('assets/hero_background.jpg')]">
+	  {/* <Parallax> */}
+			<section className="w-full bg-fixed bg-center bg-cover h-[42rem] bg-[url('assets/hero_background.jpg')]">
 				<div className="flex items-center justify-center w-full h-full bg-gray-900/60">
 					<div className="text-center">
-						<h1 className="text-3xl font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-orange-400">Food</span></h1>
+						<h1 className="text-3xl font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 animate-text">
+								<TypeAnimation
+								sequence={[
+									'Food',
+									2000,
+									'Recipe',
+									2000,
+									'Nutrition',
+									2000,
+									'Flavor',
+									2000,
+								]}
+								repeat={Infinity}
+							/>
+							</span>
+						</h1>
 						<p className="mt-4 text-xl text-white">
 							With CoSyLab API's for Computational Gastronomy
 		        </p>
 						<Link to='about' smooth={true}>
-							<button className="w-9/12 px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 rounded-md lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
+							<button className="rounded-full px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
 						</Link>
 					</div>
 				</div>
 			</section>
-
+			{/* </Parallax> */}
 			<section id='about' className="bg-white dark:bg-gray-900">
 				<div className="container px-6 py-14 md:pt-20 md:pb-8 mx-auto">
 					<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">explore our set of <br/> awesome <span className="underline decoration-orange-500">API's</span></h1>
@@ -56,9 +74,9 @@ export default function LandingPage() {
 						<div className="flex-1 xl:mx-8">
 							<div className="mt-8 space-y-8 md:-mx-4 md:flex md:items-center md:justify-center md:space-y-0 xl:mt-0">
 								
-								<div className="max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
+								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
 									<div className="p-6">
-										<h1 className="text-xl font-medium text-gray-700 capitalize lg:text-2xl dark:text-white">
+										<h1 className="text-xl font-bold text-blue-500 capitalize lg:text-2xl">
 											Basic
 										</h1>
 										<p className="mt-4 text-gray-500 dark:text-gray-300">
@@ -73,9 +91,11 @@ export default function LandingPage() {
 									</div>
 								</div>
 
-								<div className="max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
+								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
 									<div className="p-6">
-										<h1 className="text-xl font-medium text-gray-700 capitalize lg:text-2xl dark:text-white">
+										<h1
+											class="animate-text text-xl capitalize lg:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-violet-500 to-orange-300"
+										>
 											Premium
 										</h1>
 										<p className="mt-4 text-gray-500 dark:text-gray-300">
@@ -120,7 +140,7 @@ export default function LandingPage() {
 						</div>
 
 						<div className="mt-8 lg:w-1/2 lg:mx-6">
-							<div className="w-full px-6 py-10 mx-auto overflow-hidden bg-white rounded-lg border dark:border-gray-700 dark:bg-gray-900 lg:max-w-xl shadow-gray-300/50 dark:shadow-black/50">
+							<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg w-full px-6 py-10 mx-auto overflow-hidden bg-white rounded-lg border dark:border-gray-700 dark:bg-gray-900 lg:max-w-xl shadow-gray-300/50 dark:shadow-black/50">
 								<h1 className="text-lg font-medium text-gray-700">
 									What do you want to ask
 								</h1>

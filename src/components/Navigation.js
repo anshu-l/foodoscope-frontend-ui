@@ -18,9 +18,9 @@ export default function Navigation({ stay }) {
 
 	return (
 		<Navbar
-        fluid={false}
+        fluid={true}
         rounded={true}
-        className={`w-full ${stay ? 'fixed': ''} z-10 border-b-2`}
+        className={`border ${stay ? 'w-full': 'shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 rounded-full lg:max-w-7xl left-1/2 top-6'} z-10`}
       >
         <Navbar.Brand href="https://cosylab.iiitd.edu.in/">
           <img
@@ -74,16 +74,16 @@ export default function Navigation({ stay }) {
           
           : <div className="flex gap-1 md:gap-3 md:order-2">
               <Flowbite>
-                <DarkThemeToggle />
+                <DarkThemeToggle className='rounded-full'/>
               </Flowbite>
 
               <Link to='/login'>
-                <Button color="light">
+                <Button color="light" pill="true">
                   Login
                 </Button>
               </Link>
               <Link to='/signup'>
-                <Button>
+                <Button pill="true">
                   Signup
                 </Button>
               </Link>

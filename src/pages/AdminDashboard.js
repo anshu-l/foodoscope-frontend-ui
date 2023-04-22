@@ -6,6 +6,7 @@ import AdminSidebar from '../components/AdminSidebar';
 import UsersList from '../components/UsersList';
 import PendingList from '../components/PendingList';
 import axios from '../api/axios';
+import ApiCatalog from './ApiCatalog';
 
 const AdminDashboard = () => {
   // showType - what to show on the right panel
@@ -15,6 +16,7 @@ const AdminDashboard = () => {
 
   // STATE VARIABLES
   const [users, setUsers] = useState([]);                                       // list of users
+  const [apisList, setApisList] = useState([]);                                 // list of apis
 
   // MISC
   const { getToken, getProfile, logout } = useAuth();
@@ -29,6 +31,11 @@ const AdminDashboard = () => {
 
   // FETCHING FUNCTIONS
   // these funcitons fetch the information for state variables above
+  const fetchApiList = async () => {
+    const result = await axios.get('/apis/list');
+    console.log(result.data.apis);
+    setApisList(result.data.apis);
+  }
 
   const fetchUsers = async () => {
     // fetches the list of users that have registered on the platform
@@ -62,6 +69,7 @@ const AdminDashboard = () => {
     // calls and fetchUsers function
     try {
       fetchUsers();
+      fetchApiList();
     }
     catch {
       console.log("ERROR: While fetching users on mount")
@@ -79,12 +87,13 @@ const AdminDashboard = () => {
   const handleUpdates = async () => {
     // does a one time update of useState variables
     fetchUsers();
+    fetchApiList();
   }
+
 
   return (
     <div className="flex flex-col h-screen">
       <Navigation stay={true}/>
-      <div className='w-full h-14'></div>
       <div className="flex grow overflow-hidden">
         <AdminSidebar  
           handleShowType={handleShowType}
@@ -98,6 +107,11 @@ const AdminDashboard = () => {
               case 1:
                 return <UsersList 
                           users={users} 
+                          handleUpdates={handleUpdates}
+                        />
+              case 2:
+                return <ApiCatalog 
+                          apisList={apisList}
                           handleUpdates={handleUpdates}
                         />
               default:

@@ -25,6 +25,14 @@ export default function AdminSidebar({ handleShowType }) {
 						>
 							<span className='text-lg'>All Users</span>
 						</Sidebar.Item>
+						<Sidebar.Item 
+							className='hover:cursor-pointer'
+							onClick={() => {
+								handleShowType(2);
+							}}
+						>
+							<span className='text-lg'>API Catalog</span>
+						</Sidebar.Item>
 					</Sidebar.ItemGroup>
 				</Sidebar.Items>
 			</Sidebar>

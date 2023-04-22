@@ -6,129 +6,129 @@ import axios from '../api/axios';
 
 // entity is a string
 export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
-	const [showModal, setShowModal] = useState(false);
-	const [name, setName] = useState('');
-	const [url, setUrl] = useState('');
-	const { getToken, getProfile, logout } = useAuth();
-	const [error, showError] = useState(false);
 
-	const resetValues = () => {
-		setName('');
-		setUrl('');
+	// STATE VARIABLES
+	const [showModal, setShowModal] 				= useState(false);
+	const [name, setName] 									= useState(null);
+	const [description, setDescription] 		= useState(null);
+	const [imageUrl, setImageUrl] 					= useState(null);
+	const [endpointUrl, setEndpointUrl] 		= useState(null);
+	const [pricePerToken, setPricePerToken] = useState(null);
+
+	// MISC
+	const { getToken, getProfile, logout } = useAuth();
+	const [showError, setShowError] = useState(false);
+	const headerObj = {
+		headers: {
+			'Authorization': `Bearer ${getToken()}`
+		}
 	}
+
+
+	// MAPPING
+	// create a mapping of name of state and corresponding set functions
+	// note that keys string values of state
+	const stateMap = {
+		'name': {
+			'state'					: name,
+			'setState'			: setName,
+			'label'					: 'API name'
+		},
+		'description': {
+			'state'					: description,
+			'setState'			: setDescription,
+			'label'					: 'Description'
+		},
+		'imageUrl': {
+			'state'					: imageUrl,
+			'setState'			: setImageUrl,
+			'label'					: 'Image URL'
+		},
+		'link': {
+			'state'					: endpointUrl,
+			'setState'			: setEndpointUrl,
+			'label'					: 'Link URL'
+		},
+		'pricePerToken': {
+			'state'					: pricePerToken,
+			'setState'			: setPricePerToken,
+			'label'					: 'Price per Token'
+		}
+	};
+
+
+	// FUNCTIONS
+	const resetValues = () => {
+		// reset all values on submission
+		Object.keys(stateMap).forEach(state => stateMap[state]['setState'](null))
+	}
+
+	const catchFunction = async (error) => {
+		if (error.response.status === 401) {
+			logout();
+		} else {
+			setShowError(true);
+			console.log(error);
+		}
+	} 
+
+
+	// HANDLER FUNCTIONS
 
 	const handleSelection = (event, setFunction) => {
-		showError(false);
-		const value = event.target.value;
-		// if we have selected the api
-		// enable the remaining two options
-		// console.log(value);
-		setFunction(value);
+		// remove error, if any
+		// update event target value
+		setShowError(false);
+		setFunction(event.target.value);
 	}
 
 
-	const handleSubmission = async (action, apiID) => {
-		if (action == 'Create') {
-			try {
-				const data = {
-					name,
-					url
-				}
-				const response = await axios.post('/apis/', data,
-					{
-						headers: {
-						'Authorization': `Bearer ${getToken()}`
-						},
-					}
-				).catch(async error => 
-					{
-						if (error.response.status === 401) {
-							logout();
-						}
-						else {
-							// show error in case there is
-							showError(true);
-						}
-					}  
-				);
-				
-				// on sucessful submission
-				// close modal
-				// carry out updates
-				if (response.status == 200) {
-					resetValues();
-					setShowModal(false);
-					handleUpdates();
-				}
+	const handleSubmission = async (action, catchFunction, apiID='') => {
+		const data = Object.fromEntries(
+			Object.entries(stateMap).filter(([state, obj]) => obj['state']).map(([state, obj]) => [state, obj['state']])
+		);
+		console.log(data)
+		
+
+		try {
+			let response
+			if (action == 'Create') {
+				response = await axios.post('/apis/', data, headerObj).catch(catchFunction);
+			} else if (action == 'Edit') {
+				response = await axios.patch(`/apis/${apiID}`, data, headerObj).catch(catchFunction);
+			} else {
+				throw 'Invalid input in Manage API Modal'
 			}
-			catch {
-				console.log("ERROR: While creating API")
-			}	
-		}
-		else if (action == 'Edit') {
-			try {
-				const data = {
-					name,
-					url
-				}
-				// console.log(data);
-				// console.log(apiID);
-				const response = await axios.patch(`/apis/${apiID}`, data,
-					{
-						headers: {
-						'Authorization': `Bearer ${getToken()}`
-					}
-				}).catch(async error => 
-					{
-						if (error.response.status === 401) {
-							logout();
-						}
-						else {
-							// show error in case there is
-							showError(true);
-						}
-					}  
-				);
-				
-				// on sucessful submission
-				// close modal
-				// carry out updates
-				if (response.status == 200) {
-					resetValues();
-					setShowModal(false);
-					handleUpdates();
-				}
-			}
-			catch {
-				console.log("ERROR: While editing API")
+			
+			// on sucessful submission, close modal, carry out updates
+			if (response.status == 200) {
+				resetValues();
+				setShowModal(false);
+				handleUpdates();
 			}
 		}
+		catch {
+			console.log("ERROR: While creating API")
+		}	
 	}
 
-	// add this useEffect 
-	// when backend team tells you how to 
-	// fetch the current endpoint url
-	// useEffect(() => {
-	// 	if (action == 'Create') {
-
-	// 	}
-	// }, [action])
+	// USE EFFECT
+	useEffect(() => {
+		if (action == 'Edit') {
+			const response = axios.get(`/apis/${apiID}`, headerObj).catch(catchFunction);
+			Object.keys(stateMap).forEach(state => stateMap[state]['setState'](response[state]) )
+		}
+	}, [])
 
 	return (
 		<>
-			{	action == 'Create' ?
-				<Button onClick={() => {setShowModal(true)}}>
-					Create API
-				</Button> 
-				:
-				<Button 
-					size="sm" color="light" 
-					className='border-2 border-yellow-700 text-yellow-700 hover:text-white hover:bg-yellow-700'
-					onClick={() => {setShowModal(true)}} 
-				>
-					Edit API
-				</Button>
-			}
+			<Button 
+				onClick={() => {setShowModal(true)}} 
+				color={action == 'Edit' ? 'light': 'dark' }
+			>
+				{action} API
+			</Button> 
+
 			{	showModal && 
 				<Modal
 					isOpen={showModal}
@@ -147,38 +147,24 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 						<ModalUI.Header>
 							{action} API
 						</ModalUI.Header>
+
 						<ModalUI.Body>
 							<div className='flex flex-col gap-4'>
+
+								{	Object.keys(stateMap).map(state => (
+										<div>
+											<Label htmlFor={name} value={stateMap[state]['label']} className="mb-2"/>
+											<TextInput
+												id={name}
+												value={stateMap[state]['name']}
+												required={true}
+												onChange={(event) => handleSelection(event, stateMap[state]['setState'])}
+											/>
+										</div>
+									))
+								}
 								
-								<div>
-									<Label
-										htmlFor="name"
-										value="API Name"
-										className="mb-2"
-									/>
-				          <TextInput
-										id="name"
-										value={name}
-										required={true}
-										onChange={(event) => handleSelection(event, setName)}
-									/>
-								</div>
-								
-								<div>
-									<Label
-										htmlFor="url"
-										value="Endpoint URL"
-										className="mb-2"
-									/>
-				          <TextInput
-										id="url"
-										value={url}
-										required={true}
-										onChange={(event) => handleSelection(event, setUrl)}
-									/>
-								</div>
-								
-								{ error &&
+								{ showError &&
 									<Alert
 										color="failure"
 									>
@@ -194,7 +180,7 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 							</div>
 						</ModalUI.Body>
 						<ModalUI.Footer>
-							<Button onClick={() => handleSubmission(action, apiID)}>
+							<Button onClick={() => handleSubmission(action, catchFunction, apiID)}>
 								{action}
 							</Button>
 						</ModalUI.Footer>

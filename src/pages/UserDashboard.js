@@ -17,7 +17,7 @@ const UserDashboard = () => {
   const navigate = useNavigate();
 
 	const handleSubmission = async () => {
-		if (!requestedTokens) setShowError(true);
+		if (!requestedTokens || parseInt(requestedTokens) == 0) setShowError(true);
 		else {
 			setLoading(true);
 			const token = await getToken();
@@ -188,7 +188,7 @@ const UserDashboard = () => {
 													<span className="font-medium">
 														Error!
 													</span>
-													{' '}While requesting tokens
+													{' '}While requesting tokens.
 												</span>
 											</Alert>
 										}
