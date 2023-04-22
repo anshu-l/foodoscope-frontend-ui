@@ -9,6 +9,13 @@ export default function Navigation({ stay }) {
   const {getProfile, logout} = useAuth();
   const userInfo = getProfile();
 
+  const linkDashboardTo = (userInfo) => {
+    if (('isAdmin' in userInfo) || userInfo.isModerator) {
+      return '/admin'
+    }
+    return '/user'
+  }
+
 	return (
 		<Navbar
         fluid={false}
@@ -25,8 +32,8 @@ export default function Navigation({ stay }) {
             CoSyLab API
           </span>
         </Navbar.Brand>
-        {
-          userInfo 
+        
+        { userInfo 
           ? <div className="flex items-center gap-4 md:order-2">
               <Flowbite>
                 <DarkThemeToggle />
@@ -83,62 +90,42 @@ export default function Navigation({ stay }) {
             </div>
         }
         
-        { (() => {
-            if (userInfo && (('isAdmin' in userInfo) || userInfo.isModerator)) {
-              return <Navbar.Collapse>
-                <Navbar.Link>
-                  <Link to="/">
-                    Home
-                  </Link>
-                </Navbar.Link>
-                <Navbar.Link>
-                  <SmoothLink to="/admin" className="underline underline-offset-4 hover:text-orange-700">
-                    Go to Dashboard
-                  </SmoothLink>
-                </Navbar.Link>
-              </Navbar.Collapse>
-            } 
-
-            else if (userInfo) {
-              return <Navbar.Collapse>
-                <Navbar.Link>
-                  <Link to="/">
-                    Home
-                  </Link>
-                </Navbar.Link>
-                <Navbar.Link>
-                  <Link to="/user" className="underline underline-offset-4 hover:text-orange-700">
-                    Go to Dashboard
-                  </Link>
-                </Navbar.Link>
-              </Navbar.Collapse>
-            }
-
-            else {
-              return <Navbar.Collapse>
-                <Navbar.Link>
-                  <SmoothLink to="/">
-                    Home
-                  </SmoothLink>
-                </Navbar.Link>
-                <Navbar.Link>
-                  <SmoothLink to="about" smooth={true} className='hover:cursor-pointer'>
-                    About
-                  </SmoothLink>
-                </Navbar.Link>
-                <Navbar.Link>
-                  <SmoothLink to="pricing" smooth={true} className='hover:cursor-pointer'>
-                    Pricing
-                  </SmoothLink>
-                </Navbar.Link>
-                <Navbar.Link>
-                  <SmoothLink to="contact" smooth={true} className='hover:cursor-pointer'>
-                    Contact
-                  </SmoothLink>
-                </Navbar.Link>
-              </Navbar.Collapse>
-            }
-          })()
+        { userInfo ?
+          <Navbar.Collapse>
+            <Navbar.Link>
+              <Link to="/">
+                Home
+              </Link>
+            </Navbar.Link>
+            <Navbar.Link>
+              <Link to={linkDashboardTo(userInfo)} className="underline underline-offset-4 hover:cursor-pointer">
+                Go to Dashboard
+              </Link>
+            </Navbar.Link>
+          </Navbar.Collapse>
+          :
+          <Navbar.Collapse>
+            <Navbar.Link>
+              <SmoothLink to="/">
+                Home
+              </SmoothLink>
+            </Navbar.Link>
+            <Navbar.Link>
+              <SmoothLink to="about" smooth={true} className='hover:cursor-pointer'>
+                About
+              </SmoothLink>
+            </Navbar.Link>
+            <Navbar.Link>
+              <SmoothLink to="pricing" smooth={true} className='hover:cursor-pointer'>
+                Pricing
+              </SmoothLink>
+            </Navbar.Link>
+            <Navbar.Link>
+              <SmoothLink to="contact" smooth={true} className='hover:cursor-pointer'>
+                Contact
+              </SmoothLink>
+            </Navbar.Link>
+          </Navbar.Collapse>
         }
       </Navbar>
 	)

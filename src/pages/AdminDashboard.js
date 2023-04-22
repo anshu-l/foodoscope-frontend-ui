@@ -115,7 +115,7 @@ const AdminDashboard = () => {
     <div className="flex flex-col h-screen">
       <Navigation stay={true}/>
       <div className='w-full h-14'></div>
-      <div className="flex grow overflow-hidden ">
+      <div className="flex grow overflow-hidden">
         <AdminSidebar  
           handleShowType={handleShowType}
         />

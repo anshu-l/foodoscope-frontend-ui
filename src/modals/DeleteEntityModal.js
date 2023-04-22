@@ -141,7 +141,6 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 		<>
 			<Button 
 				size="sm" color="failure" 
-				className="border-2 border-red-700 text-red-700 hover:text-white hover:bg-red-700"
 				onClick={() => {setShowModal(true)}} 
 			>
 				Delete {entity}

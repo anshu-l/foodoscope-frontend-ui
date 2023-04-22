@@ -45,7 +45,7 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
 
 	return (
 		<div className="w-full h-full">
-			<div className="text-2xl font-semibold mb-6 text-white">
+			<div className="text-2xl font-semibold mb-6 dark:text-white">
 				Pending Requests
 			</div>
 
