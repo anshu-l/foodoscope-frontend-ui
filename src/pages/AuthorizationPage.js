@@ -1,3 +1,5 @@
+import { faBarsStaggered } from "@fortawesome/free-solid-svg-icons"
+
 export default function AuthorizationPage({ children }) {
 	return (
 		<div className="flex justify-center items-center w-screen h-screen bg-signup bg-center">

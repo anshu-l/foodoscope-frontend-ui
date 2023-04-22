@@ -14,8 +14,7 @@ const AdminDashboard = () => {
   const [showType, setShowType] = useState(1);
 
   // STATE VARIABLES
-  const [pendingTokenRequests, setPendingTokenRequests] = useState([])          // list of users with pending token requests
-  const [users, setUsers] = useState([])                                        // list of users
+  const [users, setUsers] = useState([]);                                       // list of users
 
   // MISC
   const { getToken, getProfile, logout } = useAuth();
@@ -58,41 +57,14 @@ const AdminDashboard = () => {
     setUsers(returnedUserData);
 	};
 
-  const fetchPendingTokenRequests = async () => {
-    // fetches the list of users that have requested for tokens
-		const token = await getToken()
-		const result = await axios.get('/users?requests=true', 
-			{
-				headers: {
-				'Authorization': `Bearer ${token}`
-				}
-			}
-		).catch(async error => 
-			{
-				if (error.response.status === 401) {
-					logout();
-				}
-        else {
-          console.log('there is an error');
-        }
-			}  
-		);
-    
-    // filter that removes the all users who don't have request tokens
-		// from the list of users to be displayed
-		let returnedUserData = result.data.users;
-		returnedUserData = returnedUserData.filter(obj => ('requestTokens' in obj))
-    setPendingTokenRequests(returnedUserData);
-	};
 
   useEffect(() => {
-    // calls fetchPendingTokenRequests and fetchUsers function
+    // calls and fetchUsers function
     try {
-      fetchPendingTokenRequests();
       fetchUsers();
     }
     catch {
-      console.log("ERROR: While fetching API list")
+      console.log("ERROR: While fetching users on mount")
     }
   }, [])
 
@@ -107,9 +79,7 @@ const AdminDashboard = () => {
   const handleUpdates = async () => {
     // does a one time update of useState variables
     fetchUsers();
-    fetchPendingTokenRequests();
   }
-
 
   return (
     <div className="flex flex-col h-screen">
@@ -119,15 +89,12 @@ const AdminDashboard = () => {
         <AdminSidebar  
           handleShowType={handleShowType}
         />
-        <div className='p-6 w-full h-full overflow-y-scroll bg-white dark:bg-slate-800'>
+        <div className='p-6 w-full h-full overflow-y-scroll bg-white dark:bg-gray-800'>
           {
             (() => {
               switch(showType) {
               case 0:
-                return <PendingList
-                          pendingTokenRequests={pendingTokenRequests}
-                          handleUpdates={handleUpdates}
-                        />
+                return <PendingList/>
               case 1:
                 return <UsersList 
                           users={users} 

@@ -57,6 +57,43 @@ const UserDashboard = () => {
 	} 
 
 
+	const handleDeleteRequest = async () => {
+		setLoading(true);
+		const token = await getToken();
+		try {
+			const response = await axios.put(`/profile/requests`, 
+					{
+						'tokens': 0
+					}, {
+						headers: {
+							'Authorization': `Bearer ${token}`
+						}
+				}
+			).catch(async error => 
+				{
+					if (error.response.status === 401) {
+						logout();
+					}
+					else {
+						// show error in case there is
+						console.log(error);
+						setShowError(true);
+					}
+				}  
+			);
+
+			// on sucessful submission, close modal, update userList
+			if (response.status == 200) {
+				handleUpdates();
+			}
+
+			setLoading(false);
+		}
+		catch {
+			console.log("ERROR: While creating subscription")
+		}
+	}
+
 	const handleUpdates = async () => {
     // if the user key is successfully generated/deleted
 		// update the profile
@@ -161,19 +198,36 @@ const UserDashboard = () => {
 										id="tokens"
 										type="text"
 										placeholder='Enter the token number'
+										className='w-full'
 										value={requestedTokens}
 										required={true}
 										onChange={(event) => setRequestedTokens(event.target.value)}
 									/>
-									<Button 
-										onClick={handleSubmission} 
-										disabled={loading}
-									>
-										{loading ? 
-											<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Sending</span></>
-											: ('requestTokens' in userInfo) ? 'Update Request' : 'Request Tokens'
+
+									<div className='flex flex-row gap-4'>
+										<Button 
+											onClick={handleSubmission} 
+											disabled={loading}
+										>
+											{loading ? 
+												<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Sending</span></>
+												: ('requestTokens' in userInfo) ? 'Update' : 'Request'
+											}
+										</Button>
+										{ ('requestTokens' in userInfo) &&
+											<Button 
+												onClick={handleDeleteRequest} 
+												disabled={loading}
+												color='failure'
+											>
+												{loading ? 
+													<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Sending</span></>
+													: 'Delete Request'
+												}
+											</Button>
 										}
-									</Button>
+									</div>
+
 								</div>
 							</div>
 						

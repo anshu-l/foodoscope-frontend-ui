@@ -65,8 +65,8 @@ export default function Navigation({ stay }) {
                     {userInfo.email}
                   </span>
                 </Dropdown.Header>
-                <Dropdown.Item className='text-red-600 dark:text-red-600 font-bold' onClick={logout}>
-                  Log out
+                <Dropdown.Item onClick={logout}>
+                  <span className='text-red-600 font-bold dark:text-red-500'>Log out</span>
                 </Dropdown.Item>
               </Dropdown>
               <Navbar.Toggle />

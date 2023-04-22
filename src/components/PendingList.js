@@ -1,12 +1,80 @@
 import React, { useState, useEffect } from 'react'
-import { Table, Button } from 'flowbite-react';
+import { Table, Button, Alert } from 'flowbite-react';
 import { useAuth } from '../context/AuthContext';
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowsRotate, faDatabase } from "@fortawesome/free-solid-svg-icons";
 
-export default function PendingList({pendingTokenRequests, handleUpdates}) {
+export default function PendingList() {
 	const { getToken, getProfile, logout } = useAuth();
+	const [ showError, setShowError ] = useState(false);
+	const [pendingTokenRequests, setPendingTokenRequests] = useState([])          // list of users with pending token requests
 	const userInfo = getProfile();
+
+
+	const fetchPendingTokenRequests = async () => {
+    // fetches the list of users that have requested for tokens
+		const token = await getToken()
+		const result = await axios.get('/users?requests=true', 
+			{
+				headers: {
+				'Authorization': `Bearer ${token}`
+				}
+			}
+		).catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+        else {
+          console.log('there is an error');
+        }
+			}  
+		);
+    
+		// filter that removes the all users who don't have request tokens
+		// from the list of users to be displayed
+		let returnedUserData = result.data.users;
+		returnedUserData = returnedUserData.filter(obj => ('requestTokens' in obj))
+		setPendingTokenRequests(returnedUserData);
+
+		// remove error, if any
+		if (showError) setShowError(false);
+	};
+
+
+	const fetchUserInfo = async (userID) => {
+		// fetches up to date user info from database 
+		// and returns it
+		
+		const token = await getToken()
+		const result = await axios.get(`/users/${userID}`, 
+			{
+				headers: {
+				'Authorization': `Bearer ${token}`
+				}
+			}
+		).catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+        else {
+          console.log('there is an error');
+        }
+			}  
+		);
+    
+		return result.data;
+	};
+
+
+	const handleUpdates = async () => {
+    // does a one time update of useState variables
+    fetchPendingTokenRequests();
+  }
+
 
 	const acceptRequest = async (userID, requestTokens) => {
 		// Deletes user request for tokens
@@ -35,18 +103,59 @@ export default function PendingList({pendingTokenRequests, handleUpdates}) {
           }  
         );
       };
-      await accReq(requestTokens);
-			await handleUpdates();
+
+			if (await mismatchedPendingList(userID)) setShowError(true)
+      else {
+				await accReq(requestTokens);
+				await handleUpdates();
+			}
     }
     catch {
       console.log("ERROR: While deleting user's request for tokens from server")
     }
 	}
 
+	const mismatchedPendingList = async (userID) => {
+		// returns true if there is mismatch in token request
+		
+		const databaseUserInfo = await fetchUserInfo(userID);
+		if ('requestTokens' in databaseUserInfo) {
+			return !pendingTokenRequests.some(user => user._id == userID && user.requestTokens == databaseUserInfo.requestTokens )
+		}
+		return true									// if user doesn't have requestToken property, there is mismatch
+	}
+
+
+	useEffect(() => {
+    // calls fetchPendingTokenRequests
+    try {
+      fetchPendingTokenRequests();
+    }
+    catch {
+      console.log("ERROR: While fetching users with pending requests on mount")
+    }
+  }, [])
+
+
 	return (
 		<div className="w-full h-full">
-			<div className="text-2xl font-semibold mb-6 dark:text-white">
-				Pending Requests
+			<div className='flex flex-row w-full items-center justify-between mb-6'>
+				<p className='text-2xl font-semibold dark:text-white'>Pending Requests</p>
+				<div className='flex flex-row items-center gap-4'>
+					{showError && 
+						<Alert
+							color="failure"
+						>
+							<span>
+								Refresh the list and try again
+							</span>
+						</Alert>
+					}
+					<Button onClick={fetchPendingTokenRequests}>
+						<FontAwesomeIcon icon={faArrowsRotate} className='mr-2 text-white h-5 w-5'/>
+						Refresh
+					</Button>
+				</div>
 			</div>
 
 			{ (pendingTokenRequests).length == 0 ?
