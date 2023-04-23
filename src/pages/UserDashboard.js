@@ -6,15 +6,38 @@ import { Alert, Badge, Button, TextInput, Spinner } from 'flowbite-react';
 import axios from '../api/axios';
 import DeleteEntityModal from '../modals/DeleteEntityModal';
 import GenerateAPIModal from '../modals/GenerateAPIKeyModal';
+import ApiInfoModal from '../modals/ApiInfoModal';
 
 const UserDashboard = () => {
   const { fetchProfile, getProfile, getToken, logout } = useAuth();
   const [ showError, setShowError ] = useState(false);
 	const [ loading, setLoading ] = useState(false);
 	const [ fetchSuccess, setFetchSuccess ] = useState(false);
+	const [ apisList , setApisList] = useState([]);    
   const [ userInfo, setUserInfo ] = useState(getProfile());
+	const [ pricePerToken, setPricePerToken ] = useState(0);
   const [ requestedTokens, setRequestedTokens ] = useState((userInfo && 'requestTokens' in userInfo) ? userInfo.requestTokens: '');
   const navigate = useNavigate();
+
+	const fetchApiList = async () => {
+    // fetches the list of apis
+		const token = await getToken()
+		const result = await axios.get('/apis/list')
+		.catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+        else {
+          console.log('Unable to fetch APIs');
+        }
+			}  
+		);
+
+		console.log(result.data);
+		setPricePerToken(result.data.pricePerToken);
+    setApisList(result.data.apis);
+	}
 
 	const handleSubmission = async () => {
 		if (!requestedTokens || parseInt(requestedTokens) == 0) setShowError(true);
@@ -115,9 +138,10 @@ const UserDashboard = () => {
 			}  
 			else {
 				await fetchProfile();
+				await fetchApiList();
 				const updatedUserInfo = getProfile();
 				setUserInfo(updatedUserInfo);
-				setRequestedTokens(('requestTokens' in updatedUserInfo) ? updatedUserInfo.requestTokens: '')
+				setRequestedTokens(('requestTokens' in updatedUserInfo) ? updatedUserInfo.requestTokens: '');
 				setFetchSuccess(true);
 			}
 		})()
@@ -132,66 +156,62 @@ const UserDashboard = () => {
 			:
 			<div className="flex flex-col w-full h-screen dark:bg-slate-900">
 				<Navigation stay={true}/>
-				<div className='w-full h-14'></div>
-				<div className="flex w-full h-full items-center justify-center grow">
-					<div className='flex flex-col gap-6 md:w-3/5'>
-						<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border dark:border-slate-500'>
-							{ (userInfo && 'apiKey' in userInfo) ? 
-								<div className='flex items-center justify-between'>
-									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
-									<DeleteEntityModal entity='key' handleUpdates={handleUpdates}/>
-								</div>
-								:
-								<div className='flex items-center justify-between'>
-									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You don't have any API key as of now</p>
-									<GenerateAPIModal handleUpdates={handleUpdates}/>
-								</div>
+				<div className="flex w-full px-10 py-10 h-full gap-12 grow">
+
+					<div className='flex flex-col gap-6 min-w-[30rem]'>
+						{/* Token info */}
+						<div className="flex flex-col items-center justify-center gap-4 py-8 px-10 rounded-md border dark:border-slate-500 dark:text-white">
+							<p className="text-2xl">Remaining Tokens</p>
+							<p className="text-6xl font-extrabold">{userInfo.tokens}</p>
+							{ ('requestTokens' in userInfo) && 
+								<Badge 
+									color='warning'
+									size='md'
+									className='mt-4 w-fit'
+								>
+									You have requested for {userInfo.requestTokens} more tokens
+								</Badge>
 							}
 						</div>
 
-						<div className="flex md:flex-row gap-8 h-64 w-full">
-							
-							<div className="flex flex-col gap-4 py-8 px-10 rounded-md border dark:border-slate-500 dark:text-white">
-								<p className="text-2xl">Total tokens remaining</p>
-								<p className="text-6xl font-extrabold">{userInfo.tokens}</p>
-								{ ('requestTokens' in userInfo) && 
-									<Badge 
-										color='warning'
-										size='md'
-										className='mt-4 w-fit'
-									>
-										Requested {userInfo.requestTokens} tokens
-									</Badge>
+						{/* Request tokens */}
+						<div className='flex flex-col items-center gap-4 py-8 px-6 rounded-md border dark:border-slate-500'>
+							<div className='flex flex-col gap-2 w-full'>
+								{ !('requestTokens' in userInfo) ? 
+									<>
+										<p className="text-lg font-medium text-blue-700 dark:text-white">Want to get more tokens?</p>
+										<p className='text-gray-600 dark:text-gray-200'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
+									</>
+									:
+									<>
+										<p className="text-lg font-medium text-blue-700 dark:text-white">You have a pending token request</p>
+										<p className='text-gray-600 dark:text-gray-200'>If you want to edit your request for tokens, kindly edit the value in input</p>
+									</>
 								}
+
+								{ showError &&
+										<Alert
+											color="failure"
+											className='mt-4'
+										>
+											<span>
+												<span className="font-medium">
+													Error!
+												</span>
+												{' '}While requesting tokens.
+											</span>
+										</Alert>
+									}
 							</div>
 
-							<div className='flex items-center gap-12 grow py-8 px-10 rounded-md border dark:border-slate-500'>
-								<div className='flex flex-col w-7/12 gap-2'>
-									{ !('requestTokens' in userInfo) ? 
-										<>
-											<p className="text-lg font-medium text-blue-700 dark:text-white">Want to get more tokens?</p>
-											<p className='text-gray-600 dark:text-gray-200'>Your request will be approved within two working days by moderators. For more support, contact us on mail</p>
-										</>
-										:
-										<>
-											<p className="text-lg font-medium text-blue-700 dark:text-white">You have a pending token request</p>
-											<p className='text-gray-600 dark:text-gray-200'>If you want to edit your request for tokens, kindly edit the value in input</p>
-										</>
-									}
-
-									{ showError &&
-											<Alert
-												color="failure"
-												className='mt-4'
-											>
-												<span>
-													<span className="font-medium">
-														Error!
-													</span>
-													{' '}While requesting tokens.
-												</span>
-											</Alert>
-										}
+							<div className='flex flex-row items-center justify-between gap-4 w-full'>
+								<div className='flex flex-col w-fit'>
+									<p className='text-slate-700 dark:text-slate-100'>At ₹{pricePerToken} per token</p>
+									<p className='font-medium text-lg dark:text-white'>Total cost</p>
+									<p className='text-2xl w-[10rem] dark:text-white truncate overflow-hidden'>
+										<span>₹</span>
+										{requestedTokens ? parseInt(requestedTokens)*parseInt(pricePerToken) : 0}
+									</p>
 								</div>
 								<div className='flex flex-col gap-4 items-end'>
 									<TextInput
@@ -227,10 +247,43 @@ const UserDashboard = () => {
 											</Button>
 										}
 									</div>
-
 								</div>
 							</div>
+						</div>
 						
+						{/* Key management */}
+						<div className='flex flex-col w-full gap-4 py-8 px-10 rounded-md border dark:border-slate-500'>
+							{ (userInfo && 'apiKey' in userInfo) ? 
+								<div className='flex gap-4 items-center justify-between'>
+									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You have a pre-existing API key. You can revoke your API key if you have lost your existing API key or want to generate a new one</p>
+									<DeleteEntityModal entity='key' handleUpdates={handleUpdates}/>
+								</div>
+								:
+								<div className='flex items-center justify-between'>
+									<p className='text-gray-600 dark:text-gray-200 w-3/4'>You don't have any API key as of now</p>
+									<GenerateAPIModal handleUpdates={handleUpdates}/>
+								</div>
+							}
+						</div>
+
+					</div>
+
+					<div>
+						<p className='text-2xl font-semibold dark:text-white'>Available API's</p>
+						<p className='text-slate-600 dark:text-slate-200 mt-2 mb-8'>Click on each API for more info</p>
+						<div className='grow grid grid-cols-3 gap-8 auto-rows-min'>
+							
+							{ apisList.map(api => (
+								<ApiInfoModal 
+									name={api.name}
+									description={api.description}
+									imageUrl={api.imageUrl}
+									pricePerToken={api.pricePerToken}
+									link={api.link}
+									subapis={api.subapis}
+								/>
+							))
+							}
 						</div>
 					</div>
 

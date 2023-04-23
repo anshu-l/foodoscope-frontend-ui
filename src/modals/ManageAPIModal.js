@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext';
 import Modal from 'react-modal';
-import { Modal as ModalUI, Button, Alert, Label, TextInput } from 'flowbite-react';
+import { Modal as ModalUI, Button, Alert, Label, TextInput, Spinner } from 'flowbite-react';
 import axios from '../api/axios';
 
 // entity is a string
@@ -9,15 +9,17 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 
 	// STATE VARIABLES
 	const [showModal, setShowModal] 				= useState(false);
-	const [name, setName] 									= useState(null);
-	const [description, setDescription] 		= useState(null);
-	const [imageUrl, setImageUrl] 					= useState(null);
-	const [endpointUrl, setEndpointUrl] 		= useState(null);
-	const [pricePerToken, setPricePerToken] = useState(null);
+	const [name, setName] 									= useState('');
+	const [description, setDescription] 		= useState('');
+	const [imageUrl, setImageUrl] 					= useState('');
+	const [endpointUrl, setEndpointUrl] 		= useState('');
+	const [pricePerToken, setPricePerToken] = useState('');
 
-	// MISC
-	const { getToken, getProfile, logout } = useAuth();
-	const [showError, setShowError] = useState(false);
+	// MISC STATE VARIABLES
+	const [ loading, setLoading ] 					= useState(false);
+	const [showError, setShowError] 				= useState(false);
+	const [previousInfo, setPreviousInfo] 	= useState('');
+	const { getToken, getProfile, logout } 	= useAuth();
 	const headerObj = {
 		headers: {
 			'Authorization': `Bearer ${getToken()}`
@@ -84,19 +86,34 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 
 
 	const handleSubmission = async (action, catchFunction, apiID='') => {
-		const data = Object.fromEntries(
-			Object.entries(stateMap).filter(([state, obj]) => obj['state']).map(([state, obj]) => [state, obj['state']])
-		);
-		console.log(data)
-		
+		// handles submission on clicking button
 
 		try {
 			let response
 			if (action == 'Create') {
-				response = await axios.post('/apis/', data, headerObj).catch(catchFunction);
-			} else if (action == 'Edit') {
-				response = await axios.patch(`/apis/${apiID}`, data, headerObj).catch(catchFunction);
-			} else {
+				// create data from state variables
+				// remove state variables who's values are empty
+				const createData = Object.fromEntries(
+					Object.entries(stateMap)
+						.filter(([state, obj]) => obj['state'])
+						.map(([state, obj]) => [state, obj['state']])
+				);
+				response = await axios.post('/apis/', createData, headerObj).catch(catchFunction);
+			} 
+			else if (action == 'Edit') {
+				// console.log(Object.entries(stateMap).filter(([state, obj]) => obj['state'] != apiData[state]));
+				// create data from state variables
+				// remove state variables who's values haven't changed
+				const editData = Object.fromEntries(
+					Object.entries(stateMap)
+						.filter(([state, obj]) => obj['state'] != previousInfo[state])
+						.map(([state, obj]) => [state, obj['state']])
+				);
+				console.log(editData);
+				console.log(previousInfo);
+				response = await axios.patch(`/apis/${apiID}`, editData, headerObj).catch(catchFunction);
+			} 
+			else {
 				throw 'Invalid input in Manage API Modal'
 			}
 			
@@ -104,26 +121,34 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 			if (response.status == 200) {
 				resetValues();
 				setShowModal(false);
+				setShowError(false);
 				handleUpdates();
 			}
 		}
 		catch {
 			console.log("ERROR: While creating API")
 		}	
+
+		setLoading(false);
+	}
+
+	const handlePopulation = async () => {
+		const response = await axios.get(`/apis/${apiID}`, headerObj).catch(catchFunction);
+		console.log(response.data.api);
+		Object.keys(stateMap).forEach(key => stateMap[key]['setState'](response.data.api[key]))
+		setPreviousInfo(response.data.api);
 	}
 
 	// USE EFFECT
-	useEffect(() => {
-		if (action == 'Edit') {
-			const response = axios.get(`/apis/${apiID}`, headerObj).catch(catchFunction);
-			Object.keys(stateMap).forEach(state => stateMap[state]['setState'](response[state]) )
-		}
-	}, [])
+	useEffect(() => {handlePopulation()}, [])
 
 	return (
 		<>
 			<Button 
-				onClick={() => {setShowModal(true)}} 
+				onClick={() => {
+					setShowModal(true);
+					handlePopulation();
+				}} 
 				color={action == 'Edit' ? 'light': 'dark' }
 			>
 				{action} API
@@ -142,6 +167,7 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 						onClose={() => {
 							resetValues();
 							setShowModal(false);
+							setShowError(false);
 						}}
 					>
 						<ModalUI.Header>
@@ -152,11 +178,11 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 							<div className='flex flex-col gap-4'>
 
 								{	Object.keys(stateMap).map(state => (
-										<div>
+										<div key={state}>
 											<Label htmlFor={name} value={stateMap[state]['label']} className="mb-2"/>
 											<TextInput
 												id={name}
-												value={stateMap[state]['name']}
+												value={stateMap[state]['state']}
 												required={true}
 												onChange={(event) => handleSelection(event, stateMap[state]['setState'])}
 											/>
@@ -180,8 +206,19 @@ export default function ManageAPIModal({ action, apiID='', handleUpdates}) {
 							</div>
 						</ModalUI.Body>
 						<ModalUI.Footer>
-							<Button onClick={() => handleSubmission(action, catchFunction, apiID)}>
-								{action}
+							<Button onClick={() => {
+									handleSubmission(action, catchFunction, apiID);
+									setLoading(true);
+								}}
+								disabled={loading}
+							>
+								{loading ? 
+									<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Sending</span></>
+									:
+									<>
+										{action}
+									</> 
+								}
 							</Button>
 						</ModalUI.Footer>
 					</ModalUI>

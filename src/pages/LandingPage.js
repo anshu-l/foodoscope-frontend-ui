@@ -1,27 +1,55 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Navigation from '../components/Navigation'
-import { faMortarPestle, faPepperHot, faKitchenSet, faUtensils } from "@fortawesome/free-solid-svg-icons";
-import InfoCard from '../components/InfoCard';
+import { faCircleNodes } from "@fortawesome/free-solid-svg-icons";
 import fullLogo from '../assets/cosylab_logo_full.png';
 import { useForm, ValidationError } from '@formspree/react';
 import { Alert } from 'flowbite-react';
 import { Link, animateScroll as scroll } from "react-scroll";
 import { TypeAnimation } from 'react-type-animation';
-import { Parallax } from 'react-scroll-parallax';
-import backImage from "../assets/hero_background.jpg";
+import axios from '../api/axios';
+import { useAuth } from '../context/AuthContext';
+import ApiInfoModal from '../modals/ApiInfoModal';
 
 export default function LandingPage() {
 
+	// REACT HOOKS
 	const [state, handleSubmit] = useForm("mvonvblz");
+	const [ apisList, setApisList ] = useState([])
+	const [ pricePerToken, setPricePerToken ] = useState(0);
+	const { getToken, getProfile, logout } = useAuth();
+
+	// FUNCITONS
+	const fetchApiList = async () => {
+    // fetches the list of apis
+		const result = await axios.get('/apis/list')
+			.catch(async error => 
+				{
+					if (error.response.status === 401) {
+						logout();
+					}
+					else {
+						console.log('Unable to fetch APIs');
+					}
+				}  
+		);
+
+    setApisList(result.data.apis);
+		setPricePerToken(parseInt(result.data.pricePerToken));
+	}
+
+	// USE EFFECT FUNCITON
+	useEffect(() => {
+		fetchApiList();
+	}, [])
 
   return (
   	<main className="min-h-screen flex flex-col">
       <Navigation stay={false}/>
-	  {/* <Parallax> */}
-			<section className="w-full bg-fixed bg-center bg-cover h-[42rem] bg-[url('assets/hero_background.jpg')]">
+	  	{/* <Parallax> */}
+			<section className="w-full bg-fixed bg-center bg-cover h-[44rem] bg-[url('assets/hero_background.jpg')]">
 				<div className="flex items-center justify-center w-full h-full bg-gray-900/60">
 					<div className="text-center">
-						<h1 className="text-3xl font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 animate-text">
+						<h1 className="text-3xl mt-24 font-semibold text-white lg:text-4xl">Revolutionizing How You Think About <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 animate-text">
 								<TypeAnimation
 								sequence={[
 									'Food',
@@ -41,28 +69,38 @@ export default function LandingPage() {
 							With CoSyLab API's for Computational Gastronomy
 		        </p>
 						<Link to='about' smooth={true}>
-							<button className="rounded-full px-5 py-2 mt-8 text-lg font-medium text-white capitalize transition-colors duration-300 transform bg-blue-600 lg:w-auto hover:bg-blue-500 focus:outline-none focus:bg-blue-500">Explore</button>
+							<button type="button" class="text-white rounded-full px-5 py-2 mt-8 text-lg font-medium bg-gradient-to-r from-red-500 via-red-500 to-red-800 transition-colors duration-300 transform hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 text-center mr-2 mb-2">Explore</button>
 						</Link>
 					</div>
 				</div>
 			</section>
+			
 			{/* </Parallax> */}
 			<section id='about' className="bg-white dark:bg-gray-900">
-				<div className="container px-6 py-14 md:pt-20 md:pb-8 mx-auto">
+				<div className="container px-6 py-12 mx-auto">
 					<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">explore our set of <br/> awesome <span className="underline decoration-orange-500">API's</span></h1>
 					<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
 						We provide you with comprehensive and up to date API's to carter to your varying research needs
 					</p>
 					<div className="grid grid-cols-1 gap-8 mt-8 xl:mt-12 xl:gap-12 md:grid-cols-3">
-						<InfoCard icon={faMortarPestle} name="RecipeDB" content="A structured repository of recipes from across the globe" />
-						<InfoCard icon={faPepperHot} name="FlavorDB" content="A repository of flavor molecules found in food ingredients" />
-						<InfoCard icon={faKitchenSet} name="Ratatouille" content="Generating novel recipes with Artificial Intelligence" />
-						<InfoCard icon={faUtensils} name="CulinaryDB" content="A structured repository of recipes from 22 world regions"/>
+						{console.log(apisList)}
+						{apisList.map(api => 
+							<ApiInfoModal
+								key={api._id} 
+								icon={faCircleNodes} 
+								name={api.name}
+								description={api.description}
+								imageUrl={api.imageUrl}
+								pricePerToken={api.pricePerToken}
+								link={api.link}
+								subapis={api.subapis}
+							/>
+						)}
 					</div>
 				</div>
 			</section>
 			
-			<section id='pricing' className="bg-white dark:bg-gray-900">
+			<section id='pricing' className="py-8 bg-gradient-to-l from-white via-white to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900">
 				<div className="container px-6 pt-8 py-16 mx-auto">
 					<div className="xl:items-center xl:-mx-8 xl:flex">
 						<div className="flex flex-col items-center xl:items-start xl:mx-8">
@@ -74,7 +112,7 @@ export default function LandingPage() {
 						<div className="flex-1 xl:mx-8">
 							<div className="mt-8 space-y-8 md:-mx-4 md:flex md:items-center md:justify-center md:space-y-0 xl:mt-0">
 								
-								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
+								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700 hover:cursor-pointer">
 									<div className="p-6">
 										<h1 className="text-xl font-bold text-blue-500 capitalize lg:text-2xl">
 											Basic
@@ -91,7 +129,7 @@ export default function LandingPage() {
 									</div>
 								</div>
 
-								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700">
+								<div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700 hover:cursor-pointer">
 									<div className="p-6">
 										<h1
 											class="animate-text text-xl capitalize lg:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-violet-500 to-orange-300"
@@ -102,7 +140,7 @@ export default function LandingPage() {
 											If you need more tokens than what the Basic plan offers, upgrade to our pay-as-you-go model Advanced plan.
 										</p>
 										<h2 className="mt-4 text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-300">
-											Rs. 1 <span className="text-base font-medium">per token</span>
+											Rs. {pricePerToken} <span className="text-base font-medium">per token</span>
 										</h2>
 										<p className="mt-1 text-gray-500 dark:text-gray-300">
 											Purchase as many tokens as you like

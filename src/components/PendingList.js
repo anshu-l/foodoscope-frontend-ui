@@ -9,8 +9,8 @@ import { faArrowsRotate, faDatabase } from "@fortawesome/free-solid-svg-icons";
 export default function PendingList() {
 	const { getToken, getProfile, logout } = useAuth();
 	const [ showError, setShowError ] = useState(false);
-	const [ pendingTokenRequests, setPendingTokenRequests ] = useState([])          // list of users with pending token requests
-	const [ loading, setLoading ] = useState(false)
+	const [ pendingTokenRequests, setPendingTokenRequests ] = useState([]);        // list of users with pending token requests
+	const [ loading, setLoading ] = useState(false);
 	const userInfo = getProfile();
 
 
@@ -40,8 +40,8 @@ export default function PendingList() {
 		returnedUserData = returnedUserData.filter(obj => ('requestTokens' in obj))
 		setPendingTokenRequests(returnedUserData);
 
-		if (showError) setShowError(false);							// remove error, if any
-		if (loading) setLoading(false);									// set loading false, if it is true
+		setShowError(false);								// remove error, if any
+		setLoading(false);									// set loading false, if it is true
 	};
 
 
@@ -67,7 +67,7 @@ export default function PendingList() {
 			}  
 		);
     
-		return result.data;
+		return result.data.user;
 	};
 
 
@@ -105,7 +105,8 @@ export default function PendingList() {
         );
       };
 
-			if (await mismatchedPendingList(userID)) setShowError(true)
+			const mismatch = await mismatchedPendingList(userID);
+			if (mismatch) setShowError(true);
       else {
 				await accReq(requestTokens);
 				await handleUpdates();
@@ -123,7 +124,7 @@ export default function PendingList() {
 		if ('requestTokens' in databaseUserInfo) {
 			return !pendingTokenRequests.some(user => user._id == userID && user.requestTokens == databaseUserInfo.requestTokens )
 		}
-		return true									// if user doesn't have requestToken property, there is mismatch
+		return true;									// if user doesn't have requestToken property, there is mismatch
 	}
 
 
@@ -154,8 +155,8 @@ export default function PendingList() {
 					}
 					<Button 
 						onClick={() => {
-							fetchPendingTokenRequests();
 							setLoading(true);
+							fetchPendingTokenRequests();
 						}}
 						disabled={loading}
 					>
@@ -203,14 +204,14 @@ export default function PendingList() {
 									{user.requestTokens}
 								</Table.Cell>
 								<Table.Cell>
-									<div className='flex flex-row gap-2'>
+									<div className='flex flex-row-reverse gap-2'>
+										<DeleteEntityModal entity='request' userID={user._id} handleUpdates={handleUpdates}/>
 										<Button 
 											size="sm" color="success"
 											onClick={() => acceptRequest(user._id, user.requestTokens)} 
 										>
 											Accept request
 										</Button>
-										<DeleteEntityModal entity='request' userID={user._id} handleUpdates={handleUpdates}/>
 									</div>
 								</Table.Cell>
 							</Table.Row>

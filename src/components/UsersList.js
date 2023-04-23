@@ -98,7 +98,7 @@ export default function UsersList({users, handleUpdates}) {
 						</Table.HeadCell>
 						<Table.HeadCell>
 							<span className="sr-only">
-								CreateSub
+								Options
 							</span>
 						</Table.HeadCell>
 					</Table.Head>
@@ -124,12 +124,16 @@ export default function UsersList({users, handleUpdates}) {
 									</Table.Cell>
 									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
 										{user.email}
+										{console.log(user)}
 									</Table.Cell>
 									<Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
 										{user.tokens}
 									</Table.Cell>
 									<Table.Cell>
-										<div className='flex flex-row gap-2'>
+										<div className='flex flex-row-reverse gap-2'>
+											{ showDeleteUserButton(userInfo, user) &&
+												<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
+											}
 											{ manageModeratorState(userInfo, user) > 0 &&
 												<Button 
 													size="sm" color={manageModeratorState(userInfo, user) == 1 ? 'purple' : 'warning'}
@@ -137,9 +141,6 @@ export default function UsersList({users, handleUpdates}) {
 												>
 													{ manageModeratorState(userInfo, user) == 1 ? 'Make Moderator' : 'Remove Moderator' }
 												</Button>
-											}
-											{ showDeleteUserButton(userInfo, user) &&
-												<DeleteEntityModal entity='user' userID={user._id} handleUpdates={handleUpdates}/>
 											}
 										</div>
 									</Table.Cell>

@@ -12,6 +12,7 @@ const AdminDashboard = () => {
   // showType - what to show on the right panel
   // 0 -> list of users who have request to buy (or get) X amount of tokens (PendingList)
   // 1 -> list of users (UsersList)
+  // 2 -> list of apis and their subapis (ApiCatalog)
   const [showType, setShowType] = useState(1);
 
   // STATE VARIABLES
@@ -32,10 +33,27 @@ const AdminDashboard = () => {
   // FETCHING FUNCTIONS
   // these funcitons fetch the information for state variables above
   const fetchApiList = async () => {
-    const result = await axios.get('/apis/list');
-    console.log(result.data.apis);
+    // fetches the list of apis
+		const token = await getToken()
+		const result = await axios.get('/apis', 
+			{
+				headers: {
+				'Authorization': `Bearer ${token}`
+				}
+			}
+		).catch(async error => 
+			{
+				if (error.response.status === 401) {
+					logout();
+				}
+        else {
+          console.log('Unable to fetch APIs');
+        }
+			}  
+		);
+
     setApisList(result.data.apis);
-  }
+	}
 
   const fetchUsers = async () => {
     // fetches the list of users that have registered on the platform
@@ -64,7 +82,14 @@ const AdminDashboard = () => {
     setUsers(returnedUserData);
 	};
 
+  
+  const handleUpdates = async () => {
+    // does a one time update of useState variables
+    await fetchUsers();
+    await fetchApiList();
+  }
 
+  
   useEffect(() => {
     // calls and fetchUsers function
     try {
@@ -82,14 +107,6 @@ const AdminDashboard = () => {
     // show type has been defined at the start of the file
     setShowType(val);
   }
-
-
-  const handleUpdates = async () => {
-    // does a one time update of useState variables
-    fetchUsers();
-    fetchApiList();
-  }
-
 
   return (
     <div className="flex flex-col h-screen">

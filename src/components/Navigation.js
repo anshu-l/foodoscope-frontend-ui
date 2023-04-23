@@ -1,9 +1,10 @@
 import React from 'react'
 import { Link } from "react-router-dom";
-import { Navbar, Dropdown, Avatar, Button, Badge, DarkThemeToggle, Flowbite } from 'flowbite-react';
+import { Navbar, Dropdown, Avatar, Button, Badge, DarkThemeToggle, Flowbite} from 'flowbite-react';
 import logo from '../assets/logo.png'
 import { useAuth } from '../context/AuthContext';
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
+import LoginModal from '../modals/LoginModal';
 
 export default function Navigation({ stay }) {
   const {getProfile, logout} = useAuth();
@@ -19,8 +20,7 @@ export default function Navigation({ stay }) {
 	return (
 		<Navbar
         fluid={true}
-        rounded={true}
-        className={`border ${stay ? 'w-full': 'shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 rounded-full lg:max-w-7xl left-1/2 top-6'} z-10`}
+        className={`border bg-white ${stay ? 'w-full': 'bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 rounded-full lg:max-w-7xl left-1/2 top-6'} z-10`}
       >
         <Navbar.Brand href="https://cosylab.iiitd.edu.in/">
           <img
@@ -77,16 +77,18 @@ export default function Navigation({ stay }) {
                 <DarkThemeToggle className='rounded-full'/>
               </Flowbite>
 
-              <Link to='/login'>
+              {/* <Link to='/login'>
                 <Button color="light" pill="true">
                   Login
                 </Button>
-              </Link>
+              </Link> */}
+              <LoginModal/>
               <Link to='/signup'>
                 <Button pill="true">
                   Signup
                 </Button>
               </Link>
+              
             </div>
         }
         

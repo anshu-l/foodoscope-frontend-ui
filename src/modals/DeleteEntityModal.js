@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext';
 import Modal from 'react-modal';
-import { Modal as ModalUI, Button, Alert } from 'flowbite-react';
+import { Modal as ModalUI, Button, Alert, Spinner } from 'flowbite-react';
 import axios from '../api/axios';
 
 // entity is a string
-export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) {
+export default function DeleteEntityModal({ entity, userID='', apiID='', subApiID='', handleUpdates}) {
 	const [showModal, setShowModal] = useState(false);
 	const { getToken, logout } = useAuth();
 	const [showError, setShowError] = useState(false);
+	const [ loading, setLoading ] = useState(false);
 
 	const deleteUser = async (userID) => {
 		try { 
@@ -89,9 +90,42 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 		// Deletes user request for tokens
 		
 		try {
-      const delAPI = async () => {
+      const delKey = async () => {
         const token = getToken()
         const result = await axios.put(`/profile/key`, 
+          {
+            headers: {
+            // add the authorization 
+            'Authorization': `Bearer ${token}` 
+            }
+          }
+        ).catch(async error => 
+          {
+            if (error.response.status == 401) {
+              // Unauthorized, token invalid
+							logout();
+            }
+						else {
+							console.log(error);
+							setShowError(true);
+						}
+          }  
+        );
+      };
+      delKey();
+    }
+    catch {
+      console.log("ERROR: While deleting API key from the server")
+    }
+	}
+
+	const deleteAPI = async (apiID) => {
+		// Deletes user request for tokens
+		
+		try {
+      const delAPI = async () => {
+        const token = getToken()
+        const result = await axios.delete(`/apis/${apiID}`, 
           {
             headers: {
             // add the authorization 
@@ -114,12 +148,47 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
       delAPI();
     }
     catch {
-      console.log("ERROR: While deleting API key from the server")
+      console.log("ERROR: While deleting API from the server")
+    }
+	}
+
+	const deleteSubAPI = async (apiID, subApiID) => {
+		// Deletes user request for tokens
+		
+		try {
+      const delSubAPI = async () => {
+        const token = getToken()
+        const result = await axios.delete(`/apis/${apiID}/subapis/${subApiID}`, 
+          {
+            headers: {
+            // add the authorization 
+            'Authorization': `Bearer ${token}` 
+            }
+          }
+        ).catch(async error => 
+          {
+            if (error.response.status == 401) {
+              // Unauthorized, token invalid
+							logout();
+            }
+						else {
+							console.log(error);
+							console.log('due to this');
+							setShowError(true);
+						}
+          }  
+        );
+      };
+      delSubAPI();
+    }
+    catch {
+      console.log("ERROR: While deleting API from the server")
     }
 	}
 
 
-	const handleDeletion = async (entity, userID, handleUpdates) => {
+	const handleDeletion = async (entity, userID, apiID, subApiID, handleUpdates) => {
+		try {
 			switch (entity) {
 				case 'user':
 					await deleteUser(userID);
@@ -130,11 +199,30 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 				case 'key':
 					await deleteAPIKey(userID);
 					break;
+				case 'API':
+					await deleteAPI(apiID);
+					break;
+				case 'SubAPI':
+					await deleteSubAPI(apiID, subApiID);
+					break;
 				default:
-					console.log("ERROR: in handleDeletion");
+					throw 'Invalid entity name';
 			}
+			
+			// make updates
 			await handleUpdates();
+			console.log('updates occured');
+
+			// reset on success
+			setLoading(false);
 			setShowModal(false);
+			setShowError(false);
+		}
+		catch (error) {
+			console.log(error);
+			setShowError(true);
+			setLoading(false);
+		}
 	}
 
 	return (
@@ -142,6 +230,7 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 			<Button 
 				size="sm" color="failure" 
 				onClick={() => {setShowModal(true)}} 
+				disabled={loading}
 			>
 				Delete {entity}
 			</Button>
@@ -158,8 +247,8 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 						size="md"
 						popup={true}
 						onClose={() => {
-							setShowError(false);
 							setShowModal(false);
+							setShowError(false);
 						}}
 					>
 						<ModalUI.Header />
@@ -169,17 +258,27 @@ export default function DeleteEntityModal({ entity, handleUpdates, userID='',}) 
 									Are you sure you want to delete this {entity}
 								</h3>
 								<div className="flex justify-center gap-4">
-									<Button
-										color="failure"
-										onClick={() => handleDeletion(entity, userID, handleUpdates)}
+									<Button 
+										size="sm" color="failure" 
+										onClick={() => {
+											setLoading(true);
+											handleDeletion(entity, userID, apiID, subApiID, handleUpdates);
+										}}
+										disabled={loading}
 									>
-										Yes, delete this {entity}
+										{loading ? 
+											<><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Deleting</span></>
+											:
+											<>
+												Yes, delete this {entity}
+											</> 
+										}
 									</Button>
 									<Button
 										color="gray"
 										onClick={() => {
-											setShowError(false);
 											setShowModal(false);
+											setShowError(false);
 										}}
 									>
 										No, cancel
