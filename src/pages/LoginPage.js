@@ -1,165 +1,160 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
-import { Label, TextInput, Checkbox, Button, Alert, Spinner } from 'flowbite-react';
-import { useForm } from 'react-hook-form';
-import { useAuth } from '../context/AuthContext';
-import logo from '../assets/logo.png';
+import {
+  Label,
+  TextInput,
+  Checkbox,
+  Button,
+  Alert,
+  Spinner,
+} from "flowbite-react";
+import { useForm } from "react-hook-form";
+import { useAuth } from "../context/AuthContext";
+import logo from "../assets/logo.png";
 import { useNavigate, Link } from "react-router-dom";
-import AuthorizationPage from './AuthorizationPage';
-import axios from 'axios';
+import AuthorizationPage from "./AuthorizationPage";
+import axios from "axios";
 
 const LoginPage = () => {
-  const {login, getProfile} = useAuth();
+  const { login, getProfile } = useAuth();
   const [success, setSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const recaptchaRef = useRef(null);
 
-  const { 
-    register, 
-    handleSubmit, 
+  const {
+    register,
+    handleSubmit,
     formState: { errors },
-    reset
+    reset,
   } = useForm();
-  
 
   const navigateAccordingToRole = () => {
     const userInfo = getProfile();
     navigate(
       (() => {
-        if ('isAdmin' in userInfo) return '/admin';
-        if (userInfo.isModerator) return '/admin';
-        return '/user';
+        if ("isAdmin" in userInfo) return "/admin";
+        if (userInfo.isModerator) return "/admin";
+        return "/user";
       })()
-    )
-  }
+    );
+  };
 
   const onSubmit = async (data) => {
     try {
       // console.log(data);
-      setLoading(true);                   // to avoid multiple submission
-      const captchaToken = recaptchaRef.current.getValue()       
+      setLoading(true); // to avoid multiple submission
+      const captchaToken = recaptchaRef.current.getValue();
       recaptchaRef.current.reset();
       const response = await login(data, captchaToken);
       setLoading(false);
-      
+
       if (response.status == 200) {
         setSuccess(true);
         reset();
       }
-      
+
       navigateAccordingToRole();
-    }
-    catch (err) {
+    } catch (err) {
       console.log(err);
       if (!err?.response) {
-        setSubmitError('No response from server');
-      }
-      else if (err.response?.status == 400) {
-        setSubmitError('Missing username or password, or captcha needs to be completed');
-      }
-      else if (err.response?.status == 401) {
-        setSubmitError('Unauthorized access, please recheck credentials');
-      }
-      else if (err.response?.status == 406) {
-        setSubmitError('Please verify your account through email');
-      }
-      else {
-        setSubmitError('Unable to login, please try again');
+        setSubmitError("No response from server");
+      } else if (err.response?.status == 400) {
+        setSubmitError(
+          "Missing username or password, or captcha needs to be completed"
+        );
+      } else if (err.response?.status == 401) {
+        setSubmitError("Unauthorized access, please recheck credentials");
+      } else if (err.response?.status == 406) {
+        setSubmitError("Please verify your account through email");
+      } else {
+        setSubmitError("Unable to login, please try again");
       }
       setSuccess(false);
       setLoading(false);
     }
-  }
+  };
 
   const onError = async () => {
-    console.log("Func: onError, FIle: LoginPage.js")
-  }
+    console.log("Func: onError, FIle: LoginPage.js");
+  };
 
-
-  // console.log(errors);
-  
+  //TODO forgot password
   return (
     <AuthorizationPage>
-      <div className='flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg'>
+      <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg">
         <img src={logo} className="w-24 mb-12"></img>
 
-        <form className="flex flex-col gap-4 w-4/5" onSubmit={handleSubmit(onSubmit, onError)}>
+        <form
+          className="flex flex-col gap-4 w-4/5"
+          onSubmit={handleSubmit(onSubmit, onError)}
+        >
           <div>
             <div className="mb-2 block">
-              <Label
-                htmlFor="email1"
-                value="Your email"
-              />
+              <Label htmlFor="email1" value="Your email" />
             </div>
-            
+
             <TextInput
               id="email1"
               type="email"
               placeholder="Email address"
-              color={(errors.email) ? "failure" : null}
+              color={errors.email ? "failure" : null}
               helperText={
-                (errors.email && errors.email.type === "required") ?
-                "Email is required" :
-                  (errors.email && errors.email.type === "pattern") ?
-                  "Enter valid email ID" : null
+                errors.email && errors.email.type === "required"
+                  ? "Email is required"
+                  : errors.email && errors.email.type === "pattern"
+                  ? "Enter valid email ID"
+                  : null
               }
               required={true}
-              {...register("email", 
-                {
-                  required: true, 
-                  pattern: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/
-                }
-              )}
+              {...register("email", {
+                required: true,
+                pattern: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/,
+              })}
             />
           </div>
-          
+
           <div>
             <div className="mb-2 block">
-              <Label
-                htmlFor="password1"
-                value="Your password"
-              />
+              <Label htmlFor="password1" value="Your password" />
             </div>
             <TextInput
               id="password1"
               type="password"
               placeholder="Password"
-              color={(errors.password) ? "failure" : null}
+              color={errors.password ? "failure" : null}
               helperText={
-                (errors.password && errors.password.type === "required") ?
-                "Password is required" :
-                  (errors.password && errors.password.type === "minLength") ?
-                  "Password should be at-least 8 characters." : null
+                errors.password && errors.password.type === "required"
+                  ? "Password is required"
+                  : errors.password && errors.password.type === "minLength"
+                  ? "Password should be at-least 8 characters."
+                  : null
               }
               required={true}
-              {...register("password", 
-                {
-                  required: true, 
-                  minLength: 6
-                }
-              )}
+              {...register("password", {
+                required: true,
+                minLength: 6,
+              })}
             />
           </div>
           {/* {console.log(submitError)} */}
-          {submitError &&  
-            <Alert color="failure">
-              {submitError}
-            </Alert>
-          }
+          {submitError && <Alert color="failure">{submitError}</Alert>}
 
-          <Button type="submit" disabled={loading} className='mt-4'>
-            {loading ?
-             <><Spinner aria-label="Left-aligned spinner example" size='xs'/><span className='pl-3'>Submitting</span></>
-             :
-             'Submit'
-            }
+          <Button type="submit" disabled={loading} className="mt-4">
+            {loading ? (
+              <>
+                <Spinner aria-label="Left-aligned spinner example" size="xs" />
+                <span className="pl-3">Submitting</span>
+              </>
+            ) : (
+              "Submit"
+            )}
           </Button>
 
           <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey='6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap'
+            sitekey="6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap"
           />
 
           <Label className="mt-4 text-center">
@@ -174,7 +169,7 @@ const LoginPage = () => {
         </form>
       </div>
     </AuthorizationPage>
-  )
-}
+  );
+};
 
 export default LoginPage;

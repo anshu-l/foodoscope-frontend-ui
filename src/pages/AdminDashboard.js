@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import React, { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import Navigation from '../components/Navigation';
-import AdminSidebar from '../components/AdminSidebar';
-import UsersList from '../components/UsersList';
-import PendingList from '../components/PendingList';
-import axios from '../api/axios';
-import ApiCatalog from './ApiCatalog';
+import Navigation from "../components/Navigation";
+import AdminSidebar from "../components/AdminSidebar";
+import UsersList from "../components/UsersList";
+import PendingList from "../components/PendingList";
+import axios from "../api/axios";
+import ApiCatalog from "./ApiCatalog";
 
 const AdminDashboard = () => {
   // showType - what to show on the right panel
@@ -16,8 +16,8 @@ const AdminDashboard = () => {
   const [showType, setShowType] = useState(1);
 
   // STATE VARIABLES
-  const [users, setUsers] = useState([]);                                       // list of users
-  const [apisList, setApisList] = useState([]);                                 // list of apis
+  const [users, setUsers] = useState([]); // list of users
+  const [apisList, setApisList] = useState([]); // list of apis
 
   // MISC
   const { getToken, getProfile, logout } = useAuth();
@@ -27,120 +27,108 @@ const AdminDashboard = () => {
   // REDIRECTION
   // Redirect without Authorization
   if (!userInfo.isModerator) {
-    navigate('/user')
+    navigate("/user");
   }
 
   // FETCHING FUNCTIONS
   // these funcitons fetch the information for state variables above
   const fetchApiList = async () => {
     // fetches the list of apis
-		const token = await getToken()
-		const result = await axios.get('/apis', 
-			{
-				headers: {
-				'Authorization': `Bearer ${token}`
-				}
-			}
-		).catch(async error => 
-			{
-				if (error.response.status === 401) {
-					logout();
-				}
-        else {
-          console.log('Unable to fetch APIs');
+    const token = await getToken();
+    const result = await axios
+      .get("/apis", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .catch(async (error) => {
+        if (error.response.status === 401) {
+          logout();
+        } else {
+          console.log("Unable to fetch APIs");
         }
-			}  
-		);
+      });
 
     setApisList(result.data.apis);
-	}
+  };
 
   const fetchUsers = async () => {
     // fetches the list of users that have registered on the platform
-		const token = await getToken()
-		const result = await axios.get('/users', 
-			{
-				headers: {
-				'Authorization': `Bearer ${token}`
-				}
-			}
-		).catch(async error => 
-			{
-				if (error.response.status === 401) {
-					logout();
-				}
-        else {
-          console.log('there is an error');
+    const token = await getToken();
+    const result = await axios
+      .get("/users", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .catch(async (error) => {
+        if (error.response.status === 401) {
+          logout();
+        } else {
+          console.log("there is an error");
         }
-			}  
-		);
+      });
 
-		// filter that removes the current user and admin 
-		// from the list of users to be displayed
-		let returnedUserData = result.data.users;
-		returnedUserData = returnedUserData.filter(obj => !('isAdmin' in obj) && obj._id != userInfo._id)
+    // filter that removes the current user and admin
+    // from the list of users to be displayed
+    let returnedUserData = result.data.users;
+    returnedUserData = returnedUserData.filter(
+      (obj) => !("isAdmin" in obj) && obj._id != userInfo._id
+    );
     setUsers(returnedUserData);
-	};
+  };
 
-  
   const handleUpdates = async () => {
     // does a one time update of useState variables
     await fetchUsers();
     await fetchApiList();
-  }
+  };
 
-  
   useEffect(() => {
     // calls and fetchUsers function
     try {
       fetchUsers();
       fetchApiList();
+    } catch {
+      console.log("ERROR: While fetching users on mount");
     }
-    catch {
-      console.log("ERROR: While fetching users on mount")
-    }
-  }, [])
+  }, []);
 
-  
   const handleShowType = (val) => {
     // sets the show type
     // show type has been defined at the start of the file
     setShowType(val);
-  }
+  };
 
   return (
     <div className="flex flex-col h-screen">
-      <Navigation stay={true}/>
+      <Navigation stay={true} />
       <div className="flex grow overflow-hidden">
-        <AdminSidebar  
-          handleShowType={handleShowType}
-        />
-        <div className='p-6 w-full h-full overflow-y-scroll bg-white dark:bg-gray-800'>
-          {
-            (() => {
-              switch(showType) {
+        <AdminSidebar handleShowType={handleShowType} />
+        <div className="p-6 w-full h-full overflow-y-scroll bg-white dark:bg-gray-800">
+          {(() => {
+            switch (showType) {
               case 0:
-                return <PendingList/>
+                return <PendingList />;
               case 1:
-                return <UsersList 
-                          users={users} 
-                          handleUpdates={handleUpdates}
-                        />
+                return (
+                  <UsersList users={users} handleUpdates={handleUpdates} />
+                );
               case 2:
-                return <ApiCatalog 
-                          apisList={apisList}
-                          handleUpdates={handleUpdates}
-                        />
+                return (
+                  <ApiCatalog
+                    apisList={apisList}
+                    handleUpdates={handleUpdates}
+                  />
+                );
               default:
-                return <UsersList />
-              }
-            })()
-          }
+                return <UsersList />;
+            }
+          })()}
         </div>
       </div>
     </div>
   );
-}
-
+};
 
 export default AdminDashboard;

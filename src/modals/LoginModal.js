@@ -98,16 +98,16 @@ export default function LoginModal() {
           }}
           className="backdrop-blur-md"
         >
-          <ModalUI.Header/>
+          <ModalUI.Header />
           <ModalUI.Body>
             <div className="flex flex-col justify-center items-center">
               {/* <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg"> */}
               <img src={logo} className="w-24 mb-12"></img>
-              
+
               <h3 className="pb-8 text-xl font-medium text-gray-900 dark:text-white">
                 Login to Dashboard
               </h3>
-              
+
               <form
                 className="flex flex-col gap-4 w-4/5"
                 onSubmit={handleSubmit(onSubmit, onError)}
@@ -183,7 +183,6 @@ export default function LoginModal() {
                     "Submit"
                   )}
                 </Button>
-
 
                 <Label className="mt-4 text-center">
                   Don't have an account?
