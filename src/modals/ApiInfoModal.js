@@ -41,7 +41,7 @@ export default function ApiInfoModal({
               />
             </span>
           )}
-          <div className="mt-4 md:mx-4 md:mt-0 w-3/5">
+          <div className="mt-4 md:mx-4 md:mt-0 w-4/5">
             <h1 className="text-xl truncate font-medium text-gray-700 capitalize dark:text-white">
               {name}
             </h1>
