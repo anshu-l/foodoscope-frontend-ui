@@ -42,7 +42,9 @@ export default function GenerateAPIModal({ handleUpdates }) {
               setShowError(true);
             }
           });
-        setKey(result.data.status);
+
+        console.log(result.data.apiKey);
+        setKey(result.data.apiKey);
       };
 
       // call the function, update the key, handle the updates
@@ -57,7 +59,6 @@ export default function GenerateAPIModal({ handleUpdates }) {
       <Button
         size="sm"
         color="success"
-        className="border-2 border-red-700 text-red-700 hover:text-white hover:bg-red-700"
         onClick={() => {
           setShowModal(true);
           generateAPIKey();
@@ -87,13 +88,13 @@ export default function GenerateAPIModal({ handleUpdates }) {
             <ModalUI.Body>
               {key && (
                 <div className="w-full h-full flex flex-col gap-8 justify-center items-center">
-                  <p className="text-gray-600">
+                  <p className="text-gray-600 dark:text-gray-100">
                     Warning! This key will not be shown once again. Make sure
                     you copy and save this key somewhere safe.
                   </p>
                   <div className="flex gap-4 items-center">
                     <div className="border rounded-md w-full px-4 py-4 text-center">
-                      <p className="text-lg">{key}</p>
+                      <p className="text-lg dark:text-white">{key}</p>
                     </div>
                     <CopyToClipboard text={key} onCopy={() => setCopied(true)}>
                       <Button color={copied ? "success" : "light"}>

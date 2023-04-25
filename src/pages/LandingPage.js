@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Navigation from "../components/Navigation";
-import { faCircleNodes } from "@fortawesome/free-solid-svg-icons";
 import fullLogo from "../assets/cosylab_logo_full.png";
 import { useForm, ValidationError } from "@formspree/react";
-import { Alert } from "flowbite-react";
+import { Alert, Spinner } from "flowbite-react";
 import { Link, animateScroll as scroll } from "react-scroll";
 import { TypeAnimation } from "react-type-animation";
 import axios from "../api/axios";
@@ -37,6 +36,7 @@ export default function LandingPage() {
     fetchApiList();
   }, []);
 
+  //TODO Add loading in API list
   return (
     <main className="min-h-screen flex flex-col">
       <Navigation stay={false} />
@@ -88,12 +88,15 @@ export default function LandingPage() {
             We provide you with comprehensive and up to date API's to carter to
             your varying research needs
           </p>
-          <div className="grid grid-cols-1 gap-8 mt-8 xl:mt-12 xl:gap-12 md:grid-cols-3">
-            //TODO Add loading in API list
-            {apisList.map((api) => (
+          {apisList.length == 0 ? (
+            <div className="flex items-center justify-center w-full h-48">
+              <Spinner aria-label="Left-aligned spinner example" size="lg" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-8 mt-8 xl:mt-12 xl:gap-12 md:grid-cols-3">
+              {apisList.map((api) => (
               <ApiInfoModal
                 key={api._id}
-                icon={faCircleNodes}
                 name={api.name}
                 description={api.description}
                 imageUrl={api.imageUrl}
@@ -101,15 +104,16 @@ export default function LandingPage() {
                 link={api.link}
                 subapis={api.subapis}
               />
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Pricing */}
       <section
         id="pricing"
-        className="py-8 bg-gradient-to-l from-white via-white to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900"
+        className="py-8 bg-gradient-to-l from-white via-orange-50 to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900"
       >
         <div className="container px-6 pt-8 py-16 mx-auto">
           <div className="xl:items-center xl:-mx-8 xl:flex">
@@ -122,6 +126,13 @@ export default function LandingPage() {
                 Start with generous amount free tokens. If you need more tokens,{" "}
                 <br /> you can simply pay-as-you-go with our flexible pricing
                 plans!
+              </p>
+              <p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
+                If your institute interested in{" "}
+                <span className="text-blue-500 font-medium">
+                  educational plans
+                </span>{" "}
+                <br /> contact us for more info.
               </p>
             </div>
             <div className="flex-1 xl:mx-8">
@@ -145,7 +156,7 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700 hover:cursor-pointer">
+                <div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700 hover:cursor-pointer">
                   <div className="p-6">
                     <h1 class="animate-text text-xl capitalize lg:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-violet-500 to-orange-300">
                       Premium

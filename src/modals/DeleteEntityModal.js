@@ -96,7 +96,7 @@ export default function DeleteEntityModal({
       const delKey = async () => {
         const token = getToken();
         const result = await axios
-          .put(`/profile/key`, {
+          .delete(`/profile/key`, {
             headers: {
               // add the authorization
               Authorization: `Bearer ${token}`,
@@ -207,7 +207,6 @@ export default function DeleteEntityModal({
 
       // make updates
       await handleUpdates();
-      console.log("updates occured");
 
       // reset on success
       setLoading(false);

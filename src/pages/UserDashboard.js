@@ -32,7 +32,6 @@ const UserDashboard = () => {
       }
     });
 
-    console.log(result.data);
     setPricePerToken(result.data.pricePerToken);
     setApisList(result.data.apis);
   };
@@ -60,7 +59,6 @@ const UserDashboard = () => {
               logout();
             } else {
               // show error in case there is
-              console.log(error);
               setShowError(true);
             }
           });
@@ -98,7 +96,6 @@ const UserDashboard = () => {
             logout();
           } else {
             // show error in case there is
-            console.log(error);
             setShowError(true);
           }
         });
@@ -145,31 +142,58 @@ const UserDashboard = () => {
     })();
   }, []);
 
+  //TODO Fix styling of user info to be center
   return (
     <>
       {!fetchSuccess ? (
-        <div className="flex items-center justify-center w-full h-screen">
+        <div className="flex items-center justify-center w-full h-full">
           <Spinner aria-label="Left-aligned spinner example" size="lg" />
         </div>
       ) : (
-        <div className="flex flex-col w-full h-screen dark:bg-slate-900">
-          <Navigation stay={true} />
-          <div className="flex w-full px-10 py-10 h-full gap-12 grow">
-            //TODO Fix styling of user info to be center
-            <div className="flex flex-col gap-6 min-w-[30rem]">
-              {/* Token info */}
-              <div className="flex flex-col items-center justify-center gap-4 py-8 px-10 rounded-md border dark:border-slate-500 dark:text-white">
-                <p className="text-2xl">Remaining Tokens</p>
-                <p className="text-6xl font-extrabold">{userInfo.tokens}</p>
-                {"requestTokens" in userInfo && (
-                  <Badge color="warning" size="md" className="mt-4 w-fit">
-                    You have requested for {userInfo.requestTokens} more tokens
-                  </Badge>
-                )}
+        <div className="flex flex-col w-full h-full min-h-screen dark:bg-gray-900 bg-[conic-gradient(at_top,_var(--tw-gradient-stops))] from-rose-100 to-teal-100 dark:from-slate-900 dark:to-slate-800">
+          <Navigation stay={false} />
+          <div className="flex flex-col items-center w-full px-10 py-10 gap-12 grow">
+            
+            <div className="flex flex-col gap-6 mt-32 w-[50rem]">
+              <div className='flex gap-4 '>
+                {/* Token info */}
+                <div className="flex flex-col items-center justify-center gap-4 py-8 px-10 rounded-md border bg-white dark:border-slate-500 dark:bg-slate-700 dark:text-white shadow-lg bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm">
+                  <p className="text-2xl">Remaining Tokens</p>
+                  <p className="text-6xl font-extrabold">{userInfo.tokens}</p>
+                  {"requestTokens" in userInfo && (
+                    <Badge color="warning" size="md" className="mt-4 w-fit">
+                      You have requested for {userInfo.requestTokens} more tokens
+                    </Badge>
+                  )}
+                </div>
+                
+                {/* Key management */}
+                <div className="flex flex-col w-full justify-center gap-4 py-8 px-10 bg-white dark:bg-slate-700 rounded-md border dark:border-slate-500 bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm">
+                  {userInfo && "apiKey" in userInfo ? (
+                    <div className="flex gap-4 items-center justify-between">
+                      <p className="text-gray-600 dark:text-gray-200 w-3/4">
+                        You have a pre-existing API key. You can revoke your API
+                        key if you have lost your existing API key or want to
+                        generate a new one
+                      </p>
+                      <DeleteEntityModal
+                        entity="key"
+                        handleUpdates={handleUpdates}
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between">
+                      <p className="text-gray-600 dark:text-gray-200 w-3/4">
+                        You don't have any API key as of now
+                      </p>
+                      <GenerateAPIModal handleUpdates={handleUpdates} />
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Request tokens */}
-              <div className="flex flex-col items-center gap-4 py-8 px-6 rounded-md border dark:border-slate-500">
+              <div className="flex flex-col items-center gap-4 py-8 px-6 rounded-md bg-white border dark:border-slate-500 dark:bg-slate-700 bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm">
                 <div className="flex flex-col gap-2 w-full">
                   {!("requestTokens" in userInfo) ? (
                     <>
@@ -211,7 +235,7 @@ const UserDashboard = () => {
                     <p className="font-medium text-lg dark:text-white">
                       Total cost
                     </p>
-                    <p className="text-2xl w-[10rem] dark:text-white truncate overflow-hidden">
+                    <p className="text-2xl dark:text-white truncate overflow-hidden">
                       <span>₹</span>
                       {requestedTokens
                         ? parseInt(requestedTokens) * parseInt(pricePerToken)
@@ -270,32 +294,10 @@ const UserDashboard = () => {
                   </div>
                 </div>
               </div>
-
-              {/* Key management */}
-              <div className="flex flex-col w-full gap-4 py-8 px-10 rounded-md border dark:border-slate-500">
-                {userInfo && "apiKey" in userInfo ? (
-                  <div className="flex gap-4 items-center justify-between">
-                    <p className="text-gray-600 dark:text-gray-200 w-3/4">
-                      You have a pre-existing API key. You can revoke your API
-                      key if you have lost your existing API key or want to
-                      generate a new one
-                    </p>
-                    <DeleteEntityModal
-                      entity="key"
-                      handleUpdates={handleUpdates}
-                    />
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between">
-                    <p className="text-gray-600 dark:text-gray-200 w-3/4">
-                      You don't have any API key as of now
-                    </p>
-                    <GenerateAPIModal handleUpdates={handleUpdates} />
-                  </div>
-                )}
-              </div>
+            
             </div>
-            <div>
+
+            <div className="w-full">
               <p className="text-2xl font-semibold dark:text-white">
                 Available API's
               </p>

@@ -106,7 +106,7 @@ const SignupPage = () => {
                 required: true,
                 pattern: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/,
               })}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={ (event) => setEmail(event.target.value) }
             />
           </div>
 

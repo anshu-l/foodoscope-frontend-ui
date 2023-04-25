@@ -18,6 +18,7 @@ import axios from "axios";
 const LoginPage = () => {
   const { login, getProfile } = useAuth();
   const [success, setSuccess] = useState(false);
+  const [show, setShowEmailSent] = useState(true);
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -94,7 +95,7 @@ const LoginPage = () => {
             <div className="mb-2 block">
               <Label htmlFor="email1" value="Your email" />
             </div>
-
+            {}
             <TextInput
               id="email1"
               type="email"
@@ -166,6 +167,15 @@ const LoginPage = () => {
               Sign up
             </Link>
           </Label>
+          <Label className="mt-4 text-center">
+                  Forgot Password?
+                  <Link
+                    to="/forgot"
+                    className="ml-1 text-blue-600 hover:underline dark:text-blue-500"
+                  >
+                    Click here
+                  </Link>
+                </Label>
         </form>
       </div>
     </AuthorizationPage>

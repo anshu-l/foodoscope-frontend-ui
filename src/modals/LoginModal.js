@@ -193,6 +193,15 @@ export default function LoginModal() {
                     Sign up
                   </Link>
                 </Label>
+                <Label className="mt-4 text-center">
+                  Forgot Password?
+                  <Link
+                    to="/forgot"
+                    className="ml-1 text-blue-600 hover:underline dark:text-blue-500"
+                  >
+                    Click here
+                  </Link>
+                </Label>
               </form>
             </div>
           </ModalUI.Body>

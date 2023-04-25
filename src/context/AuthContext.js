@@ -57,6 +57,18 @@ export function AuthProvider({ children }) {
     return response;
   }
 
+  async function forgot(data, captchaToken) {
+    data = { ...data, captchaToken };
+    const response = await axios.post("/profile/reset", JSON.stringify(data), {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+    console.log(response);
+    return response;
+  }
+
   function storeToken(token) {
     localStorage.setItem("jwtToken", token);
   }
@@ -118,7 +130,17 @@ export function AuthProvider({ children }) {
   }
   // withCredentials: true
 
-  function resetPassword() {}
+  async function resetPassword(data, captchaToken) {
+    data = { ...data, captchaToken };
+    const response = await axios.post(`/profile/resetpassword/${data.token}`, JSON.stringify(data), {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+    console.log(response);
+    return response;
+  }
 
   function updatePassword() {}
 
@@ -132,6 +154,7 @@ export function AuthProvider({ children }) {
     signup,
     resetPassword,
     updatePassword,
+    forgot
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

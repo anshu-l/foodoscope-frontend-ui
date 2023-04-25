@@ -89,6 +89,7 @@ export default function UsersList({ users, handleUpdates }) {
           <Table.Head>
             <Table.HeadCell>Type</Table.HeadCell>
             <Table.HeadCell>Verification Status</Table.HeadCell>
+            <Table.HeadCell>Plan</Table.HeadCell>
             <Table.HeadCell>User email</Table.HeadCell>
             <Table.HeadCell>Tokens Remaining</Table.HeadCell>
             <Table.HeadCell>
@@ -118,8 +119,10 @@ export default function UsersList({ users, handleUpdates }) {
                   )}
                 </Table.Cell>
                 <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                  {user.plan.charAt(0).toUpperCase() + user.plan.slice(1)}
+                </Table.Cell>
+                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
                   {user.email}
-                  {console.log(user)}
                 </Table.Cell>
                 <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
                   {user.tokens}

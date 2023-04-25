@@ -8,6 +8,8 @@ import NotFound from "./pages/NotFound";
 import { createBrowserHistory } from "history";
 import PrivateRoute from "./functions/PrivateRoute";
 import VerificationPage from "./pages/VerificationPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
+import ForgotPage from "./pages/ForgotPage";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
@@ -25,6 +27,8 @@ function App() {
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
         <Route path="verify" element={<VerificationPage />} />
+        <Route path="resetpassword/*" element={<ResetPasswordPage />} />
+        <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
