@@ -53,7 +53,7 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    console.log(response);
+    // console.log(response);
     return response;
   }
 
@@ -65,7 +65,7 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    console.log(response);
+    // console.log(response);
     return response;
   }
 
@@ -138,7 +138,7 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    console.log(response);
+    // console.log(response);
     return response;
   }
 

@@ -112,8 +112,8 @@ export default function ManageAPIModal({ action, apiID = "", handleUpdates }) {
             .filter(([state, obj]) => obj["state"] != previousInfo[state])
             .map(([state, obj]) => [state, obj["state"]])
         );
-        console.log(editData);
-        console.log(previousInfo);
+        // console.log(editData);
+        // console.log(previousInfo);
         response = await axios
           .patch(`/apis/${apiID}`, editData, headerObj)
           .catch(catchFunction);
@@ -139,7 +139,7 @@ export default function ManageAPIModal({ action, apiID = "", handleUpdates }) {
     const response = await axios
       .get(`/apis/${apiID}`, headerObj)
       .catch(catchFunction);
-    console.log(response.data.api);
+    // console.log(response.data.api);
     Object.keys(stateMap).forEach((key) =>
       stateMap[key]["setState"](response.data.api[key])
     );

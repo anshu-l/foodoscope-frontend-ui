@@ -64,7 +64,7 @@ const ForgotPage = () => {
   };
 
   const onError = async () => {
-    console.log("Func: onError, File: ForgotPage.js");
+    // console.log("Func: onError, File: ForgotPage.js");
   };
 
   // console.log(errors);

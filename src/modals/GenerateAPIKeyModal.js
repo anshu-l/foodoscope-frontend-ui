@@ -43,7 +43,7 @@ export default function GenerateAPIModal({ handleUpdates }) {
             }
           });
 
-        console.log(result.data.apiKey);
+        // console.log(result.data.apiKey);
         setKey(result.data.apiKey);
       };
 

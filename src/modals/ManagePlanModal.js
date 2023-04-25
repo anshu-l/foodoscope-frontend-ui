@@ -58,7 +58,6 @@ export default function ManagePlanModal({
   ) => {
     if (action == "Create") {
       try {
-        console.log(`/apis/${apiID}/plans`);
         const response = await axios
           .post(
             `/apis/${apiID}/plans`,

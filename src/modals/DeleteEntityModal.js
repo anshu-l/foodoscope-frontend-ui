@@ -166,7 +166,6 @@ export default function DeleteEntityModal({
               logout();
             } else {
               console.log(error);
-              console.log("due to this");
               setShowError(true);
             }
           });

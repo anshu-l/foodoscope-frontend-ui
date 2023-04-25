@@ -25,7 +25,6 @@ const ResetPasswordPage = () => {
   const recaptchaRef = useRef(null);
   const navigate = useNavigate();
   const token = window.location.pathname.split("/").splice(-1)[0];
-  //console.log(token, 'majnu');
 
   const {
     register,
