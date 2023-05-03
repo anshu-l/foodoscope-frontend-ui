@@ -75,6 +75,7 @@ const AdminDashboard = () => {
     returnedUserData = returnedUserData.filter(
       (obj) => !("isAdmin" in obj) && obj._id != userInfo._id
     );
+    console.log(returnedUserData);
     setUsers(returnedUserData);
   };
 

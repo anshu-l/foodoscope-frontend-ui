@@ -170,7 +170,7 @@ export default function PendingList() {
 
       {pendingTokenRequests.length == 0 ? (
         <div className="flex items-center justify-center h-full w-full text-gray-500">
-          <p className="text-2xl">No Record Found</p>
+          <p className="text-2xl">No Request Found</p>
         </div>
       ) : (
         <Table hoverable={true} className="w-full">

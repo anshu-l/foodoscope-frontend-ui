@@ -52,12 +52,10 @@ const ForgotPage = () => {
         setSubmitError("No response from server");
       } else if (err.response?.status == 400) {
         setSubmitError(
-          "Missing username, password or reCaptcha has not been completed"
+          "Missing email or reCaptcha has not been completed"
         );
-      } else if (err.response?.status == 401) {
-        setSubmitError("User unauthorized, please recheck credentials");
       } else {
-        setSubmitError("Unable to register, please try again");
+        setSubmitError("Trouble processing request, please try again");
       }
       setLoading(false);
     }

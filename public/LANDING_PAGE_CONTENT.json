@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "heading": "Revolutionizing How You Think About ",
+    "subheading": "With CoSyLab APIs for Computational Gastronomy",
+    "typewriterWordsList": [
+      "Nutrition",
+      2000,
+      "Flavor",
+      2000,
+      "Food",
+      2000,
+      "Health",
+      2000
+    ],
+    "button": "Explore"
+  },
+  "explore": {
+    "heading": "Explore Computational Gastronomy APIs",
+    "subheading": "We provide you with comprehensive computational gastronomy APIs for food, flavors, nutrition and health"
+  },
+  "pricing": {
+    "heading": "Start From Free",
+    "subheadings": [
+      "Start with generous amount free tokens. If you need more tokens, you can simply pay-as-you-go with our flexible pricing plans!",
+      "If your institute interested in educational plans, contact us for more info."
+    ],
+    "plans": [
+      {
+        "title": "Basic",
+        "titleGradientColors": ["bg-blue-500"],
+        "description": "Every user who registers on our platform is automatically enrolled in the Basic plan, which comes with a set number of tokens.",
+        "price": "Free",
+        "priceDescription": "Just signup on our platform"
+      },
+      {
+        "title": "Premium",
+        "titleGradientColors": ["from-purple-500", "to-purple-500"],
+        "description": "If you need more tokens than what the Basic plan offers, upgrade to our pay-as-you-go model Advanced plan.",
+        "price": 10,
+        "priceDescription": "Purchase as many tokens as you like"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact Us",
+    "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our location!",
+    "address": "Infosys Center for Artificial Intelligence, Department of Computational Biology, IIIT-Delhi, New Delhi",
+    "form": {
+      "heading": "What do you want to enquire?",
+      "button": "Get in Touch"
+    }
+  },
+  "footer": {
+    "message": "Made with ❤️ at CoSyLab, IIIT Delhi"
+  }
+}

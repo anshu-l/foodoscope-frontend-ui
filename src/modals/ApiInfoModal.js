@@ -8,7 +8,6 @@ export default function ApiInfoModal({
   description,
   imageUrl='',
   link,
-  pricePerToken,
   subapis,
 }) {
   // STATE VARIABLES
@@ -16,7 +15,6 @@ export default function ApiInfoModal({
   const infoVarMap = {
     "Description": description,
     "Documentation": link,
-    "Price per token": pricePerToken,
   };
 
   return (

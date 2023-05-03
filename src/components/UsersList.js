@@ -3,6 +3,29 @@ import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
 
+function UserPlan ({ planName }) {
+  let color;
+  switch (planName) {
+    case "premium":
+      color = "indigo";
+      break;
+    case "educational":
+      color = "emerald";
+      break;
+    case "trail":
+      color = "cyan";
+      break;
+    default:
+      color = "black";
+      break;
+  }
+  return (
+    <p className={`font-medium text-${color}-600`}>
+      {planName.charAt(0).toUpperCase() + planName.slice(1)}
+    </p>
+  );
+}
+
 export default function UsersList({ users, handleUpdates }) {
   const { getToken, getProfile, logout } = useAuth();
   const userInfo = getProfile();
@@ -59,7 +82,7 @@ export default function UsersList({ users, handleUpdates }) {
     // 1 -> show create moderator
     // 2 -> show remove moderator
 
-    if ("isAdmin" in user && user.isAdmin) {
+    if ("isAdmin" in user && user.isAdmin && listedUser.verified) {
       // only admin can manage moderator
       // if current user is moderator
       // show option to remove
@@ -81,7 +104,7 @@ export default function UsersList({ users, handleUpdates }) {
 
       {users.length == 0 ? (
         <div className="flex items-center justify-center h-full w-full text-gray-500">
-          <p className="text-2xl">No Record Found</p>
+          <p className="text-2xl">No User Found</p>
         </div>
       ) : (
         <Table hoverable={true} className="w-full">
@@ -119,7 +142,7 @@ export default function UsersList({ users, handleUpdates }) {
                   )}
                 </Table.Cell>
                 <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  {user.plan.charAt(0).toUpperCase() + user.plan.slice(1)}
+                  <UserPlan planName={user.plan} />
                 </Table.Cell>
                 <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
                   {user.email}

@@ -32,7 +32,7 @@ export default function Validate({ email }) {
   return (
     <div className="flex justify-between text-sm gap-4 items-center px-4 py-4 rounded-md bg-blue-50">
       <p className="w-3/4">
-        Verification mail has been send to your email account
+        Verification mail has been send to your email account. Close window on success
       </p>
       {!showResend ? (
         <p className="font-medium text-base text-blue-500">{counter}</p>
