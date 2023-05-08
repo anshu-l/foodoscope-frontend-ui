@@ -38,7 +38,7 @@ export default function DeleteEntityModal({
 
         if (result.status == 200) {
           setShowError(false);
-          showModal(false);
+          setShowModal(false);
         }
       };
       deleteUsr();
