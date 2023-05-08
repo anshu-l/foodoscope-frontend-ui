@@ -1,9 +1,11 @@
+import { useState, useMemo } from "react";
 import { Table, Button } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
+import SortableTableHeader from "./SortableTableHeader.js";
 
-function UserPlan ({ planName }) {
+function UserPlan({ planName }) {
   let color;
   switch (planName) {
     case "premium":
@@ -26,10 +28,18 @@ function UserPlan ({ planName }) {
   );
 }
 
-export default function UsersList({ users, handleUpdates }) {
+export default function UsersList({ usersList, handleUpdates }) {
   const { getToken, getProfile, logout } = useAuth();
+  const [users, setUsers] = useState(usersList);
+  const [headerType, setHeaderType] = useState("");
   const userInfo = getProfile();
-  // console.log(userInfo, 'UsersList');
+  const headerTypeNameMap = {
+    type: "TYPE",
+    verified: "VERFICATION STATUS",
+    plan: "PLAN",
+    email: "USER EMAIL",
+    tokens: "TOKENS REMAINING",
+  };
 
   const manageModerator = async function (userID, isMod) {
     // sets or removes a user as Moderator
@@ -95,6 +105,34 @@ export default function UsersList({ users, handleUpdates }) {
     return 0;
   };
 
+  function handleSorting(headerType, direction) {
+    let sortedList;
+    if (headerType == "type") {
+      sortedList = users.toSorted((a, b) => {
+        if (a.isModerator && !b.isModerator) {
+          return -1;
+        } else if (!a.isModerator && b.isModerator) {
+          return 1;
+        } else {
+          return a.email.localeCompare(b.email);
+        }
+      });
+    } else {
+      sortedList = users.toSorted((a, b) => {
+        if (a[headerType] < b[headerType]) {
+          return -1;
+        } else if (a[headerType] > b[headerType]) {
+          return 1;
+        } else {
+          return a.email.localeCompare(b.email);
+        }
+      });
+    }
+    if (direction == -1) sortedList.reverse();
+    setUsers(sortedList);
+    setHeaderType(headerType);
+  }
+
   // TODO show plan type
   return (
     <div className="w-full h-full">
@@ -110,11 +148,25 @@ export default function UsersList({ users, handleUpdates }) {
         <Table hoverable={true} className="w-full">
           {/* Table Head */}
           <Table.Head>
-            <Table.HeadCell>Type</Table.HeadCell>
-            <Table.HeadCell>Verification Status</Table.HeadCell>
-            <Table.HeadCell>Plan</Table.HeadCell>
-            <Table.HeadCell>User email</Table.HeadCell>
-            <Table.HeadCell>Tokens Remaining</Table.HeadCell>
+            {Object.keys(headerTypeNameMap).map((type) => (
+              <Table.HeadCell>
+                {headerType === type ? (
+                  <SortableTableHeader
+                    headerType={type}
+                    headerFullName={headerTypeNameMap[type]}
+                    handleSorting={handleSorting}
+                    key={false}
+                  />
+                ) : (
+                  <SortableTableHeader
+                    headerType={type}
+                    headerFullName={headerTypeNameMap[type]}
+                    handleSorting={handleSorting}
+                    key={true}
+                  />
+                )}
+              </Table.HeadCell>
+            ))}
             <Table.HeadCell>
               <span className="sr-only">Options</span>
             </Table.HeadCell>

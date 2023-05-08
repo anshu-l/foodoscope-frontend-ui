@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { Spinner } from "flowbite-react";
+import axios from "../api/axios";
 import Navigation from "../components/Navigation";
 import AdminSidebar from "../components/AdminSidebar";
 import UsersList from "../components/UsersList";
 import PendingList from "../components/PendingList";
-import axios from "../api/axios";
 import ApiCatalog from "./ApiCatalog";
 
 const AdminDashboard = () => {
   // showType - what to show on the right panel
+  // -1 -> loading
   // 0 -> list of users who have request to buy (or get) X amount of tokens (PendingList)
   // 1 -> list of users (UsersList)
   // 2 -> list of apis and their subapis (ApiCatalog)
-  const [showType, setShowType] = useState(1);
+  const [showType, setShowType] = useState(-1);
 
   // STATE VARIABLES
   const [users, setUsers] = useState([]); // list of users
@@ -84,11 +86,12 @@ const AdminDashboard = () => {
     await fetchApiList();
   };
 
-  useEffect(() => {
+  useEffect(async () => {
     // calls and fetchUsers function
     try {
-      fetchUsers();
-      fetchApiList();
+      await fetchUsers();
+      await fetchApiList();
+      setShowType(1);
     } catch {
       console.log("ERROR: While fetching users on mount");
     }
@@ -108,11 +111,20 @@ const AdminDashboard = () => {
         <div className="p-6 w-full h-full overflow-y-scroll bg-white dark:bg-gray-800">
           {(() => {
             switch (showType) {
+              case -1:
+                return (
+                  <div className="flex items-center justify-center w-screen h-screen">
+                    <Spinner
+                      aria-label="Left-aligned spinner example"
+                      size="lg"
+                    />
+                  </div>
+                );
               case 0:
                 return <PendingList />;
               case 1:
                 return (
-                  <UsersList users={users} handleUpdates={handleUpdates} />
+                  <UsersList usersList={users} handleUpdates={handleUpdates} />
                 );
               case 2:
                 return (

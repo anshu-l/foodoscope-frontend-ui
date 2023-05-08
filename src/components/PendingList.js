@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowsRotate, faDatabase } from "@fortawesome/free-solid-svg-icons";
+import { faArrowsRotate } from "@fortawesome/free-solid-svg-icons";
 
 export default function PendingList() {
   const { getToken, getProfile, logout } = useAuth();

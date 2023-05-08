@@ -16,7 +16,6 @@
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.2.6",
     "cors": "^2.8.5",
-    "daisyui": "^2.51.6",
     "flowbite": "^1.6.3",
     "flowbite-react": "^0.3.8",
     "font-awesome": "^4.7.0",
