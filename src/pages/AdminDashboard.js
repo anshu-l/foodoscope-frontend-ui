@@ -86,15 +86,17 @@ const AdminDashboard = () => {
     await fetchApiList();
   };
 
-  useEffect(async () => {
-    // calls and fetchUsers function
-    try {
-      await fetchUsers();
-      await fetchApiList();
-      setShowType(1);
-    } catch {
-      console.log("ERROR: While fetching users on mount");
-    }
+  useEffect(() => {
+    (async () => {
+      // calls and fetchUsers function
+      try {
+        await fetchUsers();
+        await fetchApiList();
+        setShowType(1);
+      } catch {
+        console.log("ERROR: While fetching users on mount");
+      }
+    })();
   }, []);
 
   const handleShowType = (val) => {

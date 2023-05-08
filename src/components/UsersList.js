@@ -105,6 +105,7 @@ export default function UsersList({ usersList, handleUpdates }) {
     return 0;
   };
 
+  // TODO make use of useMemo to cache all the sorting
   function handleSorting(headerType, direction) {
     let sortedList;
     if (headerType == "type") {
