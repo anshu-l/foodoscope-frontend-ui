@@ -41,6 +41,41 @@
       }
     ]
   },
+  "faq": [
+    {
+      "question": "What is CoSyLab API dashboard?",
+      "answer": "CoSyLab API dashboard is a platform developed by Complex Systems Laboratory, IIIT Delhi that allows users to subscribe to the laboratory's APIs resources and access them."
+    },
+    {
+      "question": "What APIs are available on CoSyLab API dashboard and how can I access their info??",
+      "answer": "CoSyLab API dashboard offers a range of APIs that users can subscribe to, depending on their needs. List of available APIs is visible on the section above. Additionally, users can view the details of each API on the user dashboard too."
+    },
+    {
+      "question": "How does the pricing and the token model work?",
+      "answer": "The pricing system on CoSyLab API dashboard is based on a fixed price per token. When a user logs in, they are given a set amount of tokens for free. If they want to access more resources, they can purchase additional tokens at the fixed price per token. The amount of tokens used is deducted from the user's account balance, and they can view the remaining balance on the dashboard. Users can also subscribe to an educational plan for a fixed period of time, which offers unlimited API tokens to access lab resources."
+    },
+    {
+      "question": "How can I purchase additional tokens on the CoSyLab API dashboard?",
+      "answer": "To purchase additional tokens, you need to log in to your account, go to user dashboard and select the amount of tokens you wish to buy. After clicking on \"Request Tokens\" options, a request will be sent to the administrator. After you successfully complete corresponding payment for the tokens, your token request will be accepted by the administrator"
+    },
+    {
+      "question": "How can I see the amount of tokens I have used on the CoSyLab API dashboard?",
+      "answer": "To view the amount of tokens you have used, you can simply go to your user dashboard and check the amount of tokens remaining on your account"
+    },
+    {
+      "question": "How can I reset my password if I forget it on the CoSyLab API dashboard?",
+      "answer": "If you forget your password, you can click on the \"Forgot Password\" link on the login page. You will be prompted to enter your email address, and then you will receive an email with a verfication link, after which you will have to reset your password."
+    },
+    {
+      "question": "Is there an educational plan available on the CoSyLab API dashboard?",
+      "answer": "Yes, there is an educational plan available on the dashboard. To subscribe to the educational plan, you can contact the CoSyLab API dashboard team for more information. The educational plan offers an unlimited amount of API tokens to access lab resources for a fixed period of time."
+    },
+    {
+      "question": "How can I contact the CoSyLab API dashboard team for support?",
+      "answer": "If you need support, you can contact the CoSyLab API dashboard team by sending an email to the support email address provided on the dashboard. You can also submit a support request through the platform itself."
+    }
+  ],
+
   "contact": {
     "heading": "Contact Us",
     "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our location!",

@@ -75,7 +75,6 @@ const AdminDashboard = () => {
     returnedUserData = returnedUserData.filter(
       (obj) => !("isAdmin" in obj) && obj._id != userInfo._id
     );
-    console.log(returnedUserData);
     setUsers(returnedUserData);
   };
 
@@ -104,7 +103,7 @@ const AdminDashboard = () => {
   return (
     <div className="flex flex-col h-screen">
       <Navigation stay={true} />
-      <div className="flex grow overflow-hidden">
+      <div className="flex flex-col md:flex-row grow overflow-hidden">
         <AdminSidebar handleShowType={handleShowType} />
         <div className="p-6 w-full h-full overflow-y-scroll bg-white dark:bg-gray-800">
           {(() => {

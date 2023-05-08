@@ -5,7 +5,7 @@ import { Modal as ModalUI, Button, Alert } from "flowbite-react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import axios from "../api/axios";
 
-export default function GenerateAPIModal({ handleUpdates }) {
+export default function GenerateAPIKeyModal({ handleUpdates }) {
   // this modal opens when the user clicks on 'Generate API Key' button
   // hence, on the first load, its sends request to generate key
   // if successful, display the key
@@ -89,11 +89,11 @@ export default function GenerateAPIModal({ handleUpdates }) {
               {key && (
                 <div className="w-full h-full flex flex-col gap-8 justify-center items-center">
                   <p className="text-gray-600 dark:text-gray-100">
-                    Warning! This key will not be shown once again. Make sure
+                    <span className="text-red-600 font-medium">Warning!</span> This key will not be shown again. Make sure
                     you copy and save this key somewhere safe.
                   </p>
-                  <div className="flex gap-4 items-center">
-                    <div className="border rounded-md w-full px-4 py-4 text-center">
+                  <div className="flex gap-4 w-full items-center">
+                    <div className="border rounded-md w-full px-4 py-2 truncate text-center">
                       <p className="text-lg dark:text-white">{key}</p>
                     </div>
                     <CopyToClipboard text={key} onCopy={() => setCopied(true)}>

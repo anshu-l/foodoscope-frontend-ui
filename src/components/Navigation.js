@@ -141,6 +141,15 @@ export default function Navigation({ stay }) {
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
+              to="faq"
+              smooth={true}
+              className="hover:cursor-pointer"
+            >
+              FAQ's
+            </SmoothLink>
+          </Navbar.Link>
+          <Navbar.Link>
+            <SmoothLink
               to="contact"
               smooth={true}
               className="hover:cursor-pointer"

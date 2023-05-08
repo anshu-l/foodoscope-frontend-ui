@@ -28,7 +28,7 @@ export default function ApiCatalog({ apisList, handleUpdates }) {
           <div key={api._id} className="mb-4">
             <div className="flex flex-row items-center bg-gray-50 dark:bg-gray-700 py-4 px-4 rounded-lg drop-shadow-sm transition duration-150 hover:drop-shadow-md justify-between mb-3">
               <p className="text-xl dark:text-white font-bold">{api.name}</p>
-              <div className="flex flex-row gap-4">
+              <div className="flex flex-col lg:flex-row gap-4">
                 <CreateSubAPIModal
                   apiID={api._id}
                   handleUpdates={handleUpdates}
