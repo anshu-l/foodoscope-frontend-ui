@@ -31,8 +31,7 @@ export default function DeleteEntityModal({
             if (error.response.status === 401) {
               logout();
             } else {
-              console.log(error);
-              showError(true);
+              setShowError(true);
             }
           });
 
@@ -72,7 +71,6 @@ export default function DeleteEntityModal({
               logout();
             } else {
               setShowError(true);
-              console.log(error);
             }
           });
 
