@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Sidebar, Dropdown } from "flowbite-react";
+import CSVUploadModal from "../modals/CSVUploadModal";
 
 export default function AdminSidebar({ handleShowType }) {
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
@@ -54,7 +55,9 @@ export default function AdminSidebar({ handleShowType }) {
         <div className="w-fit h-full border-r-2 dark:border-r-slate-600">
           <Sidebar aria-label="Sidebar with multi-level dropdown">
             <Sidebar.Items>
-              <p className="text-center text-xl my-4 dark:text-white">Dashboard Options</p>
+              <p className="text-center text-xl my-4 dark:text-white">
+                Dashboard Options
+              </p>
               <Sidebar.ItemGroup>
                 <Sidebar.Item
                   className="hover:cursor-pointer"
@@ -62,7 +65,7 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(0);
                   }}
                 >
-                  <span className="text-lg font-medium text-orange-600">
+                  <span className="font-medium text-orange-500">
                     Pending Requests
                   </span>
                 </Sidebar.Item>
@@ -72,9 +75,7 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(1);
                   }}
                 >
-                  <span className="text-lg font-medium">
-                    All Users
-                  </span>
+                  <span className="font-medium">All Users</span>
                 </Sidebar.Item>
                 <Sidebar.Item
                   className="hover:cursor-pointer"
@@ -82,10 +83,15 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(2);
                   }}
                 >
-                  <span className="text-lg font-medium">
-                    API Catalog
-                  </span>
+                  <span className="font-medium">API Catalog</span>
                 </Sidebar.Item>
+                
+                {/* Collapsable Sidebar, contains CSV Options */}
+                <Sidebar.Collapse label="CSV User Tools">
+                  <CSVUploadModal type={1} callToAction="Add to Educational Plan"/>
+                  <CSVUploadModal type={-1} callToAction="Delete from EduPlan"/>
+                  <CSVUploadModal type={-2} callToAction="Delete Users"/>
+                </Sidebar.Collapse>
               </Sidebar.ItemGroup>
             </Sidebar.Items>
           </Sidebar>
