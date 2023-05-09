@@ -5,7 +5,7 @@ export default function PaymentDetails ({ paymentInfo }) {
       <div className="flex flex-col max-md:w-full md:grow items-center gap-2">
         {Object.keys(paymentInfo).length > 0 &&
           Object.keys(paymentInfo.paymentAccountDetails).map((key) => (
-            <div className="flex flex-row w-full justify-between">
+            <div className="flex flex-row w-full justify-between" key={key}>
               <p className="font-medium">{key}</p>
               <p>{paymentInfo.paymentAccountDetails[key]}</p>
             </div>

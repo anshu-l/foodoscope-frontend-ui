@@ -18,7 +18,7 @@ export default function AdminSidebar({ handleShowType }) {
   return (
     <>
       {screenWidth < 1024 ? (
-        <div className="p-6 bg-gray-100">
+        <div className="p-6 bg-gray-100 dark:bg-slate-700">
           <Dropdown
             label="Dashboard Options"
             dismissOnClick={false}
@@ -54,7 +54,7 @@ export default function AdminSidebar({ handleShowType }) {
         <div className="w-fit h-full border-r-2 dark:border-r-slate-600">
           <Sidebar aria-label="Sidebar with multi-level dropdown">
             <Sidebar.Items>
-              <p className="text-center text-xl my-4">Dashboard Options</p>
+              <p className="text-center text-xl my-4 dark:text-white">Dashboard Options</p>
               <Sidebar.ItemGroup>
                 <Sidebar.Item
                   className="hover:cursor-pointer"

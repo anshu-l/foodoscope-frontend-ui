@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 import { Alert, Spinner, Button, TextInput } from "flowbite-react";
 import axios from "../../api/axios";
 
 export default function RequestTokens({
   userInfo,
-	logout,
-	getToken,
   paymentInfo,
   handleUpdates,
 }) {
+  // VARIABLES
+  const { getToken, logout } = useAuth();
   // STATE VARIABLES
   const [loading, setLoading] = useState(false);
   const [showError, setShowError] = useState(0);
@@ -42,7 +42,7 @@ export default function RequestTokens({
             } else {
               // show error in case there is
               setShowError(1);
-							setLoading(false);
+              setLoading(false);
             }
           });
 
@@ -119,7 +119,7 @@ export default function RequestTokens({
           </>
         )}
 
-        {showError>0 && (
+        {showError > 0 && (
           <Alert color="failure" className="mt-4">
             <span>
               <span className="font-medium">Error!</span>
@@ -148,13 +148,13 @@ export default function RequestTokens({
             <span>₹</span>
             {(() => {
               if (requestedTokens) {
-                if (parseInt(requestedTokens) > 0 && !isNaN(requestedTokens)) {
+                if (!isNaN(requestedTokens) && parseInt(requestedTokens) >= 0) {
                   return (
                     parseInt(requestedTokens) *
                     parseInt(paymentInfo.pricePerToken)
                   );
                 } else {
-                  setShowError(2);
+                  if (requestedTokens != '') setShowError(2);
                 }
               }
               return 0;
@@ -170,8 +170,14 @@ export default function RequestTokens({
             value={requestedTokens}
             required={true}
             onChange={(event) => {
-              setRequestedTokens(event.target.value);
-              setShowError(0);
+              const changedInputValue = event.target.value;
+              // prettier-ignore
+              if ( (changedInputValue == "" || (!isNaN(changedInputValue) && parseInt(changedInputValue) >= 0))) {
+                setRequestedTokens(changedInputValue);
+                setShowError(0);
+              } else {
+                if (showError != 2) setShowError(2);
+              }
             }}
           />
 

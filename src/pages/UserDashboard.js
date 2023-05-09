@@ -105,8 +105,6 @@ const UserDashboard = () => {
               </div>
               <RequestTokens
                 userInfo={userInfo}
-                logout={logout}
-                getToken={getToken}
                 paymentInfo={paymentInfo}
                 handleUpdates={handleUpdates}
               />
@@ -123,6 +121,7 @@ const UserDashboard = () => {
               <div className="grow grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-8 auto-rows-min">
                 {apisList.map((api) => (
                   <ApiInfoModal
+                    key={api._id}
                     name={api.name}
                     description={api.description}
                     imageUrl={api.imageUrl}
