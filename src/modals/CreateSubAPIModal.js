@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import Modal from "react-modal";
 import {
   Modal as ModalUI,
   Button,
@@ -21,8 +20,7 @@ export default function CreateSubAPIModal({ apiID, handleUpdates }) {
   // MISC STATE VARIABLES
   const [loading, setLoading] = useState(false);
   const [showError, setShowError] = useState(false);
-  const [previousInfo, setPreviousInfo] = useState(null);
-  const { getToken, getProfile, logout } = useAuth();
+  const { getToken, logout } = useAuth();
   const headerObj = {
     headers: {
       Authorization: `Bearer ${getToken()}`,
@@ -110,76 +108,69 @@ export default function CreateSubAPIModal({ apiID, handleUpdates }) {
       </Button>
 
       {showModal && (
-        <Modal
-          isOpen={showModal}
-          contentLabel="Delete"
-          className="border-none"
-          ariaHideApp={false}
+        <ModalUI
+          dismissible={true}
+          show={showModal}
+          className="backdrop-blur-md"
+          onClose={() => {
+            resetValues();
+            setShowModal(false);
+            setShowError(false);
+          }}
         >
-          <ModalUI
-            dismissible={true}
-            show={showModal}
-            onClose={() => {
-              resetValues();
-              setShowModal(false);
-              setShowError(false);
-            }}
-          >
-            <ModalUI.Header>Create Sub API</ModalUI.Header>
+          <ModalUI.Header>Create Sub API</ModalUI.Header>
 
-            <ModalUI.Body>
-              <div className="flex flex-col gap-4">
-                {Object.keys(stateMap).map((state) => (
-                  <div key={state}>
-                    <Label
-                      htmlFor={name}
-                      value={stateMap[state]["label"]}
-                      className="mb-2"
-                    />
-                    <TextInput
-                      id={name}
-                      value={stateMap[state]["state"]}
-                      required={true}
-                      onChange={(event) =>
-                        handleSelection(event, stateMap[state]["setState"])
-                      }
-                    />
-                  </div>
-                ))}
+          <ModalUI.Body>
+            <div className="flex flex-col gap-4">
+              {Object.keys(stateMap).map((state) => (
+                <div key={state}>
+                  <Label
+                    htmlFor={name}
+                    value={stateMap[state]["label"]}
+                    className="mb-2"
+                  />
+                  <TextInput
+                    id={name}
+                    value={stateMap[state]["state"]}
+                    required={true}
+                    onChange={(event) =>
+                      handleSelection(event, stateMap[state]["setState"])
+                    }
+                  />
+                </div>
+              ))}
 
-                {showError && (
-                  <Alert color="failure">
-                    <span>
-                      <span className="font-medium">Error!</span> While
-                      submission
-                    </span>
-                  </Alert>
-                )}
-              </div>
-            </ModalUI.Body>
-            <ModalUI.Footer>
-              <Button
-                onClick={() => {
-                  handleSubmission(apiID, catchFunction);
-                  setLoading(true);
-                }}
-                disabled={loading}
-              >
-                {loading ? (
-                  <>
-                    <Spinner
-                      aria-label="Left-aligned spinner example"
-                      size="xs"
-                    />
-                    <span className="pl-3">Creating</span>
-                  </>
-                ) : (
-                  <>Create</>
-                )}
-              </Button>
-            </ModalUI.Footer>
-          </ModalUI>
-        </Modal>
+              {showError && (
+                <Alert color="failure">
+                  <span>
+                    <span className="font-medium">Error!</span> While submission
+                  </span>
+                </Alert>
+              )}
+            </div>
+          </ModalUI.Body>
+          <ModalUI.Footer>
+            <Button
+              onClick={() => {
+                handleSubmission(apiID, catchFunction);
+                setLoading(true);
+              }}
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <Spinner
+                    aria-label="Left-aligned spinner example"
+                    size="xs"
+                  />
+                  <span className="pl-3">Creating</span>
+                </>
+              ) : (
+                <>Create</>
+              )}
+            </Button>
+          </ModalUI.Footer>
+        </ModalUI>
       )}
     </>
   );

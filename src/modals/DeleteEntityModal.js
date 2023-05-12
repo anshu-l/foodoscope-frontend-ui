@@ -230,78 +230,72 @@ export default function DeleteEntityModal({
       </Button>
 
       {showModal && (
-        <Modal
-          isOpen={showModal}
-          contentLabel="Delete "
-          className="border-none"
-          ariaHideApp={false}
+        <ModalUI
+          show={showModal}
+          size="md"
+          popup={true}
+          className="backdrop-blur-md"
+          onClose={() => {
+            setShowModal(false);
+            setShowError(false);
+          }}
         >
-          <ModalUI
-            show={showModal}
-            size="md"
-            popup={true}
-            onClose={() => {
-              setShowModal(false);
-              setShowError(false);
-            }}
-          >
-            <ModalUI.Header />
-            <ModalUI.Body>
-              <div className="text-center">
-                <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                  Are you sure you want to delete this {entity}
-                </h3>
-                <div className="flex justify-center gap-4">
-                  <Button
-                    size="sm"
-                    color="failure"
-                    onClick={() => {
-                      setLoading(true);
-                      handleDeletion(
-                        entity,
-                        userID,
-                        apiID,
-                        subApiID,
-                        handleUpdates
-                      );
-                    }}
-                    disabled={loading}
-                  >
-                    {loading ? (
-                      <>
-                        <Spinner
-                          aria-label="Left-aligned spinner example"
-                          size="xs"
-                        />
-                        <span className="pl-3">Deleting</span>
-                      </>
-                    ) : (
-                      <>Yes, delete this {entity}</>
-                    )}
-                  </Button>
-                  <Button
-                    color="gray"
-                    onClick={() => {
-                      setShowModal(false);
-                      setShowError(false);
-                    }}
-                  >
-                    No, cancel
-                  </Button>
-                </div>
+          <ModalUI.Header />
+          <ModalUI.Body>
+            <div className="text-center">
+              <h3 className="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                Are you sure you want to delete this {entity}
+              </h3>
+              <div className="flex justify-center gap-4">
+                <Button
+                  size="sm"
+                  color="failure"
+                  onClick={() => {
+                    setLoading(true);
+                    handleDeletion(
+                      entity,
+                      userID,
+                      apiID,
+                      subApiID,
+                      handleUpdates
+                    );
+                  }}
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <>
+                      <Spinner
+                        aria-label="Left-aligned spinner example"
+                        size="xs"
+                      />
+                      <span className="pl-3">Deleting</span>
+                    </>
+                  ) : (
+                    <>Yes, delete this {entity}</>
+                  )}
+                </Button>
+                <Button
+                  color="gray"
+                  onClick={() => {
+                    setShowModal(false);
+                    setShowError(false);
+                  }}
+                >
+                  No, cancel
+                </Button>
               </div>
+            </div>
 
-              {showError && (
-                <Alert color="failure" className="mt-12">
-                  <span>
-                    <span className="font-medium">Error!</span> While deleting{" "}
-                    {entity}
-                  </span>
-                </Alert>
-              )}
-            </ModalUI.Body>
-          </ModalUI>
-        </Modal>
+            {showError && (
+              <Alert color="failure" className="mt-12">
+                <span>
+                  <span className="font-medium">Error!</span> While deleting{" "}
+                  {entity}
+                </span>
+              </Alert>
+            )}
+          </ModalUI.Body>
+        </ModalUI>
       )}
     </>
   );

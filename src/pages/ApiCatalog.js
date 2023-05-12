@@ -1,12 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 import { Table, Button } from "flowbite-react";
-import axios from "../api/axios";
-import CreateSubModal from "../modals/CreateSubModal";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
 import ManageAPIModal from "../modals/ManageAPIModal";
-import ManagePlanModal from "../modals/ManagePlanModal";
 import CreateSubAPIModal from "../modals/CreateSubAPIModal";
 
 export default function ApiCatalog({ apisList, handleUpdates }) {

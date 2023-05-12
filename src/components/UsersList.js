@@ -1,11 +1,13 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Table, Button } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
 import SortableTableHeader from "./SortableTableHeader.js";
+import ManageEducationPlanModal from "../modals/ManageEducationPlanModal";
 
 function UserPlan({ planName }) {
+  // function to select the color of user plan
   let color;
   switch (planName) {
     case "premium":
@@ -31,7 +33,15 @@ function UserPlan({ planName }) {
 export default function UsersList({ usersList, handleUpdates }) {
   const { getToken, getProfile, logout } = useAuth();
   const [users, setUsers] = useState(usersList);
+  // headerType indicated the header on which the current sorting rule is based
+  // for example if the admin selects to sort users by the table header 'verification status'
+  // then headerType becomes 'verified'
+  // full list of header names and headerType mapping is given in the headerTypeNameMap
   const [headerType, setHeaderType] = useState("");
+  // direction of sorting
+  // 1 -> ascending
+  // -1 -> descending
+  const [direction, setDirection] = useState(1);
   const userInfo = getProfile();
   const headerTypeNameMap = {
     type: "TYPE",
@@ -106,10 +116,10 @@ export default function UsersList({ usersList, handleUpdates }) {
   };
 
   // TODO make use of useMemo to cache all the sorting
-  function handleSorting(headerType, direction) {
+  function handleSorting(headerType, direction, listOfUsers = users) {
     let sortedList;
     if (headerType == "type") {
-      sortedList = users.toSorted((a, b) => {
+      sortedList = listOfUsers.toSorted((a, b) => {
         if (a.isModerator && !b.isModerator) {
           return -1;
         } else if (!a.isModerator && b.isModerator) {
@@ -119,7 +129,7 @@ export default function UsersList({ usersList, handleUpdates }) {
         }
       });
     } else {
-      sortedList = users.toSorted((a, b) => {
+      sortedList = listOfUsers.toSorted((a, b) => {
         if (a[headerType] < b[headerType]) {
           return -1;
         } else if (a[headerType] > b[headerType]) {
@@ -132,7 +142,14 @@ export default function UsersList({ usersList, handleUpdates }) {
     if (direction == -1) sortedList.reverse();
     setUsers(sortedList);
     setHeaderType(headerType);
+    setDirection(direction);
   }
+
+  // USE EFFECT
+  useEffect(() => {
+    setUsers(usersList);
+    handleSorting(headerType, direction, usersList);
+  }, [usersList]);
 
   // TODO show plan type
   return (
@@ -220,6 +237,7 @@ export default function UsersList({ usersList, handleUpdates }) {
                             ? "purple"
                             : "warning"
                         }
+                        className="w-44"
                         onClick={() =>
                           manageModerator(user._id, !user.isModerator)
                         }
@@ -229,6 +247,12 @@ export default function UsersList({ usersList, handleUpdates }) {
                           : "Remove Moderator"}
                       </Button>
                     )}
+                    <ManageEducationPlanModal
+                      type={"endDate" in userInfo ? "update" : "create"}
+                      userID={userInfo._id}
+                      endDate={userInfo.endDate}
+                      handleUpdates={handleUpdates}
+                    />
                   </div>
                 </Table.Cell>
               </Table.Row>

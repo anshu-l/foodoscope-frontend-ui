@@ -10,11 +10,13 @@ import PricingSection from "../components/LandingPageComponents/PricingSection";
 import FAQSection from "../components/LandingPageComponents/FAQSection";
 import HeroSection from "../components/LandingPageComponents/HeroSection";
 import FooterSection from "../components/LandingPageComponents/FooterSection";
+import InfoBar from "../components/LandingPageComponents/InfoBar";
 
 export default function LandingPage() {
   // REACT HOOKS
   const [content, setContent] = useState({}); // content to be filled on landing page
   const [apisList, setApisList] = useState([]);
+  const [showInfoBar, setShowInfoBar] = useState(false);
   const { logout } = useAuth();
 
   // FUNCITONS
@@ -44,6 +46,7 @@ export default function LandingPage() {
       })
       .then(function (json) {
         setContent(json);
+        setShowInfoBar(json.infoBar.show);
       });
   };
 
@@ -62,7 +65,7 @@ export default function LandingPage() {
       ) : (
         <main className="min-h-screen flex flex-col">
           <Navigation stay={false} />
-
+          {showInfoBar && <InfoBar content={content} setShowInfoBar={setShowInfoBar} />}
           {/* Following are a list of components of the landing page sections */}
           <HeroSection content={content} />
           <ExploreSection content={content} apisList={apisList} />

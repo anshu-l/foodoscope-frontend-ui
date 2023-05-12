@@ -136,7 +136,7 @@ const AdminDashboard = () => {
                   />
                 );
               default:
-                return <UsersList />;
+                <UsersList usersList={users} handleUpdates={handleUpdates} />
             }
           })()}
         </div>
