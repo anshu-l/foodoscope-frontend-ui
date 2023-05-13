@@ -248,9 +248,9 @@ export default function UsersList({ usersList, handleUpdates }) {
                       </Button>
                     )}
                     <ManageEducationPlanModal
-                      type={"endDate" in userInfo ? "update" : "create"}
-                      userID={userInfo._id}
-                      endDate={userInfo.endDate}
+                      type={"endDate" in user ? "update" : "create"}
+                      userInfo={user}
+                      endDate={user.endDate}
                       handleUpdates={handleUpdates}
                     />
                   </div>

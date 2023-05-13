@@ -8,10 +8,10 @@ import example_csv_format from "../assets/example_csv_format.png";
 export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
   // This modal handles CSV upload to perform following functions
   // Addition
-  // 1. Add users to education plan
+  // 1 =  Add users to education plan
   // Deletion
-  // -1. Delete users who are already in the educational plan from the educational plan
-  // -2. Delete users from the dashboard
+  // -1 = Delete users who are already in the educational plan from the educational plan
+  // -2 = Delete users from the dashboard
   // VARIABLES
   const { getToken, logout } = useAuth();
   const inputRef = React.useRef(null);
@@ -19,6 +19,7 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [readSuccess, setReadSuccess] = useState(false);
+  const [data, setData] = useState({});
   const [dragActive, setDragActive] = React.useState(false);
   // state of the 'feedback message' (eg. error message, success message, shown to the user)
   // 0 -> don't show any message
@@ -26,10 +27,9 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
   // -1, -2, -3 .. -> show error message with give code
   const [feedbackCode, setFeedbackCode] = useState(0);
   const feedbackCodeMap = {
-    '-1': "Unable to process the files",
-    '-2': "Unable to upload"
-  }
-
+    "-1": "Unable to process the files",
+    "-2": "Unable to upload",
+  };
 
   // FUNCTIONS
   const handleFiles = function (file) {
@@ -46,9 +46,35 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
       const toReturn = [];
       rows.forEach(function (row) {
         const columns = row.split(",");
-        toReturn.push(columns[0].trim());
+        let obj = {};
+        if (type == 1) {
+          const dateParts = columns[2].trim().split("-");
+          const dateObj = new Date(
+            parseInt(dateParts[0]),
+            parseInt(dateParts[1]) - 1,
+            parseInt(dateParts[2])
+          );
+          const epoch = dateObj.getTime();
+          obj = {
+            userInfo: columns[0].trim(),
+            educationalAccount: (columns[1].trim() == 'true'),
+            endDate: epoch,
+          };
+        } else if (type == -1) {
+          obj = {
+            userInfo: columns[0].trim(),
+            educationalAccount: (columns[1].trim() == 'true'),
+          };
+        } else if (type == -2) {
+          obj = {
+            userInfo: columns[0].trim(),
+          };
+        }
+        toReturn.push(obj);
       });
-      console.log(toReturn); // Do something with the list of values
+      
+      console.log(toReturn);
+      setData(toReturn);
     });
 
     setReadSuccess(true);

@@ -115,7 +115,7 @@ const AdminDashboard = () => {
             switch (showType) {
               case -1:
                 return (
-                  <div className="flex items-center justify-center w-screen h-screen">
+                  <div className="flex items-center justify-center w-full h-full">
                     <Spinner
                       aria-label="Left-aligned spinner example"
                       size="lg"

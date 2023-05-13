@@ -11,6 +11,7 @@ export default function HeroSection({ content }) {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 animate-text">
               <TypeAnimation
                 sequence={content.hero.typewriterWordsList}
+                cursor={true}
                 repeat={Infinity}
               />
             </span>

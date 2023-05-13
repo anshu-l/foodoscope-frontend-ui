@@ -5,15 +5,15 @@ import {
   Button,
   Alert,
   Label,
-  TextInput,
   Spinner,
+  TextInput,
 } from "flowbite-react";
 import axios from "../api/axios";
 
 // entity is a string
 export default function ManageEducationPlanModal({
   type,
-  userID,
+  userInfo,
   endDate,
   handleUpdates,
 }) {
@@ -41,11 +41,21 @@ export default function ManageEducationPlanModal({
     },
   };
 
+  // endDate calculation
+  let endDateStr = "";
+  if (endDate) {
+    const endDateObj = new Date(endDate);
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are zero-based, so we add 1
+    const day = date.getDate().toString().padStart(2, "0");
+    endDateStr = year + "-" + month + "-" + day;
+  }
+
   // STATE VARIABLES
   const [loading, setLoading] = useState(false);
   const [showError, setShowError] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [date, setDate] = useState(endDate); // TODO change this
+  const [date, setDate] = useState(endDateStr); // TODO change this
 
   //   PUT: /users/:userId
   //   body:
@@ -53,19 +63,26 @@ export default function ManageEducationPlanModal({
   //   "endDate" : time epoch [optional]
 
   // FUNCTIONS
-  const handleSubmission = async (deletePlan=false) => {
+  const handleSubmission = async (deletePlan = false) => {
     // handles submission on clicking button
     setLoading(true);
-    
+
     let data;
     if (deletePlan) {
       data = {
-        educationalPlan: false,
+        educationalAccount: false,
       };
     } else {
+      const dateParts = date.split("-");
+      const year = parseInt(dateParts[0]);
+      const month = parseInt(dateParts[1]) - 1;
+      const day = parseInt(dateParts[2]);
+      const dateObj = new Date(year, month, day);
+      const epoch = dateObj.getTime();
+
       data = {
-        educationalPlan: true,
-        endDate: date,
+        educationalAccount: true,
+        endDate: epoch,
       };
     }
 
@@ -74,6 +91,7 @@ export default function ManageEducationPlanModal({
         Authorization: `Bearer ${getToken()}`,
       },
     };
+
     const catchFunc = async (error) => {
       if (error.response.status === 401) {
         logout();
@@ -86,7 +104,7 @@ export default function ManageEducationPlanModal({
     try {
       // create data from state variables
       const response = await axios
-        .put(`/users/${userID}`, data, header)
+        .patch(`/users/${userInfo._id}`, data, header)
         .catch(catchFunc);
 
       // on sucessful submission, close modal, carry out updates
@@ -106,15 +124,20 @@ export default function ManageEducationPlanModal({
 
   return (
     <>
-      {console.log()}
-      <Button
-        onClick={() => {
-          setShowModal(true);
-        }}
-        className="w-40"
-      >
-        {typeContentMap[type].button}
-      </Button>
+      {userInfo.isModerator ? (
+        <Button disabled={true} color="gray" className="w-44">
+          Already Educational
+        </Button>
+      ) : (
+        <Button
+          onClick={() => {
+            setShowModal(true);
+          }}
+          className="w-44"
+        >
+          {typeContentMap[type].button}
+        </Button>
+      )}
 
       {showModal && (
         <ModalUI
@@ -137,12 +160,23 @@ export default function ManageEducationPlanModal({
                 value={typeContentMap[type].label}
                 className="-mb-2"
               />
-              <input
-                type="date"
-                id="date"
-                required={true}
-                onChange={(event) => setDate(event.target.value)}
-              />
+              {console.log(endDate)}
+              {endDate ? (
+                <input
+                  type="date"
+                  id="date"
+                  required={true}
+                  onChange={(event) => setDate(event.target.value)}
+                />
+              ) : (
+                <input
+                  type="date"
+                  id="date"
+                  value={date}
+                  required={true}
+                  onChange={(event) => setDate(event.target.value)}
+                />
+              )}
 
               {showError && (
                 <Alert color="failure">
@@ -156,7 +190,7 @@ export default function ManageEducationPlanModal({
           <ModalUI.Footer>
             <Button
               onClick={() => {
-                handleSubmission(userID);
+                handleSubmission();
                 setLoading(true);
               }}
               disabled={loading}
@@ -178,7 +212,10 @@ export default function ManageEducationPlanModal({
             {type == "update" && (
               <Button
                 color="failure"
-                onClick={() => handleSubmission(true)}
+                onClick={() => {
+                  handleSubmission(true);
+                  setLoading(true);
+                }}
                 disabled={loading}
               >
                 {loading ? (
