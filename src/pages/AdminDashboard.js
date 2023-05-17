@@ -20,6 +20,7 @@ const AdminDashboard = () => {
   // STATE VARIABLES
   const [users, setUsers] = useState([]); // list of users
   const [apisList, setApisList] = useState([]); // list of apis
+  const [currentPage, setCurrentPage] = useState(1);
 
   // MISC
   const { getToken, getProfile, logout } = useAuth();
@@ -62,6 +63,10 @@ const AdminDashboard = () => {
         headers: {
           Authorization: `Bearer ${token}`,
         },
+        params: {
+          pageSize: 50,
+          page: currentPage,
+        },
       })
       .catch(async (error) => {
         if (error.response.status === 401) {
@@ -99,6 +104,11 @@ const AdminDashboard = () => {
     })();
   }, []);
 
+  // fetch users on pagecurrentPage={currentPage} setCurrentPage={setCurrentPage} change
+  useEffect(() => async () => {
+    await fetchUsers();
+  }, [currentPage]);
+
   const handleShowType = (val) => {
     // sets the show type
     // show type has been defined at the start of the file
@@ -126,7 +136,12 @@ const AdminDashboard = () => {
                 return <PendingList />;
               case 1:
                 return (
-                  <UsersList usersList={users} handleUpdates={handleUpdates} />
+                  <UsersList
+                    usersList={users}
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                    handleUpdates={handleUpdates}
+                  />
                 );
               case 2:
                 return (
@@ -136,7 +151,12 @@ const AdminDashboard = () => {
                   />
                 );
               default:
-                <UsersList usersList={users} handleUpdates={handleUpdates} />
+                <UsersList
+                  usersList={users}
+                  currentPage={currentPage}
+                  setCurrentPage={setCurrentPage}
+                  handleUpdates={handleUpdates}
+                />;
             }
           })()}
         </div>

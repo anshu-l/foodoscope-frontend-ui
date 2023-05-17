@@ -5,22 +5,33 @@ import { Modal as ModalUI, Button, Alert } from "flowbite-react";
 import axios from "../api/axios";
 import example_csv_format from "../assets/example_csv_format.png";
 
+function dateStringToEpoch(dateString) {
+  const dateParts = dateString.split("/");
+  const year = parseInt(dateParts[0]);
+  const month = parseInt(dateParts[1]) - 1;
+  const day = parseInt(dateParts[2]);
+  const dateObj = new Date(year, month, day);
+  return dateObj.getTime();
+}
+
 export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
   // This modal handles CSV upload to perform following functions
   // Addition
   // 1 =  Add users to education plan
   // Deletion
   // -1 = Delete users who are already in the educational plan from the educational plan
-  // -2 = Delete users from the dashboard
+
   // VARIABLES
   const { getToken, logout } = useAuth();
   const inputRef = React.useRef(null);
+
   // STATE VARIABLES
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [readSuccess, setReadSuccess] = useState(false);
   const [data, setData] = useState({});
   const [dragActive, setDragActive] = React.useState(false);
+
   // state of the 'feedback message' (eg. error message, success message, shown to the user)
   // 0 -> don't show any message
   // 1, 2, 3 .. -> show success message with given code
@@ -32,6 +43,27 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
   };
 
   // FUNCTIONS
+  const parseRawInput = function (fields, type) {
+    let obj = {};
+    if (type == 1) {
+      // Assuming that the input date is in YYYY/DD/MM format
+      console.log(fields[1]);
+      obj = {
+        userInfo: fields[0].trim(),
+        educationalAccount: true,
+        endDate: dateStringToEpoch(fields[1].trim()),
+      };
+    } else if (type == -1) {
+      obj = {
+        userInfo: fields[0].trim(),
+        educationalAccount: false,
+      };
+    } 
+
+    return obj;
+  };
+
+
   const handleFiles = function (file) {
     setLoading(true);
 
@@ -43,44 +75,24 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
     reader.addEventListener("load", function (e) {
       const text = e.target.result;
       const rows = text.split("\n"); // split file into array of rows
-      const toReturn = [];
+      const listOfUsers = [];
+
       rows.forEach(function (row) {
-        const columns = row.split(",");
-        let obj = {};
-        if (type == 1) {
-          const dateParts = columns[2].trim().split("-");
-          const dateObj = new Date(
-            parseInt(dateParts[0]),
-            parseInt(dateParts[1]) - 1,
-            parseInt(dateParts[2])
-          );
-          const epoch = dateObj.getTime();
-          obj = {
-            userInfo: columns[0].trim(),
-            educationalAccount: (columns[1].trim() == 'true'),
-            endDate: epoch,
-          };
-        } else if (type == -1) {
-          obj = {
-            userInfo: columns[0].trim(),
-            educationalAccount: (columns[1].trim() == 'true'),
-          };
-        } else if (type == -2) {
-          obj = {
-            userInfo: columns[0].trim(),
-          };
-        }
-        toReturn.push(obj);
+        const fields = row.split(",");
+        if (fields[0] == "") return; // skip empty rows
+        listOfUsers.push(parseRawInput(fields, type));
       });
-      
-      console.log(toReturn);
-      setData(toReturn);
+
+      const finalData = { users: listOfUsers };
+      console.log(finalData);
+      setData(finalData);
     });
 
     setReadSuccess(true);
     setFeedbackCode(0);
     setLoading(false);
   };
+
 
   // handle drag events
   const handleDrag = function (e) {
@@ -100,7 +112,6 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
     setDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       handleFiles(e.dataTransfer.files[0]);
-      console.log(e.dataTransfer.files);
     }
   };
 
@@ -117,42 +128,43 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
     inputRef.current.click();
   };
 
-  // const generateAPIKey = async () => {
-  //   // generates API key corresponding to a user
-  //   try {
-  //     const genAPI = async () => {
-  //       const token = getToken();
-  //       const result = await axios
-  //         .post(
-  //           `/profile/key`,
-  //           {},
-  //           {
-  //             headers: {
-  //               // add the authorization
-  //               Authorization: `Bearer ${token}`,
-  //             },
-  //           }
-  //         )
-  //         .catch(async (error) => {
-  //           if (error.response.status === 401) {
-  //             // Unauthorized, token invalid
-  //             console.log(error);
-  //             logout();
-  //           } else {
-  //             setShowError(true);
-  //           }
-  //         });
 
-  //       // console.log(result.data.apiKey);
-  //       setKey(result.data.apiKey);
-  //     };
+  const handleSubmission = async (type) => {
+    // handles submission on clicking button
+    setLoading(true);
 
-  //     // call the function, update the key, handle the updates
-  //     genAPI();
-  //   } catch {
-  //     console.log("ERROR: While creating API key");
-  //   }
-  // };
+    const header = {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+      },
+    };
+
+    const catchFunc = async (error) => {
+      if (error.response.status === 401) {
+        logout();
+      } else {
+        setFeedbackCode(-1);
+        console.log(error);
+      }
+    };
+
+    try {
+      // create data from state variables
+      const response = await axios
+        .put('/users/', data, header)
+        .catch(catchFunc);
+
+      // on sucessful submission, close modal, carry out updates
+      if (response.status == 200) {
+        setShowModal(false);
+        setFeedbackCode(0);
+        handleUpdates();
+      }
+    } catch {
+      console.log("ERROR: While using CSV");
+    }
+    setLoading(false);
+  };
 
   return (
     <>
@@ -231,11 +243,26 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
               )}
             </form>
 
-            <div className="flex flex-row pt-6 justify-between">
-              <p className="text-slate-700 dark:text-gray-200 w-full md:w-1/2">
-                Make sure that your spread sheet layout is in this format in the
-                image. Afterwards, export the file in .csv format image. Any
-                other format will most likely generate an error.
+            <div className="flex flex-col md:flex-row pt-6 justify-between ml-4">
+              <p className="text-slate-700 dark:text-gray-200 w-full md:w-6/12">
+                <ul class="list-disc">
+                  <li>
+                    If a date input is required, remember to enter it in a{" "}
+                    <b>YYYY/MM/DD </b>
+                    format
+                  </li>
+                  <li>
+                    Make sure that your spread sheet layout is in this format in
+                    the image.
+                  </li>
+                  <li>
+                    Afterwards, export the file in .csv format image. Any other
+                    format will most likely generate an error.
+                  </li>
+                  <li>
+                    Refresh the page after success
+                  </li>
+                </ul>
               </p>
               <img
                 className="outline outline-1 outline-slate-600 rounded-md "
@@ -257,6 +284,7 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
               size="sm"
               onClick={() => {
                 setLoading(true);
+                handleSubmission(type);
               }}
               disabled={loading}
             >

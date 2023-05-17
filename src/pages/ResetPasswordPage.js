@@ -1,20 +1,16 @@
 import React, { useState, useRef } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
 import {
   Label,
   TextInput,
   Spinner,
-  Checkbox,
   Button,
   Alert,
 } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.png";
-import { Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
-import Validate from "../components/Validate";
-import { useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const ResetPasswordPage = () => {
   const { resetPassword } = useAuth();
@@ -22,9 +18,8 @@ const ResetPasswordPage = () => {
   const [submitError, setSubmitError] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const recaptchaRef = useRef(null);
   const navigate = useNavigate();
-  const token = window.location.pathname.split("/").splice(-1)[0];
+  const pathname = window.location.pathname.substring('/dashboard'.length);
 
   const {
     register,
@@ -34,19 +29,15 @@ const ResetPasswordPage = () => {
     watch,
   } = useForm();
 
-
-
   const onSubmit = async (data) => {
     try {
-      const modifiedData = { ...data, token };
+      const modifiedData = { ...data };
       delete modifiedData["confirm_password"];
 
       setLoading(true); // to avoid multiple submission
-      // handle captcha
-      const captchaToken = recaptchaRef.current.getValue();
-      recaptchaRef.current.reset();
-      const response = await resetPassword(modifiedData, captchaToken);
       setLoading(false);
+
+      const response = await resetPassword(data, pathname);
 
       if (response.status == 200) {
         setShowValidate(true);
@@ -57,13 +48,12 @@ const ResetPasswordPage = () => {
           })()
         );
       }
+
     } catch (err) {
       if (!err?.response) {
         setSubmitError("No response from server");
       } else if (err.response?.status == 400) {
-        setSubmitError(
-          "Missing password or reCaptcha has not been completed"
-        );
+        setSubmitError("Missing password");
       } else if (err.response?.status == 401) {
         setSubmitError("User unauthorized, please recheck credentials");
       } else {
@@ -82,20 +72,14 @@ const ResetPasswordPage = () => {
   return (
     <AuthorizationPage>
       <div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg">
-        <img src={logo} className="w-24 mb-12"></img>
-        <h3 className="pb-8 text-xl font-medium text-gray-900 dark:text-white">
-                Change Password
-              </h3>
+        <img src={logo} className="w-24"></img>
+        <h1 className="mb-8 mt-6 font-medium">
+          Update your password
+        </h1>
         <form
           className="flex flex-col gap-4 w-4/5"
           onSubmit={handleSubmit(onSubmit, onError)}
         >
-          {/* Error handling */}
-          {submitError !== "" ? (
-            <Alert color="failure">{submitError}</Alert>
-          ) : null}
-
-          {/* {showValidate && <Validate email={email} />} */}
           {/* Password */}
           <div>
             <div className="mb-2 block">
@@ -151,11 +135,6 @@ const ResetPasswordPage = () => {
             />
           </div>
 
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey="6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap"
-          />
-
           <Button type="submit" disabled={loading} className="mt-4">
             {loading ? (
               <>
@@ -167,6 +146,10 @@ const ResetPasswordPage = () => {
             )}
           </Button>
 
+          {/* Error handling */}
+          {submitError !== "" ? (
+            <Alert color="failure">{submitError}</Alert>
+          ) : null}
         </form>
       </div>
     </AuthorizationPage>

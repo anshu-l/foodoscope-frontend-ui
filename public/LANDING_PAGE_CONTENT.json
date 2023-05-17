@@ -81,6 +81,7 @@
     "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our location!",
     "address": "Infosys Center for Artificial Intelligence, Department of Computational Biology, IIIT-Delhi, New Delhi",
     "form": {
+      "key": "mvonvblz",
       "heading": "What do you want to enquire?",
       "button": "Get in Touch"
     }
@@ -89,7 +90,7 @@
     "message": "Made with ❤️ at CoSyLab, IIIT Delhi"
   },
   "infoBar": {
-    "show": true,
+    "show": false,
     "heading": "This is an info bar",
     "message": "More info about this info alert goes here. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content."
   }

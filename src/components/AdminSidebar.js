@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Sidebar, Dropdown } from "flowbite-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faHistory,
+  faNetworkWired,
+  faUser,
+  faFileCsv,
+} from "@fortawesome/free-solid-svg-icons";
 import CSVUploadModal from "../modals/CSVUploadModal";
 
 export default function AdminSidebar({ handleShowType }) {
@@ -65,7 +72,8 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(0);
                   }}
                 >
-                  <span className="font-medium text-orange-500">
+                  <FontAwesomeIcon icon={faHistory} />
+                  <span className="ml-[15px] font-medium">
                     Pending Requests
                   </span>
                 </Sidebar.Item>
@@ -75,7 +83,8 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(1);
                   }}
                 >
-                  <span className="font-medium">All Users</span>
+                  <FontAwesomeIcon icon={faUser} />
+                  <span className="ml-[18px] font-medium">All Users</span>
                 </Sidebar.Item>
                 <Sidebar.Item
                   className="hover:cursor-pointer"
@@ -83,14 +92,27 @@ export default function AdminSidebar({ handleShowType }) {
                     handleShowType(2);
                   }}
                 >
-                  <span className="font-medium">API Catalog</span>
+                  <FontAwesomeIcon icon={faNetworkWired} />
+                  <span className="ml-[11px] font-medium">API Catalog</span>
                 </Sidebar.Item>
-                
+
                 {/* Collapsable Sidebar, contains CSV Options */}
-                <Sidebar.Collapse label="CSV User Tools">
-                  <CSVUploadModal type={1} callToAction="Add to Educational Plan"/>
-                  <CSVUploadModal type={-1} callToAction="Delete from EduPlan"/>
-                  <CSVUploadModal type={-2} callToAction="Delete Users"/>
+                <Sidebar.Collapse
+                  label={
+                    <>
+                      <FontAwesomeIcon icon={faFileCsv} />
+                      <span className="ml-[11px] font-medium">CSV Options</span>
+                    </>
+                  }
+                >
+                  <CSVUploadModal
+                    type={1}
+                    callToAction="Add to Educational Plan"
+                  />
+                  <CSVUploadModal
+                    type={-1}
+                    callToAction="Delete from EduPlan"
+                  />
                 </Sidebar.Collapse>
               </Sidebar.ItemGroup>
             </Sidebar.Items>

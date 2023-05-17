@@ -2,7 +2,7 @@ import { useForm, ValidationError } from "@formspree/react";
 import { Alert } from "flowbite-react";
 
 export default function ContactSection({ content }) {
-	const [state, handleSubmit] = useForm("mvonvblz"); // TODO update unique key for form
+	const [state, handleSubmit] = useForm(content.contact.form.key); 
 
   return (
     <section id="contact" className="bg-white dark:bg-gray-900 px-6">

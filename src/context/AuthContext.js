@@ -57,6 +57,17 @@ export function AuthProvider({ children }) {
     return response;
   }
 
+  async function signupPassword(data, pathname) {
+    console.log('the path for singup is ', pathname);
+    const response = await axios.post(`${pathname}`, JSON.stringify(data), {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+    return response;
+  }
+
   async function forgot(data, captchaToken) {
     data = { ...data, captchaToken };
     const response = await axios.post("/profile/reset", JSON.stringify(data), {
@@ -130,9 +141,8 @@ export function AuthProvider({ children }) {
   }
   // withCredentials: true
 
-  async function resetPassword(data, captchaToken) {
-    data = { ...data, captchaToken };
-    const response = await axios.post(`/profile/resetpassword/${data.token}`, JSON.stringify(data), {
+  async function resetPassword(data, pathname) {
+    const response = await axios.post(`/profile/${pathname}`, JSON.stringify(data), {
       headers: {
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": "*",
@@ -152,6 +162,7 @@ export function AuthProvider({ children }) {
     login,
     logout,
     signup,
+    signupPassword,
     resetPassword,
     updatePassword,
     forgot

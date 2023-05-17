@@ -34,7 +34,6 @@ const ForgotPage = () => {
   const onSubmit = async (data) => {
     try {
       const modifiedData = { ...data };
-    //   delete modifiedData["confirm_password"];
 
       setLoading(true); // to avoid multiple submission
       // handle captcha

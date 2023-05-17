@@ -1,15 +1,16 @@
 import { Routes, Route } from "react-router-dom";
+import { createBrowserHistory } from "history";
+import PrivateRoute from "./functions/PrivateRoute";
+
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import UserDashboard from "./pages/UserDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
-import { createBrowserHistory } from "history";
-import PrivateRoute from "./functions/PrivateRoute";
-import VerificationPage from "./pages/VerificationPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
+import SignupPasswordPage from "./pages/SignupPasswordPage";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
@@ -26,7 +27,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
-        <Route path="verify" element={<VerificationPage />} />
+        <Route path="verify/*" element={<SignupPasswordPage />} />
         <Route path="resetpassword/*" element={<ResetPasswordPage />} />
         <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />

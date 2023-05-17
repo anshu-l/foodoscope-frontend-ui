@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Table, Button } from "flowbite-react";
+import { Table, Button, Pagination } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import DeleteEntityModal from "../modals/DeleteEntityModal";
@@ -30,7 +30,7 @@ function UserPlan({ planName }) {
   );
 }
 
-export default function UsersList({ usersList, handleUpdates }) {
+export default function UsersList({ usersList, currentPage, setCurrentPage, handleUpdates }) {
   const { getToken, getProfile, logout } = useAuth();
   const [users, setUsers] = useState(usersList);
   // headerType indicated the header on which the current sorting rule is based
@@ -153,113 +153,124 @@ export default function UsersList({ usersList, handleUpdates }) {
 
   // TODO show plan type
   return (
-    <div className="w-full h-full">
-      <div className="text-2xl font-semibold mb-6 dark:text-white">
-        All Users
-      </div>
-
-      {users.length == 0 ? (
-        <div className="flex items-center justify-center h-full w-full text-gray-500">
-          <p className="text-2xl">No User Found</p>
+    <div className="flex flex-col items-center w-full h-full">
+      <div className="w-full h-full">
+        <div className="text-2xl font-semibold mb-6 dark:text-white">
+          All Users
         </div>
-      ) : (
-        <Table hoverable={true} className="w-full">
-          {/* Table Head */}
-          <Table.Head>
-            {Object.keys(headerTypeNameMap).map((type) => (
-              <Table.HeadCell>
-                {headerType === type ? (
-                  <SortableTableHeader
-                    headerType={type}
-                    headerFullName={headerTypeNameMap[type]}
-                    handleSorting={handleSorting}
-                    key={false}
-                  />
-                ) : (
-                  <SortableTableHeader
-                    headerType={type}
-                    headerFullName={headerTypeNameMap[type]}
-                    handleSorting={handleSorting}
-                    key={true}
-                  />
-                )}
-              </Table.HeadCell>
-            ))}
-            <Table.HeadCell>
-              <span className="sr-only">Options</span>
-            </Table.HeadCell>
-          </Table.Head>
 
-          {/* Table Body */}
-          <Table.Body className="divide-y">
-            {users.map((user) => (
-              <Table.Row
-                key={user._id}
-                className="bg-white dark:border-gray-700 dark:bg-gray-800"
-              >
-                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  {user.isModerator ? (
-                    <p className="font-medium text-pink-500">Moderator</p>
+        {users.length == 0 ? (
+          <div className="flex items-center justify-center h-full w-full text-gray-500">
+            <p className="text-2xl">No User Found</p>
+          </div>
+        ) : (
+          <Table hoverable={true} className="w-full">
+            {/* Table Head */}
+            <Table.Head>
+              {Object.keys(headerTypeNameMap).map((type) => (
+                <Table.HeadCell>
+                  {headerType === type ? (
+                    <SortableTableHeader
+                      headerType={type}
+                      headerFullName={headerTypeNameMap[type]}
+                      handleSorting={handleSorting}
+                      key={false}
+                    />
                   ) : (
-                    <p className="font-medium text-blue-600">User</p>
+                    <SortableTableHeader
+                      headerType={type}
+                      headerFullName={headerTypeNameMap[type]}
+                      handleSorting={handleSorting}
+                      key={true}
+                    />
                   )}
-                </Table.Cell>
-                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  {user.verified ? (
-                    <p className="font-medium text-green-600">Verified</p>
-                  ) : (
-                    <p className="font-medium text-red-600">Not Verified</p>
-                  )}
-                </Table.Cell>
-                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  <UserPlan planName={user.plan} />
-                </Table.Cell>
-                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  {user.email}
-                </Table.Cell>
-                <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
-                  {user.tokens}
-                </Table.Cell>
-                <Table.Cell>
-                  <div className="flex flex-row-reverse gap-2">
-                    {showDeleteUserButton(userInfo, user) && (
-                      <DeleteEntityModal
-                        entity="user"
-                        userID={user._id}
+                </Table.HeadCell>
+              ))}
+              <Table.HeadCell>
+                <span className="sr-only">Options</span>
+              </Table.HeadCell>
+            </Table.Head>
+
+            {/* Table Body */}
+            <Table.Body className="divide-y">
+              {users.map((user) => (
+                <Table.Row
+                  key={user._id}
+                  className="bg-white dark:border-gray-700 dark:bg-gray-800"
+                >
+                  <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                    {user.isModerator ? (
+                      <p className="font-medium text-pink-500">Moderator</p>
+                    ) : (
+                      <p className="font-medium text-blue-600">User</p>
+                    )}
+                  </Table.Cell>
+                  <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                    {user.verified ? (
+                      <p className="font-medium text-green-600">Verified</p>
+                    ) : (
+                      <p className="font-medium text-red-600">Not Verified</p>
+                    )}
+                  </Table.Cell>
+                  <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                    <UserPlan planName={user.plan} />
+                  </Table.Cell>
+                  <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                    {user.email}
+                  </Table.Cell>
+                  <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
+                    {user.tokens}
+                  </Table.Cell>
+                  <Table.Cell>
+                    <div className="flex flex-row-reverse gap-2">
+                      {showDeleteUserButton(userInfo, user) && (
+                        <DeleteEntityModal
+                          entity="user"
+                          userID={user._id}
+                          handleUpdates={handleUpdates}
+                        />
+                      )}
+                      {manageModeratorState(userInfo, user) > 0 && (
+                        <Button
+                          size="sm"
+                          color={
+                            manageModeratorState(userInfo, user) == 1
+                              ? "purple"
+                              : "warning"
+                          }
+                          className="w-44"
+                          onClick={() =>
+                            manageModerator(user._id, !user.isModerator)
+                          }
+                        >
+                          {manageModeratorState(userInfo, user) == 1
+                            ? "Make Moderator"
+                            : "Remove Moderator"}
+                        </Button>
+                      )}
+                      <ManageEducationPlanModal
+                        type={"endDate" in user ? "update" : "create"}
+                        userInfo={user}
+                        endDate={user.endDate}
                         handleUpdates={handleUpdates}
                       />
-                    )}
-                    {manageModeratorState(userInfo, user) > 0 && (
-                      <Button
-                        size="sm"
-                        color={
-                          manageModeratorState(userInfo, user) == 1
-                            ? "purple"
-                            : "warning"
-                        }
-                        className="w-44"
-                        onClick={() =>
-                          manageModerator(user._id, !user.isModerator)
-                        }
-                      >
-                        {manageModeratorState(userInfo, user) == 1
-                          ? "Make Moderator"
-                          : "Remove Moderator"}
-                      </Button>
-                    )}
-                    <ManageEducationPlanModal
-                      type={"endDate" in user ? "update" : "create"}
-                      userInfo={user}
-                      endDate={user.endDate}
-                      handleUpdates={handleUpdates}
-                    />
-                  </div>
-                </Table.Cell>
-              </Table.Row>
-            ))}
-          </Table.Body>
-        </Table>
-      )}
+                    </div>
+                  </Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table>
+        )}
+      </div>
+
+      <Pagination
+        currentPage={currentPage}
+        layout="navigation"
+        showIcons={true}
+        totalPages={100}
+        onPageChange={(page) => setCurrentPage(page)}
+      />
+      {/* TODO fix totalPages issue */}
     </div>
   );
 }

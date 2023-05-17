@@ -169,7 +169,7 @@ export default function PendingList() {
       </div>
 
       {pendingTokenRequests.length == 0 ? (
-        <div className="flex items-center justify-center h-full w-full text-gray-500">
+        <div className="flex items-center justify-center h-96 w-full text-gray-500">
           <p className="text-2xl">No Request Found</p>
         </div>
       ) : (

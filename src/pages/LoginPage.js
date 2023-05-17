@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import ReCAPTCHA from "react-google-recaptcha";
 import {
   Label,
@@ -13,12 +15,11 @@ import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.png";
 import { useNavigate, Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
-import axios from "axios";
 
 const LoginPage = () => {
   const { login, getProfile } = useAuth();
   const [success, setSuccess] = useState(false);
-  const [show, setShowEmailSent] = useState(true);
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -120,24 +121,36 @@ const LoginPage = () => {
             <div className="mb-2 block">
               <Label htmlFor="password1" value="Your password" />
             </div>
-            <TextInput
-              id="password1"
-              type="password"
-              placeholder="Password"
-              color={errors.password ? "failure" : null}
-              helperText={
-                errors.password && errors.password.type === "required"
-                  ? "Password is required"
-                  : errors.password && errors.password.type === "minLength"
-                  ? "Password should be at-least 8 characters."
-                  : null
-              }
-              required={true}
-              {...register("password", {
-                required: true,
-                minLength: 6,
-              })}
-            />
+            <div className="relative">
+              <TextInput
+                id="password1"
+                type={passwordVisible ? 'text' : 'password'}
+                placeholder="Password"
+                color={errors.password ? "failure" : null}
+                helperText={
+                  errors.password && errors.password.type === "required"
+                    ? "Password is required"
+                    : errors.password && errors.password.type === "minLength"
+                    ? "Password should be at-least 8 characters."
+                    : null
+                }
+                required={true}
+                {...register("password", {
+                  required: true,
+                  minLength: 6,
+                })}
+              />
+              <button
+                className="absolute w-16 top-3 right-0 flex items-center justify-center px-4 text-gray-600"
+                onClick={() => setPasswordVisible(!passwordVisible)}
+              >
+                {passwordVisible ? (
+                  <FontAwesomeIcon icon={faEye} />
+                ) : (
+                  <FontAwesomeIcon icon={faEyeSlash} />
+                )}
+              </button>
+            </div>
           </div>
           {/* {console.log(submitError)} */}
           {submitError && <Alert color="failure">{submitError}</Alert>}
@@ -168,14 +181,14 @@ const LoginPage = () => {
             </Link>
           </Label>
           <Label className="mt-4 text-center">
-                  Forgot Password?
-                  <Link
-                    to="/forgot"
-                    className="ml-1 text-blue-600 hover:underline dark:text-blue-500"
-                  >
-                    Click here
-                  </Link>
-                </Label>
+            Forgot Password?
+            <Link
+              to="/forgot"
+              className="ml-1 text-blue-600 hover:underline dark:text-blue-500"
+            >
+              Click here
+            </Link>
+          </Label>
         </form>
       </div>
     </AuthorizationPage>

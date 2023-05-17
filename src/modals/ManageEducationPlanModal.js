@@ -6,9 +6,26 @@ import {
   Alert,
   Label,
   Spinner,
-  TextInput,
 } from "flowbite-react";
 import axios from "../api/axios";
+
+function epochToDateString(epoch) {
+  // to convert date into YYYY-MM-DD format based on epoch
+  const dateObj = new Date(epoch);
+  const year = dateObj.getFullYear();
+  const month = (dateObj.getMonth() + 1).toString().padStart(2, "0"); // Months are zero-based, so we add 1
+  const day = dateObj.getDate().toString().padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
+function dateStringToEpoch(dateString) {
+  const dateParts = dateString.split("-");
+  const year = parseInt(dateParts[0]);
+  const month = parseInt(dateParts[1]) - 1;
+  const day = parseInt(dateParts[2]);
+  const dateObj = new Date(year, month, day);
+  return dateObj.getTime();
+}
 
 // entity is a string
 export default function ManageEducationPlanModal({
@@ -17,16 +34,22 @@ export default function ManageEducationPlanModal({
   endDate,
   handleUpdates,
 }) {
-  console.log(type);
   // VARIABLES
   const { getToken, logout } = useAuth();
+
+  // STATE VARIABLES
+  const [loading, setLoading] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [date, setDate] = useState(epochToDateString(endDate)); // string containing date in YYYY-MM-DD format
+
   // MAPPING
   const typeContentMap = {
     create: {
       button: "Make Educational",
       submitButtonStatic: "Create",
       submitButtonLoading: "Creating",
-      label: "Select Date",
+      label: "Select Date (MM-DD-YYYY)",
       heading: "Create Educational Plan for User",
       message: "Please select the date which you want to set for the user",
     },
@@ -34,33 +57,12 @@ export default function ManageEducationPlanModal({
       button: "Update Educational",
       submitButtonStatic: "Update",
       submitButtonLoading: "Updating",
-      label: "Update Date",
+      label: "Update Date (MM-DD-YYYY)",
       heading: "Update and Delete the Educational Plan",
       message:
         "You can either update the end date for the educational plan, or delete the user's access to educational plan",
     },
   };
-
-  // endDate calculation
-  let endDateStr = "";
-  if (endDate) {
-    const endDateObj = new Date(endDate);
-    const year = date.getFullYear();
-    const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Months are zero-based, so we add 1
-    const day = date.getDate().toString().padStart(2, "0");
-    endDateStr = year + "-" + month + "-" + day;
-  }
-
-  // STATE VARIABLES
-  const [loading, setLoading] = useState(false);
-  const [showError, setShowError] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [date, setDate] = useState(endDateStr); // TODO change this
-
-  //   PUT: /users/:userId
-  //   body:
-  //   "educationalAccount" : boolean [optional],
-  //   "endDate" : time epoch [optional]
 
   // FUNCTIONS
   const handleSubmission = async (deletePlan = false) => {
@@ -73,16 +75,9 @@ export default function ManageEducationPlanModal({
         educationalAccount: false,
       };
     } else {
-      const dateParts = date.split("-");
-      const year = parseInt(dateParts[0]);
-      const month = parseInt(dateParts[1]) - 1;
-      const day = parseInt(dateParts[2]);
-      const dateObj = new Date(year, month, day);
-      const epoch = dateObj.getTime();
-
       data = {
         educationalAccount: true,
-        endDate: epoch,
+        endDate: dateStringToEpoch(date),
       };
     }
 
@@ -109,7 +104,6 @@ export default function ManageEducationPlanModal({
 
       // on sucessful submission, close modal, carry out updates
       if (response.status == 200) {
-        setDate("");
         setShowModal(false);
         setShowError(false);
         handleUpdates();
@@ -119,8 +113,6 @@ export default function ManageEducationPlanModal({
     }
     setLoading(false);
   };
-
-  console.log(date);
 
   return (
     <>
@@ -145,12 +137,10 @@ export default function ManageEducationPlanModal({
           show={showModal}
           className="backdrop-blur-md"
           onClose={() => {
-            setDate("");
             setShowModal(false);
             setShowError(false);
           }}
         >
-          {console.log(typeContentMap)}
           <ModalUI.Header>{typeContentMap[type].heading}</ModalUI.Header>
           <ModalUI.Body>
             <div className="flex flex-col gap-4">
@@ -160,8 +150,7 @@ export default function ManageEducationPlanModal({
                 value={typeContentMap[type].label}
                 className="-mb-2"
               />
-              {console.log(endDate)}
-              {endDate ? (
+              {endDate == null ? (
                 <input
                   type="date"
                   id="date"
