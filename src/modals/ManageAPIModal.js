@@ -19,7 +19,6 @@ export default function ManageAPIModal({ action, apiID = "", handleUpdates }) {
   const [description, setDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [endpointUrl, setEndpointUrl] = useState("");
-  const [pricePerToken, setPricePerToken] = useState("");
 
   // MISC STATE VARIABLES
   const [loading, setLoading] = useState(false);
@@ -55,12 +54,7 @@ export default function ManageAPIModal({ action, apiID = "", handleUpdates }) {
       state: endpointUrl,
       setState: setEndpointUrl,
       label: "Link URL",
-    },
-    pricePerToken: {
-      state: pricePerToken,
-      setState: setPricePerToken,
-      label: "Price per Token",
-    },
+    }
   };
 
   // FUNCTIONS
