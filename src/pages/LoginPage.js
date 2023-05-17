@@ -82,7 +82,6 @@ const LoginPage = () => {
     console.log("Func: onError, FIle: LoginPage.js");
   };
 
-  //TODO forgot password
   return (
     <AuthorizationPage>
       <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg">

@@ -270,7 +270,6 @@ export default function UsersList({ usersList, currentPage, setCurrentPage, hand
         totalPages={100}
         onPageChange={(page) => setCurrentPage(page)}
       />
-      {/* TODO fix totalPages issue */}
     </div>
   );
 }

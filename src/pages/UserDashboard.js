@@ -84,7 +84,6 @@ const UserDashboard = () => {
   }, []);
 
 
-  //TODO Fix styling of user info to be center
   return (
     <>
       {!fetchSuccess ? (
