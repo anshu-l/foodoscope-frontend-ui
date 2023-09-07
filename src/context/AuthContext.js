@@ -99,6 +99,8 @@ export function AuthProvider({ children }) {
       })
       .catch(async (error) => {
         if (error.response.status == 401) {
+          console.log("Unauthorized");
+          console.log(error.response);
           logout();
         }
       });
