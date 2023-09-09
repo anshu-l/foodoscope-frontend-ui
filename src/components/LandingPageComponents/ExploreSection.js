@@ -3,7 +3,7 @@ import ApiInfoModal from "../../modals/ApiInfoModal";
 
 export default function ExploreSection({ content, apisList }) {
   return (
-    <section id="about" className="bg-white dark:bg-gray-900">
+    <section id="about" className="bg-white dark:bg-gray-900 pl-0 xl:pl-10">
       <div className="container px-6 py-12 mx-auto">
         <h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
           {content.explore.heading}

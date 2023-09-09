@@ -2,7 +2,7 @@ export default function PricingSection({ content }) {
   return (
     <section
       id="pricing"
-      className="py-8 bg-gradient-to-l from-white via-orange-50 to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900"
+      className="py-8 bg-gradient-to-l from-white via-orange-50 to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900 pl-0 xl:pl-10"
     >
       <div className="container px-6 pt-8 py-16 mx-auto">
         <div className="xl:items-center xl:-mx-8 xl:flex">
