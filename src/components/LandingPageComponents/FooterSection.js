@@ -1,4 +1,5 @@
-import fullLogo from "../../assets/cosylab_logo_full.png";
+import fullLightLogo from "../../assets/cosylab_logo_full_light.png";
+import fullDarkLogo from "../../assets/cosylab_logo_full_dark.png";
 
 export default function FooterSection({ content }) {
   return (
@@ -6,9 +7,14 @@ export default function FooterSection({ content }) {
       <div className="container flex flex-col items-center justify-between px-6 py-16 mx-auto space-y-4 sm:space-y-0 sm:flex-row">
         <a href="https://cosylab.iiitd.edu.in/">
           <img
-            className="w-auto h-7"
-            src={fullLogo}
-            alt="CoSyLab IIIT Delhi logo"
+            className="w-auto h-7 mix-blend-multiply dark:hidden"
+            src={fullLightLogo}
+            alt="CoSyLab IIIT Delhi Logo"
+          />
+          <img
+            className="w-auto h-7 hidden dark:block dark:mix-blend-screen"
+            src={fullDarkLogo}
+            alt="CoSyLab IIIT Delhi Logo"
           />
         </a>
         <p className="text-sm text-gray-600 dark:text-gray-300">
