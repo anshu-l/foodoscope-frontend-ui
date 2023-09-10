@@ -115,6 +115,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             <SmoothLink
               to="about"
+              offset={-87}
               smooth={true}
               className="hover:cursor-pointer"
             >
@@ -124,6 +125,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             <SmoothLink
               to="pricing"
+              offset={-87}
               smooth={true}
               className="hover:cursor-pointer"
             >
@@ -131,13 +133,18 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink to="faq" smooth={true} className="hover:cursor-pointer">
+            <SmoothLink to="faq"
+              offset={-87}
+              smooth={true} 
+              className="hover:cursor-pointer"
+            >
               FAQ's
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
               to="contact"
+              offset={-38}
               smooth={true}
               className="hover:cursor-pointer"
             >
