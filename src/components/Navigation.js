@@ -96,7 +96,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="/">Home</Link>
+            <Link to="hero" className="hover:cursor-pointer">Home</Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
@@ -110,7 +110,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="/">Home</SmoothLink>
+            <SmoothLink to="hero" className="hover:cursor-pointer">Home</SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
@@ -222,7 +222,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="/">Home</Link>
+            <Link to="hero" className="hover:cursor-pointer">Home</Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
@@ -239,7 +239,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="/">Home</SmoothLink>
+            <SmoothLink to="hero" className="hover:cursor-pointer">Home</SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
