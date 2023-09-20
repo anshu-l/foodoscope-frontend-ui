@@ -26,7 +26,7 @@ export default function PricingSection({ content }) {
                             ${
                               plan.titleGradientColors.length == 1
                                 ? `${plan.titleGradientColors[0]}`
-                                : `bg-gradient-to-l ${plan.titleGradientColors[0]} ${plan.titleGradientColors[1]}`
+                                : `bg-gradient-to-r ${plan.titleGradientColors[0]} ${plan.titleGradientColors[1]} ${plan.titleGradientColors[2]}`
                             }`}
                     >
                       {plan.title}

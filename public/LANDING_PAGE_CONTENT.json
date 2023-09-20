@@ -34,7 +34,7 @@
       },
       {
         "title": "Premium",
-        "titleGradientColors": ["from-purple-500", "to-purple-500"],
+        "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
         "description": "If you need more tokens than what the Basic plan offers, upgrade to our pay-as-you-go model Advanced plan.",
         "price": 10,
         "priceDescription": "Purchase as many tokens as you like"
