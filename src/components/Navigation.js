@@ -36,36 +36,27 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Flowbite>
             <DarkThemeToggle />
           </Flowbite>
-          {("isAdmin" in userInfo || userInfo.isModerator) && (
-            <Badge
-              color={(() => {
-                if ("isAdmin" in userInfo) return "purple";
-                if (userInfo.isModerator) return "pink";
-              })()}
-              size="lg"
-            >
-              {(() => {
-                if ("isAdmin" in userInfo) return "Admin";
-                if (userInfo.isModerator) return "Moderator";
-              })()}
-            </Badge>
-          )}
 
-          <Dropdown
-            arrowIcon={false}
-            inline={true}
-            label={
-              <Avatar
-                alt="User settings"
-                img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
-                rounded={true}
-              />
-            }
-          >
+          <Dropdown arrowIcon={false} inline={true} label={<Avatar rounded />}>
             <Dropdown.Header>
-              <span className="block truncate text-sm font-medium">
+              <span className="block truncate text-sm font-medium mb-2">
                 {userInfo.email}
               </span>
+              {("isAdmin" in userInfo || userInfo.isModerator) && (
+                <Badge
+                  color={(() => {
+                    if ("isAdmin" in userInfo) return "purple";
+                    if (userInfo.isModerator) return "pink";
+                  })()}
+                  size="sm"
+                  className="w-fit"
+                >
+                  {(() => {
+                    if ("isAdmin" in userInfo) return "Admin";
+                    if (userInfo.isModerator) return "Moderator";
+                  })()}
+                </Badge>
+              )}
             </Dropdown.Header>
             <Dropdown.Item onClick={logout}>
               <span className="text-red-600 font-bold dark:text-red-500">
