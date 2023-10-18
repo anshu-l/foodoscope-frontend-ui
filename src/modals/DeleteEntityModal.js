@@ -226,7 +226,7 @@ export default function DeleteEntityModal({
         }}
         disabled={loading}
       >
-        Delete {entity}
+        Delete
       </Button>
 
       {showModal && (

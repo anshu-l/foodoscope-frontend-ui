@@ -122,10 +122,21 @@ export default function ManageEducationPlanModal({
         </Button>
       ) : (
         <Button
+          size="sm"
           onClick={() => {
             setShowModal(true);
           }}
-          className="w-44"
+          // gradientDuoTone="cyanToBlue"
+          // outline={(type == 'update')}
+          // className="w-44"
+          // color={"blue"}
+          className={`w-44 
+            ${
+              type == "update"
+                ? "!bg-opacity-20 !border-2 !border-blue-600 !text-blue-600"
+                : ""
+            }
+          `}
         >
           {typeContentMap[type].button}
         </Button>

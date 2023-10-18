@@ -200,9 +200,9 @@ export default function UsersList({ usersList, currentPage, setCurrentPage, hand
                 >
                   <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
                     {user.isModerator ? (
-                      <p className="font-medium text-pink-500">Moderator</p>
+                      <p className="font-medium text-purple-700">Moderator</p>
                     ) : (
-                      <p className="font-medium text-blue-600">User</p>
+                      <p className="font-medium text-blue-800">User</p>
                     )}
                   </Table.Cell>
                   <Table.Cell className="whitespace-nowrap text-gray-900 dark:text-white">
@@ -233,12 +233,18 @@ export default function UsersList({ usersList, currentPage, setCurrentPage, hand
                       {manageModeratorState(userInfo, user) > 0 && (
                         <Button
                           size="sm"
-                          color={
-                            manageModeratorState(userInfo, user) == 1
-                              ? "purple"
-                              : "warning"
+                          // gradientDuoTone="purpleToBlue"
+                          // outline={manageModeratorState(userInfo, user) != 1}
+                          // className="w-44"
+                          color={"purple"}
+                          className={
+                            `w-44
+                            ${
+                              manageModeratorState(userInfo, user) == 1
+                              ? ""
+                              : "!bg-opacity-20 !border-2 !border-purple-600 !text-purple-600"
+                            }`
                           }
-                          className="w-44"
                           onClick={() =>
                             manageModerator(user._id, !user.isModerator)
                           }
