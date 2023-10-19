@@ -1,5 +1,5 @@
 import axios from "axios";
 
 export default axios.create({
-  baseURL: "http://localhost:6969/",
+  baseURL: "http://cosylab-api-dashboard-server-env.eba-tnjirp9k.ap-south-1.elasticbeanstalk.com/",
 });
