@@ -1,7 +1,6 @@
 {
   "name": "api-dashboard-frontend",
   "version": "0.1.0",
-  "homepage": "https://main.d3ibmjof846km8.amplifyapp.com/dashboard",
   "private": true,
   "dependencies": {
     "@formspree/react": "^2.4.1",
