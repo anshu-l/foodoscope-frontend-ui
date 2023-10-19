@@ -26,6 +26,7 @@ export default function LandingPage() {
       if (error.response.status === 401) {
         logout();
       } else {
+        console.log(error.response);
         console.log("Unable to fetch APIs");
       }
     });

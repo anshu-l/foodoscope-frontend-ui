@@ -8,7 +8,7 @@ export default function ContactSection({ content }) {
     <section id="contact" className="bg-white dark:bg-gray-900 px-6">
       <div className="container py-12 mx-auto">
         <div className="lg:flex lg:items-center lg:justify-between lg:-mx-6">
-          <div className="lg:w-1/3 lg:mx-6">
+          <div className="lg:w-1/3 lg:mx-6 pl-0 xl:pl-10">
             <h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
               {content.contact.heading}
             </h1>

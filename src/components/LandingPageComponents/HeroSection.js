@@ -3,7 +3,7 @@ import { Link, animateScroll as scroll } from "react-scroll";
 
 export default function HeroSection({ content }) {
   return (
-    <section className="w-full bg-fixed bg-center bg-cover h-[44rem] bg-[url('assets/hero_background.jpg')]">
+    <section id="hero" className="w-full bg-fixed bg-center bg-cover h-screen bg-[url('assets/hero_background.jpg')]">
       <div className="flex items-center justify-center w-full h-full bg-gray-900/60">
         <div className="text-center">
           <h1 className="text-3xl mt-24 font-semibold text-white lg:text-4xl">
