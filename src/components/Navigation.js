@@ -36,36 +36,27 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Flowbite>
             <DarkThemeToggle />
           </Flowbite>
-          {("isAdmin" in userInfo || userInfo.isModerator) && (
-            <Badge
-              color={(() => {
-                if ("isAdmin" in userInfo) return "purple";
-                if (userInfo.isModerator) return "pink";
-              })()}
-              size="lg"
-            >
-              {(() => {
-                if ("isAdmin" in userInfo) return "Admin";
-                if (userInfo.isModerator) return "Moderator";
-              })()}
-            </Badge>
-          )}
 
-          <Dropdown
-            arrowIcon={false}
-            inline={true}
-            label={
-              <Avatar
-                alt="User settings"
-                img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
-                rounded={true}
-              />
-            }
-          >
+          <Dropdown arrowIcon={false} inline={true} label={<Avatar rounded />}>
             <Dropdown.Header>
-              <span className="block truncate text-sm font-medium">
+              <span className="block truncate text-sm font-medium mb-2">
                 {userInfo.email}
               </span>
+              {("isAdmin" in userInfo || userInfo.isModerator) && (
+                <Badge
+                  color={(() => {
+                    if ("isAdmin" in userInfo) return "purple";
+                    if (userInfo.isModerator) return "pink";
+                  })()}
+                  size="sm"
+                  className="w-fit"
+                >
+                  {(() => {
+                    if ("isAdmin" in userInfo) return "Admin";
+                    if (userInfo.isModerator) return "Moderator";
+                  })()}
+                </Badge>
+              )}
             </Dropdown.Header>
             <Dropdown.Item onClick={logout}>
               <span className="text-red-600 font-bold dark:text-red-500">
@@ -96,12 +87,14 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="hero" className="hover:cursor-pointer">Home</Link>
+            <Link to="/" className="hover:cursor-pointer">
+              Home
+            </Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
               to={linkDashboardTo(userInfo)}
-              className="underline underline-offset-4 hover:cursor-pointer"
+              className="hover:cursor-pointer"
             >
               Go to Dashboard
             </Link>
@@ -110,7 +103,9 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="hero" className="hover:cursor-pointer">Home</SmoothLink>
+            <SmoothLink to="hero" className="hover:cursor-pointer">
+              Home
+            </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
@@ -133,9 +128,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink to="faq"
+            <SmoothLink
+              to="faq"
               offset={-87}
-              smooth={true} 
+              smooth={true}
               className="hover:cursor-pointer"
             >
               FAQ's
@@ -211,7 +207,6 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             </Dropdown.Item>
           </Dropdown>
           <Navbar.Toggle />
-          
         </div>
       ) : (
         <div>
@@ -222,12 +217,14 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="hero" className="hover:cursor-pointer">Home</Link>
+            <Link to="/" className="hover:cursor-pointer">
+              Home
+            </Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
               to={linkDashboardTo(userInfo)}
-              className="underline underline-offset-4 hover:cursor-pointer"
+              className="hover:cursor-pointer"
             >
               Go to Dashboard
             </Link>
@@ -239,7 +236,9 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="hero" className="hover:cursor-pointer">Home</SmoothLink>
+            <SmoothLink to="hero" className="hover:cursor-pointer">
+              Home
+            </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink
