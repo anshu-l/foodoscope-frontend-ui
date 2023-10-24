@@ -8,6 +8,7 @@ import AdminSidebar from "../components/AdminSidebar";
 import UsersList from "../components/UsersList";
 import PendingList from "../components/PendingList";
 import ApiCatalog from "./ApiCatalog";
+import logo from '../assets/logo.png';
 
 const AdminDashboard = () => {
   // showType - what to show on the right panel
@@ -97,7 +98,7 @@ const AdminDashboard = () => {
       try {
         await fetchUsers();
         await fetchApiList();
-        setShowType(1);
+        setShowType(4);
       } catch {
         console.log("ERROR: While fetching users on mount");
       }
@@ -105,9 +106,12 @@ const AdminDashboard = () => {
   }, []);
 
   // fetch users on pagecurrentPage={currentPage} setCurrentPage={setCurrentPage} change
-  useEffect(() => async () => {
-    await fetchUsers();
-  }, [currentPage]);
+  useEffect(
+    () => async () => {
+      await fetchUsers();
+    },
+    [currentPage]
+  );
 
   const handleShowType = (val) => {
     // sets the show type
@@ -151,12 +155,11 @@ const AdminDashboard = () => {
                   />
                 );
               default:
-                <UsersList
-                  usersList={users}
-                  currentPage={currentPage}
-                  setCurrentPage={setCurrentPage}
-                  handleUpdates={handleUpdates}
-                />;
+                return(
+                  <div className="h-full flex justify-center items-center">
+                    <img src={logo} className="grayscale opacity-20 mix-blend-multiply"/>
+                  </div>
+                );
             }
           })()}
         </div>

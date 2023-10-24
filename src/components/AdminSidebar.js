@@ -16,13 +16,13 @@ export default function AdminSidebar({ handleShowType }) {
     function handleScreenSize() {
       setScreenWidth(window.innerWidth);
     }
-
+    
     window.addEventListener("resize", handleScreenSize);
     return () => {
       window.removeEventListener("resize", handleScreenSize);
     };
   }, []);
-
+  
   return (
     <>
       {screenWidth < 1024 ? (
@@ -60,9 +60,13 @@ export default function AdminSidebar({ handleShowType }) {
         </div>
       ) : (
         <div className="w-fit h-full border-r-2 dark:border-r-slate-600">
-          <Sidebar aria-label="Sidebar with multi-level dropdown">
-            <Sidebar.Items>
-              <p className="text-center text-xl my-4 dark:text-white">
+          <Sidebar inner="opacity-0" aria-label="Sidebar with multi-level dropdown">
+            <Sidebar.Items            >
+              <p className="text-center text-xl my-4 dark:text-white hover:cursor-pointer"
+                onClick={() => {
+                  handleShowType(4);
+                }}
+              >
                 Dashboard Options
               </p>
               <Sidebar.ItemGroup>
