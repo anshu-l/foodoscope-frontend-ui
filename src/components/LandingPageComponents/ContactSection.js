@@ -1,5 +1,6 @@
 import { useForm, ValidationError } from "@formspree/react";
 import { Alert } from "flowbite-react";
+import { HiInformationCircle } from 'react-icons/hi';
 
 export default function ContactSection({ content }) {
 	const [state, handleSubmit] = useForm(content.contact.form.key); 
@@ -60,8 +61,14 @@ export default function ContactSection({ content }) {
                     id="name"
                     type="name"
                     name="name"
-                    placeholder="Tell us your name"
+                    placeholder="Your Name"
                     className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                  />
+                  <ValidationError
+                    prefix="Name"
+                    field="name"
+                    errors={state.errors}
+                    className="text-red-500"
                   />
                 </div>
                 <div className="flex-1 mt-6">
@@ -69,7 +76,7 @@ export default function ContactSection({ content }) {
                     htmlFor="email"
                     className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
                   >
-                    Email address
+                    Email address *
                   </label>
                   <input
                     id="email"
@@ -77,11 +84,13 @@ export default function ContactSection({ content }) {
                     name="email"
                     placeholder="example@mail.com"
                     className="block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
+                    required
                   />
                   <ValidationError
-                    prefix="Email"
+                    prefix="*Invalid Email: The value"
                     field="email"
                     errors={state.errors}
+                    className="mt-2 text-xs text-red-500"
                   />
                 </div>
                 <div className="w-full mt-6">
@@ -89,7 +98,7 @@ export default function ContactSection({ content }) {
                     htmlFor="message"
                     className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
                   >
-                    Message
+                    Message *
                   </label>
                   <textarea
                     className="block w-full h-32 px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border border-gray-200 rounded-md md:h-48 dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40"
@@ -97,6 +106,7 @@ export default function ContactSection({ content }) {
                     defaultValue={""}
                     id="message"
                     name="message"
+                    required
                   />
                   <ValidationError
                     prefix="Message"
@@ -114,8 +124,13 @@ export default function ContactSection({ content }) {
               </form>
 
               {state.succeeded && (
-                <Alert color="success" className="mt-6">
+                <Alert color="success" icon={HiInformationCircle} className="mt-6">
                   <span>Your message was sent successfully!</span>
+                </Alert>
+              )}
+              {state.errors.length!==0 && !state.succeeded && (
+                <Alert color="failure" icon={HiInformationCircle} className="mt-6">
+                  <span>Sorry, your message was not sent succesfully! </span>
                 </Alert>
               )}
             </div>
