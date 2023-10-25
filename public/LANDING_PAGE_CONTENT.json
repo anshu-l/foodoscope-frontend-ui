@@ -21,25 +21,32 @@
     "subheading": "Extensive APIs for traditional recipes, their nutrition profiles, flavor molecules of natural ingredients, their health associations, and carbon footprints."
   },
   "pricing": {
-    "heading": "Start From Free",
+    "heading": "Subsription Plans",
     "subheadings": [
-      "ous amount free tokens. If you need more tokens, you can simply pay-as-you-go with our flexible pricing plans!",
-      "If your institute interested in educational plans, contact us for more info."
+      "If you run out of tokens with the Trial plan, switch to our Advanced plan, where you pay as you go."
     ],
     "plans": [
       {
-        "title": "Basic",
+        "title": "Trial Plan",
         "titleGradientColors": ["bg-blue-500"],
-        "description": "Every user who registers on our platform is automatically enrolled in the Basic plan, which comes with a set number of tokens.",
-        "price": "Free",
-        "priceDescription": "Just signup on our platform"
+        "description": "Every user who registers on our platform is automatically enrolled in the Trial plan, which comes with 1000 complimentary tokens worth $500.",
+        "price": "",
+        "priceDescription": ""
       },
       {
-        "title": "Premium",
+        "title": "Premium Pay-Per-Token Plan",
         "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
-        "description": "If you need more tokens than what the Basic plan offers, upgrade to our pay-as-you-go model Advanced plan.",
-        "price": 10,
-        "priceDescription": "Purchase as many tokens as you like"
+        "description": "To access extra tokens beyond the Trial plan, upgrade to our Premium plan, where you pay for each token used.",
+        "price": 0.05,
+        "priceDescription": ""
+      },
+      {
+        "title": "Premium Time-based Plan",
+        "titleGradientColors": ["from-blue-500", "via-purple-600", "to-red-600"],
+        "description": "We also provide monthly and yearly subscriptions for our Premium users.                                                          ",
+        "price": "$1000/month, $10,000/year",
+        "priceDescription": ""
+
       }
     ]
   },
