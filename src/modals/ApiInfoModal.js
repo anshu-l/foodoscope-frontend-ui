@@ -77,7 +77,7 @@ export default function ApiInfoModal({
               ))}
 
               <div className="flex flex-col gap-1">
-                <p className="font-medium dark:text-white">Sub API's</p>
+                <p className="font-medium dark:text-white">Sub APIs</p>
                 <div className="flex flex-row flex-wrap gap-2">
                   {subapis.length > 0 ? (
                     subapis.map((subapi) => (

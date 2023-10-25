@@ -112,7 +112,7 @@ const UserDashboard = () => {
 
             <div className="w-full">
               <p className="text-2xl font-semibold dark:text-white">
-                Available API's
+                Available APIs
               </p>
               <p className="text-slate-600 dark:text-slate-200 mt-2 mb-8">
                 Click on each API for more info
