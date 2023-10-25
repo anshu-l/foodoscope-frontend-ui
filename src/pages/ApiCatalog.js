@@ -6,8 +6,10 @@ import ManageAPIModal from "../modals/ManageAPIModal";
 import CreateSubAPIModal from "../modals/CreateSubAPIModal";
 
 export default function ApiCatalog({ apisList, handleUpdates }) {
-  const { getToken, logout } = useAuth();
+  const { getToken, getProfile, logout } = useAuth();
   // console.log(apisList);
+  const userInfo = getProfile();
+
 
   return (
     <div className="w-full h-full flex flex-col gap-10">
@@ -29,16 +31,17 @@ export default function ApiCatalog({ apisList, handleUpdates }) {
                   apiID={api._id}
                   handleUpdates={handleUpdates}
                 />
-                <ManageAPIModal
-                  action="Edit"
-                  apiID={api._id}
-                  handleUpdates={handleUpdates}
-                />
-                <DeleteEntityModal
-                  entity="API"
-                  apiID={api._id}
-                  handleUpdates={handleUpdates}
-                />
+                {
+                  (!userInfo.isModerator) && (
+                    <><ManageAPIModal
+                      action="Edit"
+                      apiID={api._id}
+                      handleUpdates={handleUpdates} /><DeleteEntityModal
+                        entity="API"
+                        apiID={api._id}
+                        handleUpdates={handleUpdates} /></>
+                  )
+                }
               </div>
             </div>
 
@@ -65,12 +68,14 @@ export default function ApiCatalog({ apisList, handleUpdates }) {
                       </Table.Cell>
                       <Table.Cell>{subAPI.url}</Table.Cell>
                       <Table.Cell className="flex flex-row-reverse gap-4">
-                        <DeleteEntityModal
+                      {
+                        (!userInfo.isModerator) && (<DeleteEntityModal
                           entity={"SubAPI"}
                           apiID={api._id}
                           subApiID={subAPI._id}
                           handleUpdates={handleUpdates}
-                        />
+                        />)
+                        }
                       </Table.Cell>
                     </Table.Row>
                   ))}
