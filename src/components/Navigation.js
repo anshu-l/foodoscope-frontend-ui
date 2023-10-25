@@ -77,10 +77,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                   Login
                 </Button>
               </Link> */}
-          <LoginModal />
           <Link to="/signup">
-            <Button pill="true">Signup</Button>
+            <Button pill="true" color="light">Signup</Button>
           </Link>
+          <LoginModal />
         </div>
       )}
 
@@ -96,7 +96,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               to={linkDashboardTo(userInfo)}
               className="hover:cursor-pointer"
             >
-              Go to Dashboard
+              Dashboard
             </Link>
           </Navbar.Link>
         </Navbar.Collapse>
@@ -226,7 +226,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
               to={linkDashboardTo(userInfo)}
               className="hover:cursor-pointer"
             >
-              Go to Dashboard
+              Dashboard
             </Link>
           </Navbar.Link>
           <Flowbite>
