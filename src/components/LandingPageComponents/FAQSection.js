@@ -5,7 +5,7 @@ export default function FAQSection({ content }) {
     <section id="faq" className="bg-white dark:bg-gray-900 pt-12">
       <div className="container max-w-5xl px-6 py-10 mx-auto">
         <h1 className="text-2xl font-semibold text-center text-gray-800 lg:text-3xl dark:text-white">
-          Frequently asked questions
+          Frequently Asked Questions
         </h1>
         <div className="mt-12 space-y-8">
           <Accordion className="dark:bg-gray-900">

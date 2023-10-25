@@ -24,10 +24,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
       } z-10`}
     >
-      <Navbar.Brand href="https://cosylab.iiitd.edu.in/" className="">
+      <Navbar.Brand href="/" className="">
         <img src={logo} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
         <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">
-          CoSyLab API⠀⠀
+          FoodBytes API⠀⠀
         </span>
       </Navbar.Brand>
 
@@ -134,7 +134,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               smooth={true}
               className="hover:cursor-pointer"
             >
-              FAQ's
+              FAQs
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
@@ -163,7 +163,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
       } z-10`}
     >
-      <Navbar.Brand href="https://cosylab.iiitd.edu.in/" className="">
+      <Navbar.Brand href="/" className="">
         <img src={logo} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
       </Navbar.Brand>
 
@@ -260,7 +260,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           </Navbar.Link>
           <Navbar.Link>
             <SmoothLink to="faq" smooth={true} className="hover:cursor-pointer">
-              FAQ's
+              FAQs
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
