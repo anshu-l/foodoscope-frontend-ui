@@ -194,6 +194,42 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
         >
           <ModalUI.Header>{callToAction}</ModalUI.Header>
           <ModalUI.Body>
+            <div className="flex flex-col md:flex-row pt-6 justify-between items-center ml-4">
+              <p className="text-slate-700 dark:text-gray-200 w-full md:w-6/12">
+                <ul class="list-disc">
+                  <li>
+                    If a date input is required, remember to enter it in a{" "}
+                    <b>YYYY/MM/DD </b>
+                    format
+                  </li>
+                  <li>
+                    Make sure that your spread sheet layout is in this format in
+                    the image.
+                  </li>
+                  <li>
+                    Afterwards, export the file in .csv format image. Any other
+                    format will most likely generate an error.
+                  </li>
+                  <li>
+                    Refresh the page after success
+                  </li>
+                </ul>
+              </p>
+              <img
+                className="outline outline-1 outline-slate-600 rounded-md"
+                src={example_csv_format}
+              />
+            </div>
+
+            {/* {showError && (
+              <Alert color="failure" className="mt-12">
+                <span>
+                  <span className="font-medium">Error!</span> While creating API
+                  Key
+                </span>
+              </Alert>
+            )} */}
+            <br />
             <form
               onDragEnter={handleDrag}
               onSubmit={(e) => e.preventDefault()}
@@ -242,42 +278,6 @@ export default function CSVUploadModal({ type, callToAction, handleUpdates }) {
                 ></div>
               )}
             </form>
-
-            <div className="flex flex-col md:flex-row pt-6 justify-between ml-4">
-              <p className="text-slate-700 dark:text-gray-200 w-full md:w-6/12">
-                <ul class="list-disc">
-                  <li>
-                    If a date input is required, remember to enter it in a{" "}
-                    <b>YYYY/MM/DD </b>
-                    format
-                  </li>
-                  <li>
-                    Make sure that your spread sheet layout is in this format in
-                    the image.
-                  </li>
-                  <li>
-                    Afterwards, export the file in .csv format image. Any other
-                    format will most likely generate an error.
-                  </li>
-                  <li>
-                    Refresh the page after success
-                  </li>
-                </ul>
-              </p>
-              <img
-                className="outline outline-1 outline-slate-600 rounded-md "
-                src={example_csv_format}
-              />
-            </div>
-
-            {/* {showError && (
-              <Alert color="failure" className="mt-12">
-                <span>
-                  <span className="font-medium">Error!</span> While creating API
-                  Key
-                </span>
-              </Alert>
-            )} */}
           </ModalUI.Body>
           <ModalUI.Footer>
             <Button
