@@ -17,7 +17,7 @@ export default function HeroSection({ content }) {
             </span>
           </h1>
           <p className="mt-4 text-xl text-white">{content.hero.subheading}</p>
-          <Link to="about" smooth={true}>
+          <Link to="about" offset={-87} smooth={true}>
             <button
               type="button"
               class="text-white rounded-full px-5 py-2 mt-8 text-lg font-medium bg-gradient-to-r from-red-500 via-red-500 to-red-800 transition-colors duration-300 transform hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 text-center mr-2 mb-2"
