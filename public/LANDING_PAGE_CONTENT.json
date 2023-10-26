@@ -23,30 +23,31 @@
   "pricing": {
     "heading": "Subsription Plans",
     "subheadings": [
-      "If you run out of tokens with the Trial plan, switch to our Advanced plan, where you pay as you go."
+      "Discover the perfect plan for your API needs. Whether it's for exploration, flexibility, or unlimited access, the available plans cover it all."
     ],
     "plans": [
       {
         "title": "Trial Plan",
+        "subtext": "Taste the Possibilities",
         "titleGradientColors": ["bg-blue-500"],
-        "description": "Every user who registers on our platform is automatically enrolled in the Trial plan, which comes with 1,000 complimentary tokens worth $500.",
-        "price": "",
-        "priceDescription": ""
+        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $500. It's the ideal plan to kickstart your journey and discover the potential."
       },
       {
-        "title": "Premium Pay-Per-Token Plan",
-        "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
-        "description": "To access extra tokens beyond the Trial plan, upgrade to our Premium plan, where you pay for each token used.",
-        "price": 0.05,
-        "priceDescription": ""
-      },
-      {
-        "title": "Premium Time-based Plan",
+        "type": "per token",
+        "title": "Pay-Per-Token Plan",
+        "subtext": "Ideal for Small Projects",
         "titleGradientColors": ["from-blue-500", "via-purple-600", "to-red-600"],
-        "description": "We also provide monthly and yearly subscriptions for our Premium users.                                                          ",
-        "price": "$1,000/month, $10,000/year",
-        "priceDescription": ""
-
+        "description": "Tailor your usage with the flexible pay-per-token plan. No commitments, just pay for what you use.",
+        "price": 0.05
+      },
+      {
+        "type": "time",
+        "title": "Premium Plan",
+        "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
+        "subtext": "Access without Limits",
+        "description": "Get unlimited access to the APIs. Choose the annual subscription to enjoy the full power of the APIs for an entire year.",
+        "price_monthly": "1,000",
+        "price_annual": "10,000"
       }
     ]
   },

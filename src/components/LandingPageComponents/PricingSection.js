@@ -6,7 +6,7 @@ export default function PricingSection({ content }) {
     >
       <div className="container px-6 pt-8 py-16 mx-auto">
         <div className="xl:items-center xl:-mx-8 xl:flex">
-          <div className="flex flex-col items-center xl:w-1/3 xl:items-start xl:mx-8">
+          <div className="flex flex-col items-center xl:w-1/5 xl:items-start xl:mx-8">
             <h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
               {content.pricing.heading}
             </h1>
@@ -16,11 +16,11 @@ export default function PricingSection({ content }) {
               ))}
             </div>
           </div>
-          <div className="flex-6 xl:mx-8">
-            <div className="flex">
+          <div className="flex-1 xl:mx-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {content.pricing.plans.map((plan) => (
-                <div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 max-w-sm mx-auto border rounded-lg md:mx-4 dark:border-gray-700 hover:cursor-pointer">
-                  <div className="p-6 w-{96px}">
+                <div className="transition ease-in-out duration-300 hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 mx-auto border rounded-lg md:border dark:border-gray-700 hover:cursor-pointer">
+                  <div className="p-6">
                     <h1
                       class={`animate-text text-xl capitalize lg:text-2xl font-bold text-transparent bg-clip-text
                             ${
@@ -31,19 +31,27 @@ export default function PricingSection({ content }) {
                     >
                       {plan.title}
                     </h1>
+                    <p className="text-orange-700 dark:text-blue-300 opacity-50">
+                      {plan.subtext}
+                    </p>
                     <p className="mt-4 text-gray-500 dark:text-gray-300">
                       {plan.description}
                     </p>
-                    {typeof plan.price == "number" ? (
-                      <h2 className="mt-4 text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-300">
-                        $ {plan.price}{" "}
+                    {plan.type == "per token" ? (
+                      <h2 className="mt-4 text-2xl font-bold text-gray-700 sm:text-3xl dark:text-gray-300">
+                        ${plan.price}{" "}
                         <span className="text-base font-medium">per token</span>
                       </h2>
-                    ) : (
-                      <h2 className="mt-4 text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-300">
-                        {plan.price}
+                    ) : (plan.type == "time" && (
+                      // <h2 className="mt-4 text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-300">
+                      //   {plan.price}
+                      // </h2>
+                      <h2 className="mt-4 text-2xl font-bold text-grey-700 sm:text-3xl dark:text-gray-300">
+                        ${plan.price_annual}{" "}
+                        <span className="text-base font-medium">per year</span> {"\n"}
+                        <div className="text-base font-medium opacity-50">or ${plan.price_monthly}{" "}per month</div>
                       </h2>
-                    )}
+                    ))}
                     <p className="mt-1 text-gray-500 dark:text-gray-300">
                       
                     </p>
