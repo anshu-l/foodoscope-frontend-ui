@@ -1,7 +1,7 @@
 {
   "hero": {
     "heading": "Digital Building Blocks of ",
-    "subheading": "With Computational Gastronomy APIs",
+    "subheading": "Computational Gastronomy APIs",
     "typewriterWordsList": [
       "Food",
       2000,
@@ -18,7 +18,7 @@
   },
   "explore": {
     "heading": "Explore Computational Gastronomy APIs",
-    "subheading": "Extensive APIs for traditional recipes, their nutrition profiles, flavor molecules of natural ingredients, their health associations, and carbon footprints."
+    "subheading": "Extensive APIs for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
   },
   "pricing": {
     "heading": "Subsription Plans",
@@ -53,31 +53,31 @@
   "faq": [
     {
       "question": "What is FoodBytes API dashboard?",
-      "answer": "FoodBytes API dashboard is a platform that allows users to leverage Computational Gastronomy API resources and access them."
+      "answer": "FoodBytes API dashboard is a platform that enables leveraging Computational Gastronomy API resources. The APIs include datapoints for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
     },
     {
       "question": "What APIs are available on FoodBytes API dashboard and how can I access them?",
-      "answer": "FoodBytes API dashboard offers a range of APIs that users can subscribe to, depending on their needs. A list of available APIs is visible in the section above. Additionally, users can view the details of each API on the user dashboard too."
+      "answer": "FoodBytes API dashboard offers a range of APIs that users can subscribe to, depending on their needs. The APIs include datapoints for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints. A list of available APIs is visible in the section above. The users can view the details of each API on the user dashboard."
     },
     {
       "question": "What is the trial plan?",
-      "answer": "Our Trial Plan provides you with 1,000 complimentary tokens, valued at $500, to explore our platform. After the trial, you can upgrade to a premium subscription."
+      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $500, to explore FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
     },
     {
       "question": "What are the available subscription plans?",
-      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based plan offers a Monthly option for $1,000 per month and an Annual option for $10,000 per year."
+      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based is priced at $1,000 per month and an annual plan is charged at $10,000."
     },
     {
-      "question": "How can I buy more tokens for my account?",
-      "answer": "To buy more tokens, simply log in to your account and navigate to your user dashboard. Select the number of tokens you want to purchase and click on the 'Request Tokens' button. Once you've completed the payment for the requested tokens, the administrator will review and accept your request, and your account will be credited with the additional tokens."
+      "question": "How can I buy more tokens?",
+      "answer": "To buy more tokens, simply log in to your account and navigate to the user dashboard. Select the number of tokens you want to purchase and click on the 'Request Tokens' button. Once you have completed the payment for the requested tokens, your account will be credited with the additional tokens after the payment is confirmed."
     },
     {
       "question": "How do I check my remaining token balance on the FoodBytes API dashboard?",
-      "answer": "To check your remaining token balance, simply log in to your user dashboard. There, you will find information about the number of tokens remaining in your account."
+      "answer": "To check your remaining token balance, simply log in to your user dashboard. You will find the information about the number of remaining tokens highlighted on the dashboard."
     },
     {
-      "question": "What should I do if I want to reset my password for the FoodBytes API dashboard?", 
-      "answer": "In case you want to reset your password, simply click the 'Forgot Password' link on the login page. You'll be asked to provide your email address, and shortly afterward, you'll receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
+      "question": "How do I reset my password for the FoodBytes API dashboard?", 
+      "answer": "To reset your password, simply click the 'Forgot Password' button on the login page. You will be asked to provide your email address, and shortly afterward, you'll receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
     },
     {
       "question": "Is there an educational plan available on the FoodBytes API dashboard?",
@@ -85,14 +85,14 @@
     },
     {
       "question": "How can I contact the FoodBytes API dashboard team for support?",
-      "answer": "If you require assistance, you can reach out to the FoodBytes API dashboard team by submitting a support request through the Contact section on our dashboard. Simply fill out the feedback form, and our team will get back to you as soon as possible."
+      "answer": "You can reach out to the FoodBytes API dashboard team by submitting a support request through the Contact section on the dashboard. Fill out the feedback form, and our team will get back to you as soon as possible."
     }
   ],
 
   "contact": {
     "heading": "Contact Us",
-    "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our location!",
-    "address": "FoodBytes Technologies Pvt. Ltd., IIIT Delhi Innovation and Incubation Center, Seminar Block, IIIT Delhi, Delhi- 110020",
+    "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form.",
+    "address": "FoodBytes Technologies Pvt. Ltd., Innovation and Incubation Center, Seminar Block, IIIT Delhi, New Delhi, Delhi- 110020",
     "form": {
       "key": "mdorlboj",
       "heading": "What can we help you with?",
