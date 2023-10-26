@@ -11,6 +11,9 @@ import KeyManagement from "../components/UserDashboardComponents/KeyManagement";
 import RequestTokens from "../components/UserDashboardComponents/RequestTokens";
 import PaymentDetails from "../components/UserDashboardComponents/PaymentDetails";
 
+import recipeDB_logo from "../assets/recipeDB_logo.png";
+import flavorDB_logo from "../assets/flavorDB_logo.png";
+
 const UserDashboard = () => {
   // VARIABLES
   const { fetchProfile, getProfile, getToken, logout } = useAuth();
@@ -84,6 +87,21 @@ const UserDashboard = () => {
   }, []);
 
 
+  const temp_api_data = {
+    "recipeDB" : {
+      "short_description": "118,000+ recipes from across the globe.",
+      "long_description": "Ingredient composition, quantities, nutrition profiles, cuisines, and other attributes of over 118,000 recipes from across 26 world regions.",
+      "image": recipeDB_logo,
+      "link": "https://documenter.getpostman.com/view/25274592/2s93ecvVAd",
+    },
+    "flavorDB" : {
+      "short_description": "Flavor profiles of ~1,000 natural ingredients.",
+      "long_description": "Flavor molecule constitution, their taste and odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
+      "image": flavorDB_logo,
+      "link": "",
+    }
+  };
+
   return (
     <>
       {!fetchSuccess ? (
@@ -122,9 +140,10 @@ const UserDashboard = () => {
                   <ApiInfoModal
                     key={api._id}
                     name={api.name}
-                    description={api.description}
-                    imageUrl={api.imageUrl}
-                    link={api.link}
+                    short_description={api.name=="recipeDB" ? temp_api_data.recipeDB.short_description : temp_api_data.flavorDB.short_description}
+                    long_description={api.name=="recipeDB" ? temp_api_data.recipeDB.long_description : temp_api_data.flavorDB.long_description}
+                    imageUrl={api.name=="recipeDB" ? temp_api_data.recipeDB.image : temp_api_data.flavorDB.image}
+                    link={api.name=="recipeDB" ? temp_api_data.recipeDB.link : temp_api_data.flavorDB.link}
                     subapis={api.subapis}
                   />
                 ))}

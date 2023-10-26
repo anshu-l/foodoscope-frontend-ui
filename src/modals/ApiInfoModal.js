@@ -48,7 +48,7 @@ export default function ApiInfoModal({
             <h1 className="text-xl truncate font-medium text-gray-700 dark:text-white">
               {name}
             </h1>
-            <p className="mt-3 text-gray-500 dark:text-gray-300">
+            <p className="mt-1 text-gray-500 dark:text-gray-300">
               {short_description}
             </p>
           </div>
