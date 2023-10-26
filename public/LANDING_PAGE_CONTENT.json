@@ -1,93 +1,107 @@
 {
   "hero": {
-    "heading": "Revolutionizing How You Think About ",
-    "subheading": "With CoSyLab APIs for Computational Gastronomy",
+    "heading": "Digital Building Blocks of ",
+    "subheading": "Computational Gastronomy APIs",
     "typewriterWordsList": [
-      "Nutrition",
+      "Food",
       2000,
       "Flavor",
       2000,
-      "Food",
+      "Nutrition",
       2000,
       "Health",
+      2000,
+      "Sustainability",
       2000
     ],
-    "button": "Explore"
+    "button": "Explore APIs"
   },
   "explore": {
     "heading": "Explore Computational Gastronomy APIs",
-    "subheading": "We provide you with comprehensive computational gastronomy APIs for food, flavors, nutrition and health"
+    "subheading": "Extensive APIs for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
   },
   "pricing": {
-    "heading": "Start From Free",
+    "heading": "Subsription Plans",
     "subheadings": [
-      "Start with generous amount free tokens. If you need more tokens, you can simply pay-as-you-go with our flexible pricing plans!",
-      "If your institute interested in educational plans, contact us for more info."
+      "Discover the perfect plan for your API needs. Whether it's for exploration, flexibility, or unlimited access, the available plans cover it all."
     ],
     "plans": [
       {
-        "title": "Basic",
+        "title": "Trial Plan",
+        "subtext": "Taste the Possibilities",
         "titleGradientColors": ["bg-blue-500"],
-        "description": "Every user who registers on our platform is automatically enrolled in the Basic plan, which comes with a set number of tokens.",
-        "price": "Free",
-        "priceDescription": "Just signup on our platform"
+        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $500. It's the ideal plan to kickstart your journey and discover the potential."
       },
       {
-        "title": "Premium",
+        "type": "per token",
+        "title": "Pay-Per-Token Plan",
+        "subtext": "Ideal for Small Projects",
+        "titleGradientColors": ["from-blue-500", "via-purple-600", "to-red-600"],
+        "description": "Tailor your usage with the flexible pay-per-token plan. No commitments, just pay for what you use.",
+        "price": 0.05
+      },
+      {
+        "type": "time",
+        "title": "Premium Plan",
         "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
-        "description": "If you need more tokens than what the Basic plan offers, upgrade to our pay-as-you-go model Advanced plan.",
-        "price": 10,
-        "priceDescription": "Purchase as many tokens as you like"
+        "subtext": "Access without Limits",
+        "description": "Get unlimited access to the APIs. Choose the annual subscription to enjoy the full power of the APIs for an entire year.",
+        "price_monthly": "1,000",
+        "price_annual": "10,000"
       }
     ]
   },
   "faq": [
     {
-      "question": "What is CoSyLab API dashboard?",
-      "answer": "CoSyLab API dashboard is a platform developed by Complex Systems Laboratory, IIIT Delhi that allows users to subscribe to the laboratory's APIs resources and access them."
+      "question": "What is the FoodBytes API dashboard?",
+      "answer": "FoodBytes API dashboard is a platform that enables leveraging Computational Gastronomy API resources. The APIs include data points for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
     },
     {
-      "question": "What APIs are available on CoSyLab API dashboard and how can I access their info??",
-      "answer": "CoSyLab API dashboard offers a range of APIs that users can subscribe to, depending on their needs. List of available APIs is visible on the section above. Additionally, users can view the details of each API on the user dashboard too."
+      "question": "What APIs are available on the FoodBytes API dashboard, and how can I access them?",
+      "answer": "FoodBytes API dashboard offers a range of APIs that users can subscribe to, depending on their needs. The APIs include data points for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints. A list of available APIs is visible in the section above. The users can view the details of each API on the user dashboard."
     },
     {
-      "question": "How does the pricing and the token model work?",
-      "answer": "The pricing system on CoSyLab API dashboard is based on a fixed price per token. When a user logs in, they are given a set amount of tokens for free. If they want to access more resources, they can purchase additional tokens at the fixed price per token. The amount of tokens used is deducted from the user's account balance, and they can view the remaining balance on the dashboard. Users can also subscribe to an educational plan for a fixed period of time, which offers unlimited API tokens to access lab resources."
+      "question": "What is the trial plan?",
+      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $500, to explore the FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
     },
     {
-      "question": "How can I purchase additional tokens on the CoSyLab API dashboard?",
-      "answer": "To purchase additional tokens, you need to log in to your account, go to user dashboard and select the amount of tokens you wish to buy. After clicking on \"Request Tokens\" options, a request will be sent to the administrator. After you successfully complete corresponding payment for the tokens, your token request will be accepted by the administrator"
+      "question": "What are the available subscription plans?",
+      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based is priced at $1,000 per month, and an annual plan is charged at $10,000."
     },
     {
-      "question": "How can I see the amount of tokens I have used on the CoSyLab API dashboard?",
-      "answer": "To view the amount of tokens you have used, you can simply go to your user dashboard and check the amount of tokens remaining on your account"
+      "question": "How can I buy more tokens?",
+      "answer": "To buy more tokens, simply login to your account and navigate to the user dashboard. Select the number of tokens you want to purchase and click on the 'Request Tokens' button. Once you have completed the payment for the requested tokens, your account will be credited with the additional tokens after the payment is confirmed."
     },
     {
-      "question": "How can I reset my password if I forget it on the CoSyLab API dashboard?",
-      "answer": "If you forget your password, you can click on the \"Forgot Password\" link on the login page. You will be prompted to enter your email address, and then you will receive an email with a verfication link, after which you will have to reset your password."
+      "question": "How do I check my remaining token balance on the FoodBytes API dashboard?",
+      "answer": "To check your remaining token balance, simply log in to your user dashboard. You will find the information about the remaining tokens highlighted on the dashboard."
     },
     {
-      "question": "Is there an educational plan available on the CoSyLab API dashboard?",
-      "answer": "Yes, there is an educational plan available on the dashboard. To subscribe to the educational plan, you can contact the CoSyLab API dashboard team for more information. The educational plan offers an unlimited amount of API tokens to access lab resources for a fixed period of time."
+      "question": "How do I reset my password for the FoodBytes API dashboard?", 
+      "answer": "To reset your password, simply click the 'Forgot Password' button on the login page. You will be asked to provide your email address, and shortly afterwards, you will receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
     },
     {
-      "question": "How can I contact the CoSyLab API dashboard team for support?",
-      "answer": "If you need support, you can contact the CoSyLab API dashboard team by sending an email to the support email address provided on the dashboard. You can also submit a support request through the platform itself."
+      "question": "Is there an educational plan available on the FoodBytes API dashboard?",
+      "answer": "You may use the trial plan with 1,000 complimentary tokens worth $500 for educational purposes."
+    },
+    {
+      "question": "How can I contact the FoodBytes API dashboard team for support?",
+      "answer": "You can reach out to the FoodBytes API dashboard team by submitting a support request through the Contact section on the dashboard. Fill out the feedback form, and our team will get back to you as soon as possible."
     }
   ],
 
   "contact": {
     "heading": "Contact Us",
-    "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form, or visit us at our location!",
-    "address": "Infosys Center for Artificial Intelligence, Department of Computational Biology, IIIT-Delhi, New Delhi",
+    "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form.",
+    "address": "FoodBytes Technologies Pvt. Ltd., Innovation and Incubation Center, Seminar Block, IIIT Delhi, New Delhi, Delhi- 110020",
     "form": {
-      "key": "mvonvblz",
-      "heading": "What do you want to enquire?",
+      "key": "mdorlboj",
+      "heading": "What can we help you with?",
       "button": "Get in Touch"
     }
   },
   "footer": {
-    "message": "Made with ❤️ at CoSyLab, IIIT Delhi"
+    "message": "© 2023 FoodBytes Pvt. Ltd."
   },
   "infoBar": {
     "show": false,

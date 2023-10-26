@@ -5,7 +5,8 @@ import { Modal as ModalUI, Badge } from "flowbite-react";
 
 export default function ApiInfoModal({
   name,
-  description,
+  short_description,
+  long_description,
   imageUrl = "",
   link,
   subapis,
@@ -13,7 +14,7 @@ export default function ApiInfoModal({
   // STATE VARIABLES
   const [showModal, setShowModal] = useState(false);
   const infoVarMap = {
-    Description: description,
+    Description: long_description,
     Documentation: link,
   };
 
@@ -43,12 +44,14 @@ export default function ApiInfoModal({
             </span>
           )}
           <div className="mt-4 md:mx-4 md:mt-0 md:w-4/5">
-            <h1 className="text-xl truncate font-medium text-gray-700 capitalize dark:text-white">
+            <div>
+            <h1 className="text-xl truncate font-medium text-gray-700 dark:text-white">
               {name}
             </h1>
-            <p className="mt-3 text-gray-500 dark:text-gray-300">
-              {description}
+            <p className="mt-1 text-gray-500 dark:text-gray-300">
+              {short_description}
             </p>
+          </div>
           </div>
         </div>
       </div>
@@ -77,7 +80,7 @@ export default function ApiInfoModal({
               ))}
 
               <div className="flex flex-col gap-1">
-                <p className="font-medium dark:text-white">Sub API's</p>
+                <p className="font-medium dark:text-white">Sub APIs</p>
                 <div className="flex flex-row flex-wrap gap-2">
                   {subapis.length > 0 ? (
                     subapis.map((subapi) => (

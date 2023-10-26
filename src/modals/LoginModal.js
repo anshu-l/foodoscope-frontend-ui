@@ -79,7 +79,6 @@ export default function LoginModal() {
   return (
     <>
       <Button
-        color="light"
         pill="true"
         onClick={() => {
           setShowModal(true);
@@ -105,7 +104,7 @@ export default function LoginModal() {
               <img src={logo} className="w-24 mb-12"></img>
 
               <h3 className="pb-8 text-xl font-medium text-gray-900 dark:text-white">
-                Login to Dashboard
+                Login to FoodBytes Dashboard
               </h3>
 
               <form
