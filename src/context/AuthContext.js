@@ -139,7 +139,7 @@ export function AuthProvider({ children }) {
   function logout() {
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("userInfo");
-    navigate("/login/");
+    navigate("/");
   }
   // withCredentials: true
 
