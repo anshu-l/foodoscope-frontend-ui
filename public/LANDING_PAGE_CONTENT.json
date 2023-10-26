@@ -52,36 +52,36 @@
   },
   "faq": [
     {
-      "question": "What is FoodBytes API dashboard?",
-      "answer": "FoodBytes API dashboard is a platform that enables leveraging Computational Gastronomy API resources. The APIs include datapoints for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
+      "question": "What is the FoodBytes API dashboard?",
+      "answer": "FoodBytes API dashboard is a platform that enables leveraging Computational Gastronomy API resources. The APIs include data points for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
     },
     {
-      "question": "What APIs are available on FoodBytes API dashboard and how can I access them?",
-      "answer": "FoodBytes API dashboard offers a range of APIs that users can subscribe to, depending on their needs. The APIs include datapoints for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints. A list of available APIs is visible in the section above. The users can view the details of each API on the user dashboard."
+      "question": "What APIs are available on the FoodBytes API dashboard, and how can I access them?",
+      "answer": "FoodBytes API dashboard offers a range of APIs that users can subscribe to, depending on their needs. The APIs include data points for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints. A list of available APIs is visible in the section above. The users can view the details of each API on the user dashboard."
     },
     {
       "question": "What is the trial plan?",
-      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $500, to explore FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
+      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $500, to explore the FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
     },
     {
       "question": "What are the available subscription plans?",
-      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based is priced at $1,000 per month and an annual plan is charged at $10,000."
+      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based is priced at $1,000 per month, and an annual plan is charged at $10,000."
     },
     {
       "question": "How can I buy more tokens?",
-      "answer": "To buy more tokens, simply log in to your account and navigate to the user dashboard. Select the number of tokens you want to purchase and click on the 'Request Tokens' button. Once you have completed the payment for the requested tokens, your account will be credited with the additional tokens after the payment is confirmed."
+      "answer": "To buy more tokens, simply login to your account and navigate to the user dashboard. Select the number of tokens you want to purchase and click on the 'Request Tokens' button. Once you have completed the payment for the requested tokens, your account will be credited with the additional tokens after the payment is confirmed."
     },
     {
       "question": "How do I check my remaining token balance on the FoodBytes API dashboard?",
-      "answer": "To check your remaining token balance, simply log in to your user dashboard. You will find the information about the number of remaining tokens highlighted on the dashboard."
+      "answer": "To check your remaining token balance, simply log in to your user dashboard. You will find the information about the remaining tokens highlighted on the dashboard."
     },
     {
       "question": "How do I reset my password for the FoodBytes API dashboard?", 
-      "answer": "To reset your password, simply click the 'Forgot Password' button on the login page. You will be asked to provide your email address, and shortly afterward, you'll receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
+      "answer": "To reset your password, simply click the 'Forgot Password' button on the login page. You will be asked to provide your email address, and shortly afterwards, you will receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
     },
     {
       "question": "Is there an educational plan available on the FoodBytes API dashboard?",
-      "answer": "For educational purposes, you may use the trial plan with 1000 complimentary tokens worth $500."
+      "answer": "You may use the trial plan with 1000 complimentary tokens worth $500 for educational purposes."
     },
     {
       "question": "How can I contact the FoodBytes API dashboard team for support?",
