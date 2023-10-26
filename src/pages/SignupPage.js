@@ -62,7 +62,7 @@ const SignupPage = () => {
 
 	return (
 		<AuthorizationPage>
-			<div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg">
+			<div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg dark:bg-gray-700 dark:text-white">
 				<img src={logo} className="w-24" alt="Logo" />
 				<h1 className="mb-8 mt-6 font-medium">
 					Signup for a FoodBytes API Account

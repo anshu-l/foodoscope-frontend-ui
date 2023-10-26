@@ -8,6 +8,9 @@ module.exports = {
     extend: {
       backgroundImage: {
         signup: "url(assets/login_wallpaper.jpg)",
+      },
+      backdropContrast: {
+        95: '.95',
       }
     },
   },
