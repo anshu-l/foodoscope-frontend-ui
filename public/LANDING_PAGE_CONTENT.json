@@ -89,6 +89,10 @@
     {
       "question": "How can I contact the FoodBytes API dashboard team for support?",
       "answer": "You can reach out to the FoodBytes API dashboard team by submitting a support request through the Contact section on the dashboard. Fill out the feedback form, and our team will get back to you as soon as possible."
+    },
+    {
+      "question": "How can I inquire about pricing information?",
+      "answer": "Send an enquiry to bagler+api@iiitd.ac.in"
     }
   ],
 
