@@ -1,3 +1,5 @@
+// PricingSection
+
 export default function PricingSection({ content }) {
   return (
     <section
@@ -39,7 +41,8 @@ export default function PricingSection({ content }) {
                     </p>
                     {plan.type == "per token" ? (
                       <h2 className="mt-4 text-2xl font-bold text-gray-700 sm:text-3xl dark:text-gray-300">
-                        ${plan.price}{" "}
+                        {/* ${plan.price}{" "} */}
+                        ${"___ "}
                         <span className="text-base font-medium">per token</span>
                       </h2>
                     ) : (plan.type == "time" && (
@@ -47,9 +50,11 @@ export default function PricingSection({ content }) {
                       //   {plan.price}
                       // </h2>
                       <h2 className="mt-4 text-2xl font-bold text-grey-700 sm:text-3xl dark:text-gray-300">
-                        ${plan.price_annual}{" "}
+                        {/* ${plan.price_annual}{" "} */}
+                        ${"___ "}
                         <span className="text-base font-medium">per year</span> {"\n"}
-                        <div className="text-base font-medium opacity-50">or ${plan.price_monthly}{" "}per month</div>
+                        {/* <div className="text-base font-medium opacity-50">or ${plan.price_monthly}{" "}per month</div> */}
+                        <div className="text-base font-medium opacity-50">or ${"___ "}per month</div>
                       </h2>
                     ))}
                     <p className="mt-1 text-gray-500 dark:text-gray-300">

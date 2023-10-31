@@ -1,3 +1,5 @@
+// UserDashboard
+
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -95,7 +97,7 @@ const UserDashboard = () => {
       "link": "https://documenter.getpostman.com/view/25274592/2s93ecvVAd",
     },
     "flavorDB" : {
-      "short_description": "Flavor profiles of ~1,000 natural ingredients.",
+      "short_description": "flavor profiles of ~1,000 natural ingredients.",
       "long_description": "Flavor molecule constitution, their taste and odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
       "image": flavorDB_logo,
       "link": "",

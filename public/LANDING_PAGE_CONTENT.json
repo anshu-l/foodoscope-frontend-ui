@@ -5,6 +5,8 @@
     "typewriterWordsList": [
       "Food",
       2000,
+      "Recipe",
+      2000,
       "Flavor",
       2000,
       "Nutrition",
@@ -21,7 +23,7 @@
     "subheading": "Extensive APIs for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints."
   },
   "pricing": {
-    "heading": "Subscription Plans",
+    "heading": "Subsription Plans",
     "subheadings": [
       "Discover the perfect plan for your API needs. Whether it's for exploration, flexibility, or unlimited access, the available plans cover it all."
     ],
@@ -30,7 +32,7 @@
         "title": "Trial Plan",
         "subtext": "Taste the Possibilities",
         "titleGradientColors": ["bg-blue-500"],
-        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $500. It's the ideal plan to kickstart your journey and discover the potential."
+        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $___. It's the ideal plan to kickstart your journey and discover the potential."
       },
       {
         "type": "per token",
@@ -62,11 +64,11 @@
     },
     {
       "question": "What is the trial plan?",
-      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $500, to explore the FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
+      "answer": "The Trial Plan provides 1,000 complimentary tokens, valued at $___, to explore the FoodBytes API Dashboard. Post the trial period, the user can upgrade to a premium subscription."
     },
     {
       "question": "What are the available subscription plans?",
-      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $0.05 per token. The Time-Based is priced at $1,000 per month, and an annual plan is charged at $10,000."
+      "answer": "We offer two subscription plans: Token-Based and Time-Based. The Token-Based plan is priced at $___ per token. The Time-Based is priced at $___ per month, and an annual plan is charged at $___."
     },
     {
       "question": "How can I buy more tokens?",
@@ -82,7 +84,7 @@
     },
     {
       "question": "Is there an educational plan available on the FoodBytes API dashboard?",
-      "answer": "You may use the trial plan with 1,000 complimentary tokens worth $500 for educational purposes."
+      "answer": "You may use the trial plan with 1,000 complimentary tokens worth $___ for educational purposes."
     },
     {
       "question": "How can I contact the FoodBytes API dashboard team for support?",

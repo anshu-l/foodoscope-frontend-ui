@@ -1,3 +1,5 @@
+// ExploreSection
+
 import { Spinner, useThemeMode } from "flowbite-react";
 import ApiInfoModal from "../../modals/ApiInfoModal";
 import recipeDB_logo from "../../assets/recipeDB_logo.png";
@@ -14,7 +16,7 @@ export default function ExploreSection({ content, apisList }) {
       "link": "https://documenter.getpostman.com/view/25274592/2s93ecvVAd",
     },
     "flavorDB" : {
-      "short_description": "Flavor profiles of ~1,000 natural ingredients.",
+      "short_description": "flavor profiles of ~1,000 natural ingredients.",
       "long_description": "Flavor molecule constitution, their taste and odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
       "image": flavorDB_logo,
       "link": "",

@@ -1,3 +1,5 @@
+// RequestTokens
+
 import React, { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { Alert, Spinner, Button, TextInput } from "flowbite-react";
@@ -141,12 +143,13 @@ export default function RequestTokens({
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 md:gap-4 w-full">
         <div className="flex flex-col w-fit">
           <p className="text-slate-700 dark:text-slate-100">
-            At ₹{paymentInfo.pricePerToken} per token
+            {/* At ₹{paymentInfo.pricePerToken} per token */}
+            At ${"___"} per token
           </p>
           <p className="font-medium text-lg dark:text-white">Total cost</p>
           <p className="text-2xl dark:text-white truncate overflow-hidden">
-            <span>₹</span>
-            {(() => {
+            <span>$</span> {"___"}
+            {/* {(() => {
               if (requestedTokens) {
                 if (!isNaN(requestedTokens) && parseInt(requestedTokens) >= 0) {
                   return (
@@ -158,7 +161,7 @@ export default function RequestTokens({
                 }
               }
               return 0;
-            })()}
+            })()} */}
           </p>
         </div>
         <div className="flex flex-col items-center gap-4 md:items-end">

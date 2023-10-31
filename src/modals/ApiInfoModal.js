@@ -1,3 +1,5 @@
+// ApiInfoModal
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState, useEffect } from "react";
 import { faCircleNodes } from "@fortawesome/free-solid-svg-icons";
@@ -80,7 +82,7 @@ export default function ApiInfoModal({
               ))}
 
               <div className="flex flex-col gap-1">
-                <p className="font-medium dark:text-white">Sub APIs</p>
+                <p className="font-medium dark:text-white">API Endpoints</p>
                 <div className="flex flex-row flex-wrap gap-2">
                   {subapis.length > 0 ? (
                     subapis.map((subapi) => (
