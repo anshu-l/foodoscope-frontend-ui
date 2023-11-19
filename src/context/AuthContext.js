@@ -59,7 +59,7 @@ export function AuthProvider({ children }) {
 
   async function signupPassword(data, pathname) {
     console.log('the path for singup is ', pathname);
-    const response = await axios.post(`${pathname}`, JSON.stringify(data), {
+    const response = await axios.post(`verify/${pathname}`, JSON.stringify(data), {
       headers: {
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": "*",

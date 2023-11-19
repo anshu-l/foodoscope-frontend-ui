@@ -13,7 +13,7 @@ const SignupPage = () => {
   // VARIABLES
   const { signupPassword } = useAuth();
   const navigate = useNavigate();
-  const pathname = window.location.pathname.substring("/dashboard".length);
+  const pathname = window.location.pathname.split("/").pop();
 
   // STATE VARIABLES
   const [submitError, setSubmitError] = useState("");
@@ -35,6 +35,7 @@ const SignupPage = () => {
       delete modifiedData.confirm_password;
 
       setLoading(true); // to avoid multiple submission
+      console.log(pathname, modifiedData, " pathname")
       const response = await signupPassword(modifiedData, pathname);
       setLoading(false);
 
