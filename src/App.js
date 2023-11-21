@@ -12,9 +12,12 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
 import SignupPasswordPage from "./pages/SignupPasswordPage";
 
+import APIRequests from "./pages/APIRequests";
+
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
 });
+
 
 function App() {
   return (
@@ -32,6 +35,7 @@ function App() {
         <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="try/*" element={<APIRequests />} />
       </Routes>
     </div>
   );
