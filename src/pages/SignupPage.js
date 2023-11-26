@@ -76,6 +76,7 @@ const SignupPage = () => {
 							<Label htmlFor="email1" value="Your email" />
 						</div>
 						<TextInput
+							className="dark:text-black"
 							id="email1"
 							type="email"
 							color={errors.email ? "failure" : null}
