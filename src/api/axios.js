@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export default axios.create({
-  baseURL: "http://localhost:6969",
+  baseURL: "https://api.foodbytes.co.in",
   headers: {
     "Content-type": "application/json",
     "Access-Control-Allow-Origin": "*",
