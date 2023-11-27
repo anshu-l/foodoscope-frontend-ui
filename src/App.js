@@ -35,7 +35,7 @@ function App() {
         <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
-        <Route path="try/*" element={<APIRequests />} />
+        <Route path="playground/*" element={<APIRequests />} />
       </Routes>
     </div>
   );

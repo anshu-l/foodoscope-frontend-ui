@@ -99,6 +99,14 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               Dashboard
             </Link>
           </Navbar.Link>
+          <Navbar.Link>
+            <Link
+              to="/playground"
+              className="hover:cursor-pointer"
+            >
+              Playground
+            </Link>
+          </Navbar.Link>
         </Navbar.Collapse>
       ) : (
         <Navbar.Collapse>
@@ -227,6 +235,14 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
               className="hover:cursor-pointer"
             >
               Dashboard
+            </Link>
+          </Navbar.Link>
+          <Navbar.Link>
+            <Link
+              to="/playground"
+              className="hover:cursor-pointer"
+            >
+              Playground
             </Link>
           </Navbar.Link>
           <Flowbite>
