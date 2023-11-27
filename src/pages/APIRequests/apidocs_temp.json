@@ -1,0 +1,619 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API Endpoint Playground",
+    "contact": {
+      "email": "example@example.co.in"
+    }
+  },
+  "host": "api.foodbytes.co.in",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "recipe",
+      "description": "118,000+ recipes from across the globe"
+    }
+  ],
+  "schemes": [
+    "https",
+    "http"
+  ],
+  "paths": {
+    "/recipe/recipeOftheDay": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe of the Day",
+        "description": "",
+        "operationId": "getRecipeoftheDay",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+            
+          },
+          "400": {
+            "description": "Invalid"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe/{recipeId}": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by ID",
+        "description": "",
+        "operationId": "getRecipeById",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "recipeId",
+            "in": "path",
+            "description": "ID of recipe to return",
+            "required": true,
+            "type": "integer",
+            "format": "int64" 
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    
+    "/recipe-search/regions": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Region",
+        "description": "",
+        "operationId": "getRecipeByRegion",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Region",
+            "type": "string"
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "description": "Name of the Subregion",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "continent",
+            "in": "query",
+            "description": "continent",
+            "required":false,
+            "type": "string",
+            "default": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+            
+          },
+          "400": {
+            "description": "Invalid Region supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/sub-regions": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Country",
+        "description": "",
+        "operationId": "getRecipeByCOuntry",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Country",
+            "type": "string",
+            "required":true
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the region",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "continent",
+            "in": "query",
+            "description": "continent",
+            "required":false,
+            "type": "string",
+            "default": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Region supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    
+    "/recipe-search/continents": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Continents",
+        "description": "",
+        "operationId": "getRecipeByContinents",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Continent",
+            "type": "string",
+            "required":true
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the region",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "description": "subregion",
+            "required":false,
+            "type": "string",
+            "default": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/recipe": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Search in recipe's table or by recipe title",
+        "description": "",
+        "operationId": "SearchinRecipeTable",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Region",
+            "type": "string",
+            "required":false
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the Region",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "description": "Name of the Subregion",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "searchTerm",
+            "required":false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "",
+            "required": true,
+            "type": "integer",
+            "default": 0,
+            "format": "int64"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Region supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/ingredients": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by searching ingredients used",
+        "description": "",
+        "operationId": "getRecipeByingredients",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "ingredientUsed",
+            "in": "query",
+            "description": "Ingredients Used",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Ingredient supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/ingredientNotUsed": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by searching ingredients used",
+        "description": "",
+        "operationId": "getRecipeByingredients",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "ingredientNotUsed",
+            "in": "query",
+            "description": "Ingredients Not Used",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Ingredient supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/categories": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Category",
+        "description": "",
+        "operationId": "getRecipeByCategory",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Category",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Category supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/recipesAdvanced": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Search for Nutrition",
+        "description": "",
+        "operationId": "SearchForNutrition",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "",
+            "required": true,
+            "type": "integer",
+            "default": 0,
+            "format": "int64"
+          },
+          
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          },
+
+          {
+            "name": "sortColumn",
+            "in": "query",
+            "description": "sort the Columns",
+            "type": "string",
+            "required":false
+          },
+          {
+            "name": "sortType",
+            "in": "query",
+            "description": "sort by type",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "searchTerm",
+            "required":false,
+            "type": "string",
+            "default": ""
+          }
+          
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/processes": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Cooking Processes",
+        "description": "",
+        "operationId": "getRecipeByProcess",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Process",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+
+    "/recipe-search/utensils": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Utensil",
+        "description": "",
+        "operationId": "getRecipeByUtensil",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Utensil",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Authorization": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}
