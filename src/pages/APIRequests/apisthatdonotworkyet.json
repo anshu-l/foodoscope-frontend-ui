@@ -1,0 +1,210 @@
+{
+    "/recipe-search/recipesAdvanced": {
+    "post": {
+      "tags": [
+        "recipe"
+      ],
+      "summary": "[Defunct] Advanced recipe search with multiple filters",
+      "description": "Allows advanced searching of recipes based on multiple criteria including ingredients, nutritional information, and more.",
+      "operationId": "postRecipesAdvancedSearch",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "advancedSearch",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "continent": {"type": "string"},
+              "region": {"type": "string"},
+              "subRegion": {"type": "string"},
+              "recipeTitle": {"type": "string"},
+              "ingredientUsed": {"type": "string"},
+              "ingredientNotUsed": {"type": "string"},
+              "cookingProcess": {"type": "string"},
+              "utensil": {"type": "string"},
+              "energyMin": {"type": "integer"},
+              "energyMax": {"type": "integer"},
+              "carbohydratesMin": {"type": "integer"},
+              "carbohydratesMax": {"type": "integer"},
+              "fatMin": {"type": "integer"},
+              "fatMax": {"type": "integer"},
+              "proteinMin": {"type": "integer"},
+              "proteinMax": {"type": "integer"},
+              "page": {"type": "integer", "format": "int32"},
+              "pageSize": {"type": "integer", "format": "int32"}
+            },
+            "required": ["page", "pageSize"]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation"
+        },
+        "400": {
+          "description": "Invalid request"
+        }
+      },
+      "security": [
+        {
+          "Authorization": []
+        }
+      ]
+    }
+  },
+  
+  "/recipe-search/recipesByNutrition": {
+    "post": {
+      "tags": [
+        "recipe"
+      ],
+      "summary": "[Defunct] Search recipes by nutritional values",
+      "description": "Allows filtering of recipes based on nutritional values such as energy, carbohydrates, fat, and protein.",
+      "operationId": "postRecipesByNutrition",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "nutritionFilters",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "energyMin": {"type": "integer"},
+              "energyMax": {"type": "integer"},
+              "carbohydratesMin": {"type": "integer"},
+              "carbohydratesMax": {"type": "integer"},
+              "fatMin": {"type": "integer"},
+              "fatMax": {"type": "integer"},
+              "proteinMin": {"type": "integer"},
+              "proteinMax": {"type": "integer"},
+              "page": {"type": "integer", "format": "int32"},
+              "pageSize": {"type": "integer", "format": "int32"}
+            },
+            "required": ["page", "pageSize"]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation, returns recipes matching the nutritional criteria."
+        },
+        "400": {
+          "description": "Invalid request parameters"
+        }
+      },
+      "security": [
+        {
+          "Authorization": []
+        }
+      ]
+    }
+  },
+
+  "/recipe-search/recipesByIngredient": {
+    "post": {
+      "tags": [
+        "recipe"
+      ],
+      "summary": "[Defunct] Search recipes by ingredients",
+      "description": "Allows searching for recipes by specifying ingredients used or not used.",
+      "operationId": "postRecipesByIngredient",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "ingredientFilters",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ingredientUsed": {"type": "string"},
+              "ingredientNotUsed": {"type": "string"},
+              "page": {"type": "integer", "format": "int32"},
+              "pageSize": {"type": "integer", "format": "int32"}
+            },
+            "required": ["page", "pageSize"]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation, returns recipes that match the ingredient criteria."
+        },
+        "400": {
+          "description": "Invalid request parameters"
+        }
+      },
+      "security": [
+        {
+          "Authorization": []
+        }
+      ]
+    }
+  },
+
+  "/recipe-search/recipesByCategory": {
+    "post": {
+      "tags": [
+        "recipe"
+      ],
+      "summary": "[Defunct] Search recipes by category",
+      "description": "Allows searching for recipes by category.",
+      "operationId": "postRecipesByCategory",
+      "consumes": [
+        "application/json"
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "parameters": [
+        {
+          "in": "body",
+          "name": "categoryFilters",
+          "required": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "categoryUsed": {"type": "string"},
+              "categoryNotUsed": {"type": "string"},
+              "searchTerm": {"type": "string"},
+              "page": {"type": "integer", "format": "int32"},
+              "pageSize": {"type": "integer", "format": "int32"}
+            },
+            "required": ["page", "pageSize"]
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation, returns recipes that match the category criteria."
+        },
+        "400": {
+          "description": "Invalid request parameters"
+        }
+      },
+      "security": [
+        {
+          "Authorization": []
+        }
+      ]
+    }
+  }
+}
