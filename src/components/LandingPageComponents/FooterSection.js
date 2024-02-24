@@ -9,12 +9,12 @@ export default function FooterSection({ content }) {
           <img
             className="w-auto h-7 mix-blend-multiply dark:hidden"
             src={fullLightLogo}
-            alt="FoodBytes IIIT Delhi Logo"
+            alt="Foodoscope IIIT Delhi Logo"
           />
           <img
             className="w-auto h-7 hidden dark:block dark:mix-blend-screen"
             src={fullDarkLogo}
-            alt="FoodBytes IIIT Delhi Logo"
+            alt="Foodoscope IIIT Delhi Logo"
           />
         </a>
         <p className="text-sm text-gray-600 dark:text-gray-300">
