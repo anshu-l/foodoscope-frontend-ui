@@ -111,16 +111,8 @@
             {
               "name": "subRegion",
               "in": "query",
-              "description": "Name of the Subregion",
+              "description": "Name of the Subregion/Country",
               "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "continent",
-              "in": "query",
-              "description": "continent",
-              "required":false,
               "type": "string",
               "default": ""
             },
@@ -140,7 +132,7 @@
               
             },
             "400": {
-              "description": "Invalid Region supplied"
+              "description": "Invalid Information supplied"
             },
             "404": {
               "description": "Recipe not found"
@@ -159,9 +151,9 @@
           "tags": [
             "recipe"
           ],
-          "summary": "Gets a recipe by Country",
+          "summary": "Gets a recipe by Subregion/Country",
           "description": "",
-          "operationId": "getRecipeByCOuntry",
+          "operationId": "getRecipeByCountry",
           "produces": [
             "application/json"
           ],
@@ -169,23 +161,15 @@
             {
               "name": "searchText",
               "in": "query",
-              "description": "Name of the Country",
+              "description": "Name of the Subregion/Country",
               "type": "string",
               "required":true
             },
-            {
+{
               "name": "region",
               "in": "query",
-              "description": "Name of the region",
+              "description": "Name of the Region",
               "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "continent",
-              "in": "query",
-              "description": "continent",
-              "required":false,
               "type": "string",
               "default": ""
             },
@@ -204,7 +188,7 @@
               "description": "Successful operation"
             },
             "400": {
-              "description": "Invalid Region supplied"
+              "description": "Invalid Information supplied"
             },
             "404": {
               "description": "Recipe not found"
@@ -241,7 +225,7 @@
             {
               "name": "region",
               "in": "query",
-              "description": "Name of the region",
+              "description": "Name of the Region",
               "required": false,
               "type": "string",
               "default": ""
@@ -249,7 +233,7 @@
             {
               "name": "subRegion",
               "in": "query",
-              "description": "subregion",
+              "description": "Name of the Subregion/Country",
               "required":false,
               "type": "string",
               "default": ""
@@ -350,7 +334,7 @@
               "description": "Successful operation"
             },
             "400": {
-              "description": "Invalid Region supplied"
+              "description": "Invalid Information supplied"
             },
             "404": {
               "description": "Recipe not found"
@@ -494,7 +478,7 @@
               "description": "Successful operation"
             },
             "400": {
-              "description": "Invalid Information supplied"
+              "description": "Invalid Process Information supplied"
             },
             "404": {
               "description": "Recipe not found"
