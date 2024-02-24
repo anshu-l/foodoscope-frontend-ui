@@ -231,14 +231,6 @@
               "default": ""
             },
             {
-              "name": "subRegion",
-              "in": "query",
-              "description": "Name of the Subregion/Country",
-              "required":false,
-              "type": "string",
-              "default": ""
-            },
-            {
               "name": "pageSize",
               "in": "query",
               "description": "Number of records to return",
