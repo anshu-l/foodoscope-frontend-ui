@@ -90,17 +90,17 @@ const SignupPage = () => {
               helperText={
                 errors.password && errors.password.type === "required"
                   ? "Password is required"
-                  : errors.password && errors.password.type === "minLength"
-                  ? "Password should be at-least 8 characters"
-                  : errors.password && errors.password.type === "pattern" 
-                  ? "Password should have atleast one alphabet, one number, one special character"
+                  // : errors.password && errors.password.type === "minLength"
+                  // ? "Password should be at-least 8 characters"
+                  // : errors.password && errors.password.type === "pattern" 
+                  // ? "Password should have atleast one alphabet, one number, one special character"
                   : null
               }
               required={true}
               {...register("password", {
                 required: true,
-                minLength: 8,
-                pattern: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
+                // minLength: 8,
+                // pattern: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
               })}
             />
               <button
@@ -144,7 +144,7 @@ const SignupPage = () => {
                       return "Passwords do not match"; // this return value is the message
                     }
                   },
-                  minLength: 8,
+                  // minLength: 8,
                 })}
               />
               <button
