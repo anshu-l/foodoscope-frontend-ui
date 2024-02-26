@@ -100,12 +100,14 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             </Link>
           </Navbar.Link>
           <Navbar.Link>
-            <Link
-              to="/playground"
+            <a
+              href="/playground"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:cursor-pointer"
             >
               Playground
-            </Link>
+            </a>
           </Navbar.Link>
         </Navbar.Collapse>
       ) : (

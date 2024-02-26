@@ -6,7 +6,7 @@
         "email": "example@example.co.in"
       }
     },
-    "host": "api.foodbytes.co.in",
+    "host": "api.foodoscope.com",
     "basePath": "/",
     "tags": [
       {
