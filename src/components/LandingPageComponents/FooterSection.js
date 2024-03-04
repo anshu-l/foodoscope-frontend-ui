@@ -1,5 +1,5 @@
-import fullLightLogo from "../../assets/foodbytes_logo_full_light.png";
-import fullDarkLogo from "../../assets/foodbytes_logo_full_dark.png";
+import fullLightLogo from "../../assets/white-logo.png";
+import fullDarkLogo from "../../assets/black-logo.png";
 
 export default function FooterSection({ content }) {
   return (
