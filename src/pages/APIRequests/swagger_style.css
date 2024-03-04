@@ -8663,6 +8663,9 @@
   position: relative;
   top: -6px;
 }
+.parameter__enum{
+  display: none;
+}
 .swagger-ui .parameter__extension,
 .swagger-ui .parameter__in {
   color: gray;

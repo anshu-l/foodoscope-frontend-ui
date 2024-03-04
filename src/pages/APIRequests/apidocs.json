@@ -1,543 +1,1268 @@
 {
-    "swagger": "2.0",
-    "info": {
-      "title": "API Endpoint Playground",
-      "contact": {
-        "email": "example@example.co.in"
+  "swagger": "2.0",
+  "info": {
+    "title": "API Endpoint Playground",
+    "contact": {
+      "email": "example@example.co.in"
+    }
+  },
+  "host": "api.foodoscope.com",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "recipe",
+      "description": "118,000+ recipes from across the globe"
+    }
+  ],
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "paths": {
+    "/recipe/recipeOftheDay": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe of the Day",
+        "description": "",
+        "operationId": "getRecipeoftheDay",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
       }
     },
-    "host": "api.foodoscope.com",
-    "basePath": "/",
-    "tags": [
-      {
-        "name": "recipe",
-        "description": "118,000+ recipes from across the globe"
-      }
-    ],
-    "schemes": [
-      "http",
-      "https"
-    ],
-    "paths": {
-      "/recipe/recipeOftheDay": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe of the Day",
-          "description": "",
-          "operationId": "getRecipeoftheDay",
-          "produces": [
-            "application/json"
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-              
-            },
-            "400": {
-              "description": "Invalid"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
+    "/recipe/{recipeId}": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by ID",
+        "description": "",
+        "operationId": "getRecipeById",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "recipeId",
+            "in": "path",
+            "description": "ID of recipe to return",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
           },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe/{recipeId}": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by ID",
-          "description": "",
-          "operationId": "getRecipeById",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "recipeId",
-              "in": "path",
-              "description": "ID of recipe to return",
-              "required": true,
-              "type": "integer",
-              "format": "int64" 
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid ID supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
+          "400": {
+            "description": "Invalid ID supplied"
           },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-      
-      "/recipe-search/regions": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Region",
-          "description": "",
-          "operationId": "getRecipeByRegion",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Name of the Region",
-              "type": "string"
-            },
-            {
-              "name": "subRegion",
-              "in": "query",
-              "description": "Name of the Subregion/Country",
-              "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-              
-            },
-            "400": {
-              "description": "Invalid Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe-search/sub-regions": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Subregion/Country",
-          "description": "",
-          "operationId": "getRecipeByCountry",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Name of the Subregion/Country",
-              "type": "string",
-              "required":true
-            },
-{
-              "name": "region",
-              "in": "query",
-              "description": "Name of the Region",
-              "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      
-      "/recipe-search/continents": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Continents",
-          "description": "",
-          "operationId": "getRecipeByContinents",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Name of the Continent",
-              "type": "string",
-              "required":true
-            },
-            {
-              "name": "region",
-              "in": "query",
-              "description": "Name of the Region",
-              "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe-search/recipe": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Search in recipe's table or by recipe title",
-          "description": "",
-          "operationId": "SearchinRecipeTable",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Recipe Title or matching keyword",
-              "type": "string",
-              "required":false
-            },
-            {
-              "name": "region",
-              "in": "query",
-              "description": "Name of the Region",
-              "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "subRegion",
-              "in": "query",
-              "description": "Name of the Subregion",
-              "required": false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "searchTerm",
-              "in": "query",
-              "description": "searchTerm",
-              "required":false,
-              "type": "string",
-              "default": ""
-            },
-            {
-              "name": "page",
-              "in": "query",
-              "description": "",
-              "required": true,
-              "type": "integer",
-              "default": 0,
-              "format": "int64"
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe-search/ingredients": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by searching ingredients used",
-          "description": "",
-          "operationId": "getRecipeByingredients",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Ingredients Used",
-              "required": true,
-              "type": "string"
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Ingredient supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe-search/categories": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Category",
-          "description": "",
-          "operationId": "getRecipeByCategory",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Category",
-              "required": true,
-              "type": "string"
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Category supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-        
-      "/recipe-search/processes": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Cooking Processes",
-          "description": "",
-          "operationId": "getRecipeByProcess",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Process",
-              "required": true,
-              "type": "string"
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Process Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
-      },
-  
-      "/recipe-search/utensils": {
-        "get": {
-          "tags": [
-            "recipe"
-          ],
-          "summary": "Gets a recipe by Utensil",
-          "description": "",
-          "operationId": "getRecipeByUtensil",
-          "produces": [
-            "application/json"
-          ],
-          "parameters": [
-            {
-              "name": "searchText",
-              "in": "query",
-              "description": "Utensil",
-              "required": true,
-              "type": "string"
-            },
-            {
-              "name": "pageSize",
-              "in": "query",
-              "description": "Number of records to return",
-              "required": true,
-              "type": "integer",
-              "default": 10,
-              "format": "int64"
-            }
-          ],
-          "responses": {
-            "200": {
-              "description": "Successful operation"
-            },
-            "400": {
-              "description": "Invalid Information supplied"
-            },
-            "404": {
-              "description": "Recipe not found"
-            }
-          },
-          "security": [
-            {
-              "Authorization": []
-            }
-          ]
-        }
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
       }
     },
-    "securityDefinitions": {
-      "Authorization": {
-        "type": "apiKey",
-        "name": "Authorization",
-        "in": "header",
-        "description": "For accessing the API, a valid JWT token must be passed in all queries in the 'Authorization' header. The token must be prefixed by the word 'Bearer' followed by a space. The token is generated by the API. Here is an example of how the Authorization header should appear: Bearer <API_KEY>"
+    "/recipe-search/regions": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Region",
+        "description": "",
+        "operationId": "getRecipeByRegion",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Region",
+            "enum": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland ",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ],
+            "type": "string",
+            "default":"Australian"
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "description": "Name of the Subregion/Country",
+            "enum": [
+              "Angolan",
+              "Argentine",
+              "Australian",
+              "Austrian",
+              "Bangladeshi",
+              "Belgian",
+              "Brazilian",
+              "Cambodian",
+              "Canadian",
+              "Chilean",
+              "Chinese",
+              "Colombian",
+              "Costa Rican",
+              "Cuban",
+              "Czech",
+              "Danish",
+              "Dutch",
+              "Ecuadorean",
+              "Egyptian",
+              "English",
+              "Ethiopian",
+              "Filipino",
+              "Finnish",
+              "French",
+              "German",
+              "Greek",
+              "Guatemalan",
+              "Honduran",
+              "Hungarian",
+              "Icelandic",
+              "Indian",
+              "Indonesian",
+              "Iraqi",
+              "Irish",
+              "Israeli",
+              "Italian",
+              "Jamaican",
+              "Japanese",
+              "Korean",
+              "Laotian",
+              "Lebanese",
+              "Libyan",
+              "Malaysian",
+              "Mexican",
+              "Mongolian",
+              "Moroccan",
+              "Namibian",
+              "Nepalese",
+              "New Zealander",
+              "Nigerian",
+              "Norwegian",
+              "Pakistani",
+              "Palestinian",
+              "Peruvian",
+              "Polish",
+              "Portuguese",
+              "Puerto Rican",
+              "Rest Caribbean",
+              "Rest Eastern European",
+              "Rest Middle Eastern",
+              "Russian",
+              "Saudi Arabian",
+              "Scottish",
+              "Somalian",
+              "Spanish",
+              "Sudanese",
+              "Swedish",
+              "Swiss",
+              "Thai",
+              "Turkish",
+              "UK",
+              "US",
+              "Venezuelan",
+              "Vietnamese",
+              "Welsh"
+            ],
+            "required": false,
+            "type": "string",
+            "default": "Angolan"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/sub-regions": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Subregion/Country",
+        "description": "",
+        "operationId": "getRecipeByCountry",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Subregion/Country",
+            "enum": [
+              "Angolan",
+              "Argentine",
+              "Australian",
+              "Austrian",
+              "Bangladeshi",
+              "Belgian",
+              "Brazilian",
+              "Cambodian",
+              "Canadian",
+              "Chilean",
+              "Chinese",
+              "Colombian",
+              "Costa Rican",
+              "Cuban",
+              "Czech",
+              "Danish",
+              "Dutch",
+              "Ecuadorean",
+              "Egyptian",
+              "English",
+              "Ethiopian",
+              "Filipino",
+              "Finnish",
+              "French",
+              "German",
+              "Greek",
+              "Guatemalan",
+              "Honduran",
+              "Hungarian",
+              "Icelandic",
+              "Indian",
+              "Indonesian",
+              "Iraqi",
+              "Irish",
+              "Israeli",
+              "Italian",
+              "Jamaican",
+              "Japanese",
+              "Korean",
+              "Laotian",
+              "Lebanese",
+              "Libyan",
+              "Malaysian",
+              "Mexican",
+              "Mongolian",
+              "Moroccan",
+              "Namibian",
+              "Nepalese",
+              "New Zealander",
+              "Nigerian",
+              "Norwegian",
+              "Pakistani",
+              "Palestinian",
+              "Peruvian",
+              "Polish",
+              "Portuguese",
+              "Puerto Rican",
+              "Rest Caribbean",
+              "Rest Eastern European",
+              "Rest Middle Eastern",
+              "Russian",
+              "Saudi Arabian",
+              "Scottish",
+              "Somalian",
+              "Spanish",
+              "Sudanese",
+              "Swedish",
+              "Swiss",
+              "Thai",
+              "Turkish",
+              "UK",
+              "US",
+              "Venezuelan",
+              "Vietnamese",
+              "Welsh"
+            ],
+            "type": "string",
+            "required": true,
+            "default": "Angolan"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the Region",
+            "enum": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland ",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ],
+            "required": false,
+            "type": "string",
+            "default": "Australian"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/continents": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Continents",
+        "description": "",
+        "operationId": "getRecipeByContinents",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Name of the Continent",
+            "enum": [
+              "African",
+              "Asian",
+              "Australasian",
+              "European",
+              "Latin American",
+              "North American"
+            ],
+            "type": "string",
+            "required": true,
+            "default": "African"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the Region",
+            "enum": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland ",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ],
+            "required": false,
+            "type": "string",
+            "default": "Australian"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/recipe": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Search in recipe's table or by recipe title",
+        "description": "",
+        "operationId": "SearchinRecipeTable",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Recipe Title or matching keyword",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Name of the Region",
+            "enum": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland ",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ],
+            "required": false,
+            "type": "string",
+            "default": "Australian"
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "description": "Name of the Subregion",
+            "enum": [
+              "Angolan",
+              "Argentine",
+              "Australian",
+              "Austrian",
+              "Bangladeshi",
+              "Belgian",
+              "Brazilian",
+              "Cambodian",
+              "Canadian",
+              "Chilean",
+              "Chinese",
+              "Colombian",
+              "Costa Rican",
+              "Cuban",
+              "Czech",
+              "Danish",
+              "Dutch",
+              "Ecuadorean",
+              "Egyptian",
+              "English",
+              "Ethiopian",
+              "Filipino",
+              "Finnish",
+              "French",
+              "German",
+              "Greek",
+              "Guatemalan",
+              "Honduran",
+              "Hungarian",
+              "Icelandic",
+              "Indian",
+              "Indonesian",
+              "Iraqi",
+              "Irish",
+              "Israeli",
+              "Italian",
+              "Jamaican",
+              "Japanese",
+              "Korean",
+              "Laotian",
+              "Lebanese",
+              "Libyan",
+              "Malaysian",
+              "Mexican",
+              "Mongolian",
+              "Moroccan",
+              "Namibian",
+              "Nepalese",
+              "New Zealander",
+              "Nigerian",
+              "Norwegian",
+              "Pakistani",
+              "Palestinian",
+              "Peruvian",
+              "Polish",
+              "Portuguese",
+              "Puerto Rican",
+              "Rest Caribbean",
+              "Rest Eastern European",
+              "Rest Middle Eastern",
+              "Russian",
+              "Saudi Arabian",
+              "Scottish",
+              "Somalian",
+              "Spanish",
+              "Sudanese",
+              "Swedish",
+              "Swiss",
+              "Thai",
+              "Turkish",
+              "UK",
+              "US",
+              "Venezuelan",
+              "Vietnamese",
+              "Welsh"
+            ],
+            "required": false,
+            "type": "string",
+            "default": "Angolan"
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "searchTerm",
+            "required": false,
+            "type": "string",
+            "default": ""
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "",
+            "required": true,
+            "type": "integer",
+            "default": 0,
+            "format": "int64"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/ingredients": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by searching ingredients used",
+        "description": "",
+        "operationId": "getRecipeByingredients",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Ingredients Used",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Ingredient supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/categories": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Category",
+        "description": "",
+        "operationId": "getRecipeByCategory",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Category",
+            "enum": [
+              "Additive",
+              "Additive-Salt",
+              "Additive-Sugar",
+              "Additive-Vinegar",
+              "Additive-Yeast",
+              "Bakery",
+              "Berry",
+              "Beverage",
+              "Beverage Caffeinated",
+              "Beverage-Alcoholic",
+              "Cereal",
+              "Condiment",
+              "Dairy",
+              "Dish",
+              "Essential Oil",
+              "Fish",
+              "Flower",
+              "Fruit",
+              "Fungi",
+              "Fungus",
+              "Gourd",
+              "Herb",
+              "Legume",
+              "Maize",
+              "Meat",
+              "Nuts and Seeds",
+              "Plant",
+              "Plant Derivative",
+              "Seafood",
+              "Seed",
+              "Spice",
+              "Vegetable",
+              "Vegetable Fruit",
+              "Vegetable Tuber",
+              "dish"
+            ],
+            "required": true,
+            "type": "string",
+            "default":"Additive"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Category supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/processes": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Cooking Processes",
+        "description": "",
+        "operationId": "getRecipeByProcess",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Process",
+            "enum": [
+              "absorbed",
+              "add",
+              "arrange",
+              "assemble",
+              "bake",
+              "barbecue",
+              "baste",
+              "beat",
+              "blanch",
+              "blend",
+              "blitz",
+              "blot",
+              "boil",
+              "braise",
+              "break",
+              "broil",
+              "brush",
+              "bubble",
+              "bubbling",
+              "burn",
+              "butter",
+              "caramelize",
+              "caramelized",
+              "carve",
+              "char",
+              "charred",
+              "check",
+              "chill",
+              "chop",
+              "clean",
+              "coat",
+              "combine",
+              "condensed",
+              "cook",
+              "cool",
+              "cover",
+              "cream",
+              "crimp",
+              "crockpot",
+              "crumble",
+              "crush",
+              "curdle",
+              "cut",
+              "dash",
+              "decorate",
+              "deflate",
+              "defrost",
+              "deglaze",
+              "devein",
+              "dice",
+              "dip",
+              "dissolve",
+              "distribute",
+              "divide",
+              "dollop",
+              "drain",
+              "dredge",
+              "dress",
+              "dressing",
+              "drip",
+              "dripping",
+              "drizzle",
+              "drop",
+              "dry",
+              "dump",
+              "dust",
+              "evaporate",
+              "evaporated",
+              "fill",
+              "flake",
+              "flatten",
+              "flavoring",
+              "flip",
+              "floured",
+              "foam",
+              "foil",
+              "fold",
+              "freezing",
+              "frost",
+              "fry",
+              "garnish",
+              "glaze",
+              "grate",
+              "grease",
+              "griddle",
+              "grind",
+              "handle",
+              "heat",
+              "hold",
+              "ice",
+              "immerse",
+              "insert",
+              "invert",
+              "knead",
+              "ladle",
+              "lard",
+              "marinade",
+              "marinate",
+              "mash",
+              "massage",
+              "measure",
+              "meld",
+              "melt",
+              "mince",
+              "minced",
+              "mix",
+              "moist",
+              "moisten",
+              "mould",
+              "mound",
+              "move",
+              "muddle",
+              "note",
+              "open",
+              "overcook",
+              "overmix",
+              "pack",
+              "pan-fry",
+              "parboil",
+              "pat",
+              "peel",
+              "pick",
+              "pierce",
+              "place",
+              "poach",
+              "poke",
+              "pop",
+              "pour",
+              "powdered",
+              "pre-heat",
+              "preheat",
+              "prepare",
+              "presentation",
+              "press",
+              "pressure",
+              "prick",
+              "process",
+              "pull",
+              "punch",
+              "puree",
+              "push",
+              "put",
+              "raise",
+              "reduce",
+              "refrigerate",
+              "reheat",
+              "remove",
+              "repeat",
+              "replace",
+              "reserve",
+              "rest",
+              "rinse",
+              "rise",
+              "rising",
+              "roast",
+              "roll",
+              "rotate",
+              "roux",
+              "rub",
+              "saute",
+              "save",
+              "scald",
+              "scatter",
+              "scoop",
+              "scorching",
+              "scramble",
+              "scrape",
+              "scrub",
+              "seal",
+              "sear",
+              "season",
+              "seasoning",
+              "select",
+              "separate",
+              "serve",
+              "set",
+              "settle",
+              "shake",
+              "shape",
+              "shred",
+              "sieve",
+              "sift",
+              "simmer",
+              "sit",
+              "sizzle",
+              "skim",
+              "skin",
+              "slash",
+              "slather",
+              "slice",
+              "slit",
+              "smash",
+              "smear",
+              "smoke",
+              "smoking",
+              "smooth",
+              "snap",
+              "soak",
+              "soften",
+              "sort",
+              "splash",
+              "split",
+              "splutter",
+              "spray",
+              "spread",
+              "sprinkle",
+              "sprout",
+              "square",
+              "squash",
+              "squeeze",
+              "stack",
+              "stand",
+              "start",
+              "steam",
+              "steep",
+              "sterilize",
+              "stew",
+              "stir",
+              "stir-fry",
+              "stirring",
+              "stop",
+              "store",
+              "strain",
+              "stream",
+              "stretch",
+              "strip",
+              "stuff",
+              "style",
+              "submerge",
+              "sweat",
+              "sweeten",
+              "swirl",
+              "take",
+              "taste",
+              "tear",
+              "test",
+              "thaw",
+              "thicken",
+              "thread",
+              "throw",
+              "tie",
+              "tilt",
+              "toast",
+              "top",
+              "toss",
+              "touch",
+              "transfer",
+              "trim",
+              "tuck",
+              "turn",
+              "twist",
+              "uncover",
+              "uncovered",
+              "unfold",
+              "unmold",
+              "unroll",
+              "unwrap",
+              "wait",
+              "warm",
+              "wash",
+              "wet",
+              "whip",
+              "whirl",
+              "whisk",
+              "wilt",
+              "wipe",
+              "wok",
+              "wrap",
+              "yield",
+              "zest"
+            ],
+            "required": true,
+            "type": "string",
+            "default":"absorbed"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Process Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/recipe-search/utensils": {
+      "get": {
+        "tags": [
+          "recipe"
+        ],
+        "summary": "Gets a recipe by Utensil",
+        "description": "",
+        "operationId": "getRecipeByUtensil",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "searchText",
+            "in": "query",
+            "description": "Utensil",
+            "enum": [
+              "basin",
+              "basket",
+              "beater",
+              "blade",
+              "blender",
+              "board",
+              "boiler",
+              "bottle",
+              "bowl",
+              "box",
+              "casserole",
+              "container",
+              "cooker",
+              "corer",
+              "crock",
+              "crockpot",
+              "cup",
+              "cutter",
+              "disc",
+              "dish",
+              "foil",
+              "fork",
+              "fryer",
+              "frying-pan",
+              "frypan",
+              "grinder",
+              "jar",
+              "jug",
+              "kettle",
+              "knife",
+              "ladle",
+              "marzipan",
+              "masher",
+              "microwave",
+              "mixer",
+              "mug",
+              "oven",
+              "paddle",
+              "pan",
+              "peeler",
+              "pestle",
+              "plate",
+              "platter",
+              "pot",
+              "processer",
+              "processor",
+              "ramekin",
+              "sauceboat",
+              "saucepan",
+              "saucepot",
+              "saucer",
+              "saucpan",
+              "scoop",
+              "shaker",
+              "sheet",
+              "shell",
+              "sieve",
+              "skewer",
+              "skillet",
+              "spatula",
+              "spoon",
+              "steamer",
+              "stockpot",
+              "strainer",
+              "suacepan",
+              "tablespoon",
+              "teaspoon",
+              "tray",
+              "whisk"
+            ],
+            "required": true,
+            "type": "string",
+            "default":"basin"
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of records to return",
+            "required": true,
+            "type": "integer",
+            "default": 10,
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation"
+          },
+          "400": {
+            "description": "Invalid Information supplied"
+          },
+          "404": {
+            "description": "Recipe not found"
+          }
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
       }
     }
+  },
+  "securityDefinitions": {
+    "Authorization": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "For accessing the API, a valid JWT token must be passed in all queries in the 'Authorization' header. The token must be prefixed by the word 'Bearer' followed by a space. The token is generated by the API. Here is an example of how the Authorization header should appear: Bearer <API_KEY>"
+    }
   }
+}
