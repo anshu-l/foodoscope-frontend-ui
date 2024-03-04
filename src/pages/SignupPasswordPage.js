@@ -90,10 +90,10 @@ const SignupPage = () => {
               helperText={
                 errors.password && errors.password.type === "required"
                   ? "Password is required"
-                  // : errors.password && errors.password.type === "minLength"
-                  // ? "Password should be at-least 8 characters"
-                  // : errors.password && errors.password.type === "pattern" 
-                  // ? "Password should have atleast one alphabet, one number, one special character"
+                  : errors.password && errors.password.type === "minLength"
+                  ? "Password should be at-least 8 characters"
+                  : errors.password && errors.password.type === "pattern" 
+                  ? "Password should have atleast one alphabet, one number, one special character"
                   : null
               }
               required={true}
