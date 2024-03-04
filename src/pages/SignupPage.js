@@ -98,7 +98,7 @@ const SignupPage = () => {
 					</div>
 					<ReCAPTCHA
 						ref={recaptchaRef}
-						sitekey="6Lc_jqclAAAAANrsVtXVa9A5cdGsBL8SX9Wiy2Ap"
+						sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
 					/>
 					<Button type="submit" disabled={loading} className="mt-4">
 						{loading ? (
