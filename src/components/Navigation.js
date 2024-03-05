@@ -21,7 +21,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       className={`border bg-white ${
         stay
           ? "w-full"
-          : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg fixed w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
+          : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
       } z-10`}
     >
       <Navbar.Brand href="/" className="">

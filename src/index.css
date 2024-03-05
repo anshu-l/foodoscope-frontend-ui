@@ -45,3 +45,7 @@ code {
 ::-webkit-scrollbar-thumb:hover {
   background: #555555;
 }
+
+.absolute-position{
+  position: absolute !important;
+}

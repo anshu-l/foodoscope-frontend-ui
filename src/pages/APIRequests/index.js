@@ -11,7 +11,7 @@ export default function APIRequests() {
 
   return (
     <>
-    <Navigation stay={true} />
+    <Navigation stay={false} />
     <div className='py-8 bg-gradient-to-l from-gray-900 via-gray-900 to-blue-900 pl-0 xl:pl-10 text-white min-h-screen'>
       <SwaggerUI spec={apiDoc}/>
     </div>

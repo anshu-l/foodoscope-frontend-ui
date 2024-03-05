@@ -9300,3 +9300,11 @@
   .json-schema-2020-12__title:first-of-type {
   font-size: 16px;
 }
+
+.swagger-ui textarea{
+  color: black !important;
+}
+
+hgroup.main{
+  padding-top: 3%;
+}
