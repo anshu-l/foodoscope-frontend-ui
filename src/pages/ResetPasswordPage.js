@@ -19,8 +19,7 @@ const ResetPasswordPage = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const pathname = window.location.pathname.substring('/dashboard'.length);
-
+  const pathname = window.location.pathname;
   const {
     register,
     handleSubmit,
