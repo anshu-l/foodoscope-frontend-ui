@@ -112,7 +112,7 @@ const UserDashboard = () => {
         </div>
       ) : (
         <div className="flex flex-col w-full h-full min-h-screen dark:bg-gray-900 bg-[conic-gradient(at_top,_var(--tw-gradient-stops))] from-rose-100 to-teal-100 dark:from-slate-900 dark:to-slate-800">
-          <Navigation stay={false} />
+          <Navigation stay={true} />
           <div className="flex flex-col items-center w-full px-4 md:px-10 py-10 gap-12 grow">
             <div className="container flex flex-col gap-6 mt-32 max-w-[50rem]">
               <div className="flex flex-col md:flex-row gap-4 ">

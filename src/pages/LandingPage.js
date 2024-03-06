@@ -65,7 +65,7 @@ export default function LandingPage() {
         </div>
       ) : (
         <main className="min-h-screen flex flex-col">
-          <Navigation stay={false} />
+          <Navigation stay={true} />
           {showInfoBar && <InfoBar content={content} setShowInfoBar={setShowInfoBar} />}
           {/* Following are a list of components of the landing page sections */}
           <HeroSection content={content} />
