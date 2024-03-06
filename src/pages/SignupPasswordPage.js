@@ -91,9 +91,9 @@ const SignupPage = () => {
                 errors.password && errors.password.type === "required"
                   ? "Password is required"
                   : errors.password && errors.password.type === "minLength"
-                  ? "Password should be at-least 8 characters"
+                  ? "Password should be at-least 1 character long"
                   : errors.password && errors.password.type === "pattern" 
-                  ? "Password should have atleast one alphabet, one number, one special character"
+                  ? "The password must contain at least one letter (upper or lowercase), one digit, and one special character from the set @$!%*#?&."
                   : null
               }
               required={true}

@@ -93,13 +93,13 @@ const ResetPasswordPage = () => {
                 errors.password && errors.password.type === "required"
                   ? "Password is required"
                   : errors.password && errors.password.type === "minLength"
-                  ? "Password should be at-least 8 characters"
+                  ? "Password should be at-least 1 character long"
                   : null
               }
               required={true}
               {...register("password", {
                 required: true,
-                minLength: 8,
+                minLength: 1,
               })}
             />
           </div>
