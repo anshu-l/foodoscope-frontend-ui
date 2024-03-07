@@ -130,13 +130,13 @@ const LoginPage = () => {
                   errors.password && errors.password.type === "required"
                     ? "Password is required"
                     : errors.password && errors.password.type === "minLength"
-                    ? "Password should be at-least 1 character long."
+                    ? "Password should be at-least 8 characters long."
                     : null
                 }
                 required={true}
                 {...register("password", {
                   required: true,
-                  minLength: 1,
+                  minLength: 8,
                 })}
               />
               <button

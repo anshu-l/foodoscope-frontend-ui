@@ -91,7 +91,7 @@ const SignupPage = () => {
                 errors.password && errors.password.type === "required"
                   ? "Password is required"
                   : errors.password && errors.password.type === "minLength"
-                  ? "Password should be at-least 1 character long"
+                  ? "Password should be at-least 8 characters long"
                   : errors.password && errors.password.type === "pattern" 
                   ? "The password must contain at least one letter (upper or lowercase), one digit, and one special character from the set @$!%*#?&."
                   : null
@@ -99,8 +99,8 @@ const SignupPage = () => {
               required={true}
               {...register("password", {
                 required: true,
-                // minLength: 8,
-                // pattern: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
+                minLength: 8,
+                pattern: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]+$/,
               })}
             />
               <button
