@@ -6,7 +6,7 @@
       "email": "example@example.co.in"
     }
   },
-  "host": "http://apis-new.foodoscope.com",
+  "host": "apis-new.foodoscope.com",
   "basePath": "/",
   "tags": [
     {
@@ -595,180 +595,180 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Regions fetched successfully.",
                 "payload": {
                   "data": [
                     {
-                      "Recipe_index": "2515",
-                      "Recipe_id": "5125",
-                      "cook_time": "40",
-                      "prep_time": "15",
-                      "Recipe_title": "Pakistani Pot Roast Beef Fillets (Pasanday)",
-                      "url": "http://allrecipes.com/recipe/30936/pakistani-pot-roast-beef-fillets-pasanday/",
-                      "servings": "8",
+                      "Recipe_index": "47",
+                      "Recipe_id": "2657",
+                      "cook_time": "105",
+                      "prep_time": "20",
+                      "Recipe_title": "Moroccan Lentil Soup",
+                      "url": "http://allrecipes.com/recipe/12960/moroccan-lentil-soup/",
+                      "servings": "6",
                       "Source": "AllRecipes",
-                      "img_url": "https://images.media-allrecipes.com/userphotos/560x315/5159173.jpg",
+                      "img_url": "https://images.media-allrecipes.com/userphotos/560x315/262727.jpg",
                       "Adjusted Protein (g)": "0.0",
-                      "Alanine (g)": "11.6248",
+                      "Alanine (g)": "4.8695",
                       "Alcohol, ethyl (g)": "0.0",
-                      "Arginine (g)": "13.0157",
-                      "Ash (g)": "26.4618",
-                      "Aspartic acid (g)": "19.1452",
-                      "Beta-sitosterol (mg)": "0.0",
-                      "Betaine (mg)": "57.3176",
+                      "Arginine (g)": "10.0146",
+                      "Ash (g)": "19.0293",
+                      "Aspartic acid (g)": "13.3856",
+                      "Beta-sitosterol (mg)": "90.24",
+                      "Betaine (mg)": "0.9246",
                       "Caffeine (mg)": "0.0",
-                      "Calcium, Ca (mg)": "404.2608",
-                      "Campesterol (mg)": "0.0",
-                      "Carbohydrate, by difference (g)": "120.9256",
-                      "Carotene, alpha (g)": "0.0",
-                      "Carotene, beta (g)": "22.0523",
-                      "Cholesterol (mg)": "603.0513",
-                      "Choline, total (mg)": "698.3594",
-                      "Copper, Cu (mg)": "0.6082",
-                      "Cryptoxanthin, beta (g)": "1.9965",
-                      "Cystine (g)": "2.2969",
-                      "Dihydrophylloquinone (g)": "0.0",
-                      "Energy (kJ)": "13050.1126",
-                      "Energy (kcal)": "3120.8152",
-                      "Fatty acids, total monounsaturated (g)": "36.3125",
-                      "Fatty acids, total polyunsaturated (g)": "7.5578",
-                      "Fatty acids, total polyunsaturated 15:0 (g)": "0.0004",
-                      "Fatty acids, total polyunsaturated 16:1 c (g)": "0.0003",
+                      "Calcium, Ca (mg)": "578.1778",
+                      "Campesterol (mg)": "11.52",
+                      "Carbohydrate, by difference (g)": "362.4176",
+                      "Carotene, alpha (g)": "2450.9022",
+                      "Carotene, beta (g)": "6837.2885",
+                      "Cholesterol (mg)": "0.0",
+                      "Choline, total (mg)": "343.8475",
+                      "Copper, Cu (mg)": "4.9219",
+                      "Cryptoxanthin, beta (g)": "56.268",
+                      "Cystine (g)": "1.5581",
+                      "Dihydrophylloquinone (g)": "0.0432",
+                      "Energy (kJ)": "9087.3915",
+                      "Energy (kcal)": "2173.7627",
+                      "Fatty acids, total monounsaturated (g)": "15.2823",
+                      "Fatty acids, total polyunsaturated (g)": "12.3013",
+                      "Fatty acids, total polyunsaturated 15:0 (g)": "0.0058",
+                      "Fatty acids, total polyunsaturated 16:1 c (g)": "0.0",
                       "Fatty acids, total polyunsaturated 16:1 t (g)": "0.0",
-                      "Fatty acids, total polyunsaturated 17:0 (g)": "0.0846",
-                      "Fatty acids, total polyunsaturated 17:1 (g)": "0.0012",
-                      "Fatty acids, total polyunsaturated 18:1 c (g)": "13.9724",
-                      "Fatty acids, total polyunsaturated 18:1 t (g)": "0.1477",
-                      "Fatty acids, total polyunsaturated 18:2 CLAs (g)": "0.0006",
+                      "Fatty acids, total polyunsaturated 17:0 (g)": "0.0107",
+                      "Fatty acids, total polyunsaturated 17:1 (g)": "0.0172",
+                      "Fatty acids, total polyunsaturated 18:1 c (g)": "0.0064",
+                      "Fatty acids, total polyunsaturated 18:1 t (g)": "0.0",
+                      "Fatty acids, total polyunsaturated 18:2 CLAs (g)": "0.0",
                       "Fatty acids, total polyunsaturated 18:2 i (g)": "0.0",
-                      "Fatty acids, total polyunsaturated 18:2 n-6 c,c (g)": "3.8556",
-                      "Fatty acids, total polyunsaturated 18:2 t not further defined (g)": "0.0004",
+                      "Fatty acids, total polyunsaturated 18:2 n-6 c,c (g)": "0.0",
+                      "Fatty acids, total polyunsaturated 18:2 t not further defined (g)": "0.0",
                       "Fatty acids, total polyunsaturated 18:2 t,t (g)": "0.0",
-                      "Fatty acids, total polyunsaturated 18:3 n-6 c,c,c (g)": "0.0006",
-                      "Fatty acids, total polyunsaturated 20:2 n-6 c,c (g)": "0.1271",
-                      "Fatty acids, total polyunsaturated 20:3 undifferentiated (g)": "0.0001",
-                      "Fatty acids, total polyunsaturated 22:1 c (g)": "0.0002",
+                      "Fatty acids, total polyunsaturated 18:3 n-6 c,c,c (g)": "0.0",
+                      "Fatty acids, total polyunsaturated 20:2 n-6 c,c (g)": "0.0",
+                      "Fatty acids, total polyunsaturated 20:3 undifferentiated (g)": "0.0",
+                      "Fatty acids, total polyunsaturated 22:1 c (g)": "0.0",
                       "Fatty acids, total polyunsaturated 22:1 t (g)": "0.0",
-                      "Fatty acids, total polyunsaturated 24:0 (g)": "0.0052",
+                      "Fatty acids, total polyunsaturated 24:0 (g)": "0.023",
                       "Fatty acids, total polyunsaturated 24:1 c (g)": "0.0",
-                      "Fatty acids, total saturated (g)": "149.2767",
-                      "Fatty acids, total saturated 10:0 (g)": "6.2899",
-                      "Fatty acids, total saturated 12:0 (g)": "77.1178",
-                      "Fatty acids, total saturated 14:0 (g)": "28.037",
-                      "Fatty acids, total saturated 14:1 (g)": "0.0017",
-                      "Fatty acids, total saturated 16:0 (g)": "22.4501",
-                      "Fatty acids, total saturated 16:1 undifferentiated (g)": "1.1738",
-                      "Fatty acids, total saturated 18:0 (g)": "8.7164",
-                      "Fatty acids, total saturated 18:1 undifferentiated (g)": "34.7368",
-                      "Fatty acids, total saturated 18:2 undifferentiated (g)": "6.6838",
-                      "Fatty acids, total saturated 18:3 undifferentiated (g)": "0.1991",
+                      "Fatty acids, total saturated (g)": "4.7596",
+                      "Fatty acids, total saturated 10:0 (g)": "0.0306",
+                      "Fatty acids, total saturated 12:0 (g)": "0.0055",
+                      "Fatty acids, total saturated 14:0 (g)": "0.0488",
+                      "Fatty acids, total saturated 14:1 (g)": "0.0006",
+                      "Fatty acids, total saturated 16:0 (g)": "3.8529",
+                      "Fatty acids, total saturated 16:1 undifferentiated (g)": "0.215",
+                      "Fatty acids, total saturated 18:0 (g)": "0.6501",
+                      "Fatty acids, total saturated 18:1 undifferentiated (g)": "14.9853",
+                      "Fatty acids, total saturated 18:2 undifferentiated (g)": "11.3736",
+                      "Fatty acids, total saturated 18:3 undifferentiated (g)": "0.9258",
                       "Fatty acids, total saturated 18:4 (g)": "0.0",
-                      "Fatty acids, total saturated 20:0 (g)": "0.0027",
-                      "Fatty acids, total saturated 20:1 (g)": "0.2055",
-                      "Fatty acids, total saturated 20:4 undifferentiated (g)": "0.536",
-                      "Fatty acids, total saturated 20:5 n-3 (EPA) (g)": "0.0001",
-                      "Fatty acids, total saturated 22:0 (g)": "0.0018",
-                      "Fatty acids, total saturated 22:1 undifferentiated (g)": "0.0002",
-                      "Fatty acids, total saturated 22:5 n-3 (DPA) (g)": "0.0019",
+                      "Fatty acids, total saturated 20:0 (g)": "0.0828",
+                      "Fatty acids, total saturated 20:1 (g)": "0.0653",
+                      "Fatty acids, total saturated 20:4 undifferentiated (g)": "0.0",
+                      "Fatty acids, total saturated 20:5 n-3 (EPA) (g)": "0.0",
+                      "Fatty acids, total saturated 22:0 (g)": "0.0443",
+                      "Fatty acids, total saturated 22:1 undifferentiated (g)": "0.0007",
+                      "Fatty acids, total saturated 22:5 n-3 (DPA) (g)": "0.0",
                       "Fatty acids, total saturated 22:6 n-3 (DHA) (g)": "0.0",
-                      "Fatty acids, total saturated 4:0 (g)": "0.2352",
-                      "Fatty acids, total saturated 6:0 (g)": "0.4888",
-                      "Fatty acids, total saturated 8:0 (g)": "5.4987",
-                      "Fatty acids, total trans (g)": "0.1482",
-                      "Fatty acids, total trans-monoenoic (g)": "0.1477",
-                      "Fatty acids, total trans-polyenoic (g)": "0.0005",
+                      "Fatty acids, total saturated 4:0 (g)": "0.0",
+                      "Fatty acids, total saturated 6:0 (g)": "0.0005",
+                      "Fatty acids, total saturated 8:0 (g)": "0.0",
+                      "Fatty acids, total trans (g)": "0.0",
+                      "Fatty acids, total trans-monoenoic (g)": "0.0",
+                      "Fatty acids, total trans-polyenoic (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 13:0 (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 15:1 (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 18:1-11 t (18:1t n-7) (g)": "0.0",
-                      "Fatty acids, total trans-polyenoic 18:3 n-3 c,c,c (ALA) (g)": "0.1261",
+                      "Fatty acids, total trans-polyenoic 18:3 n-3 c,c,c (ALA) (g)": "0.004",
                       "Fatty acids, total trans-polyenoic 18:3i (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 20:3 n-3 (g)": "0.0",
-                      "Fatty acids, total trans-polyenoic 20:3 n-6 (g)": "0.0001",
+                      "Fatty acids, total trans-polyenoic 20:3 n-6 (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 20:4 n-6 (g)": "0.0",
                       "Fatty acids, total trans-polyenoic 21:5 (g)": "0.0",
-                      "Fatty acids, total trans-polyenoic 22:4 (g)": "0.0006",
-                      "Fiber, total dietary (g)": "50.0713",
-                      "Fluoride, F (g)": "30.61",
-                      "Folate, DFE (g)": "52.2092",
-                      "Folate, food (g)": "52.2092",
-                      "Folate, total (g)": "52.2092",
+                      "Fatty acids, total trans-polyenoic 22:4 (g)": "0.0",
+                      "Fiber, total dietary (g)": "69.6132",
+                      "Fluoride, F (g)": "12.7259",
+                      "Folate, DFE (g)": "2187.9661",
+                      "Folate, food (g)": "2187.9661",
+                      "Folate, total (g)": "2187.9661",
                       "Folic acid (g)": "0.0",
-                      "Fructose (g)": "1.6852",
-                      "Galactose (g)": "0.0016",
-                      "Glucose (dextrose) (g)": "2.4083",
-                      "Glutamic acid (g)": "31.9364",
-                      "Glycine (g)": "9.1069",
-                      "Histidine (g)": "8.2073",
-                      "Hydroxyproline (g)": "0.68",
-                      "Iron, Fe (mg)": "9.2213",
-                      "Isoleucine (g)": "9.7778",
+                      "Fructose (g)": "7.7592",
+                      "Galactose (g)": "0.2458",
+                      "Glucose (dextrose) (g)": "9.698",
+                      "Glutamic acid (g)": "20.3607",
+                      "Glycine (g)": "4.7006",
+                      "Histidine (g)": "3.1632",
+                      "Hydroxyproline (g)": "0.0",
+                      "Iron, Fe (mg)": "30.4005",
+                      "Isoleucine (g)": "4.8785",
                       "Lactose (g)": "0.0",
-                      "Leucine (g)": "17.0431",
-                      "Lutein + zeaxanthin (g)": "12.5352",
-                      "Lycopene (g)": "0.0",
-                      "Lysine (g)": "18.2558",
-                      "Magnesium, Mg (mg)": "249.3621",
+                      "Leucine (g)": "8.1111",
+                      "Lutein + zeaxanthin (g)": "718.3996",
+                      "Lycopene (g)": "5748.4211",
+                      "Lysine (g)": "7.7537",
+                      "Magnesium, Mg (mg)": "465.8423",
                       "Maltose (g)": "0.0",
-                      "Manganese, Mn (mg)": "1.0508",
+                      "Manganese, Mn (mg)": "69.5845",
                       "Menaquinone-4 (g)": "0.0",
-                      "Methionine (g)": "5.6305",
-                      "Niacin (mg)": "64.7077",
-                      "Pantothenic acid (mg)": "8.3992",
-                      "Phenylalanine (g)": "8.6479",
-                      "Phosphorus, P (mg)": "2151.8583",
-                      "Phytosterols (mg)": "175.227",
-                      "Potassium, K (mg)": "3918.336",
-                      "Proline (g)": "8.9613",
-                      "Protein (g)": "206.317",
-                      "Retinol (g)": "66.15",
-                      "Riboflavin (mg)": "4.223",
-                      "Selenium, Se (g)": "234.6201",
-                      "Serine (g)": "8.7507",
-                      "Sodium, Na (mg)": "5576.8756",
-                      "Starch (g)": "0.0",
-                      "Stigmasterol (mg)": "0.0",
-                      "Sucrose (g)": "1.2054",
-                      "Sugars, total (g)": "64.6581",
+                      "Methionine (g)": "1.2579",
+                      "Niacin (mg)": "10.3546",
+                      "Pantothenic acid (mg)": "6.3655",
+                      "Phenylalanine (g)": "5.8749",
+                      "Phosphorus, P (mg)": "1526.4559",
+                      "Phytosterols (mg)": "210.2772",
+                      "Potassium, K (mg)": "4886.6388",
+                      "Proline (g)": "4.6739",
+                      "Protein (g)": "114.877",
+                      "Retinol (g)": "0.0",
+                      "Riboflavin (mg)": "1.0608",
+                      "Selenium, Se (g)": "3.8562",
+                      "Serine (g)": "5.5003",
+                      "Sodium, Na (mg)": "226.7234",
+                      "Starch (g)": "92.3456",
+                      "Stigmasterol (mg)": "7.68",
+                      "Sucrose (g)": "5.5096",
+                      "Sugars, total (g)": "55.4751",
                       "Theobromine (mg)": "0.0",
-                      "Thiamin (mg)": "4.8958",
-                      "Threonine (g)": "9.0069",
-                      "Tocopherol, beta (mg)": "0.0001",
+                      "Thiamin (mg)": "2.7205",
+                      "Threonine (g)": "4.2897",
+                      "Tocopherol, beta (mg)": "0.0435",
                       "Tocopherol, delta (mg)": "0.0",
-                      "Tocopherol, gamma (mg)": "0.0054",
-                      "Tocotrienol, alpha (mg)": "0.0449",
+                      "Tocopherol, gamma (mg)": "0.4343",
+                      "Tocotrienol, alpha (mg)": "0.1617",
                       "Tocotrienol, beta (mg)": "0.0",
                       "Tocotrienol, delta (mg)": "0.0",
-                      "Tocotrienol, gamma (mg)": "0.0004",
-                      "Total lipid (fat) (g)": "202.7582",
-                      "Tryptophan (g)": "2.4052",
-                      "Tyrosine (g)": "8.2188",
-                      "Valine (g)": "10.6537",
-                      "Vitamin A, IU (IU)": "261.1375",
-                      "Vitamin A, RAE (g)": "66.906",
-                      "Vitamin B-12 (g)": "6.7092",
+                      "Tocotrienol, gamma (mg)": "0.0",
+                      "Total lipid (fat) (g)": "37.4801",
+                      "Tryptophan (g)": "1.105",
+                      "Tyrosine (g)": "2.9332",
+                      "Valine (g)": "5.1608",
+                      "Vitamin A, IU (IU)": "13486.9742",
+                      "Vitamin A, RAE (g)": "673.5256",
+                      "Vitamin B-12 (g)": "0.0",
                       "Vitamin B-12, added (g)": "0.0",
-                      "Vitamin B-6 (mg)": "5.2443",
-                      "Vitamin C, total ascorbic acid (mg)": "191.0193",
-                      "Vitamin D (D2 + D3) (g)": "0.245",
-                      "Vitamin D (IU)": "4.9",
+                      "Vitamin B-6 (mg)": "3.1853",
+                      "Vitamin C, total ascorbic acid (mg)": "78.1667",
+                      "Vitamin D (D2 + D3) (g)": "0.0",
+                      "Vitamin D (IU)": "0.0",
                       "Vitamin D2 (ergocalciferol) (g)": "0.0",
-                      "Vitamin D3 (cholecalciferol) (g)": "0.245",
-                      "Vitamin E (alpha-tocopherol) (mg)": "7.3188",
+                      "Vitamin D3 (cholecalciferol) (g)": "0.0",
+                      "Vitamin E (alpha-tocopherol) (mg)": "6.5334",
                       "Vitamin E, added (mg)": "0.0",
-                      "Vitamin K (phylloquinone) (g)": "42.9606",
-                      "Water (g)": "2344.8658",
-                      "Zinc, Zn (mg)": "30.5846",
-                      "Utensils": "bowl||skillet||skillet",
-                      "Processes": "mix||heat||heat||fry||remove||set||reduce||heat||place||cover||cook||check||add||pour||simmer||garnish",
-                      "Calories": "421.0",
-                      "total_time": "55",
-                      "Continent": "Asian",
-                      "Region": "Indian Subcontinent",
-                      "Sub_region": "Pakistani",
-                      "id": "643e64c9f71e838f002def6b"
+                      "Vitamin K (phylloquinone) (g)": "78.1815",
+                      "Water (g)": "2064.8541",
+                      "Zinc, Zn (mg)": "16.7628",
+                      "Utensils": "pot||processor||pot",
+                      "Processes": "add||boil||simmer||puree||stir",
+                      "Calories": "329.0",
+                      "total_time": "125",
+                      "Continent": "African",
+                      "Region": "Northern Africa",
+                      "Sub_region": "Moroccan",
+                      "id": "643e64c5f71e838f002de5c7"
                     }
                   ]
                 }
@@ -935,8 +935,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Sub-regions fetched successfully.",
                 "payload": {
@@ -1206,8 +1206,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Continents fetched successfully.",
                 "payload": {
@@ -1428,8 +1428,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Recipes fetched successfully.",
                 "payload": {
@@ -1513,8 +1513,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Ingredients fetched successfully.",
                 "payload": {
@@ -1634,8 +1634,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Categories fetched successfully.",
                 "payload": {
@@ -1990,8 +1990,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Processes fetched successfully.",
                 "payload": {
@@ -2456,8 +2456,8 @@
         "responses": {
           "200": {
             "description": "Successful operation",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Utensils fetched successfully.",
                 "payload": {
@@ -2752,38 +2752,38 @@
                 "success": "true",
                 "message": "Recipes fetched successfully.",
                 "payload": {
-                    "data": [
-                        {
-                            "Recipe_id": "66242",
-                            "Calories": "453.4",
-                            "cook_time": "0",
-                            "prep_time": "0",
-                            "servings": "4",
-                            "Recipe_title": "Dry Chicken Chilli Fry",
-                            "total_time": "40",
-                            "url": "http://www.geniuskitchen.com/recipe/dry-chicken-chilli-fry-186957",
-                            "Region": "Indian Subcontinent",
-                            "Sub_region": "Indian",
-                            "Continent": "Asian",
-                            "Source": "Geniuskitchen",
-                            "img_url": "https://img.sndimg.com/food/image/upload/w_555,h_416,c_fit,fl_progressive,q_95/v1/img/recipes/18/69/57/picRUx87e.jpg",
-                            "Carbohydrate, by difference (g)": "267.0835",
-                            "Energy (kcal)": "5791.7347",
-                            "Protein (g)": "98.3714",
-                            "Total lipid (fat) (g)": "481.1796",
-                            "Utensils": "pan",
-                            "Processes": "mix||fry||add||fry||cook||fry",
-                            "vegan": "0.0",
-                            "pescetarian": "0.0",
-                            "ovo_vegetarian": "0.0",
-                            "lacto_vegetarian": "0.0",
-                            "ovo_lacto_vegetarian": "0.0",
-                            "id": "6405726fa13d0d2d358996e3"
-                        }
-                    ],
-                    "totalCount": 9159
+                  "data": [
+                    {
+                      "Recipe_id": "66242",
+                      "Calories": "453.4",
+                      "cook_time": "0",
+                      "prep_time": "0",
+                      "servings": "4",
+                      "Recipe_title": "Dry Chicken Chilli Fry",
+                      "total_time": "40",
+                      "url": "http://www.geniuskitchen.com/recipe/dry-chicken-chilli-fry-186957",
+                      "Region": "Indian Subcontinent",
+                      "Sub_region": "Indian",
+                      "Continent": "Asian",
+                      "Source": "Geniuskitchen",
+                      "img_url": "https://img.sndimg.com/food/image/upload/w_555,h_416,c_fit,fl_progressive,q_95/v1/img/recipes/18/69/57/picRUx87e.jpg",
+                      "Carbohydrate, by difference (g)": "267.0835",
+                      "Energy (kcal)": "5791.7347",
+                      "Protein (g)": "98.3714",
+                      "Total lipid (fat) (g)": "481.1796",
+                      "Utensils": "pan",
+                      "Processes": "mix||fry||add||fry||cook||fry",
+                      "vegan": "0.0",
+                      "pescetarian": "0.0",
+                      "ovo_vegetarian": "0.0",
+                      "lacto_vegetarian": "0.0",
+                      "ovo_lacto_vegetarian": "0.0",
+                      "id": "6405726fa13d0d2d358996e3"
+                    }
+                  ],
+                  "totalCount": 9159
                 }
-            }
+              }
             }
           },
           "400": {
@@ -2862,43 +2862,43 @@
         "responses": {
           "200": {
             "description": "Successful operation, returns recipes matching the nutritional criteria.",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Recipes fetched successfully.",
                 "payload": {
-                    "data": [
-                        {
-                            "_id": "640572c5a13d0d2d358a1aa1",
-                            "Recipe_id": "99999",
-                            "Calories": "420.5",
-                            "cook_time": "0",
-                            "prep_time": "0",
-                            "servings": "4",
-                            "Recipe_title": "Rice and Beef Hash",
-                            "total_time": "25",
-                            "url": "http://www.geniuskitchen.com/recipe/rice-and-beef-hash-340107",
-                            "Region": "South American",
-                            "Sub_region": "Argentine",
-                            "Continent": "Latin American",
-                            "Source": "Geniuskitchen",
-                            "img_url": "https://geniuskitchen.sndimg.com/gk/img/gk-shareGraphic.png",
-                            "Carbohydrate, by difference (g)": "317.6687",
-                            "Energy (kcal)": "1979.2602",
-                            "Protein (g)": "134.6011",
-                            "Total lipid (fat) (g)": "15.3492",
-                            "Utensils": "skillet",
-                            "Processes": "cook||heat||drain||stir||reduce||heat||cover||simmer||sprinkle||cook",
-                            "vegan": "0.0",
-                            "pescetarian": "0.0",
-                            "ovo_vegetarian": "0.0",
-                            "lacto_vegetarian": "0.0",
-                            "ovo_lacto_vegetarian": "0.0"
-                        }
-                    ],
-                    "totalCount": 118083
+                  "data": [
+                    {
+                      "_id": "640572c5a13d0d2d358a1a97",
+                      "Recipe_id": "99989",
+                      "Calories": "1374.9",
+                      "cook_time": "0",
+                      "prep_time": "0",
+                      "servings": "4-6 serving",
+                      "Recipe_title": "Forgotten Stew",
+                      "total_time": "195",
+                      "url": "http://www.geniuskitchen.com/recipe/forgotten-stew-302289",
+                      "Region": "South American",
+                      "Sub_region": "Argentine",
+                      "Continent": "Latin American",
+                      "Source": "Geniuskitchen",
+                      "img_url": "https://img.sndimg.com/food/image/upload/w_555,h_416,c_fit,fl_progressive,q_95/v1/img/recipes/30/22/89/pic7JHWNR.jpg",
+                      "Carbohydrate, by difference (g)": "216.0293",
+                      "Energy (kcal)": "1627.1684",
+                      "Protein (g)": "128.5281",
+                      "Total lipid (fat) (g)": "30.16",
+                      "Utensils": "oven",
+                      "Processes": "place||stir||cover||serve",
+                      "vegan": "0.0",
+                      "pescetarian": "0.0",
+                      "ovo_vegetarian": "0.0",
+                      "lacto_vegetarian": "0.0",
+                      "ovo_lacto_vegetarian": "0.0"
+                    }
+                  ],
+                  "totalCount": 118083
                 }
-            }
+              }
             }
           },
           "400": {
@@ -2961,70 +2961,43 @@
         "responses": {
           "200": {
             "description": "Successful operation, returns recipes that match the ingredient criteria.",
-            "examples":{
-              "application/json":{
+            "examples": {
+              "application/json": {
                 "success": "true",
                 "message": "Recipes fetched successfully.",
                 "payload": {
-                    "data": [
-                        {
-                            "_id": "640572c5a13d0d2d358a1aa1",
-                            "Recipe_id": "99999",
-                            "Calories": "420.5",
-                            "cook_time": "0",
-                            "prep_time": "0",
-                            "servings": "4",
-                            "Recipe_title": "Rice and Beef Hash",
-                            "total_time": "25",
-                            "url": "http://www.geniuskitchen.com/recipe/rice-and-beef-hash-340107",
-                            "Region": "South American",
-                            "Sub_region": "Argentine",
-                            "Continent": "Latin American",
-                            "Source": "Geniuskitchen",
-                            "img_url": "https://geniuskitchen.sndimg.com/gk/img/gk-shareGraphic.png",
-                            "Carbohydrate, by difference (g)": "317.6687",
-                            "Energy (kcal)": "1979.2602",
-                            "Protein (g)": "134.6011",
-                            "Total lipid (fat) (g)": "15.3492",
-                            "Utensils": "skillet",
-                            "Processes": "cook||heat||drain||stir||reduce||heat||cover||simmer||sprinkle||cook",
-                            "vegan": "0.0",
-                            "pescetarian": "0.0",
-                            "ovo_vegetarian": "0.0",
-                            "lacto_vegetarian": "0.0",
-                            "ovo_lacto_vegetarian": "0.0"
-                        },
-                        {
-                            "_id": "640572c5a13d0d2d358a1aa0",
-                            "Recipe_id": "99998",
-                            "Calories": "1098.4",
-                            "cook_time": "0",
-                            "prep_time": "0",
-                            "servings": "08-Oct",
-                            "Recipe_title": "Super Easy Beef Brisket",
-                            "total_time": "305",
-                            "url": "http://www.geniuskitchen.com/recipe/super-easy-beef-brisket-190705",
-                            "Region": "South American",
-                            "Sub_region": "Argentine",
-                            "Continent": "Latin American",
-                            "Source": "Geniuskitchen",
-                            "img_url": "https://geniuskitchen.sndimg.com/gk/img/gk-shareGraphic.png",
-                            "Carbohydrate, by difference (g)": "46.6626",
-                            "Energy (kcal)": "418.32",
-                            "Protein (g)": "32.8431",
-                            "Total lipid (fat) (g)": "11.0058",
-                            "Utensils": "sheet||oven||oven",
-                            "Processes": "top||place||sprinkle||mix||fold||fold||bake||baste||remove",
-                            "vegan": "0.0",
-                            "pescetarian": "0.0",
-                            "ovo_vegetarian": "0.0",
-                            "lacto_vegetarian": "0.0",
-                            "ovo_lacto_vegetarian": "0.0"
-                        }
-                    ],
-                    "totalCount": 96222
+                  "data": [
+                    {
+                      "_id": "6405722ea13d0d2d35892a3f",
+                      "Recipe_id": "9998",
+                      "Calories": "297.0",
+                      "cook_time": "2",
+                      "prep_time": "30",
+                      "servings": "24",
+                      "Recipe_title": "Bugnes Moelleuses (French Doughnuts)",
+                      "total_time": "152",
+                      "url": "http://allrecipes.com/recipe/258339/bugnes-moelleuses-french-doughnuts/",
+                      "Region": "French",
+                      "Sub_region": "French",
+                      "Continent": "European",
+                      "Source": "AllRecipes",
+                      "img_url": "https://images.media-allrecipes.com/userphotos/560x315/6179757.jpg",
+                      "Carbohydrate, by difference (g)": "153.2757",
+                      "Energy (kcal)": "13284.7217",
+                      "Protein (g)": "85.2608",
+                      "Total lipid (fat) (g)": "1432.5745",
+                      "Utensils": "bowl||cup||tablespoon||bowl||saucepan||platter",
+                      "Processes": "mix||stand||combine||add||knead||cover||rise||cut||brush||heat||cook||drain",
+                      "vegan": "0.0",
+                      "pescetarian": "0.0",
+                      "ovo_vegetarian": "0.0",
+                      "lacto_vegetarian": "0.0",
+                      "ovo_lacto_vegetarian": "0.0"
+                    }
+                  ],
+                  "totalCount": 96222
                 }
-            }
+              }
             }
           },
           "400": {
