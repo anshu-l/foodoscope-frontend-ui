@@ -1978,13 +1978,24 @@
             "default": "absorbed"
           },
           {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
             "name": "pageSize",
             "in": "query",
-            "description": "Number of records to return",
-            "required": true,
-            "type": "integer",
-            "default": 10,
-            "format": "int64"
+            "description": "Number of items per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
           }
         ],
         "responses": {
@@ -2727,20 +2738,28 @@
                 },
                 "proteinMax": {
                   "type": "integer"
-                },
-                "page": {
-                  "type": "integer",
-                  "format": "int32"
-                },
-                "pageSize": {
-                  "type": "integer",
-                  "format": "int32"
                 }
-              },
-              "required": [
-                "page",
-                "pageSize"
-              ]
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of items per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
@@ -2803,7 +2822,7 @@
           "recipe"
         ],
         "summary": "Search recipes by nutritional values",
-        "description": "Allows filtering of recipes based on nutritional values such as energy, carbohydrates, fat, and protein.",
+        "description": "Allows filtering of recipes based on nutritional values such as energy, carbohydrates, fat, and protein. Note: If you are providing a max value for energy, you must provide a min value for energy too. Similar for other pairs of min-max values.",
         "operationId": "postRecipesByNutrition",
         "consumes": [
           "application/json"
@@ -2820,42 +2839,58 @@
               "type": "object",
               "properties": {
                 "energyMin": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "energyMax": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "carbohydratesMin": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "carbohydratesMax": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "fatMin": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "fatMax": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "proteinMin": {
-                  "type": "integer"
+                  "type": "integer",
+                  "default": 0
                 },
                 "proteinMax": {
-                  "type": "integer"
-                },
-                "page": {
                   "type": "integer",
-                  "format": "int32"
-                },
-                "pageSize": {
-                  "type": "integer",
-                  "format": "int32"
+                  "default": 0
                 }
-              },
-              "required": [
-                "page",
-                "pageSize"
-              ]
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of items per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
@@ -2941,20 +2976,28 @@
                 "ingredientNotUsed": {
                   "type": "string",
                   "default": ""
-                },
-                "page": {
-                  "type": "integer",
-                  "format": "int32"
-                },
-                "pageSize": {
-                  "type": "integer",
-                  "format": "int32"
                 }
-              },
-              "required": [
-                "page",
-                "pageSize"
-              ]
+              }
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of items per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
