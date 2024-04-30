@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "API Endpoint Playground",
+    "title": "Recipe DB API Endpoint Playground",
     "contact": {
       "email": "example@example.co.in"
     }

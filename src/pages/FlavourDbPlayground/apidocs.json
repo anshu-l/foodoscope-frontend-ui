@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "Flavouf DB API Endpoint Playground",
+    "title": "Flavour DB API Endpoint Playground",
     "contact": {
       "email": "example@example.co.in"
     }
@@ -20,7 +20,7 @@
   "paths": {
     "/entity/getentitybyid/{id}": {
       "get": {
-        "tags": ["entity"],
+        "tags": ["flavour"],
         "summary": "Gets an entity by ID",
         "description": "This API endpoint retrieves a specific entity by its unique ID from the database. The response includes details about the entity in JSON format.",
         "operationId": "getEntityById",
@@ -48,7 +48,7 @@
     },
     "/entity/getentities": {
       "get": {
-        "tags": ["entity"],
+        "tags": ["flavour"],
         "summary": "Gets all entities",
         "description": "This endpoint retrieves all entities from the database, returned as a list in JSON format.",
         "operationId": "getEntities",
@@ -66,7 +66,7 @@
     },
     "/entity/getentitiesbynaturalsource/{naturalSource}": {
       "get": {
-        "tags": ["entity"],
+        "tags": ["flavour"],
         "summary": "Gets entities by natural source",
         "description": "This API retrieves entities based on their natural source. The results are returned in JSON format.",
         "operationId": "getEntitiesByNaturalSource",
@@ -93,7 +93,7 @@
     },
     "/entity/entityautocomplete": {
       "get": {
-        "tags": ["entity"],
+        "tags": ["flavour"],
         "summary": "Entity autocomplete",
         "description": "Provides autocomplete suggestions for entity names based on a partial input. Results are in JSON format.",
         "operationId": "entityAutocomplete",
@@ -120,7 +120,7 @@
     },
     "/molecule/molecules": {
       "get": {
-        "tags": ["molecule"],
+        "tags": ["flavour"],
         "summary": "Gets all molecules",
         "description": "Retrieves all molecules available in the database, returned as a JSON list.",
         "operationId": "getMolecules",
@@ -138,7 +138,7 @@
     },
     "/molecule/molecule/{pubChemId}": {
       "get": {
-        "tags": ["molecule"],
+        "tags": ["flavour"],
         "summary": "Gets a molecule by PubChem ID",
         "description": "Retrieves a specific molecule by its PubChem ID. The response includes detailed information in JSON format.",
         "operationId": "getMoleculeByPubChemId",
@@ -166,7 +166,7 @@
     },
     "/molecule/getmoleculebyname/{name}": {
       "get": {
-        "tags": ["molecule"],
+        "tags": ["flavour"],
         "summary": "Gets a molecule by name",
         "description": "Retrieves a molecule by its name. The response includes molecule details in JSON format.",
         "operationId": "getMoleculeByName",
@@ -193,7 +193,7 @@
     },
     "/molecule/getmolecule": {
       "get": {
-        "tags": ["molecule"],
+        "tags": ["flavour"],
         "summary": "Detailed molecule search",
         "description": "Performs a detailed search for a molecule based on various parameters and returns the result in JSON format.",
         "operationId": "getMolecule",
@@ -220,7 +220,7 @@
     },
     "/molecule/moleculeautocomplete": {
       "get": {
-        "tags": ["molecule"],
+        "tags": ["flavour"],
         "summary": "Molecule autocomplete",
         "description": "Provides autocomplete suggestions for molecule names based on a partial input. Results are in JSON format.",
         "operationId": "moleculeAutocomplete",
