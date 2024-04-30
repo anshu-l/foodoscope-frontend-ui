@@ -1,0 +1,257 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Flavouf DB API Endpoint Playground",
+    "contact": {
+      "email": "example@example.co.in"
+    }
+  },
+  "host": "flavordb-api.foodoscope.com",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "flavour",
+      "description": "118,000+ flavours from across the globe"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/entity/getentitybyid/{id}": {
+      "get": {
+        "tags": ["entity"],
+        "summary": "Gets an entity by ID",
+        "description": "This API endpoint retrieves a specific entity by its unique ID from the database. The response includes details about the entity in JSON format.",
+        "operationId": "getEntityById",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Unique identifier for the entity"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "400": {"description": "Invalid ID supplied"},
+          "404": {"description": "Entity not found"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/entity/getentities": {
+      "get": {
+        "tags": ["entity"],
+        "summary": "Gets all entities",
+        "description": "This endpoint retrieves all entities from the database, returned as a list in JSON format.",
+        "operationId": "getEntities",
+        "produces": ["application/json"],
+        "parameters": [],
+        "responses": {
+          "200": {"description": "Successful operation"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/entity/getentitiesbynaturalsource/{naturalSource}": {
+      "get": {
+        "tags": ["entity"],
+        "summary": "Gets entities by natural source",
+        "description": "This API retrieves entities based on their natural source. The results are returned in JSON format.",
+        "operationId": "getEntitiesByNaturalSource",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "naturalSource",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Natural source of the entities"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "404": {"description": "No entities found"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/entity/entityautocomplete": {
+      "get": {
+        "tags": ["entity"],
+        "summary": "Entity autocomplete",
+        "description": "Provides autocomplete suggestions for entity names based on a partial input. Results are in JSON format.",
+        "operationId": "entityAutocomplete",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Partial input for entity search"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "400": {"description": "Invalid input"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/molecule/molecules": {
+      "get": {
+        "tags": ["molecule"],
+        "summary": "Gets all molecules",
+        "description": "Retrieves all molecules available in the database, returned as a JSON list.",
+        "operationId": "getMolecules",
+        "produces": ["application/json"],
+        "parameters": [],
+        "responses": {
+          "200": {"description": "Successful operation"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/molecule/molecule/{pubChemId}": {
+      "get": {
+        "tags": ["molecule"],
+        "summary": "Gets a molecule by PubChem ID",
+        "description": "Retrieves a specific molecule by its PubChem ID. The response includes detailed information in JSON format.",
+        "operationId": "getMoleculeByPubChemId",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "pubChemId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "PubChem ID of the molecule"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "400": {"description": "Invalid PubChem ID supplied"},
+          "404": {"description": "Molecule not found"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/molecule/getmoleculebyname/{name}": {
+      "get": {
+        "tags": ["molecule"],
+        "summary": "Gets a molecule by name",
+        "description": "Retrieves a molecule by its name. The response includes molecule details in JSON format.",
+        "operationId": "getMoleculeByName",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Name of the molecule"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "404": {"description": "Molecule not found"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/molecule/getmolecule": {
+      "get": {
+        "tags": ["molecule"],
+        "summary": "Detailed molecule search",
+        "description": "Performs a detailed search for a molecule based on various parameters and returns the result in JSON format.",
+        "operationId": "getMolecule",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "searchQuery",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Search query for finding molecules"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "400": {"description": "Invalid search query"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    },
+    "/molecule/moleculeautocomplete": {
+      "get": {
+        "tags": ["molecule"],
+        "summary": "Molecule autocomplete",
+        "description": "Provides autocomplete suggestions for molecule names based on a partial input. Results are in JSON format.",
+        "operationId": "moleculeAutocomplete",
+        "produces": ["application/json"],
+        "parameters": [
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Partial input for molecule search"
+          }
+        ],
+        "responses": {
+          "200": {"description": "Successful operation"},
+          "400": {"description": "Invalid input"}
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Authorization": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "For accessing the API, a valid JWT token must be passed in all queries in the 'Authorization' header. The token must be prefixed by the word 'Bearer' followed by a space. The token is generated by the API. Here is an example of how the Authorization header should appear: Bearer <API_KEY>"
+    }
+  }
+}

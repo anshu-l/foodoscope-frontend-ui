@@ -12,7 +12,8 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
 import SignupPasswordPage from "./pages/SignupPasswordPage";
 
-import APIRequests from "./pages/APIRequests";
+import RecipeDbPlayground from "./pages/RecipeDbPlayground";
+import FlavourDbPlayground from "./pages/FlavourDbPlayground";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
@@ -35,7 +36,8 @@ function App() {
         <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
-        <Route path="playground/*" element={<APIRequests />} />
+        <Route path="recipedb-playground/*" element={<RecipeDbPlayground />} />
+        <Route path="flavourdb-playground/*" element={<FlavourDbPlayground />} />
       </Routes>
     </div>
   );
