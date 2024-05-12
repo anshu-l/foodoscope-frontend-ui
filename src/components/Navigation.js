@@ -111,12 +111,12 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           </Navbar.Link>
           <Navbar.Link>
             <a
-              href="/flavourdb-playground"
+              href="/flavordb-playground"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:cursor-pointer"
             >
-              Flavour DB Playground
+              Flavor DB Playground
             </a>
           </Navbar.Link>
         </Navbar.Collapse>
@@ -259,10 +259,10 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           </Navbar.Link>
           <Navbar.Link>
             <Link
-              to="/flavourdb-playground"
+              to="/flavordb-playground"
               className="hover:cursor-pointer"
             >
-              Flavour DB Playground
+              Flavor DB Playground
             </Link>
           </Navbar.Link>
           <Flowbite>

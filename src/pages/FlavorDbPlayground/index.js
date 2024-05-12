@@ -7,7 +7,7 @@ import './swagger_style.css'
 import Navigation from "../../components/Navigation";
 
 
-export default function FlavourDbPlayground() {
+export default function FlavorDbPlayground() {
 
   return (
     <>
