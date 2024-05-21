@@ -1,357 +1,463 @@
 {
-  "swagger": "2.0",
-  "info": {
-    "title": "Flavor DB API Endpoint Playground",
-    "description": "118,000+ flavors from across the globe",
-    "contact": {
-      "email": "example@example.co.in"
-    }
-  },
-  "host": "flavordb-api.foodoscope.com",
-  "basePath": "/",
-  "tags": [
-    {
-      "name": "entity",
-      "description": "Information about entities"
-    },
-    {
-      "name": "molecule",
-      "description": "Information about molecules"
-    },
-    {
-      "name": "receptor",
-      "description": "Information about receptors"
-    }
-  ],
-  "schemes": [
-    "https"
-  ],
-  "paths": {
-    "/entity/getentitybyid/{id}": {
-      "get": {
-        "tags": ["entity"],
-        "summary": "Gets an entity by ID",
-        "description": "This API endpoint retrieves a specific entity by its unique ID from the database. The response includes details about the entity in JSON format.",
-        "operationId": "getEntityById",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "Unique identifier for the entity"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid ID supplied" },
-          "404": { "description": "Entity not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/entity/getentities": {
-      "get": {
-        "tags": ["entity"],
-        "summary": "Gets all entities",
-        "description": "This endpoint retrieves all entities from the database, returned as a list in JSON format.",
-        "operationId": "getEntities",
-        "produces": ["application/json"],
-        "parameters": [],
-        "responses": {
-          "200": { "description": "Successful operation" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/entity/getentitiesbynaturalsource/{naturalSource}": {
-      "get": {
-        "tags": ["entity"],
-        "summary": "Gets entities by natural source",
-        "description": "This API retrieves entities based on their natural source. The results are returned in JSON format.",
-        "operationId": "getEntitiesByNaturalSource",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "naturalSource",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "Natural source of the entities"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "404": { "description": "No entities found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/entity/entityautocomplete": {
-      "get": {
-        "tags": ["entity"],
-        "summary": "Entity autocomplete",
-        "description": "Provides autocomplete suggestions for entity names based on a partial input. Results are in JSON format.",
-        "operationId": "entityAutocomplete",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "input",
-            "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "Partial input for entity search"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid input" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/molecule/molecules": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Gets all molecules",
-        "description": "Retrieves all molecules available in the database, returned as a JSON list.",
-        "operationId": "getMolecules",
-        "produces": ["application/json"],
-        "parameters": [],
-        "responses": {
-          "200": { "description": "Successful operation" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/molecule/molecule/{pubChemId}": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Gets a molecule by PubChem ID",
-        "description": "Retrieves a specific molecule by its PubChem ID. The response includes detailed information in JSON format.",
-        "operationId": "getMoleculeByPubChemId",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "pubChemId",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "PubChem ID of the molecule"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid PubChem ID supplied" },
-          "404": { "description": "Molecule not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/molecule/getmoleculebyname/{name}": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Gets a molecule by name",
-        "description": "Retrieves a molecule by its name. The response includes molecule details in JSON format.",
-        "operationId": "getMoleculeByName",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "Name of the molecule"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "404": { "description": "Molecule not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/molecule/getmolecule": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Detailed molecule search",
-        "description": "Performs a detailed search for a molecule based on various parameters and returns the result in JSON format.",
-        "operationId": "getMolecule",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "searchQuery",
-            "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "Search query for finding molecules"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid search query" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/molecule/moleculeautocomplete": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Molecule autocomplete",
-        "description": "Provides autocomplete suggestions for molecule names based on a partial input. Results are in JSON format.",
-        "operationId": "moleculeAutocomplete",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "input",
-            "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "Partial input for molecule search"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid input" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/moleculeOfTheDay": {
-      "get": {
-        "tags": ["molecule"],
-        "summary": "Gets the molecule of the day",
-        "description": "Retrieves the molecule of the day, including detailed information in JSON format.",
-        "operationId": "getMoleculeOfTheDay",
-        "produces": ["application/json"],
-        "parameters": [],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "404": { "description": "Molecule of the day not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/receptors": {
-      "get": {
-        "tags": ["receptor"],
-        "summary": "Gets all receptors",
-        "description": "Retrieves all receptors available in the database, returned as a JSON list.",
-        "operationId": "getReceptors",
-        "produces": ["application/json"],
-        "parameters": [],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "404": { "description": "No receptors found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/receptors/{receptor_id}": {
-      "get": {
-        "tags": ["receptor"],
-        "summary": "Gets a receptor by ID",
-        "description": "Retrieves a specific receptor by its unique ID. The response includes detailed information in JSON format.",
-        "operationId": "getReceptorById",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "receptor_id",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "Unique identifier for the receptor"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "400": { "description": "Invalid receptor ID supplied" },
-          "404": { "description": "Receptor not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    },
-    "/receptors/{receptor_name}": {
-      "get": {
-        "tags": ["receptor"],
-        "summary": "Gets a receptor by name",
-        "description": "Retrieves a specific receptor by its name. The response includes detailed information in JSON format.",
-        "operationId": "getReceptorByName",
-        "produces": ["application/json"],
-        "parameters": [
-          {
-            "name": "receptor_name",
-            "in": "path",
-            "required": true,
-            "type": "string",
-            "description": "Name of the receptor"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Successful operation" },
-          "404": { "description": "Receptor not found" }
-        },
-        "security": [
-          {
-            "basicAuth": []
-          }
-        ]
-      }
-    }
-  },
-  "securityDefinitions": {
-    "basicAuth": {
-      "type": "basic",
-      "description": "For accessing the API, a valid username and password must be provided."
-    }
-  }
+	"swagger": "2.0",
+	"info": {
+		"title": "Flavor DB API Endpoint Playground",
+		"description": "118,000+ flavors from across the globe",
+		"contact": {
+			"email": "example@example.co.in"
+		}
+	},
+	"host": "flavordb-api.foodoscope.com",
+	"basePath": "/",
+	"tags": [
+		{
+			"name": "entity",
+			"description": "Information about entities"
+		},
+		{
+			"name": "molecule",
+			"description": "Information about molecules"
+		},
+		{
+			"name": "receptor",
+			"description": "Information about receptors"
+		}
+	],
+	"schemes": [
+		"https"
+	],
+	"paths": {
+		"/entity/getentitybyid/{id}": {
+			"get": {
+				"tags": [
+					"entity"
+				],
+				"summary": "Gets an entity by ID",
+				"description": "This API endpoint retrieves a specific entity by its unique ID from the database. The response includes details about the entity in JSON format.",
+				"operationId": "getEntityById",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "Unique identifier for the entity"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid ID supplied"
+					},
+					"404": {
+						"description": "Entity not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/entity/getentities": {
+			"get": {
+				"tags": [
+					"entity"
+				],
+				"summary": "Gets all entities",
+				"description": "This endpoint retrieves all entities from the database, returned as a list in JSON format.",
+				"operationId": "getEntities",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/entity/getentitiesbynaturalsource/{naturalSource}": {
+			"get": {
+				"tags": [
+					"entity"
+				],
+				"summary": "Gets entities by natural source",
+				"description": "This API retrieves entities based on their natural source. The results are returned in JSON format.",
+				"operationId": "getEntitiesByNaturalSource",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "naturalSource",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "Natural source of the entities"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"404": {
+						"description": "No entities found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/entity/entityautocomplete": {
+			"get": {
+				"tags": [
+					"entity"
+				],
+				"summary": "Entity autocomplete",
+				"description": "Provides autocomplete suggestions for entity names based on a partial input. Results are in JSON format.",
+				"operationId": "entityAutocomplete",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "input",
+						"in": "query",
+						"required": true,
+						"type": "string",
+						"description": "Partial input for entity search"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid input"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/molecule/molecules": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Gets all molecules",
+				"description": "Retrieves all molecules available in the database, returned as a JSON list.",
+				"operationId": "getMolecules",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/molecule/molecule/{pubChemId}": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Gets a molecule by PubChem ID",
+				"description": "Retrieves a specific molecule by its PubChem ID. The response includes detailed information in JSON format.",
+				"operationId": "getMoleculeByPubChemId",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "pubChemId",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "PubChem ID of the molecule"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid PubChem ID supplied"
+					},
+					"404": {
+						"description": "Molecule not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/molecule/getmoleculebyname/{name}": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Gets a molecule by name",
+				"description": "Retrieves a molecule by its name. The response includes molecule details in JSON format.",
+				"operationId": "getMoleculeByName",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "name",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "Name of the molecule"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"404": {
+						"description": "Molecule not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/molecule/getmolecule": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Detailed molecule search",
+				"description": "Performs a detailed search for a molecule based on various parameters and returns the result in JSON format.",
+				"operationId": "getMolecule",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "searchQuery",
+						"in": "query",
+						"required": true,
+						"type": "string",
+						"description": "Search query for finding molecules"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid search query"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/molecule/moleculeautocomplete": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Molecule autocomplete",
+				"description": "Provides autocomplete suggestions for molecule names based on a partial input. Results are in JSON format.",
+				"operationId": "moleculeAutocomplete",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "input",
+						"in": "query",
+						"required": true,
+						"type": "string",
+						"description": "Partial input for molecule search"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid input"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/moleculeOfTheDay": {
+			"get": {
+				"tags": [
+					"molecule"
+				],
+				"summary": "Gets the molecule of the day",
+				"description": "Retrieves the molecule of the day, including detailed information in JSON format.",
+				"operationId": "getMoleculeOfTheDay",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"404": {
+						"description": "Molecule of the day not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/receptors": {
+			"get": {
+				"tags": [
+					"receptor"
+				],
+				"summary": "Gets all receptors",
+				"description": "Retrieves all receptors available in the database, returned as a JSON list.",
+				"operationId": "getReceptors",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"404": {
+						"description": "No receptors found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/receptors/{receptor_id}": {
+			"get": {
+				"tags": [
+					"receptor"
+				],
+				"summary": "Gets a receptor by ID",
+				"description": "Retrieves a specific receptor by its unique ID. The response includes detailed information in JSON format.",
+				"operationId": "getReceptorById",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "receptor_id",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "Unique identifier for the receptor"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"400": {
+						"description": "Invalid receptor ID supplied"
+					},
+					"404": {
+						"description": "Receptor not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		},
+		"/receptors/{receptor_name}": {
+			"get": {
+				"tags": [
+					"receptor"
+				],
+				"summary": "Gets a receptor by name",
+				"description": "Retrieves a specific receptor by its name. The response includes detailed information in JSON format.",
+				"operationId": "getReceptorByName",
+				"produces": [
+					"application/json"
+				],
+				"parameters": [
+					{
+						"name": "receptor_name",
+						"in": "path",
+						"required": true,
+						"type": "string",
+						"description": "Name of the receptor"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful operation"
+					},
+					"404": {
+						"description": "Receptor not found"
+					}
+				},
+				"security": [
+					{
+						"basicAuth": []
+					}
+				]
+			}
+		}
+	},
+	"securityDefinitions": {
+		"basicAuth": {
+			"type": "basic",
+			"description": "For accessing the API, a valid username and password must be provided."
+		}
+	}
 }

@@ -81,7 +81,7 @@
         ],
         "example": {
           "curl": {
-            "request": "curl -X GET https://apis-new.foodoscope.com/recipe/recipeOftheDay -H 'Authorization: Bearer <your_access_token>'"
+            "request": "curl -X GET https://api.foodoscope.com/recipe/recipeOftheDay -H 'Authorization: Bearer <your_access_token>'"
           }
         }
       }
@@ -441,7 +441,7 @@
         ],
         "example": {
           "request": {
-            "url": "https://apis-new.foodoscope.com/recipe/123",
+            "url": "https://api.foodoscope.com/recipe/123",
             "method": "GET",
             "headers": {
               "Authorization": "Bearer <your_access_token>"
