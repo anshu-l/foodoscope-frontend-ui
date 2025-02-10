@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       backgroundImage: {
-        signup: "url(assets/login_wallpaper.jpg)",
+        signup: "url(assets/hero_background.jpg)",
       },
       backdropContrast: {
         95: '.95',

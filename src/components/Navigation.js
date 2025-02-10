@@ -71,16 +71,13 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Flowbite>
             <DarkThemeToggle className="rounded-full" />
           </Flowbite>
-
-          {/* <Link to='/login'>
-                <Button color="light" pill="true">
-                  Login
-                </Button>
-              </Link> */}
           <Link to="/signup">
             <Button pill="true" color="light">Signup</Button>
           </Link>
-          <LoginModal />
+          <Link to='/login'>
+            <Button pill="true">Login</Button>
+          </Link>
+          {/* <LoginModal /> */}
         </div>
       )}
 

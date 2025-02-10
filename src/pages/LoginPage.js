@@ -84,7 +84,7 @@ const LoginPage = () => {
 
   return (
     <AuthorizationPage>
-      <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg">
+      <div className="flex flex-col justify-center items-center bg-white dark:bg-gray-700 w-96 py-8 rounded-lg shadow-lg">
         <img src={logo} className="w-24 mb-12"></img>
 
         <form
