@@ -1,0 +1,546 @@
+{
+    "swagger": "2.0",
+    "info": {
+      "title": "API endpoints RecipeDb 2.0",
+      "description": "Description",
+      "contact": {
+			"email": "example@example.co.in"
+		}
+    },
+    "host": "flavoudb-api.foodoscope.com",
+    "basePath": "/",
+    "schemes": [
+      "http",
+      "https",
+      "*"
+    ],
+    "securityDefinitions": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "api-key",
+        "description": "API key needed to access the endpoints. Add it to the header as X-API-KEY."
+      }
+    },
+    "paths": {
+      "/recipe/recipesinfo": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/recipe/recipeofday": {
+        "get": {
+          "description": "",
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/recipe-nutri/nutritioninfo": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/recipe-micronutri/micronutritioninfo": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "page",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipes/range": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "min",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "field",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipes_cuisine/cuisine/{region}": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "region",
+              "in": "path",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "continent",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "subRegion",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "min",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "max",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "field",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "page",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipe-bytitle/recipeByTitle": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "title",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipes-calories/calories": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "minCalories",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "maxCalories",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipe/region-diet/region-diet": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "region",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "diet",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipe-diet/recipe-diet": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "diet",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipe-carbo/recipes-by-carbs": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "minCarbs",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "maxCarbs",
+              "in": "query",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "in": "query",
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/instructions/{recipe_id}": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "recipe_id",
+              "in": "path",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/meal-plan": {
+        "post": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "body",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "diet_type": {
+                    "example": "any"
+                  },
+                  "calories_per_day": {
+                    "example": "any"
+                  },
+                  "days": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/ingredients/flavor/{flavor}": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "flavor",
+              "in": "path",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      },
+      "/api/recipes-method/{method}": {
+        "get": {
+          "description": "",
+          "parameters": [
+            {
+              "name": "method",
+              "in": "path",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK"
+            },
+            "400": {
+              "description": "Bad Request"
+            },
+            "403": {
+              "description": "Forbidden"
+            },
+            "404": {
+              "description": "Not Found"
+            },
+            "500": {
+              "description": "Internal Server Error"
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "apiKeyAuth": []
+      }
+    ]
+  }
