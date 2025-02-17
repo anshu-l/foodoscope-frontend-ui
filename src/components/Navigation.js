@@ -89,32 +89,21 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             </Link>
           </Navbar.Link>
           <Navbar.Link>
+            <a
+              href="/playground"
+              rel="noopener noreferrer"
+              className="hover:cursor-pointer"
+            >
+              Playground
+            </a>
+          </Navbar.Link>
+          <Navbar.Link>
             <Link
               to={linkDashboardTo(userInfo)}
               className="hover:cursor-pointer"
             >
               Dashboard
             </Link>
-          </Navbar.Link>
-          <Navbar.Link>
-            <a
-              href="/recipedb-playground"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:cursor-pointer"
-            >
-              Recipe DB Playground
-            </a>
-          </Navbar.Link>
-          <Navbar.Link>
-            <a
-              href="/flavordb-playground"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:cursor-pointer"
-            >
-              Flavor DB Playground
-            </a>
           </Navbar.Link>
         </Navbar.Collapse>
       ) : (

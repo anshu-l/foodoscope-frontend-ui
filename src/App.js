@@ -12,6 +12,7 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
 import SignupPasswordPage from "./pages/SignupPasswordPage";
 
+import Playground from "./pages/Playground";
 import RecipeDbPlayground from "./pages/RecipeDbPlayground";
 import FlavorDbPlayground from "./pages/FlavorDbPlayground";
 import RecipeDb2 from "./pages/RecipeDb2.0";
@@ -38,10 +39,11 @@ function App() {
         <Route path="forgot/" element={<ForgotPage />} />
         <Route path="notfound" element={<NotFound />} />
         <Route path="*" element={<NotFound />} />
-        <Route path="recipedb-playground/*" element={<RecipeDbPlayground />} />
-        <Route path="recipedb2-playground/*" element={<RecipeDb2 />} />
-        <Route path="sustainabledb-playground/*" element={<SustainableDb />} />
-        <Route path="flavordb-playground/*" element={<FlavorDbPlayground />} />
+        <Route path="playground" element={<Playground />} />
+        <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} />
+        <Route path="playground/recipedb2/*" element={<RecipeDb2 />} />
+        <Route path="playground/sustainabledb/*" element={<SustainableDb />} />
+        <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} />
       </Routes>
     </div>
   );
