@@ -30,6 +30,12 @@ export default function Playground() {
         image: recipeDB_logo,
         route: "recipedb2",
     },
+    FlavorDB2: {
+        name: "Flavor DB 2.0",
+        short_description: "Description not available",
+        image: flavorDB_logo,
+        route: "flavordb2",
+    },
     RDietRx: {
         name: "DietRx DB",
         short_description: "Description not available",

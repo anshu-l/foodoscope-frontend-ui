@@ -17,6 +17,7 @@ import RecipeDbPlayground from "./pages/RecipeDbPlayground";
 import FlavorDbPlayground from "./pages/FlavorDbPlayground";
 import RecipeDb2 from "./pages/RecipeDb2.0";
 import SustainableDb from "./pages/SustainableDb";
+import FlavorDb2 from "./pages/FlavorDb2.0";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
@@ -44,6 +45,7 @@ function App() {
         <Route path="playground/recipedb2/*" element={<RecipeDb2 />} />
         <Route path="playground/sustainabledb/*" element={<SustainableDb />} />
         <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} />
+        <Route path="playground/flavordb2/*" element={<FlavorDb2 />} />
       </Routes>
     </div>
   );
