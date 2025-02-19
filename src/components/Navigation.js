@@ -27,7 +27,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       <Navbar.Brand href="/" className="">
         <img src={logo} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
         <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">
-        Foodoscope API⠀⠀
+        Foodoscope API
         </span>
       </Navbar.Brand>
 
