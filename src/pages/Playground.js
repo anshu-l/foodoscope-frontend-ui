@@ -3,6 +3,7 @@ import { Spinner } from "flowbite-react";
 import PlaygroundModal from "../modals/PlaygroundModal";
 import recipeDB_logo from "../assets/recipeDB_logo.png";
 import flavorDB_logo from "../assets/flavorDB_logo.png";
+import sustainableDB_logo from "../assets/sustainableDB_logo.png";
 
 export default function Playground() {
   const db_cards = {
@@ -21,7 +22,7 @@ export default function Playground() {
     SustainableDB: {
         name: "Sustainable DB",
         short_description: "Description not available",
-        image: flavorDB_logo,
+        image: sustainableDB_logo,
         route: "sustainabledb",
     },
     RecipeDB2: {
