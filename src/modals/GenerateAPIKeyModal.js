@@ -17,13 +17,13 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
     const checkExistingKey = async () => {
       try {
         const token = getToken();
-        const response = await axios.get(`/profile/key/status`, {
+        const response = await axios.get(`/profile/haskey`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
 
-        if (response?.data?.hasKey) {
+        if (response?.data?.hasApiKey) {
           setHasGeneratedKey(true);
         }
       } catch (error) {
@@ -66,9 +66,30 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
     }
   };
 
-  const handleRegenerate = () => {
-    // logic to regenerate API key
-    setConfirmText(""); // Clear input after regeneration
+  const handleRegenerate = async () => {
+    try {
+      const token = getToken();
+      const response = await axios.post(
+        `/profile/key/regenerate`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (response?.data?.newApiKey) {
+        setKey(response.data.newApiKey);
+        setHasGeneratedKey(true);
+        setShowError(false);
+      } else {
+        setShowError(true);
+      }
+    } catch (error) {
+      console.error("Error regenerating API key:", error);
+      setShowError(true);
+    }
   };
 
   return (
@@ -96,11 +117,11 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
         }}
       >
         <ModalUI.Header>
-          {hasGeneratedKey ? "Regenerate API Key" : "Copy Generated API Key"}
+          {hasGeneratedKey && !key ? "Regenerate API Key" : "Copy Generated API Key"}
         </ModalUI.Header>
         <ModalUI.Body>
 
-        {hasGeneratedKey && (
+        {hasGeneratedKey && !key && (
           <div className="mb-4 flex flex-col gap-3">
             <Alert color="warning">
               <span className="font-medium">Warning!</span> Your previous API key will no longer be valid. Make sure to update your applications with the new key.
@@ -132,8 +153,10 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
 
           {key ? (
             <div className="w-full flex flex-col gap-6 items-center">
-              <p className="text-gray-600 dark:text-gray-100 text-center">
+              <p className="text-gray-600 dark:text-gray-100 text-center w-full">
+                <Alert color="warning">
                 <span className="text-red-600 font-medium">Important:</span> This key will not be shown again. Copy and store it securely.
+                </Alert>
               </p>
               <div className="flex gap-4 w-full items-center">
                 <div className="border rounded-md w-full px-4 py-2 truncate text-center">
