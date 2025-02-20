@@ -9,7 +9,8 @@ import {
   DarkThemeToggle,
   Flowbite,
 } from "flowbite-react";
-import logo from "../assets/logo.png";
+// import logo from "../assets/logo.png";
+import logo_2 from "../assets/logo_2.png";
 import { useAuth } from "../context/AuthContext";
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
 import LoginModal from "../modals/LoginModal";
@@ -24,12 +25,15 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
         : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
       } z-10`}
     >
-      <Navbar.Brand href="/" className="">
-        <img src={logo} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
-        <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">
-        Foodoscope API
-        </span>
-      </Navbar.Brand>
+      <Navbar.Brand href="/" className="flex items-center">
+       <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
+       <span className="self-center whitespace-nowrap text-xl font-semibold">
+       <span className="text-green-500">Foodo</span>
+       <span className="text-[#D7D7D7]">scope</span>
+       <span className="text-green-500">.</span>
+       </span>
+</Navbar.Brand>
+
 
       {userInfo ? (
         <div className="flex items-center gap-4 md:order-2">
@@ -170,7 +174,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       } z-10`}
     >
       <Navbar.Brand href="/" className="">
-        <img src={logo} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
+        <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
       </Navbar.Brand>
 
       {userInfo ? (
