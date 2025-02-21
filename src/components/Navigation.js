@@ -32,7 +32,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
        <span className="text-[#D7D7D7]">scope</span>
        <span className="text-green-500">.</span>
        </span>
-</Navbar.Brand>
+      </Navbar.Brand>
 
 
       {userInfo ? (
@@ -79,7 +79,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             <Button pill="true" color="light">Signup</Button>
           </Link>
           <Link to='/login'>
-            <Button pill="true">Login</Button>
+            <Button pill="true" color="light">Login</Button>
           </Link>
           {/* <LoginModal /> */}
         </div>
