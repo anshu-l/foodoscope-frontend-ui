@@ -4,6 +4,7 @@ import { Label, TextInput, Spinner, Button, Alert } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/logo.png";
+import logo_2 from "../assets/logo_2.png";
 import { Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
 import Validate from "../components/Validate";
@@ -63,7 +64,7 @@ const SignupPage = () => {
 	return (
 		<AuthorizationPage>
 			<div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg dark:bg-gray-700 dark:text-white">
-				<img src={logo} className="w-24" alt="Logo" />
+				<img src={logo_2} className="w-24" alt="Logo" />
 				<h1 className="mb-8 mt-6 font-medium">
 					Signup for a Foodoscope API Account
 				</h1>

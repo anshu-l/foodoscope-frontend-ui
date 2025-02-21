@@ -12,7 +12,7 @@ import {
 } from "flowbite-react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
-import logo from "../assets/logo.png";
+import logo_2 from "../assets/logo_2.png";
 import { useNavigate, Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
 
@@ -85,7 +85,7 @@ const LoginPage = () => {
   return (
     <AuthorizationPage>
       <div className="flex flex-col justify-center items-center bg-white dark:bg-gray-700 w-96 py-8 rounded-lg shadow-lg">
-        <img src={logo} className="w-24 mb-12"></img>
+        <img src={logo_2} className="w-24 mb-12"></img>
 
         <form
           className="flex flex-col gap-4 w-4/5"
