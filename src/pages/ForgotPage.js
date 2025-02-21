@@ -14,6 +14,7 @@ import logo from "../assets/logo.png";
 import { Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
 import Validate from "../components/Validate";
+import logo_2 from "../assets/logo_2.png";
 
 const ForgotPage = () => {
   const { forgot } = useAuth();
@@ -69,7 +70,7 @@ const ForgotPage = () => {
   return (
     <AuthorizationPage>
       <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg">
-        <img src={logo} className="w-24 mb-12"></img>
+        <img src={logo_2} className="w-24 mb-12"></img>
         <h3 className="pb-8 text-xl font-medium text-gray-900 dark:text-white">
           Forgot Password
         </h3>
