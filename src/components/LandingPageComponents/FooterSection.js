@@ -49,7 +49,6 @@ export default function FooterSection({ content }) {
       <span className="self-center whitespace-nowrap text-xl font-semibold">
         <span className="text-green-500">Foodo</span>
         <span className="text-[#D7D7D7]">scope</span>
-        <span className="text-green-500">.</span>
       </span>
     </a>
     <p className="text-sm text-gray-600 dark:text-gray-300">
