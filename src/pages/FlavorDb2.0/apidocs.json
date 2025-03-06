@@ -1,19 +1,17 @@
 {
-    "openapi": "3.0.1",
+    "swagger": "2.0",
     "info": {
         "title": "FlavorDB 2.0 API",
         "description": "API for accessing molecule and flavor information",
         "contact": {
             "name": "FlavorDB Team",
             "email": "contact@flavordb.com"
-        },
-        "version": "1.0"
+      }
     },
-    "servers": [
-        {
-            "url": "http://localhost:8080",
-            "description": "Generated server url"
-        }
+    "host": "api.foodoscope.com",
+    "basePath": "/",
+    "schemes": [
+      "https"
     ],
     "paths": {
         "/api/properties/taste-threshold": {

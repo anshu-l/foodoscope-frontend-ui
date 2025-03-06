@@ -3,9 +3,11 @@
   "info": {
     "title": "DietRx category API",
     "description": "Description",
-    "version": "1.0.0"
+    "contact": {
+			"email": "example@example.co.in"
+		}
   },
-  "host": "localhost:8000",
+  "host": "api.foodoscope.com",
   "basePath": "/",
   "schemes": [
     "http"

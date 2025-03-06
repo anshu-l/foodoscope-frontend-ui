@@ -3,24 +3,22 @@ import SwaggerUI from "swagger-ui-react";
 import "swagger-ui-react/swagger-ui.css";
 import apiDoc from "./apidocs.json";
 import './swagger_style.css';
-
 import Navigation from "../../components/Navigation";
 
 export default function FlavorDbPlayground() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Function to filter API endpoints based on search term
   const filteredApiDoc = useMemo(() => {
-    if (!searchTerm) return apiDoc; // If no search term, return original API doc
+    if (!searchTerm) return apiDoc;
 
     const filteredPaths = Object.keys(apiDoc.paths).reduce((acc, path) => {
       if (path.toLowerCase().includes(searchTerm.toLowerCase())) {
-        acc[path] = apiDoc.paths[path]; // Keep matching paths
+        acc[path] = apiDoc.paths[path];
       }
       return acc;
     }, {});
 
-    return { ...apiDoc, paths: filteredPaths }; // Return modified API doc
+    return { ...apiDoc, paths: filteredPaths };
   }, [searchTerm]);
 
   return (
@@ -34,28 +32,36 @@ export default function FlavorDbPlayground() {
           minHeight: '100vh',
         }}
       >
-        {/* Search Input */}
-        <div style={{ justifyContent: 'center',
+        <div style={{ 
+              position:'absolute',
+              right:'2rem',
+              top:'15rem',
+              justifyContent: 'center',
               display: 'flex',
-              alignItems: 'center', marginBottom: '1rem', marginTop: '5rem', paddingLeft: '1rem', paddingRight: '1rem' }}>
+              alignItems: 'center'
+              }}>
           <input
             type="text"
             placeholder="Search APIs..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-           style={{
-              border: '2px solid #ccc',
-              padding: '10px',
-              width: '80%',
+            style={{
+              border: '2px solid #4A90E2',
+              padding: '10px 15px',
+              width: '30vw',
               borderRadius: '5px',
               fontSize: '16px',
-              color: '#333',
-              
+              color: '#ccc',
+              backgroundColor: 'transparent',
+              boxShadow: 'none',
+              outline: 'none',  
+              transition: 'all 0.3s ease',
+              caretColor: '#ccc',
             }}
+                     
           />
         </div>
 
-        {/* Swagger UI with Filtered API */}
         <SwaggerUI
           spec={filteredApiDoc}
           requestInterceptor={(req) => {
