@@ -30,7 +30,6 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
        <span className="self-center whitespace-nowrap text-xl font-semibold">
        <span className="text-green-500">Foodo</span>
        <span className="text-[#D7D7D7]">scope</span>
-       <span className="text-green-500">.</span>
        </span>
       </Navbar.Brand>
 
