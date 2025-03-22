@@ -9,7 +9,6 @@ import {
   DarkThemeToggle,
   Flowbite,
 } from "flowbite-react";
-// import logo from "../assets/logo.png";
 import logo_2 from "../assets/logo_2.png";
 import { useAuth } from "../context/AuthContext";
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
@@ -80,7 +79,6 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Link to='/login'>
             <Button pill="true" color="light">Login</Button>
           </Link>
-          {/* <LoginModal /> */}
         </div>
       )}
 
@@ -98,6 +96,15 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               className="hover:cursor-pointer"
             >
               Playground
+            </a>
+          </Navbar.Link>
+          <Navbar.Link>
+            <a
+              href="/analytics"
+              rel="noopener noreferrer"
+              className="hover:cursor-pointer"
+            >
+              Analytics
             </a>
           </Navbar.Link>
           <Navbar.Link>
@@ -240,18 +247,18 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           </Navbar.Link>
           <Navbar.Link>
             <Link
-              to="/recipedb-playground"
+              to="/playground"
               className="hover:cursor-pointer"
             >
-              Recipe DB Playground
+              Playground
             </Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
-              to="/flavordb-playground"
+              to="/analytics"
               className="hover:cursor-pointer"
             >
-              Flavor DB Playground
+              Analytics
             </Link>
           </Navbar.Link>
           <Flowbite>
