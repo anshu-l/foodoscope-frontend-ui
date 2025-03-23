@@ -132,13 +132,13 @@ body {
 }
 
 /* Button Styles */
-button {
+.analytics-dashboard button {
   transition: all 0.2s var(--transition-cubic);
   position: relative;
   overflow: hidden;
 }
 
-button::after {
+.analytics-dashboard button::after {
   content: '';
   position: absolute;
   width: 100%;
@@ -154,7 +154,7 @@ button::after {
   transition: transform 0.4s, opacity 0.8s;
 }
 
-button:active::after {
+.analytics-dashboard button:active::after {
   transform: scale(0, 0);
   opacity: 0.3;
   transition: 0s;
