@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useCallback } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Navbar,
   Dropdown,
@@ -8,33 +8,50 @@ import {
   Badge,
   DarkThemeToggle,
   Flowbite,
+  Tooltip,
 } from "flowbite-react";
 import logo_2 from "../assets/logo_2.png";
 import { useAuth } from "../context/AuthContext";
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
 import LoginModal from "../modals/LoginModal";
+import AnimatedTokenDisplay from "./AnimatedTokenDisplay";
 
 function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      navigate('/');
+    }
+  };
+
   return (
     <Navbar
       fluid={true}
       className={`border bg-white ${
         stay
-        ? "fixed bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
-        : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
+        ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
+        : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
       } z-10`}
     >
       <Navbar.Brand href="/" className="flex items-center">
-       <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
-       <span className="self-center whitespace-nowrap text-xl font-semibold">
-       <span className="text-green-500">Foodo</span>
-       <span className="text-[#D7D7D7]">scope</span>
-       </span>
+        <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
+        <span className="self-center whitespace-nowrap text-xl font-semibold">
+          <span className="text-green-500">Foodo</span>
+          <span className="text-gray-600 dark:text-gray-400">scope</span>
+        </span>
       </Navbar.Brand>
-
 
       {userInfo ? (
         <div className="flex items-center gap-4 md:order-2">
+          {userInfo.tokens !== undefined && (
+            <AnimatedTokenDisplay value={userInfo.tokens} />
+          )}
+
           <Flowbite>
             <DarkThemeToggle />
           </Flowbite>
@@ -60,7 +77,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                 </Badge>
               )}
             </Dropdown.Header>
-            <Dropdown.Item onClick={logout}>
+            <Dropdown.Item onClick={handleLogout}>
               <span className="text-red-600 font-bold dark:text-red-500">
                 Log out
               </span>
@@ -74,10 +91,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             <DarkThemeToggle className="rounded-full" />
           </Flowbite>
           <Link to="/signup">
-            <Button pill="true" color="light">Signup</Button>
+            <Button pill="true" color="light" className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Signup</Button>
           </Link>
           <Link to='/login'>
-            <Button pill="true" color="light">Login</Button>
+            <Button pill="true" color="light" className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Login</Button>
           </Link>
         </div>
       )}
@@ -85,7 +102,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="/" className="hover:cursor-pointer">
+            <Link to="/" className="hover:text-green-500 transition-colors duration-200">
               Home
             </Link>
           </Navbar.Link>
@@ -93,7 +110,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             <a
               href="/playground"
               rel="noopener noreferrer"
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Playground
             </a>
@@ -102,7 +119,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             <a
               href="/analytics"
               rel="noopener noreferrer"
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Analytics
             </a>
@@ -110,7 +127,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             <Link
               to={linkDashboardTo(userInfo)}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Dashboard
             </Link>
@@ -119,7 +136,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="hero" className="hover:cursor-pointer">
+            <SmoothLink to="hero" className="hover:text-green-500 transition-colors duration-200">
               Home
             </SmoothLink>
           </Navbar.Link>
@@ -128,7 +145,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               to="about"
               offset={-87}
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               About
             </SmoothLink>
@@ -138,7 +155,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               to="pricing"
               offset={-87}
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Pricing
             </SmoothLink>
@@ -148,7 +165,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               to="faq"
               offset={-87}
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               FAQs
             </SmoothLink>
@@ -158,7 +175,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               to="contact"
               offset={-38}
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Contact
             </SmoothLink>
@@ -170,13 +187,25 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
 }
 
 function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      navigate('/');
+    }
+  };
+
   return (
     <Navbar
       fluid={true}
       className={`border bg-white ${
         stay
-        ? "fixed bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
-        : "bg-opacity-75 dark:bg-opacity-75 backdrop-blur-sm dark:backdrop-blur-sm shadow-lg absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px]"
+        ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
+        : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
       } z-10`}
     >
       <Navbar.Brand href="/" className="">
@@ -185,6 +214,17 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
 
       {userInfo ? (
         <div className="flex items-center gap-2 md:order-2">
+          {userInfo.tokens !== undefined && (
+            <>
+              <div className="md:hidden">
+                <AnimatedTokenDisplay value={userInfo.tokens} />
+              </div>
+              <div className="hidden md:block">
+                <AnimatedTokenDisplay value={userInfo.tokens} />
+              </div>
+            </>
+          )}
+
           {("isAdmin" in userInfo || userInfo.isModerator) && (
             <Badge
               color={(() => {
@@ -216,7 +256,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                 {userInfo.email}
               </span>
             </Dropdown.Header>
-            <Dropdown.Item onClick={logout}>
+            <Dropdown.Item onClick={handleLogout}>
               <span className="text-red-600 font-bold dark:text-red-500">
                 Log out
               </span>
@@ -233,14 +273,14 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       {userInfo ? (
         <Navbar.Collapse>
           <Navbar.Link>
-            <Link to="/" className="hover:cursor-pointer">
+            <Link to="/" className="hover:text-green-500 transition-colors duration-200">
               Home
             </Link>
           </Navbar.Link>
           <Navbar.Link>
             <Link
               to={linkDashboardTo(userInfo)}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Dashboard
             </Link>
@@ -248,7 +288,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             <Link
               to="/playground"
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Playground
             </Link>
@@ -256,7 +296,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             <Link
               to="/analytics"
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Analytics
             </Link>
@@ -268,7 +308,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
       ) : (
         <Navbar.Collapse>
           <Navbar.Link>
-            <SmoothLink to="hero" className="hover:cursor-pointer">
+            <SmoothLink to="hero" className="hover:text-green-500 transition-colors duration-200">
               Home
             </SmoothLink>
           </Navbar.Link>
@@ -276,7 +316,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             <SmoothLink
               to="about"
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               About
             </SmoothLink>
@@ -285,13 +325,13 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             <SmoothLink
               to="pricing"
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Pricing
             </SmoothLink>
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink to="faq" smooth={true} className="hover:cursor-pointer">
+            <SmoothLink to="faq" smooth={true} className="hover:text-green-500 transition-colors duration-200">
               FAQs
             </SmoothLink>
           </Navbar.Link>
@@ -299,7 +339,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             <SmoothLink
               to="contact"
               smooth={true}
-              className="hover:cursor-pointer"
+              className="hover:text-green-500 transition-colors duration-200"
             >
               Contact
             </SmoothLink>
@@ -312,7 +352,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             <div className="flex flex-row gap-2">
               <LoginModal />
               <Link to="/signup">
-                <Button pill="true">Signup</Button>
+                <Button pill="true" className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Signup</Button>
               </Link>
             </div>
           </div>
@@ -323,9 +363,35 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
 }
 
 export default function Navigation({ stay }) {
-  const { getProfile, logout } = useAuth();
-  const userInfo = getProfile();
+  const { getProfile, logout, fetchProfile } = useAuth();
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
+  const [userInfo, setUserInfo] = useState(() => {
+    const cachedUser = JSON.parse(localStorage.getItem("userInfo"));
+    return cachedUser || null;
+  });
+  const [tokens, setTokens] = useState(() => {
+    const cachedUser = JSON.parse(localStorage.getItem("userInfo"));
+    return cachedUser?.tokens || 0;
+  });
+  const [isLoading, setIsLoading] = useState(true);
+
+  const updateProfile = useCallback(async () => {
+    try {
+      await fetchProfile();
+      const updatedProfile = getProfile();
+      if (updatedProfile) {
+        setUserInfo(updatedProfile);
+        if (updatedProfile.tokens !== undefined) {
+          setTokens(updatedProfile.tokens);
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+      setUserInfo(null);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [fetchProfile, getProfile]);
 
   useEffect(() => {
     function handleScreenSize() {
@@ -338,7 +404,27 @@ export default function Navigation({ stay }) {
     };
   }, []);
 
+  useEffect(() => {
+    const token = localStorage.getItem("jwtToken");
+    if (token) {
+      updateProfile();
+    } else {
+      setIsLoading(false);
+    }
+  }, [updateProfile]);
+
+  useEffect(() => {
+    if (userInfo) {
+      const intervalId = setInterval(() => {
+        updateProfile();
+      }, 5000);
+      
+      return () => clearInterval(intervalId);
+    }
+  }, [userInfo, updateProfile]);
+
   const linkDashboardTo = (userInfo) => {
+    if (!userInfo) return '/';
     if ("isAdmin" in userInfo || userInfo.isModerator) {
       return "/admin";
     }
@@ -350,14 +436,14 @@ export default function Navigation({ stay }) {
       {screenWidth > 768 ? (
         <NavigationLaptop
           stay={stay}
-          userInfo={userInfo}
+          userInfo={userInfo ? {...userInfo, tokens} : null}
           logout={logout}
           linkDashboardTo={linkDashboardTo}
         />
       ) : (
         <NavigationMobile
           stay={stay}
-          userInfo={userInfo}
+          userInfo={userInfo ? {...userInfo, tokens} : null}
           logout={logout}
           linkDashboardTo={linkDashboardTo}
         />

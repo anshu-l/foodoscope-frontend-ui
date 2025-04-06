@@ -10,6 +10,8 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
+  const [profile, setProfile] = useState(null);
+  const [lastUpdated, setLastUpdated] = useState(Date.now());
 
   async function login(data, captchaToken) {
     data = { ...data, captchaToken };
@@ -18,32 +20,12 @@ export function AuthProvider({ children }) {
         "Content-Type": "application/json",
         "Access-Control-Allow-Origin": "*",
       },
-      // withCredentials: true
     });
 
     storeToken(response.data.token);
     await fetchProfile();
     return response;
   }
-
-  // async function devLogin() {
-  // 	console.log("devLogin has triggered");
-  // 	// const data = {'email': 'mansi@iiitd.ac.in', 'password': 'CoSyLab'};
-  // 	const data = {'email': 'bagler@iiitd.ac.in', 'password': 'petelgeuse247'};
-  // 	const response = await axios.post('/login/', JSON.stringify(data),
-  // 		{
-  // 			headers: {
-  // 				'Content-Type': 'application/json',
-  // 				'Access-Control-Allow-Origin': '*'
-  // 			},
-  // 			// withCredentials: true
-  // 		}
-  // 	)
-
-  // 	storeToken(response.data.token)
-  // 	await getProfile();
-  // 	return response;
-  // }
 
   async function signup(data, captchaToken) {
     data = { ...data, captchaToken };
@@ -53,7 +35,6 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    // console.log(response);
     return response;
   }
 
@@ -76,7 +57,6 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    // console.log(response);
     return response;
   }
 
@@ -84,64 +64,77 @@ export function AuthProvider({ children }) {
     localStorage.setItem("jwtToken", token);
   }
 
-  // Retrieve JWT from local storage
   function getToken() {
     const returnVal = localStorage.getItem("jwtToken");
     return returnVal ? returnVal : 0;
   }
 
   async function fetchProfile() {
-    const response = await axios
-      .get("/profile", {
+    try {
+      const response = await axios.get("/profile", {
         headers: {
           Authorization: `Bearer ${getToken()}`,
         },
-      })
-      .catch(async (error) => {
-        if (error.response.status == 401) {
-          console.log("Unauthorized");
-          console.log(error.response);
-          logout();
-        }
       });
-    // console.log(response.data.user);
-    localStorage.setItem("userInfo", JSON.stringify(response.data.user));
+      
+      if (response?.data?.user) {
+        const newProfile = response.data.user;
+        localStorage.setItem("userInfo", JSON.stringify(newProfile));
+        
+        setProfile(prevProfile => {
+          const hasChanged = !prevProfile || 
+            prevProfile.tokens !== newProfile.tokens ||
+            JSON.stringify(prevProfile) !== JSON.stringify(newProfile);
+          
+          if (hasChanged) {
+            setLastUpdated(Date.now());
+            return newProfile;
+          }
+          return prevProfile;
+        });
+        
+        return newProfile;
+      }
+      return null;
+    } catch (error) {
+      if (error.response?.status === 401) {
+        console.log("Unauthorized");
+        logout();
+      }
+      return null;
+    }
   }
 
   async function authenticateUser() {
-    const response = await axios
-      .get("/profile", {
+    try {
+      const response = await axios.get("/profile", {
         headers: {
           Authorization: `Bearer ${getToken()}`,
         },
-      })
-      .catch(async (error) => {
-        if (error.response.status === 401) {
-          logout();
-        }
       });
-
-    return "user" in response.data;
+      return "user" in response.data;
+    } catch (error) {
+      if (error.response?.status === 401) {
+        logout();
+      }
+      return false;
+    }
   }
 
-  // check whether profile is valid
-  // and return if valid
   function getProfile() {
+    if (profile) return profile;
     const returnVal = JSON.parse(localStorage.getItem("userInfo"));
+    if (returnVal) setProfile(returnVal);
     return returnVal;
-    // check if structure valid
-    // if (returnVal && ('isModerator' in returnVal) && ('_id' in returnVal)
-    // && ('email' in returnVal)) {
-    // 	return returnVal;
-    // }
   }
 
   function logout() {
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("userInfo");
+    setProfile(null);
+    setLastUpdated(Date.now());
     navigate("/");
   }
-  // withCredentials: true
 
   async function resetPassword(data, pathname) {
     const response = await axios.post(`/profile/${pathname}`, JSON.stringify(data), {
@@ -150,11 +143,19 @@ export function AuthProvider({ children }) {
         "Access-Control-Allow-Origin": "*",
       },
     });
-    // console.log(response);
     return response;
   }
 
   function updatePassword() {}
+
+  useEffect(() => {
+    const storedProfile = localStorage.getItem("userInfo");
+    if (storedProfile) {
+      setProfile(JSON.parse(storedProfile));
+    }
+    
+    fetchProfile();
+  }, []);
 
   let value = {
     getToken,
@@ -167,7 +168,8 @@ export function AuthProvider({ children }) {
     signupPassword,
     resetPassword,
     updatePassword,
-    forgot
+    forgot,
+    lastUpdated
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
