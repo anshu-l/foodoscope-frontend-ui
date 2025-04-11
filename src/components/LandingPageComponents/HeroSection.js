@@ -1,26 +1,35 @@
 import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
 import { Parallax } from "react-parallax";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 
 export default function HeroSection({ content }) {
 
   const [users, setUsers] = useState(7800);
+  const videoRef = useRef(null);
 
-useEffect(() => {
-  const interval = setInterval(() => {
-    setUsers((prev) => prev + Math.floor(Math.random() * 3));
-  }, 2000);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setUsers((prev) => prev + Math.floor(Math.random() * 3));
+    }, 2000);
 
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.8; // 👈 slow down video playback
+    }
+  }, []);
+
 
   return (
     <section id="hero" className="relative w-full h-screen overflow-hidden">
       {/* Background video */}
       <div className="fixed top-0 left-0 w-full h-screen -z-10">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
@@ -50,9 +59,9 @@ useEffect(() => {
               </span>
             </h1>
             <p className="mt-4 text-xl text-white">{content.hero.subheading}</p>
-            
+
             <p className="mt-2 text-white text-sm animate-fade-in">
-            📊 Over <span className="font-bold text-yellow-400">{users.toLocaleString()}+</span> developers served
+              📊 Over <span className="font-bold text-yellow-400">{users.toLocaleString()}+</span> developers served
             </p>
 
 
@@ -63,6 +72,15 @@ useEffect(() => {
               >
                 {content.hero.button}
               </button>
+              <svg
+                className="w-6 h-6 mx-auto mt-4 text-white animate-bounce"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
             </Link>
           </div>
         </div>
