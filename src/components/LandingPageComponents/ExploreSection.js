@@ -156,7 +156,7 @@ export default function ExploreSection({ content }) {
         </div>
         <motion.a
   href="/playground"
-  target="_blank"
+  // target="_blank"
   rel="noopener noreferrer"
   className="inline-flex items-center gap-2 mt-8 px-5 py-2.5 text-sm font-medium text-slate-100 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full shadow-lg hover:shadow-blue-500/40 transition duration-300"
   whileHover={{ x: 6, scale: 1.05 }}
