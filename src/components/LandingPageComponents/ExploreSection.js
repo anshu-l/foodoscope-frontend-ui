@@ -55,14 +55,14 @@ export default function ExploreSection({ content }) {
       link: "",
     },
     sustainableDB: {
-      short_description: "Environmental impact metrics for 500+ foods.",
+      short_description: "Environmental impact for 500+ foods.",
       long_description:
         "Detailed data on carbon footprint, water usage, and sustainability indexes for hundreds of food products to promote eco-conscious choices.",
       image: sustainableDB_logo,
       link: "#",
     },
     dietRxDB: {
-      short_description: "Food-based recommendations for 100+ diseases.",
+      short_description: "Food recommendations for 100+ diseases.",
       long_description:
         "A curated database connecting dietary ingredients and food items with clinical evidence for therapeutic use across various health conditions.",
       image: flavorDB_logo,
