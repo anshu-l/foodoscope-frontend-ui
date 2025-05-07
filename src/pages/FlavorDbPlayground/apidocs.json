@@ -7,7 +7,7 @@
 			"email": "example@example.co.in"
 		}
 	},
-	"host": "flavordb-api.foodoscope.com",
+	"host": "api.foodoscope.com",
 	"basePath": "/",
 	"tags": [
 		{
