@@ -60,9 +60,9 @@ export default function HeroSection({ content }) {
             </h1>
             <p className="mt-4 text-xl text-white">{content.hero.subheading}</p>
 
-            <p className="mt-2 text-white text-sm animate-fade-in">
+            {/* <p className="mt-2 text-white text-sm animate-fade-in">
               📊 Over <span className="font-bold text-yellow-400">{users.toLocaleString()}+</span> developers served
-            </p>
+            </p> */}
 
 
             <Link to="about" offset={-87} smooth={true}>
