@@ -29,27 +29,56 @@
     ],
     "plans": [
       {
-        "title": "Trial Plan",
+        "title": "Free Plan",
         "subtext": "Taste the Possibilities",
-        "titleGradientColors": ["bg-blue-500"],
-        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $___. It's the ideal plan to kickstart your journey and discover the potential."
+        "titleGradientColors": [
+          "bg-blue-500"
+        ],
+        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $___. It's the ideal plan to kickstart your journey and discover the potential.",
+        "features": [
+          "1,000 complimentary tokens",
+          "Limited API access",
+          "Basic support",
+          "Community access"
+        ]
       },
       {
         "type": "per token",
-        "title": "Pay-Per-Token Plan",
+        "title": "Basic Plan",
         "subtext": "Ideal for Small Projects",
-        "titleGradientColors": ["from-blue-500", "via-purple-600", "to-red-600"],
+        "titleGradientColors": [
+          "from-blue-500",
+          "via-purple-600",
+          "to-red-600"
+        ],
         "description": "Tailor your usage with the flexible pay-per-token plan. No commitments, just pay for what you use.",
-        "price": 0.05
+        "price": 0.05,
+        "features": [
+          "Pay-as-you-go tokens",
+          "Priority support",
+          "Access to standard APIs",
+          "Email notifications"
+        ]
       },
       {
         "type": "time",
         "title": "Premium Plan",
-        "titleGradientColors": ["from-pink-500", "via-red-500", "to-yellow-600"],
+        "titleGradientColors": [
+          "from-pink-500",
+          "via-red-500",
+          "to-yellow-600"
+        ],
         "subtext": "Access without Limits",
         "description": "Get unlimited access to the APIs. Choose the annual subscription to enjoy the full power of the APIs for an entire year.",
         "price_monthly": "1,000",
-        "price_annual": "10,000"
+        "price_annual": "10,000",
+        "features": [
+          "Unlimited API usage",
+          "24/7 dedicated support",
+          "Early access to new features",
+          "Advanced analytics",
+          "SLA-backed performance"
+        ]
       }
     ]
   },
@@ -79,7 +108,7 @@
       "answer": "To check your remaining token balance, simply log in to your user dashboard. You will find the information about the remaining tokens highlighted on the dashboard."
     },
     {
-      "question": "How do I reset my password for the Foodoscope API dashboard?", 
+      "question": "How do I reset my password for the Foodoscope API dashboard?",
       "answer": "To reset your password, simply click the 'Forgot Password' button on the login page. You will be asked to provide your email address, and shortly afterwards, you will receive an email containing a verification link. Follow the link to reset your password and regain access to your account."
     },
     {
@@ -95,7 +124,6 @@
       "answer": "Send an enquiry to bagler+api@iiitd.ac.in"
     }
   ],
-
   "contact": {
     "heading": "Contact Us",
     "subheading": "We would love to hear what you have to say about us! Reach out to us through this contact form.",

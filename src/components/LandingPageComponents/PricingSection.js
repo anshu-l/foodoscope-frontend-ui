@@ -42,11 +42,10 @@ export default function PricingSection({ content }) {
                       </p>
                       <div className="mt-4 text-gray-500 dark:text-gray-300">
                         <ul className="list-disc pl-4 space-y-1">
-                          <li>24/7 Customer Support</li>
-                          <li>Access to Premium Features</li>
-                          <li>Cloud Backup and Data Security</li>
-                          <li>Regular Updates</li>
-                        </ul>
+  {plan.features.map((feature, idx) => (
+    <li key={idx}>{feature}</li>
+  ))}
+</ul>
                         <p className="mt-3">
                           <strong>Best for businesses</strong> looking for reliable service with premium features.
                         </p>
@@ -55,7 +54,7 @@ export default function PricingSection({ content }) {
                       {/* Pricing Display */}
                       {plan.type === "per token" ? (
                         <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
-                          ${plan.price} <span className="text-sm font-medium">per token</span>
+                          ${plan.price} <span className="text-sm font-medium">per year</span>
                         </h3>
                       ) : plan.type === "time" ? (
                         <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
