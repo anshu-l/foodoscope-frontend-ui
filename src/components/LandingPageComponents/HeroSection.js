@@ -2,6 +2,7 @@ import { TypeAnimation } from "react-type-animation";
 import { Link } from "react-scroll";
 import { Parallax } from "react-parallax";
 import { useEffect, useState, useRef } from "react";
+import video from '../../assets/video-loop.mp4'
 
 
 export default function HeroSection({ content }) {
@@ -18,6 +19,7 @@ export default function HeroSection({ content }) {
   }, []);
 
   useEffect(() => {
+    console.log("Inside useEffect of hero component");
     if (videoRef.current) {
       videoRef.current.playbackRate = 0.8; // 👈 slow down video playback
     }
@@ -36,7 +38,7 @@ export default function HeroSection({ content }) {
           playsInline
           className="w-full h-full object-cover"
         >
-          <source src="/assets/video-loop.mp4" type="video/mp4" />
+          <source src={video} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         {/* Gradient overlay at bottom */}

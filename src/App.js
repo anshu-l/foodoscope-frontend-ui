@@ -21,7 +21,6 @@ import RecipeDb2 from "./pages/RecipeDb2.0";
 import SustainableDb from "./pages/SustainableDb";
 import FlavorDb2 from "./pages/FlavorDb2.0";
 import DietRx from "./pages/DietRx";
-import video from './assets/video-loop.mp4';
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
