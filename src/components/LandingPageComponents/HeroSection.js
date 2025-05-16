@@ -19,10 +19,25 @@ export default function HeroSection({ content }) {
   }, []);
 
   useEffect(() => {
-    console.log("Inside useEffect of hero component");
+    console.log("Inside useEffect of hero component 2");
+
     if (videoRef.current) {
       videoRef.current.playbackRate = 0.8; // 👈 slow down video playback
     }
+  }, []);
+
+  useEffect(() => {
+    fetch(process.env.PUBLIC_URL + '/video-loop.mp4', { method: 'HEAD' })
+      .then((res) => {
+        console.log("Complete video path :  ", process.env.PUBLIC_URL + '/video-loop.mp4');
+        if (!res.ok) {
+          console.error('Video not found');
+        }else{
+          console.log('Video found');
+          
+        }
+      })
+      .catch(() => console.error('Error fetching video'));
   }, []);
 
 
@@ -38,7 +53,7 @@ export default function HeroSection({ content }) {
           playsInline
           className="w-full h-full object-cover"
         >
-          <source src={video} type="video/mp4" />
+          <source src={`${process.env.PUBLIC_URL}/video-loop.mp4`} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         {/* Gradient overlay at bottom */}
