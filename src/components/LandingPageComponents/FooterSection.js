@@ -5,57 +5,93 @@ import logo_2_withname from "../../assets/logo_2_withname.png";
 
 export default function FooterSection({ content }) {
   return (
-    // <footer className="bg-gray-50 dark:bg-gray-800">
-    //   <div className="container flex flex-col items-center justify-between px-6 py-16 mx-auto space-y-4 sm:space-y-0 sm:flex-row">
-    //     <a href="https://foodoscope.com/">
-    //       <img
-    //         className="w-auto h-7 mix-blend-multiply dark:hidden"
-    //         src={fullLightLogo}
-    //         alt="Foodoscope IIIT Delhi Logo"
-    //       />
+    <footer className="bg-gray-50 dark:bg-gray-800 py-8">
+      <div className="container mx-auto px-6 sm:px-12 flex flex-col sm:flex-row items-center justify-between space-y-6 sm:space-y-0">
+        <div className="flex items-center justify-center sm:justify-start space-x-4">
+          {/* New Logo of Foodoscope in Footer */}
+          <img src={logo_2} className="h-8 sm:h-10 mr-3" alt="Foodoscope Logo" />
+          <span className="text-xl font-semibold text-gray-900 dark:text-white">
+            <span className="text-green-500">Foodo</span>
+            <span className="text-gray-600 dark:text-gray-300">scope</span>
+          </span>
+        </div>
 
-    //       {/*Previous Logo of Foodoscope in Footer*/}
-    //       {/* <img
-    //         className="w-auto h-7 hidden dark:block dark:mix-blend-screen"
-    //         src={fullDarkLogo}
-    //         alt="Foodoscope IIIT Delhi Logo"
-    //       /> */}
+        <p className="text-sm text-gray-600 dark:text-gray-300 text-center sm:text-left max-w-xs sm:max-w-md">
+          {content.footer.message}
+        </p>
+      </div>
 
-    //       {/* New Logo of Foodoscope in Footer */}
-    //       <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
-    //    <span className="self-center whitespace-nowrap text-xl font-semibold">
-    //    <span className="text-green-500">Foodo</span>
-    //    <span className="text-[#D7D7D7]">scope</span>
-    //    <span className="text-green-500">.</span>
-    //    </span>
-    //     </a>
-    //     <p className="text-sm text-gray-600 dark:text-gray-300">
-    //       {content.footer.message}
-    //     </p>
-    //   </div>
-    // </footer>
-    <footer className="bg-gray-50 dark:bg-gray-800">
-  <div className="container flex flex-col items-center justify-between px-6 py-16 mx-auto space-y-4 sm:space-y-0 sm:flex-row">
-    <a href="https://foodoscope.com/" className="flex items-center space-x-2">
-      {/* <img
-        className="w-auto h-7 mix-blend-multiply dark:hidden"
-        src={fullLightLogo}
-        alt="Foodoscope IIIT Delhi Logo"
-      /> */}
+      {/* Footer Sections */}
+      <div className="mt-8 border-t border-gray-200 dark:border-gray-700 pt-6">
+        <div className="container mx-auto px-6 sm:px-12 flex flex-wrap justify-between text-gray-600 dark:text-gray-300">
+          {/* About Us Section */}
+          <div className="w-full sm:w-1/4 text-center sm:text-left mb-6 sm:mb-0">
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">About Us</h3>
+            <p className="text-sm">
+              We are a passionate team committed to bringing the best food discovery experience. Join us and explore amazing dishes and recipes.
+            </p>
+          </div>
 
-      {/* New Logo of Foodoscope in Footer */}
-      <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
-      
-      <span className="self-center whitespace-nowrap text-xl font-semibold">
-        <span className="text-green-500">Foodo</span>
-        <span className="text-[#D7D7D7]">scope</span>
-      </span>
-    </a>
-    <p className="text-sm text-gray-600 dark:text-gray-300">
-      {content.footer.message}
-    </p>
-  </div>
-</footer>
+          {/* Social Links Section */}
+          <div className="w-full sm:w-1/4 text-center sm:text-left mb-6 sm:mb-0">
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">Follow Us</h3>
+            <div className="flex justify-center sm:justify-start space-x-6">
+              {/* Twitter Icon */}
+              <a
+                href="https://twitter.com/foodoscope"
+                className="text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-twitter fa-2x"></i>
+              </a>
+              {/* LinkedIn Icon */}
+              <a
+                href="https://linkedin.com/company/foodoscope"
+                className="text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-linkedin fa-2x"></i>
+              </a>
+              {/* Instagram Icon */}
+              <a
+                href="https://instagram.com/foodoscope"
+                className="text-gray-600 dark:text-gray-300 hover:text-green-500 transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-instagram fa-2x"></i>
+              </a>
+            </div>
+          </div>
 
+          {/* Contact Us Section */}
+          <div className="w-full sm:w-1/4 text-center sm:text-left mb-6 sm:mb-0">
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">Contact Us</h3>
+            <p className="text-sm">Email: contact@foodoscope.com</p>
+            <p className="text-sm">Phone: +1 (123) 456-7890</p>
+          </div>
+
+          {/* Quick Links Section */}
+          <div className="w-full sm:w-1/4 text-center sm:text-left">
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">Quick Links</h3>
+            <ul className="text-sm space-y-1">
+              <li><a href="/about" className="hover:text-green-500 transition-colors">About Us</a></li>
+              <li><a href="/terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
+              <li><a href="/privacy" className="hover:text-green-500 transition-colors">Privacy Policy</a></li>
+              <li><a href="/contact" className="hover:text-green-500 transition-colors">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Bottom */}
+      <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-300">
+        {/* <p>© {new Date().getFullYear()} Foodoscope. All rights reserved.</p> */}
+        <p>Foodoscope. All rights reserved.</p>
+
+      </div>
+    </footer>
   );
 }
