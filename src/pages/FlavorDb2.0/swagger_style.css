@@ -1349,3 +1349,21 @@
   min-height: 38px !important;
   box-sizing: border-box !important;
 }
+
+/* Fix string literals in JSON examples - make them dark green in light theme and light green in dark theme */
+/* Light theme - dark green */
+html:not(.dark) body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+html:not(.dark) body .swagger-ui .example .microlight span[style*="color"],
+html:not(.dark) body .swagger-ui .example-value .microlight span[style*="color"] {
+  color: #166534 !important; /* Dark green */
+  font-weight: 600 !important;
+}
+
+/* Dark theme - light green */
+html.dark body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+.dark-mode .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+.dark-mode .swagger-ui .example .microlight span[style*="color"],
+.dark-mode .swagger-ui .example-value .microlight span[style*="color"] {
+  color: #4ade80 !important; /* Light green */
+  font-weight: 600 !important;
+}

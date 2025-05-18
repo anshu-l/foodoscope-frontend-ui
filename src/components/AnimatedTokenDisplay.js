@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Tooltip } from 'flowbite-react';
+import { useAuth } from '../context/AuthContext';
 
 const AnimatedTokenDisplay = ({ value, className = "" }) => {
+  const { TOKEN_UPDATE_EVENT } = useAuth();
   const numericValue = typeof value === 'number' ? value : parseInt(value) || 0;
   
   const [displayValue, setDisplayValue] = useState(numericValue);
@@ -9,13 +11,54 @@ const AnimatedTokenDisplay = ({ value, className = "" }) => {
   const animationFrameRef = useRef(null);
   const prevValueRef = useRef(numericValue);
 
+  // Listen for token update events
   useEffect(() => {
-    if (numericValue === prevValueRef.current) return;
+    const handleTokenUpdate = (event) => {
+      const { tokens } = event.detail;
+      if (tokens !== undefined && tokens !== prevValueRef.current) {
+        animateToNewValue(tokens);
+      }
+    };
+
+    window.addEventListener(TOKEN_UPDATE_EVENT, handleTokenUpdate);
+    return () => {
+      window.removeEventListener(TOKEN_UPDATE_EVENT, handleTokenUpdate);
+    };
+  }, [TOKEN_UPDATE_EVENT]);
+
+  // Update when props value changes
+  useEffect(() => {
+    if (numericValue !== prevValueRef.current) {
+      animateToNewValue(numericValue);
+    }
+  }, [numericValue]);
+
+  // Listen to current_tokens changes in localStorage
+  useEffect(() => {
+    const checkTokenChanges = () => {
+      const currentTokensStr = localStorage.getItem("current_tokens");
+      if (currentTokensStr) {
+        const currentTokens = parseInt(currentTokensStr);
+        if (!isNaN(currentTokens) && currentTokens !== prevValueRef.current) {
+          animateToNewValue(currentTokens);
+        }
+      }
+    };
     
-    prevValueRef.current = numericValue;
+    // Check right away
+    checkTokenChanges();
+    
+    // Set up interval for checking (especially for the Swagger UI case)
+    const intervalId = setInterval(checkTokenChanges, 1000);
+    
+    return () => clearInterval(intervalId);
+  }, []);
+
+  const animateToNewValue = (newValue) => {
+    prevValueRef.current = newValue;
     
     const currentValueStr = displayValue.toString();
-    const newValueStr = numericValue.toString();
+    const newValueStr = newValue.toString();
 
     const maxLength = Math.max(currentValueStr.length, newValueStr.length);
     const paddedCurrentValue = currentValueStr.padStart(maxLength, '0');
@@ -31,67 +74,64 @@ const AnimatedTokenDisplay = ({ value, className = "" }) => {
 
     setAnimationState(newAnimationState);
 
-    const animateDigits = () => {
-      setAnimationState(prevState => {
-        const updatedAnimationState = prevState.map(digitState => {
-          if (!digitState.animating) return digitState;
-
-          const newStep = digitState.currentStep + 1;
-          
-          const shouldStop = newStep >= digitState.animationSteps;
-
-          let newCurrent;
-          if (shouldStop) {
-            newCurrent = digitState.target;
-          } else {
-            const progress = newStep / digitState.animationSteps;
-            const speed = progress < 0.7 ? 1 : Math.max(0.2, 1 - progress);
-            
-            if (Math.random() < speed) {
-              newCurrent = (digitState.current + 1) % 10;
-            } else {
-              newCurrent = digitState.current;
-            }
-          }
-
-          return {
-            ...digitState,
-            current: newCurrent,
-            currentStep: newStep,
-            animating: !shouldStop
-          };
-        });
-
-        if (!updatedAnimationState.some(digit => digit.animating)) {
-          setTimeout(() => setDisplayValue(numericValue), 0);
-        }
-
-        return updatedAnimationState;
-      });
-
-      if (animationState.some(digit => digit.animating)) {
-        animationFrameRef.current = requestAnimationFrame(animateDigits);
-      }
-    };
+    if (animationFrameRef.current) {
+      cancelAnimationFrame(animationFrameRef.current);
+    }
 
     if (newAnimationState.some(digit => digit.animating)) {
       animationFrameRef.current = requestAnimationFrame(animateDigits);
     } else {
-      setDisplayValue(numericValue);
+      setDisplayValue(newValue);
     }
+  };
 
-    return () => {
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
+  const animateDigits = () => {
+    setAnimationState(prevState => {
+      const updatedAnimationState = prevState.map(digitState => {
+        if (!digitState.animating) return digitState;
+
+        const newStep = digitState.currentStep + 1;
+        
+        const shouldStop = newStep >= digitState.animationSteps;
+
+        let newCurrent;
+        if (shouldStop) {
+          newCurrent = digitState.target;
+        } else {
+          const progress = newStep / digitState.animationSteps;
+          const speed = progress < 0.7 ? 1 : Math.max(0.2, 1 - progress);
+          
+          if (Math.random() < speed) {
+            newCurrent = (digitState.current + 1) % 10;
+          } else {
+            newCurrent = digitState.current;
+          }
+        }
+
+        return {
+          ...digitState,
+          current: newCurrent,
+          currentStep: newStep,
+          animating: !shouldStop
+        };
+      });
+
+      if (!updatedAnimationState.some(digit => digit.animating)) {
+        setTimeout(() => setDisplayValue(prevValueRef.current), 0);
+      } else {
+        animationFrameRef.current = requestAnimationFrame(animateDigits);
       }
-    };
-  }, [numericValue]);
+
+      return updatedAnimationState;
+    });
+  };
 
   const renderDigit = (digitState, index) => {
     return (
       <div 
         key={index} 
-        className="w-[1ch] overflow-hidden inline-block relative h-[1.5em]"
+        className="w-[1ch] inline-block overflow-hidden relative h-[1.5em]"
+        style={{ lineHeight: '1.5em', verticalAlign: 'middle' }}
       >
         <div 
           className={`absolute transition-all ${
@@ -106,7 +146,7 @@ const AnimatedTokenDisplay = ({ value, className = "" }) => {
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(digit => (
             <div 
               key={digit} 
-              className="h-[1.5em] w-full flex items-center justify-center"
+              className="h-[1.5em] w-[1ch] flex items-center justify-center"
             >
               {digit}
             </div>
@@ -140,7 +180,7 @@ const AnimatedTokenDisplay = ({ value, className = "" }) => {
             </linearGradient>
           </defs>
         </svg>
-        <div className="font-bold text-yellow-700 dark:text-green-400 text-sm tracking-wide flex items-center">
+        <div className="font-bold text-yellow-700 dark:text-green-400 text-sm tracking-wide flex items-center" style={{ height: '1.5em', lineHeight: '1.5em' }}>
           {animationState.length > 0 ? 
             animationState.map(renderDigit) : 
             displayValue.toLocaleString()

@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import { createBrowserHistory } from "history";
 import PrivateRoute from "./functions/PrivateRoute";
 import { Flowbite } from "flowbite-react";
+import { NotificationsProvider } from "./context/NotificationsContext";
 
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
@@ -12,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
 import SignupPasswordPage from "./pages/SignupPasswordPage";
+import ProfilePage from "./pages/ProfilePage";
 
 import Playground from "./pages/Playground";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
@@ -29,30 +31,33 @@ export const history = createBrowserHistory({
 function App() {
   return (
     <Flowbite>
-      <div>
-        <Routes>
-          <Route element={<PrivateRoute />}>
-            <Route path="user" element={<UserDashboard />} exact />
-            <Route path="admin" element={<AdminDashboard />} exact />
-          </Route>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="login" element={<LoginPage />} />
-          <Route path="signup" element={<SignupPage />} />
-          <Route path="verify/*" element={<SignupPasswordPage />} />
-          <Route path="resetpassword/*" element={<ResetPasswordPage />} />
-          <Route path="forgot/" element={<ForgotPage />} />
-          <Route path="notfound" element={<NotFound />} />
-          <Route path="*" element={<NotFound />} />
-          <Route path="playground" element={<Playground />} />
-          <Route path="analytics" element={<AnalyticsDashboard />} />
-          <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} />
-          <Route path="playground/recipedb2/*" element={<RecipeDb2 />} />
-          <Route path="playground/sustainabledb/*" element={<SustainableDb />} />
-          <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} />
-          <Route path="playground/flavordb2/*" element={<FlavorDb2 />} />
-          <Route path="playground/dietrx/*" element={<DietRx />} />
-        </Routes>
-      </div>
+      <NotificationsProvider>
+        <div>
+          <Routes>
+            <Route element={<PrivateRoute />}>
+              <Route path="user" element={<UserDashboard />} exact />
+              <Route path="admin" element={<AdminDashboard />} exact />
+              <Route path="profile" element={<ProfilePage />} exact />
+            </Route>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="signup" element={<SignupPage />} />
+            <Route path="verify/*" element={<SignupPasswordPage />} />
+            <Route path="resetpassword/*" element={<ResetPasswordPage />} />
+            <Route path="forgot/" element={<ForgotPage />} />
+            <Route path="notfound" element={<NotFound />} />
+            <Route path="*" element={<NotFound />} />
+            <Route path="playground" element={<Playground />} />
+            <Route path="analytics" element={<AnalyticsDashboard />} />
+            <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} />
+            <Route path="playground/recipedb2/*" element={<RecipeDb2 />} />
+            <Route path="playground/sustainabledb/*" element={<SustainableDb />} />
+            <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} />
+            <Route path="playground/flavordb2/*" element={<FlavorDb2 />} />
+            <Route path="playground/dietrx/*" element={<DietRx />} />
+          </Routes>
+        </div>
+      </NotificationsProvider>
     </Flowbite>
   );
 }

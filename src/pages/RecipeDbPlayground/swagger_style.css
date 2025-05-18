@@ -159,6 +159,10 @@
   border: 1px solid var(--border-color);
 }
 
+.swagger-wrapper .swagger-ui * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
 .swagger-ui .information-container {
   background: var(--card-bg) !important;
   border-bottom: 1px solid var(--border-color) !important;
@@ -256,18 +260,23 @@
 
 .swagger-ui .opblock-get .opblock-summary-method { 
   background: var(--get-method) !important; 
+  color: white !important;
 }
 .swagger-ui .opblock-post .opblock-summary-method { 
   background: var(--post-method) !important; 
+  color: white !important;
 }
 .swagger-ui .opblock-put .opblock-summary-method { 
   background: var(--put-method) !important; 
+  color: white !important;
 }
 .swagger-ui .opblock-delete .opblock-summary-method { 
   background: var(--delete-method) !important; 
+  color: white !important;
 }
 .swagger-ui .opblock-patch .opblock-summary-method { 
   background: var(--patch-method) !important; 
+  color: white !important;
 }
 
 .swagger-ui .opblock-summary-path {
@@ -514,8 +523,8 @@
 }
 
 .swagger-ui .response-col_status .response-name.success {
-  background: rgba(5, 150, 105, 0.15) !important;
-  color: #047857 !important;
+  background: rgba(5, 150, 105, 0.3) !important;
+  color: #064e3b !important;
 }
 
 .swagger-ui .response-col_status .response-name.error {
@@ -1348,4 +1357,194 @@
   height: 38px !important;
   min-height: 38px !important;
   box-sizing: border-box !important;
+}
+
+/* Theme toggle styles */
+.theme-toggle-wrapper {
+  position: fixed;
+  top: 12px;
+  right: 24px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-wrapper button:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+  outline: none;
+}
+
+/* Add smooth transitions for theme changes */
+.swagger-container {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.swagger-wrapper .swagger-ui * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Fix for theme toggle button in dark mode */
+.dark .theme-toggle-wrapper button {
+  background-color: #374151;
+  color: #fff;
+}
+
+/* Override success response styles with higher specificity for light theme */
+html:not(.dark) .swagger-ui .response-col_status .response-name.success {
+  background: rgba(5, 150, 105, 0.3) !important;
+  color: #064e3b !important; /* Darker green */
+  font-weight: 700 !important;
+  border: 1px solid rgba(5, 150, 105, 0.5) !important;
+}
+
+/* Even stronger selector for light theme success responses */
+body:not(.dark-mode) .swagger-container .swagger-ui .responses-table .response-col_status .response-name.success {
+  background-color: rgba(5, 150, 105, 0.4) !important;
+  color: #064e3b !important; /* Darker green */
+  font-weight: 800 !important;
+  border: 1px solid rgba(5, 150, 105, 0.6) !important;
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Dark mode success response styles */
+.dark-mode .swagger-ui .response-col_status .response-name.success {
+  background: rgba(5, 150, 105, 0.2) !important;
+  color: #10b981 !important;
+  font-weight: 700 !important;
+}
+
+/* Make sure response descriptions are clearly visible in light mode */
+.swagger-ui .response-col_description {
+  color: #0f172a !important;
+}
+
+.swagger-ui .response-col_description__inner p {
+  color: #334155 !important;
+  font-weight: 500 !important;
+}
+
+/* Dark mode response descriptions */
+.dark-mode .swagger-ui .response-col_description {
+  color: #f8fafc !important;
+}
+
+.dark-mode .swagger-ui .response-col_description__inner p {
+  color: #e2e8f0 !important;
+  font-weight: 500 !important;
+}
+
+/* Extra selector for other success elements in light theme */
+html:not(.dark) .swagger-ui .opblock-summary-description,
+html:not(.dark) .swagger-ui .markdown p,
+html:not(.dark) .swagger-ui .markdown pre {
+  color: #1e293b !important; /* Dark slate color for better readability */
+}
+
+/* Styles for method buttons to ensure visibility */
+.swagger-ui .opblock-get .opblock-summary-method { 
+  background: var(--get-method) !important; 
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.swagger-ui .opblock-post .opblock-summary-method { 
+  background: var(--post-method) !important; 
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.swagger-ui .opblock-put .opblock-summary-method { 
+  background: var(--put-method) !important; 
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.swagger-ui .opblock-delete .opblock-summary-method { 
+  background: var(--delete-method) !important; 
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.swagger-ui .opblock-patch .opblock-summary-method { 
+  background: var(--patch-method) !important; 
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* Fix for theme toggle */
+.dark-mode .swagger-container button.flex.items-center.justify-center.rounded-lg.p-2.text-gray-500.hover\:bg-gray-100.focus\:outline-none.focus\:ring-4.focus\:ring-gray-200.dark\:text-gray-400.dark\:hover\:bg-gray-700.dark\:focus\:ring-gray-700.md\:dark\:hover\:bg-transparent {
+  background-color: transparent !important;
+}
+
+.swagger-container button.flex.items-center.justify-center.rounded-lg.p-2.text-gray-500.hover\:bg-gray-100.focus\:outline-none.focus\:ring-4.focus\:ring-gray-200.dark\:text-gray-400.dark\:hover\:bg-gray-700.dark\:focus\:ring-gray-700.md\:dark\:hover\:bg-transparent {
+  background-color: transparent !important;
+}
+
+/* Force override success response colors in light theme - added at end of file to ensure highest priority */
+.swagger-ui .response-col_status .response-name.success {
+  background-color: #1e40af !important; /* Dark blue background */
+  color: white !important; /* White text */
+  font-weight: 800 !important;
+  border: 1px solid #1e3a8a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+  text-shadow: none !important;
+}
+
+/* Override JSON syntax highlighting colors in light theme - priority at end of file */
+html:not(.dark) .swagger-ui .microlight .str,
+html:not(.dark) .swagger-ui .microlight .atv,
+html:not(.dark) .swagger-ui .example .renderedMarkdown .str,
+html:not(.dark) .swagger-ui .example-value .str {
+  color: #0f766e !important; /* Dark teal - much darker than the light green */
+  font-weight: 600 !important;
+}
+
+/* Target the specific string values in the example */
+html:not(.dark) .swagger-ui pre.example .string {
+  color: #0f766e !important; /* Dark teal */
+  font-weight: 600 !important;
+}
+
+/* Extremely specific selector for the example values in the code blocks */
+body:not(.dark-mode) .swagger-container .swagger-ui .response .highlight-code .microlight .string,
+body:not(.dark-mode) .swagger-container .swagger-ui .responses-inner .example-value .microlight .string {
+  color: #0f766e !important; /* Dark teal */
+  font-weight: 600 !important;
+}
+
+/* Additional styles for microlight elements to make sure all syntax highlighting is readable */
+html:not(.dark) .swagger-ui .microlight .pln {
+  color: #334155 !important; /* Dark slate blue for plain text */
+}
+
+html:not(.dark) .swagger-ui .microlight .pun {
+  color: #475569 !important; /* Slate blue for punctuation */
+}
+
+html:not(.dark) .swagger-ui .microlight .kwd {
+  color: #0c4a6e !important; /* Dark blue for keywords */
+  font-weight: 600 !important;
+}
+
+/* Force all string literals in JSON to dark teal - highest specificity possible */
+body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"] {
+  color: #0f766e !important;
+  font-weight: 600 !important;
+}
+
+/* Fix string literals in JSON examples - make them dark green in light theme and light green in dark theme */
+/* Light theme - dark green */
+html:not(.dark) body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+html:not(.dark) body .swagger-ui .example .microlight span[style*="color"],
+html:not(.dark) body .swagger-ui .example-value .microlight span[style*="color"] {
+  color: #1cab53 !important; /* Dark green */
+  font-weight: 600 !important;
+}
+
+/* Dark theme - light green */
+html.dark body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+.dark-mode .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"],
+.dark-mode .swagger-ui .example .microlight span[style*="color"],
+.dark-mode .swagger-ui .example-value .microlight span[style*="color"] {
+  color: #4ade80 !important; /* Light green */
+  font-weight: 600 !important;
 }
