@@ -172,10 +172,10 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    setProfile(null);
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("userInfo");
     localStorage.removeItem("current_tokens");
-    setProfile(null);
     setLastUpdated(Date.now());
     navigate("/");
   }

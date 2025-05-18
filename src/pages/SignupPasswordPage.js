@@ -60,7 +60,7 @@ const SignupPasswordPage = () => {
 
   return (
     <AuthorizationPage>
-      <div className="flex flex-col justify-center items-center bg-white w-full max-w-[420px] py-6 px-4 md:px-6 rounded-lg shadow-xl dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 mx-4 my-4">
+      <div className="flex flex-col justify-center items-center bg-white w-full max-w-[650px] py-6 px-4 md:px-12 rounded-lg shadow-xl dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 mx-4 my-4">
         <div className="w-full flex flex-col items-center">
           <img src={logo_2} className="w-20 mb-2" alt="Logo" />
           <h1 className="mb-4 mt-3 font-semibold text-xl text-center text-gray-800 dark:text-white">
@@ -70,17 +70,18 @@ const SignupPasswordPage = () => {
         </div>
         
         <form
-          className="flex flex-col gap-4 w-full"
+          className="flex flex-col gap-4 w-full max-w-[550px]"
           onSubmit={handleSubmit(onSubmit, onError)}
         >
           {/* Password */}
-          <div>
+          <div className="w-full">
             <div className="mb-1 block">
               <Label htmlFor="password1" value="Password *" className="text-sm font-medium" />
             </div>
-            <div className="relative">
+            <div className="relative w-full">
               <TextInput
-                className="dark:text-black"
+                className="dark:text-black w-full text-base !flex-1"
+                style={{ width: '100%' }}
                 id="password1"
                 type={passwordVisible ? "text" : "password"}
                 placeholder="••••••••"
@@ -119,13 +120,14 @@ const SignupPasswordPage = () => {
           </div>
 
           {/* Confirm Password */}
-          <div>
+          <div className="w-full">
             <div className="mb-1 block">
               <Label htmlFor="password2" value="Confirm Password *" className="text-sm font-medium" />
             </div>
-            <div className="relative">
+            <div className="relative w-full">
               <TextInput
-                className="dark:text-black"
+                className="dark:text-black w-full text-base !flex-1"
+                style={{ width: '100%' }}
                 id="password2"
                 type={confirmPasswordVisible ? "text" : "password"}
                 placeholder="••••••••"
@@ -168,8 +170,8 @@ const SignupPasswordPage = () => {
 
           <Button 
             type="submit" 
-            disabled={loading} 
-            className="mt-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+            disabled={loading}
+            className="mt-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-full"
           >
             {loading ? (
               <>
@@ -183,10 +185,10 @@ const SignupPasswordPage = () => {
 
           {/* Error handling */}
           {submitError !== "" ? (
-            <Alert color="failure" className="mt-1 text-sm">{submitError}</Alert>
+            <Alert color="failure" className="mt-1 text-sm w-full">{submitError}</Alert>
           ) : null}
 
-          <div className="text-center mt-2">
+          <div className="text-center mt-2 w-full">
             <Label className="text-sm">
               Already have an account?{" "}
               <Link

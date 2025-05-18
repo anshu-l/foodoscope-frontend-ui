@@ -113,25 +113,26 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
         <Button
           size="sm"
           color="success"
-          className="flex items-center gap-2 px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap"
           onClick={() => {
             setShowModal(true);
             generateAPIKey();
           }}
         >
           <KeyIcon className="h-5 w-5" />
-          <span>Generate API Key</span>
+          <span className="ml-2">Generate API Key</span>
         </Button>
       ) : (
         <Button
           size="sm"
-          className="flex items-center gap-2 px-4 py-2 mt-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md transition-all duration-300"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap"
           onClick={() => {
             setShowModal(true);
             setKey("");
           }}
         >
-          <span> Regenerate API Key</span>
+          <ArrowPathIcon className="h-5 w-5" />
+          <span className="ml-2">Regenerate API Key</span>
         </Button>
       )}
 

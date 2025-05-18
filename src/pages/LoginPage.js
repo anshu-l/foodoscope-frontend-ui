@@ -38,7 +38,7 @@ const LoginPage = () => {
       (() => {
         if ("isAdmin" in userInfo) return "/admin";
         if (userInfo.isModerator) return "/admin";
-        return "/user";
+        return "/";
       })()
     );
   };

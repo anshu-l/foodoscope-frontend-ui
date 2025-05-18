@@ -59,12 +59,14 @@ const APIKeyTab = ({ userInfo, hasGeneratedKey, handleUpdates }) => {
                 <p className="text-gray-600 dark:text-gray-300">
                   You don't have any API key yet. Generate one to access our API endpoints.
                 </p>
-                <GenerateAPIKeyModal handleUpdates={handleUpdates} />
+                <div className="ml-4 flex-shrink-0">
+                  <GenerateAPIKeyModal handleUpdates={handleUpdates} />
+                </div>
               </div>
             )}
             
             {hasGeneratedKey ? (
-              <div className="mt-2 flex justify-center">
+              <div className="mt-4 flex justify-center">
                 <GenerateAPIKeyModal handleUpdates={handleUpdates} />
               </div>
             ) : null}
