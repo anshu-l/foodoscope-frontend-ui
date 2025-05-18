@@ -47,8 +47,6 @@ const SignupPage = () => {
 			if (!error.response) {
 				setSubmitError("No response from server");
 			} else {
-				// console.log(error);
-				// console.log(error.response.data.error)
 				setSubmitError(error.response.data.error);
 			}
 			setLoading(false);
@@ -59,22 +57,83 @@ const SignupPage = () => {
 		console.log("Error: While sending email for signing up");
 	};
 
-	// console.log(errors);
-
 	return (
 		<AuthorizationPage>
-			<div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg dark:bg-gray-700 dark:text-white">
-				<img src={logo_2} className="w-24" alt="Logo" />
-				<h1 className="mb-8 mt-6 font-medium">
-					Signup for a Foodoscope API Account
-				</h1>
+			<div className="flex flex-col justify-center items-center bg-white w-full max-w-[420px] py-6 px-4 md:px-6 rounded-lg shadow-xl dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 mx-4 my-4">
+				<div className="w-full flex flex-col items-center">
+					<img src={logo_2} className="w-20 mb-2" alt="Logo" />
+					<h1 className="mb-4 mt-3 font-semibold text-xl text-center text-gray-800 dark:text-white">
+						Create Your Account
+					</h1>
+					<div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
+				</div>
+
 				<form
-					className="flex flex-col gap-4 w-4/5"
+					className="flex flex-col gap-4 w-full"
 					onSubmit={handleSubmit(onSubmit, onError)}>
+					
+					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						{/* First Name */}
+						<div>
+							<div className="mb-1 block">
+								<Label htmlFor="firstName" value="First Name *" className="text-sm font-medium" />
+							</div>
+							<TextInput
+								className="dark:text-black"
+								id="firstName"
+								type="text"
+								color={errors.firstName ? "failure" : null}
+								placeholder="Enter first name"
+								helperText={
+									errors.firstName && errors.firstName.type === "required"
+										? "First name is required"
+										: errors.firstName && errors.firstName.type === "pattern"
+										? "Only letters allowed (no spaces or numbers)"
+										: null
+								}
+								required={true}
+								{...register("firstName", {
+									required: true,
+									pattern: /^[A-Za-z]+$/,
+									validate: value => !/\s/.test(value) || "No spaces allowed"
+								})}
+							/>
+						</div>
+
+						{/* Last Name */}
+						<div>
+							<div className="mb-1 block">
+								<Label htmlFor="lastName" value="Last Name *" className="text-sm font-medium" />
+							</div>
+							<TextInput
+								className="dark:text-black"
+								id="lastName"
+								type="text"
+								color={errors.lastName ? "failure" : null}
+								placeholder="Enter last name"
+								helperText={
+									errors.lastName && errors.lastName.type === "required"
+										? "Last name is required"
+										: errors.lastName && errors.lastName.type === "pattern"
+										? "Only letters allowed (no spaces or numbers)"
+										: errors.lastName && errors.lastName.type === "validate"
+										? errors.lastName.message
+										: null
+								}
+								required={true}
+								{...register("lastName", {
+									required: true,
+									pattern: /^[A-Za-z]+$/,
+									validate: value => !/\s/.test(value) || "No spaces allowed"
+								})}
+							/>
+						</div>
+					</div>
+
 					{/* Email */}
 					<div>
-						<div className="mb-2 block">
-							<Label htmlFor="email1" value="Your email" />
+						<div className="mb-1 block">
+							<Label htmlFor="email1" value="Email Address *" className="text-sm font-medium" />
 						</div>
 						<TextInput
 							className="dark:text-black"
@@ -86,7 +145,7 @@ const SignupPage = () => {
 								errors.email && errors.email.type === "required"
 									? "Email is required"
 									: errors.email && errors.email.type === "pattern"
-									? "Enter a valid email ID"
+									? "Enter a valid email address"
 									: null
 							}
 							required={true}
@@ -97,33 +156,56 @@ const SignupPage = () => {
 							onChange={(e) => setEmail(e.target.value)}
 						/>
 					</div>
-					<ReCAPTCHA
-						ref={recaptchaRef}
-						sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
-					/>
-					<Button type="submit" disabled={loading} className="mt-4">
+
+					<div className="flex justify-center scale-90 transform origin-top mt-1">
+						<ReCAPTCHA
+							ref={recaptchaRef}
+							sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
+						/>
+					</div>
+
+					<Button 
+						type="submit" 
+						disabled={loading} 
+						className="mt-1 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
 						{loading ? (
 							<>
-								<Spinner aria-label="Left-aligned spinner example" size="xs" />
-								<span className="pl-3">Submitting</span>
+								<Spinner aria-label="Signing up" size="sm" light={true} />
+								<span className="pl-3">Creating Account...</span>
 							</>
 						) : (
-							"Submit"
+							"Create Account"
 						)}
 					</Button>
+
 					{/* Error handling */}
 					{submitError !== "" ? (
-						<Alert color="failure">{submitError}</Alert>
+						<Alert color="failure" className="mt-1 text-sm">{submitError}</Alert>
 					) : null}
+					
 					{showValidate && <Validate email={email} />}
-					<Label className="mt-4 text-center">
-						Already have an account?{" "}
-						<Link
-							to="/login"
-							className="ml-1 text-blue-600 hover:underline dark:text-blue-500">
-							Log in
-						</Link>
-					</Label>
+					
+					<div className="text-center mt-2">
+						<Label className="text-sm">
+							Already have an account?{" "}
+							<Link
+								to="/login"
+								className="ml-1 text-blue-600 hover:underline dark:text-blue-500 font-medium">
+								Log in
+							</Link>
+						</Label>
+					</div>
+
+					<div className="text-center text-xs text-gray-500 dark:text-gray-400">
+						By creating an account, you agree to our{" "}
+						<a href="#" className="text-blue-600 hover:underline dark:text-blue-500">
+							Terms
+						</a>{" "}
+						and{" "}
+						<a href="#" className="text-blue-600 hover:underline dark:text-blue-500">
+							Privacy Policy
+						</a>
+					</div>
 				</form>
 			</div>
 		</AuthorizationPage>

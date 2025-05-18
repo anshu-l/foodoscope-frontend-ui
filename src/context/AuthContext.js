@@ -1,6 +1,9 @@
-import { createContext, useState, useContext, useEffect } from "react";
+import { createContext, useState, useContext, useEffect, useCallback } from "react";
 import axios from "../api/axios";
 import { useNavigate } from "react-router-dom";
+
+// Custom event for token updates
+const TOKEN_UPDATE_EVENT = "token_update";
 
 const AuthContext = createContext({});
 
@@ -12,6 +15,22 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [lastUpdated, setLastUpdated] = useState(Date.now());
+
+  // Create a token update event emitter
+  const emitTokenUpdate = useCallback((data) => {
+    // Emit the event to the window for any components listening
+    const event = new CustomEvent(TOKEN_UPDATE_EVENT, { detail: data });
+    window.dispatchEvent(event);
+    
+    // Use a more targeted approach instead of triggering storage events
+    // This prevents page refreshes while still allowing updates
+    try {
+      // Store current tokens in a separate item just for communication
+      localStorage.setItem("current_tokens", data.tokens.toString());
+    } catch (error) {
+      console.error("Error updating token value:", error);
+    }
+  }, []);
 
   async function login(data, captchaToken) {
     data = { ...data, captchaToken };
@@ -28,7 +47,13 @@ export function AuthProvider({ children }) {
   }
 
   async function signup(data, captchaToken) {
-    data = { ...data, captchaToken };
+    data = { 
+      ...data, 
+      captchaToken,
+      // Only include first name and last name
+      firstName: data.firstName,
+      lastName: data.lastName
+    };
     const response = await axios.post("/register", JSON.stringify(data), {
       headers: {
         "Content-Type": "application/json",
@@ -70,16 +95,34 @@ export function AuthProvider({ children }) {
   }
 
   async function fetchProfile() {
+    // Skip API call if no token exists (user is not logged in)
+    const token = getToken();
+    if (!token || token === 0) {
+      return null;
+    }
+    
     try {
       const response = await axios.get("/profile", {
         headers: {
-          Authorization: `Bearer ${getToken()}`,
+          Authorization: `Bearer ${token}`,
         },
       });
       
       if (response?.data?.user) {
         const newProfile = response.data.user;
+        const oldProfile = JSON.parse(localStorage.getItem("userInfo")) || {};
+        
+        // Store the updated profile
         localStorage.setItem("userInfo", JSON.stringify(newProfile));
+        
+        // Check if tokens have changed
+        if (newProfile.tokens !== oldProfile.tokens) {
+          // Emit token update event
+          emitTokenUpdate({ 
+            tokens: newProfile.tokens,
+            previousTokens: oldProfile.tokens || 0
+          });
+        }
         
         setProfile(prevProfile => {
           const hasChanged = !prevProfile || 
@@ -131,6 +174,7 @@ export function AuthProvider({ children }) {
   function logout() {
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("userInfo");
+    localStorage.removeItem("current_tokens");
     setProfile(null);
     setLastUpdated(Date.now());
     navigate("/");
@@ -154,7 +198,22 @@ export function AuthProvider({ children }) {
       setProfile(JSON.parse(storedProfile));
     }
     
-    fetchProfile();
+    // Only attempt to fetch profile if there's a token (user is logged in)
+    const token = getToken();
+    if (token && token !== 0) {
+      fetchProfile();
+      
+      // Set up a polling interval for profile updates, but only for logged-in users
+      const intervalId = setInterval(() => {
+        // Check if token still exists before making API call
+        const currentToken = getToken();
+        if (currentToken && currentToken !== 0) {
+          fetchProfile();
+        }
+      }, 30000); // Check every 30 seconds
+      
+      return () => clearInterval(intervalId);
+    }
   }, []);
 
   let value = {
@@ -169,7 +228,8 @@ export function AuthProvider({ children }) {
     resetPassword,
     updatePassword,
     forgot,
-    lastUpdated
+    lastUpdated,
+    TOKEN_UPDATE_EVENT
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
