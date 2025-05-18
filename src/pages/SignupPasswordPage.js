@@ -76,7 +76,7 @@ const SignupPasswordPage = () => {
           {/* Password */}
           <div className="w-full">
             <div className="mb-1 block">
-              <Label htmlFor="password1" value="Password *" className="text-sm font-medium" />
+              <Label htmlFor="password1" value="Password" className="text-sm font-medium" />
             </div>
             <div className="relative w-full">
               <TextInput
@@ -122,7 +122,7 @@ const SignupPasswordPage = () => {
           {/* Confirm Password */}
           <div className="w-full">
             <div className="mb-1 block">
-              <Label htmlFor="password2" value="Confirm Password *" className="text-sm font-medium" />
+              <Label htmlFor="password2" value="Confirm Password" className="text-sm font-medium" />
             </div>
             <div className="relative w-full">
               <TextInput

@@ -84,7 +84,7 @@ const SignupPage = () => {
 								{/* First Name */}
 								<div>
 									<div className="mb-1 block">
-										<Label htmlFor="firstName" value="First Name *" className="text-sm font-medium" />
+										<Label htmlFor="firstName" value="First Name" className="text-sm font-medium" />
 									</div>
 									<TextInput
 										className="dark:text-black"
@@ -111,7 +111,7 @@ const SignupPage = () => {
 								{/* Last Name */}
 								<div>
 									<div className="mb-1 block">
-										<Label htmlFor="lastName" value="Last Name *" className="text-sm font-medium" />
+										<Label htmlFor="lastName" value="Last Name" className="text-sm font-medium" />
 									</div>
 									<TextInput
 										className="dark:text-black"
@@ -141,7 +141,7 @@ const SignupPage = () => {
 							{/* Email */}
 							<div>
 								<div className="mb-1 block">
-									<Label htmlFor="email1" value="Email Address *" className="text-sm font-medium" />
+									<Label htmlFor="email1" value="Email Address" className="text-sm font-medium" />
 								</div>
 								<TextInput
 									className="dark:text-black"
