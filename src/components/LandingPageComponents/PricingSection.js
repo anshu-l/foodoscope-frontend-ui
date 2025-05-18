@@ -24,11 +24,10 @@ export default function PricingSection({ content }) {
           <div className="flex-1 xl:mx-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {content.pricing.plans.map((plan) => {
-                const titleClass = `text-lg lg:text-xl font-bold text-transparent bg-clip-text ${
-                  plan.titleGradientColors.length === 1
+                const titleClass = `text-lg lg:text-xl font-bold text-transparent bg-clip-text ${plan.titleGradientColors.length === 1
                     ? plan.titleGradientColors[0]
                     : `bg-gradient-to-r ${plan.titleGradientColors.join(' ')}`
-                }`;
+                  }`;
 
                 return (
                   <div
@@ -42,10 +41,10 @@ export default function PricingSection({ content }) {
                       </p>
                       <div className="mt-4 text-gray-500 dark:text-gray-300">
                         <ul className="list-disc pl-4 space-y-1">
-  {plan.features.map((feature, idx) => (
-    <li key={idx}>{feature}</li>
-  ))}
-</ul>
+                          {plan.features.map((feature, idx) => (
+                            <li key={idx}>{feature}</li>
+                          ))}
+                        </ul>
                         <p className="mt-3">
                           <strong>Best for businesses</strong> looking for reliable service with premium features.
                         </p>
@@ -54,11 +53,11 @@ export default function PricingSection({ content }) {
                       {/* Pricing Display */}
                       {plan.type === "per token" ? (
                         <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
-                          ${plan.price} <span className="text-sm font-medium">per year</span>
+                          $ <span className="text-sm font-medium">per year</span>
                         </h3>
                       ) : plan.type === "time" ? (
                         <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
-                          ${plan.yearly} <span className="text-sm font-medium">per year</span>
+                          $ <span className="text-sm font-medium">per year</span>
                           <div className="text-sm font-medium opacity-50">
                             or ${plan.monthly} per month
                           </div>

@@ -68,10 +68,15 @@ export default function FooterSection({ content }) {
 
           {/* Contact Us Section */}
           <div className="w-full sm:w-1/4 text-center sm:text-left mb-6 sm:mb-0">
+            <p className="text-sm">
+              <a href="mailto:ganesh.bagler+foodoscope@gmail.com" className="text-blue-500 hover:underline">
+                ganesh.bagler+foodoscope@gmail.com
+              </a>
+            </p>
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white">Contact Us</h3>
-            <p className="text-sm">Email: contact@foodoscope.com</p>
-            <p className="text-sm">Phone: +1 (123) 456-7890</p>
+            
           </div>
+
 
           {/* Quick Links Section */}
           <div className="w-full sm:w-1/4 text-center sm:text-left">
