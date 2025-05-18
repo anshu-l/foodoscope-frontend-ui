@@ -38,7 +38,7 @@ export default function FooterSection({ content }) {
           </div>
 
           {/* Social Links */}
-          <div>
+          <div className="mx-auto w-fit">
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Follow Us</h3>
             <div className="flex justify-center sm:justify-start space-x-6">
               <a href="https://twitter.com/foodoscope" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
