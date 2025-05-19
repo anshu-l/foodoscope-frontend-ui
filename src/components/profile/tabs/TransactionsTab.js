@@ -19,10 +19,7 @@ const TransactionsTab = () => {
             </thead>
             <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
               {[
-                { id: "TXN-9876", date: "2023-09-15", description: "Token Package: 500 Tokens", amount: "$24.99", status: "completed" },
-                { id: "TXN-8765", date: "2023-08-01", description: "Token Package: 100 Tokens", amount: "$5.99", status: "completed" },
-                { id: "TXN-7654", date: "2023-07-15", description: "Token Package: 1000 Tokens", amount: "$44.99", status: "completed" },
-                { id: "TXN-6543", date: "2023-06-22", description: "Premium Subscription", amount: "$19.99", status: "completed" }
+                { id: "TXN-9876", date: "19-05-2025", description: "Free Trial Package: 1000 Tokens", amount: "$ 00.00", status: "completed" },
               ].map((transaction, index) => (
                 <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
@@ -44,7 +41,6 @@ const TransactionsTab = () => {
                   </td>
                 </tr>
               ))}
-              {/* Show empty state if no transactions */}
               {false && (
                 <tr>
                   <td colSpan="5" className="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -59,7 +55,7 @@ const TransactionsTab = () => {
         <div className="px-6 py-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="text-sm text-gray-700 dark:text-gray-300">
-              Showing <span className="font-medium">4</span> transactions
+              Showing <span className="font-medium">1</span> transaction
             </div>
             <div>
               <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
