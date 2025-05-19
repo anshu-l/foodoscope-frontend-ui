@@ -75,9 +75,9 @@ export default function FooterSection({ content }) {
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Quick Links</h3>
             <ul className="text-sm space-y-1">
               <li><a href="https://cosylab.iiitd.edu.in/" className="hover:text-green-500 transition-colors">CoSyLab</a></li>
-              <li><a href="#terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
+              {/* <li><a href="#terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
               <li><a href="#privacy" className="hover:text-green-500 transition-colors">Privacy Policy</a></li>
-              <li><a href="#contact" className="hover:text-green-500 transition-colors">Contact</a></li>
+              <li><a href="#contact" className="hover:text-green-500 transition-colors">Contact</a></li> */}
             </ul>
           </div>
         </div>
