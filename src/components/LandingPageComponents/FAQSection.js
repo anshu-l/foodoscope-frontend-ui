@@ -92,7 +92,7 @@ export default function FAQSection({ content }) {
             Didn't find your question?
           </h2>
           <p className="text-center text-gray-500 dark:text-gray-400 mb-6">
-            Submit your question below and our team will get back to you!
+            Submit your question below 
           </p>
 
           {submitted ? (
