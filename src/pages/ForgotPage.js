@@ -69,11 +69,19 @@ const ForgotPage = () => {
 
   return (
     <AuthorizationPage>
-      <div className="flex flex-col justify-center items-center bg-white dark:bg-slate-800 w-96 py-8 rounded-lg shadow-lg">
-        <img src={logo_2} className="w-24 mb-12"></img>
-        <h3 className="pb-8 text-xl font-medium text-gray-900 dark:text-white">
+      <div className="flex flex-col justify-center items-center bg-white dark:bg-gray-800 w-96 py-8 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-center mb-10">
+          <img src={logo_2} className="h-11 mr-3" alt="Logo" />
+          <span className="self-center whitespace-nowrap text-2xl font-semibold">
+            <span style={{ color: "#04c389" }}>Foodo</span>
+            <span className="dark:text-[#d9d9d9]" style={{ color: "#313131" }}>scope</span>
+            <span style={{ color: "#04c389" }}>.</span>
+          </span>
+        </div>
+        <h1 className="mb-4 font-semibold text-xl text-center text-gray-800 dark:text-white">
           Forgot Password
-        </h3>
+        </h1>
+        <div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
         <form
           className="flex flex-col gap-4 w-4/5"
           onSubmit={handleSubmit(onSubmit, onError)}
@@ -116,7 +124,11 @@ const ForgotPage = () => {
             sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
           />
 
-          <Button type="submit" disabled={loading} className="mt-4">
+          <Button 
+            type="submit" 
+            disabled={loading} 
+            className="mt-4 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+          >
             {loading ? (
               <>
                 <Spinner aria-label="Left-aligned spinner example" size="xs" />

@@ -60,17 +60,22 @@ const SignupPasswordPage = () => {
 
   return (
     <AuthorizationPage>
-      <div className="flex flex-col justify-center items-center bg-white w-full max-w-[650px] py-6 px-4 md:px-12 rounded-lg shadow-xl dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 mx-4 my-4">
-        <div className="w-full flex flex-col items-center">
-          <img src={logo_2} className="w-20 mb-2" alt="Logo" />
-          <h1 className="mb-4 mt-3 font-semibold text-xl text-center text-gray-800 dark:text-white">
-            Create Your Password
-          </h1>
-          <div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
+      <div className="flex flex-col justify-center items-center bg-white w-96 py-8 rounded-lg shadow-lg dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-center mb-10">
+          <img src={logo_2} className="h-11 mr-3" alt="Logo" />
+          <span className="self-center whitespace-nowrap text-2xl font-semibold">
+            <span style={{ color: "#04c389" }}>Foodo</span>
+            <span className="dark:text-[#d9d9d9]" style={{ color: "#313131" }}>scope</span>
+            <span style={{ color: "#04c389" }}>.</span>
+          </span>
         </div>
+        <h1 className="mb-4 font-semibold text-xl text-center text-gray-800 dark:text-white">
+          Create Your Password
+        </h1>
+        <div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
         
         <form
-          className="flex flex-col gap-4 w-full max-w-[550px]"
+          className="flex flex-col gap-4 w-4/5"
           onSubmit={handleSubmit(onSubmit, onError)}
         >
           {/* Password */}
@@ -80,8 +85,7 @@ const SignupPasswordPage = () => {
             </div>
             <div className="relative w-full">
               <TextInput
-                className="dark:text-black w-full text-base !flex-1"
-                style={{ width: '100%' }}
+                className="dark:text-black w-full"
                 id="password1"
                 type={passwordVisible ? "text" : "password"}
                 placeholder="••••••••"
@@ -126,8 +130,7 @@ const SignupPasswordPage = () => {
             </div>
             <div className="relative w-full">
               <TextInput
-                className="dark:text-black w-full text-base !flex-1"
-                style={{ width: '100%' }}
+                className="dark:text-black w-full"
                 id="password2"
                 type={confirmPasswordVisible ? "text" : "password"}
                 placeholder="••••••••"
@@ -171,7 +174,7 @@ const SignupPasswordPage = () => {
           <Button 
             type="submit" 
             disabled={loading}
-            className="mt-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-full"
+            className="mt-2 bg-blue-600 hover:bg-blue-700 focus:ring-blue-500 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
           >
             {loading ? (
               <>

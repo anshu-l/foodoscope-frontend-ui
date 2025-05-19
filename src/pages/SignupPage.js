@@ -68,13 +68,18 @@ const SignupPage = () => {
 						exit={{ opacity: 0 }}
 						className="flex flex-col justify-center items-center bg-white w-full max-w-[420px] py-6 px-4 md:px-6 rounded-lg shadow-xl dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700 mx-4 my-4"
 					>
-						<div className="w-full flex flex-col items-center">
-							<img src={logo_2} className="w-20 mb-2" alt="Logo" />
-							<h1 className="mb-4 mt-3 font-semibold text-xl text-center text-gray-800 dark:text-white">
-								Create Your Account
-							</h1>
-							<div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
+						<div className="flex items-center justify-center mb-10">
+							<img src={logo_2} className="h-11 mr-3" alt="Logo" />
+							<span className="self-center whitespace-nowrap text-2xl font-semibold">
+								<span style={{ color: "#04c389" }}>Foodo</span>
+								<span className="dark:text-[#d9d9d9]" style={{ color: "#313131" }}>scope</span>
+								<span style={{ color: "#04c389" }}>.</span>
+							</span>
 						</div>
+						<h1 className="mb-4 font-semibold text-xl text-center text-gray-800 dark:text-white">
+							Create Your Account
+						</h1>
+						<div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
 
 						<form
 							className="flex flex-col gap-4 w-full"
