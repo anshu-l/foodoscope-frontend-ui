@@ -16,12 +16,12 @@ import { useNotifications } from "../context/NotificationsContext";
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
 import LoginModal from "../modals/LoginModal";
 import AnimatedTokenDisplay from "./AnimatedTokenDisplay";
-import { 
-  HiOutlineUserCircle, 
-  HiOutlineLogout, 
-  HiOutlineBell, 
-  HiCheck, 
-  HiExclamation, 
+import {
+  HiOutlineUserCircle,
+  HiOutlineLogout,
+  HiOutlineBell,
+  HiCheck,
+  HiExclamation,
   HiCreditCard,
   HiOutlineTrash,
   HiOutlineCheckCircle
@@ -64,7 +64,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
   }, [dropdownRef, notificationDropdownRef]);
 
   const unreadCount = notifications.filter(notification => !notification.read).length;
-  
+
   // Add bell shake effect when unread notifications exist
   useEffect(() => {
     if (unreadCount > 0) {
@@ -79,17 +79,23 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
   return (
     <Navbar
       fluid={true}
-      className={`border bg-white ${
-        stay
+      className={`border bg-white ${stay
         ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
         : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
-      } z-10`}
+        } z-10`}
     >
       <Navbar.Brand href="/" className="flex items-center">
         <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
         <span className="self-center whitespace-nowrap text-xl font-semibold">
-          <span className="text-green-500">Foodo</span>
-          <span className="text-gray-600 dark:text-gray-400">scope</span>
+          <span style={{ color: "#04c389" }}>Foodo</span>
+          <span
+            className="dark:text-[#d9d9d9]"
+            style={{ color: "#313131" }}
+          >
+            scope
+          </span>
+          <span style={{ color: "#04c389" }}>.</span>
+
         </span>
       </Navbar.Brand>
 
@@ -113,10 +119,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               {unreadCount > 0 && (
                 <span className="absolute top-1 right-1.5 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full notification-badge">
                   {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
+                </span>
               )}
             </button>
-            
+
             <CSSTransition
               in={notificationDropdownOpen}
               timeout={150}
@@ -127,7 +133,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                 <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Notifications</h3>
                   {unreadCount > 0 && (
-                    <button 
+                    <button
                       onClick={markAllAsRead}
                       className="text-xs font-medium text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
                     >
@@ -135,11 +141,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     </button>
                   )}
                 </div>
-                
+
                 <div className="max-h-[calc(80vh-130px)] overflow-y-auto">
                   {notifications.length > 0 ? (
                     notifications.map(notification => (
-                      <div 
+                      <div
                         key={notification.id}
                         className={`relative px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${notification.read ? 'opacity-75' : ''} notification-item cursor-pointer`}
                       >
@@ -161,8 +167,8 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                               </div>
                             )}
                           </div>
-                          <div 
-                            className="ml-3 flex-1 cursor-pointer" 
+                          <div
+                            className="ml-3 flex-1 cursor-pointer"
                             onClick={() => !notification.read && markAsRead(notification.id)}
                           >
                             <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
@@ -180,7 +186,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                           </div>
                           <div className="absolute top-3 right-2 flex space-x-1">
                             {!notification.read && (
-                              <button 
+                              <button
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   markAsRead(notification.id);
@@ -192,7 +198,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                                 <HiOutlineCheckCircle className="h-4 w-4" />
                               </button>
                             )}
-                            <button 
+                            <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 deleteNotification(notification.id);
@@ -217,9 +223,9 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     </div>
                   )}
                 </div>
-                
+
                 <div className="bg-gray-50 dark:bg-gray-700/50 px-4 py-2.5 text-center border-t border-gray-100 dark:border-gray-700">
-                  <button 
+                  <button
                     onClick={() => {
                       navigate('/profile?tab=notifications');
                       setNotificationDropdownOpen(false);
@@ -234,11 +240,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           </div>
 
           <div className="relative" ref={dropdownRef}>
-            <Avatar 
-              rounded 
-              alt="User profile" 
+            <Avatar
+              rounded
+              alt="User profile"
               img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
-              onClick={() => setDropdownOpen(!dropdownOpen)} 
+              onClick={() => setDropdownOpen(!dropdownOpen)}
               className="cursor-pointer"
             />
             <CSSTransition
@@ -249,45 +255,45 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
-                  <button 
-                    onClick={() => { navigate('/profile'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <HiOutlineUserCircle className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" />
-              <span>Profile</span>
+                    <span>Profile</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-              </svg>
+                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                    </svg>
                     <span>API Key</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/profile?tab=tokens'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile?tab=tokens'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clipRule="evenodd" />
-              </svg>
-              <span>Tokens</span>
+                      <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clipRule="evenodd" />
+                    </svg>
+                    <span>Tokens</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
-              </svg>
+                    </svg>
                     <span>Settings</span>
                   </button>
                 </div>
                 <div className="border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
-                  <button 
-                    onClick={() => { handleLogout(); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { handleLogout(); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors duration-200 group cursor-pointer"
                   >
                     <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-red-300" />
@@ -428,7 +434,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
   }, [dropdownRef, notificationDropdownRef]);
 
   const unreadCount = notifications.filter(notification => !notification.read).length;
-  
+
   // Add bell shake effect when unread notifications exist
   useEffect(() => {
     if (unreadCount > 0) {
@@ -443,17 +449,22 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
   return (
     <Navbar
       fluid={true}
-      className={`border bg-white ${
-        stay
+      className={`border bg-white ${stay
         ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
         : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
-      } z-10`}
+        } z-10`}
     >
       <Navbar.Brand href="/" className="">
         <img src={logo_2} className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
         <span className="self-center whitespace-nowrap text-xl font-semibold">
-          <span className="text-green-500">Foodo</span>
-          <span className="text-gray-600 dark:text-gray-400">scope</span>
+          <span style={{ color: "#04c389" }}>Foodo</span>
+          <span
+            className="dark:text-[#d9d9d9]"
+            style={{ color: "#313131" }}
+          >
+            scope
+          </span>
+          <span style={{ color: "#04c389" }}>.</span>
         </span>
       </Navbar.Brand>
 
@@ -495,10 +506,10 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
               {unreadCount > 0 && (
                 <span className="absolute top-1 right-1.5 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full notification-badge">
                   {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
+                </span>
               )}
             </button>
-            
+
             <CSSTransition
               in={notificationDropdownOpen}
               timeout={150}
@@ -509,7 +520,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                 <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Notifications</h3>
                   {unreadCount > 0 && (
-                    <button 
+                    <button
                       onClick={markAllAsRead}
                       className="text-xs font-medium text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 transition-colors"
                     >
@@ -517,11 +528,11 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                     </button>
                   )}
                 </div>
-                
+
                 <div className="max-h-[calc(80vh-130px)] overflow-y-auto">
                   {notifications.length > 0 ? (
                     notifications.map(notification => (
-                      <div 
+                      <div
                         key={notification.id}
                         className={`relative px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${notification.read ? 'opacity-75' : ''} notification-item cursor-pointer`}
                       >
@@ -543,8 +554,8 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                               </div>
                             )}
                           </div>
-                          <div 
-                            className="ml-3 flex-1 cursor-pointer" 
+                          <div
+                            className="ml-3 flex-1 cursor-pointer"
                             onClick={() => !notification.read && markAsRead(notification.id)}
                           >
                             <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center">
@@ -562,7 +573,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                           </div>
                           <div className="absolute top-3 right-2 flex space-x-1">
                             {!notification.read && (
-                              <button 
+                              <button
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   markAsRead(notification.id);
@@ -574,7 +585,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                                 <HiOutlineCheckCircle className="h-4 w-4" />
                               </button>
                             )}
-                            <button 
+                            <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 deleteNotification(notification.id);
@@ -599,9 +610,9 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                     </div>
                   )}
                 </div>
-                
+
                 <div className="bg-gray-50 dark:bg-gray-700/50 px-4 py-2.5 text-center border-t border-gray-100 dark:border-gray-700">
-                  <button 
+                  <button
                     onClick={() => {
                       navigate('/profile?tab=notifications');
                       setNotificationDropdownOpen(false);
@@ -616,11 +627,11 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           </div>
 
           <div className="relative" ref={dropdownRef}>
-            <Avatar 
-              rounded 
-              alt="User profile" 
+            <Avatar
+              rounded
+              alt="User profile"
               img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
-              onClick={() => setDropdownOpen(!dropdownOpen)} 
+              onClick={() => setDropdownOpen(!dropdownOpen)}
               className="cursor-pointer"
             />
             <CSSTransition
@@ -631,45 +642,45 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
-                  <button 
-                    onClick={() => { navigate('/profile'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <HiOutlineUserCircle className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" />
-              <span>Profile</span>
+                    <span>Profile</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-              </svg>
+                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                    </svg>
                     <span>API Key</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/profile?tab=tokens'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/profile?tab=tokens'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clipRule="evenodd" />
-              </svg>
-              <span>Tokens</span>
+                      <path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" />
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clipRule="evenodd" />
+                    </svg>
+                    <span>Tokens</span>
                   </button>
-                  <button 
-                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
-            >
+                  >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
-              </svg>
+                    </svg>
                     <span>Settings</span>
                   </button>
                 </div>
                 <div className="border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
-                  <button 
-                    onClick={() => { handleLogout(); setDropdownOpen(false); }} 
+                  <button
+                    onClick={() => { handleLogout(); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors duration-200 group cursor-pointer"
                   >
                     <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-red-300" />
@@ -845,7 +856,7 @@ export default function Navigation({ stay }) {
       const intervalId = setInterval(() => {
         updateProfile();
       }, 30000); // Update every 30 seconds instead of 5 seconds
-      
+
       return () => clearInterval(intervalId);
     }
   }, [userInfo, updateProfile]);
@@ -863,14 +874,14 @@ export default function Navigation({ stay }) {
       {screenWidth > 768 ? (
         <NavigationLaptop
           stay={stay}
-          userInfo={userInfo ? {...userInfo, tokens} : null}
+          userInfo={userInfo ? { ...userInfo, tokens } : null}
           logout={logout}
           linkDashboardTo={linkDashboardTo}
         />
       ) : (
         <NavigationMobile
           stay={stay}
-          userInfo={userInfo ? {...userInfo, tokens} : null}
+          userInfo={userInfo ? { ...userInfo, tokens } : null}
           logout={logout}
           linkDashboardTo={linkDashboardTo}
         />

@@ -13,8 +13,14 @@ export default function FooterSection({ content }) {
           <div className="flex items-center space-x-4">
             <img src={logo_2} className="h-10" alt="Foodoscope Logo" />
             <span className="text-xl font-semibold text-gray-900 dark:text-white">
-              <span className="text-green-500">Foodo</span>
-              <span className="text-gray-600 dark:text-gray-300">scope</span>
+              <span style={{ color: "#04c389" }}>Foodo</span>
+              <span
+                className="dark:text-[#d9d9d9]"
+                style={{ color: "#313131" }}
+              >
+                scope
+              </span>
+              <span style={{ color: "#04c389" }}>.</span>
             </span>
           </div>
 
