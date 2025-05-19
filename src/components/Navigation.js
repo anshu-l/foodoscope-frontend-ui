@@ -772,7 +772,9 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
               <DarkThemeToggle className="rounded-full" />
             </Flowbite>
             <div className="flex flex-row gap-2">
-              <LoginModal />
+              <Link to='/login'>
+                <Button pill="true" className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Login</Button>
+              </Link>
               <Link to="/signup">
                 <Button pill="true" className="hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200">Signup</Button>
               </Link>
