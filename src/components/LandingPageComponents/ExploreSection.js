@@ -24,10 +24,10 @@ export default function ExploreSection({ content }) {
   const [showLoginMessage, setShowLoginMessage] = useState(false);
 
   const apisList = [
-    { _id: "1", name: "recipeDB", subapis: [] },
-    { _id: "2", name: "flavorDB", subapis: [] },
-    { _id: "3", name: "sustainableDB", subapis: [] },
-    { _id: "4", name: "dietRxDB", subapis: [] },
+    { _id: "1", name: "RecipeDB", subapis: [] },
+    { _id: "2", name: "FlavorDB", subapis: [] },
+    { _id: "3", name: "SustainableFooDB", subapis: [] },
+    { _id: "4", name: "DietRx", subapis: [] },
   ];
 
   useEffect(() => {
@@ -40,28 +40,28 @@ export default function ExploreSection({ content }) {
   }, []);
 
   const temp_api_data = {
-    recipeDB: {
+    RecipeDB: {
       short_description: "118,000+ recipes from across the globe.",
       long_description:
         "Ingredient composition, quantities, nutrition profiles, cuisines, and other attributes of over 118,000 recipes from 26 world regions.",
       image: recipeDB_logo,
       link: "https://documenter.getpostman.com/view/25274592/2s93ecvVAd",
     },
-    flavorDB: {
+    FlavorDB: {
       short_description: "Flavor profiles of ~1,000 natural ingredients.",
       long_description:
         "Flavor molecule constitution, taste/odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
       image: flavorDB_logo,
       link: "",
     },
-    sustainableDB: {
+    SustainableFooDB: {
       short_description: "Environmental impact for 500+ foods.",
       long_description:
         "Detailed data on carbon footprint, water usage, and sustainability indexes for hundreds of food products to promote eco-conscious choices.",
       image: sustainableDB_logo,
       link: "#",
     },
-    dietRxDB: {
+    DietRx: {
       short_description: "Food recommendations for 100+ diseases.",
       long_description:
         "A curated database connecting dietary ingredients and food items with clinical evidence for therapeutic use across various health conditions.",
