@@ -41,13 +41,13 @@ export default function FooterSection({ content }) {
           <div className="mx-auto w-fit">
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Follow Us</h3>
             <div className="flex justify-center sm:justify-start space-x-6">
-              <a href="https://twitter.com/foodoscope" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
+              <a href="#twitter" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
                 <i className="fab fa-twitter fa-lg"></i>
               </a>
               <a href="https://linkedin.com/company/foodoscope" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
                 <i className="fab fa-linkedin fa-lg"></i>
               </a>
-              <a href="https://instagram.com/foodoscope" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
+              <a href="https://www.instagram.com/foodoscope_api/" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
                 <i className="fab fa-instagram fa-lg"></i>
               </a>
             </div>
@@ -68,17 +68,17 @@ export default function FooterSection({ content }) {
           <div>
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Quick Links</h3>
             <ul className="text-sm space-y-1">
-              <li><a href="/about" className="hover:text-green-500 transition-colors">About Us</a></li>
-              <li><a href="/terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
-              <li><a href="/privacy" className="hover:text-green-500 transition-colors">Privacy Policy</a></li>
-              <li><a href="/contact" className="hover:text-green-500 transition-colors">Contact</a></li>
+              <li><a href="https://cosylab.iiitd.edu.in/" className="hover:text-green-500 transition-colors">Cosy Lab</a></li>
+              <li><a href="#terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
+              <li><a href="#privacy" className="hover:text-green-500 transition-colors">Privacy Policy</a></li>
+              <li><a href="#contact" className="hover:text-green-500 transition-colors">Contact</a></li>
             </ul>
           </div>
         </div>
 
         {/* Footer Bottom */}
         <div className="mt-10 text-center text-sm text-gray-600 dark:text-gray-300">
-          <p>© {new Date().getFullYear()} Foodoscope. All rights reserved.</p>
+          <p>© 2025 Foodoscope Technologies Pvt. Ltd.</p>
         </div>
       </div>
     </footer>
