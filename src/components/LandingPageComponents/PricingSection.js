@@ -113,8 +113,13 @@ export default function PricingSection({ content }) {
                 return (
                   <div
                     key={plan.title}
-                    className="transition ease-in-out duration-300 transform hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 mx-auto border rounded-lg p-4"
+                    className="transition ease-in-out duration-300 transform hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 mx-auto border rounded-lg p-4 relative"
                   >
+                    {plan.title === "Starter Plan" && isLoggedIn && (
+                      <div className="absolute -top-3 -right-3 bg-green-500 text-white text-xs font-bold py-1 px-2 rounded-full">
+                        Subscribed
+                      </div>
+                    )}
                     <div className="flex flex-col h-full">
                       <h2 className={titleClass}>{plan.title}</h2>
                       <p className="mt-1 text-orange-700 dark:text-blue-300 opacity-75">
@@ -151,12 +156,7 @@ export default function PricingSection({ content }) {
                       <div className="mt-auto">
                         {plan.title === "Starter Plan" ? (
                           isLoggedIn ? (
-                            <button
-                              className="mt-3 w-full py-2 bg-gray-400 text-white rounded-md cursor-not-allowed"
-                              disabled
-                            >
-                              Subscribed
-                            </button>
+                            <></>
                           ) : (
                             <button
                               onClick={() => navigate("/login")}
