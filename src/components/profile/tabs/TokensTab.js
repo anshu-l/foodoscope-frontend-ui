@@ -71,12 +71,12 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
         </div>
       </div>
       
-      <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-6 flex items-center">
+      {/* <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-6 flex items-center">
         <HiOutlineCurrencyDollar className="h-5 w-5 mr-2 text-green-500" />
         Purchase Tokens
-      </h3>
+      </h3> */}
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {[
           { amount: 100, price: "$5.99", popular: false },
           { amount: 500, price: "$24.99", popular: true },
@@ -110,11 +110,10 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
       
-      <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-xl p-6 mb-6 border border-gray-200 dark:border-gray-700">
+      {/* <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-xl p-6 mb-6 border border-gray-200 dark:border-gray-700">
         <div className="relative overflow-hidden">
-          {/* Background design element */}
           <div className="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-blue-400/10 to-purple-500/10 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-gradient-to-tr from-emerald-400/10 to-blue-500/10 rounded-full blur-3xl"></div>
           
@@ -123,7 +122,6 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
           </h4>
           
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 relative">
-            {/* Left section - 3 columns on large screens */}
             <div className="lg:col-span-3 space-y-6">
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
@@ -157,7 +155,6 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
                 )}
               </div>
               
-              {/* Slider for selecting tokens */}
               <div className="py-2">
                 <input 
                   type="range" 
@@ -179,7 +176,6 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
                 </div>
               </div>
               
-              {/* Suggested amounts */}
               <div>
                 <div className="text-xs text-gray-600 dark:text-gray-400 mb-2">Quick select:</div>
                 <div className="flex flex-wrap gap-2">
@@ -204,9 +200,7 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
               </div>
             </div>
             
-            {/* Right section - 2 columns on large screens */}
             <div className="lg:col-span-2 flex flex-col">
-              {/* Price display - always maintain fixed height even when empty */}
               <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-750 p-5 rounded-lg border border-blue-100 dark:border-blue-900/30 flex-grow flex flex-col">
                 <div className="flex-grow space-y-3">
                   <h5 className="text-sm font-medium text-gray-700 dark:text-gray-300">Price Summary</h5>
@@ -254,7 +248,7 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
       
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
         <div className="flex">
@@ -262,7 +256,8 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <p className="text-sm text-blue-800 dark:text-blue-300">
-            Need more tokens? Contact our sales team at <span className="font-medium">sales@foodoscope.com</span> for enterprise plans with custom token allocations.
+            {/* Need more tokens? Contact our sales team at <span className="font-medium">sales@foodoscope.com</span> for enterprise plans with custom token allocations. */}
+            Need more tokens? Contact us at <span className="font-medium">ganesh.bagler+foodoscope@gmail.com</span> for enterprise plans with custom token allocations.
           </p>
         </div>
       </div>

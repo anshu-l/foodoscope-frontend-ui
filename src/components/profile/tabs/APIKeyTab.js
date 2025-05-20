@@ -34,7 +34,7 @@ const APIKeyTab = ({ userInfo, hasGeneratedKey, handleUpdates }) => {
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300 mr-2">API Key Status</span>
                     <span className="px-2 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">Active</span>
                   </div>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">Created on {new Date().toLocaleDateString()}</span>
+                  {/* <span className="text-xs text-gray-500 dark:text-gray-400">Created on {new Date().toLocaleDateString()}</span> */}
                 </div>
                 
                 <div className="flex items-center justify-between mb-5">
@@ -43,7 +43,7 @@ const APIKeyTab = ({ userInfo, hasGeneratedKey, handleUpdates }) => {
                   </div>
                 </div>
                 
-                <div className="flex flex-wrap gap-2 justify-end">
+                {/* <div className="flex flex-wrap gap-2 justify-end">
                   <button 
                     className="px-4 py-2 bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30 rounded-lg transition-colors duration-200 text-sm font-medium flex items-center"
                   >
@@ -52,7 +52,7 @@ const APIKeyTab = ({ userInfo, hasGeneratedKey, handleUpdates }) => {
                     </svg>
                     Revoke Key
                   </button>
-                </div>
+                </div> */}
               </div>
             ) : (
               <div className="p-5 bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg flex items-center justify-between">

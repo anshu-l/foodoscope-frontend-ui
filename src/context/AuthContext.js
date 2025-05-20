@@ -172,11 +172,24 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    // Clear the profile state first
     setProfile(null);
+    
+    // Then clear localStorage items
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("userInfo");
     localStorage.removeItem("current_tokens");
+    
+    // Update lastUpdated timestamp to trigger re-renders
     setLastUpdated(Date.now());
+    
+    // Force a state update to any listening components
+    const event = new CustomEvent(TOKEN_UPDATE_EVENT, { 
+      detail: { tokens: 0, previousTokens: profile?.tokens || 0, loggedOut: true } 
+    });
+    window.dispatchEvent(event);
+    
+    // Finally navigate to home page
     navigate("/");
   }
 

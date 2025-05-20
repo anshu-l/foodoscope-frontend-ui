@@ -115,7 +115,7 @@ const PersonalInfoTab = ({ userInfo }) => {
             />
             <span className="text-xs text-gray-500 mt-1 inline-block">Email cannot be changed</span>
           </div>
-          <div>
+          {/* <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mobile Number</label>
             <PhoneNumberInput 
               value={phoneNumber}
@@ -124,7 +124,7 @@ const PersonalInfoTab = ({ userInfo }) => {
               placeholder="Your mobile number"
             />
             {formErrors.phone && <p className="text-red-500 text-xs mt-1">{formErrors.phone}</p>}
-          </div>
+          </div> */}
           <div className="md:col-span-2 flex justify-end">
             <button 
               type="submit"

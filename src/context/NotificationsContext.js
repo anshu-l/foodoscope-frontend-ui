@@ -6,20 +6,20 @@ export const useNotifications = () => useContext(NotificationsContext);
 
 export const NotificationsProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([
-    {
-      id: 1,
-      title: "Payment Processed",
-      message: "Your Free Trial Subscription has been activated",
-      type: "payment",
-      read: false
-    },
-    {
-      id: 2,
-      title: "Token Updated",
-      message: "Your account has been credited with 1000 tokens",
-      type: "security",
-      read: false
-    }
+    // {
+    //   id: 1,
+    //   title: "Payment Processed",
+    //   message: "Your Free Trial Subscription has been activated",
+    //   type: "payment",
+    //   read: false
+    // },
+    // {
+    //   id: 2,
+    //   title: "Token Updated",
+    //   message: "Your account has been credited with 1000 tokens",
+    //   type: "security",
+    //   read: false
+    // }
   ]);
 
   const markAllAsRead = () => {

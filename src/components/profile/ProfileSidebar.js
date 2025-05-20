@@ -130,11 +130,11 @@ const ProfileSidebar = ({
         </button>
         
         <button
-          className="w-full flex items-center px-4 py-3 rounded-lg text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-gray-700 transition-colors duration-200"
+          className="w-full flex items-center px-4 py-3 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500 transition-colors duration-200 group"
           onClick={handleLogout}
         >
-          <HiOutlineLogout className="mr-3 h-5 w-5" />
-          <span>Logout</span>
+          <HiOutlineLogout className="mr-3 h-5 w-5 group-hover:text-red-700 dark:group-hover:text-white" />
+          <span className="group-hover:text-red-700 dark:group-hover:text-white">Logout</span>
         </button>
       </nav>
     </div>

@@ -49,12 +49,12 @@ function App() {
             <Route path="*" element={<NotFound />} />
             <Route path="playground" element={<Playground />} />
             <Route path="analytics" element={<AnalyticsDashboard />} />
-            <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} />
-            <Route path="playground/recipedb2/*" element={<RecipeDb2 />} />
-            <Route path="playground/sustainabledb/*" element={<SustainableDb />} />
-            <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} />
-            <Route path="playground/flavordb2/*" element={<FlavorDb2 />} />
-            <Route path="playground/dietrx/*" element={<DietRx />} />
+            {/* <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} /> */}
+            <Route path="playground/recipedb/*" element={<RecipeDb2 />} />
+            {/* <Route path="playground/sustainabledb/*" element={<SustainableDb />} /> */}
+            {/* <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} /> */}
+            <Route path="playground/flavordb/*" element={<FlavorDb2 />} />
+            {/* <Route path="playground/dietrx/*" element={<DietRx />} /> */}
           </Routes>
         </div>
       </NotificationsProvider>
