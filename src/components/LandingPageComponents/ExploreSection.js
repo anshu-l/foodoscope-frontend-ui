@@ -26,7 +26,7 @@ export default function ExploreSection({ content }) {
   const apisList = [
     { _id: "1", name: "RecipeDB", subapis: [] },
     { _id: "2", name: "FlavorDB", subapis: [] },
-    { _id: "3", name: "SustainableFooDB", subapis: [] },
+    { _id: "3", name: "SustainableFoodDB", subapis: [] },
     { _id: "4", name: "DietRx", subapis: [] },
   ];
 
@@ -54,7 +54,7 @@ export default function ExploreSection({ content }) {
       image: flavorDB_logo,
       link: "",
     },
-    SustainableFooDB: {
+    SustainableFoodDB: {
       short_description: "Environmental impact for 500+ foods.",
       long_description:
         "Detailed data on carbon footprint, water usage, and sustainability indexes for hundreds of food products to promote eco-conscious choices.",

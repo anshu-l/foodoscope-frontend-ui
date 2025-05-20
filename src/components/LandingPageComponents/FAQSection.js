@@ -6,6 +6,7 @@ export default function FAQSection({ content }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", question: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [showAll, setShowAll] = useState(false); // <-- Add this line
 
   const togglePanel = (index) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -16,6 +17,9 @@ export default function FAQSection({ content }) {
       faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
       faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  // Limit to 5 unless showAll is true
+  const displayedFAQs = showAll ? filteredFAQs : filteredFAQs.slice(0, 5);
 
   const handleInputChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -52,8 +56,8 @@ export default function FAQSection({ content }) {
 
         {/* FAQ List */}
         <div className="space-y-4">
-          {filteredFAQs.length > 0 ? (
-            filteredFAQs.map((faq, index) => {
+          {displayedFAQs.length > 0 ? (
+            displayedFAQs.map((faq, index) => {
               const isOpen = openIndex === index;
               return (
                 <div
@@ -86,57 +90,17 @@ export default function FAQSection({ content }) {
           )}
         </div>
 
-        {/* ✉️ Submit a Question */}
-        <div className="mt-16 border-t pt-10 border-gray-300 dark:border-gray-700 max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-center text-gray-800 dark:text-white mb-4">
-            Didn't find your question?
-          </h2>
-          <p className="text-center text-gray-500 dark:text-gray-400 mb-6">
-            Submit your question below 
-          </p>
-
-          {submitted ? (
-            <p className="text-center text-green-600 dark:text-green-400 font-medium">
-              ✅ Your question has been submitted. Thank you!
-            </p>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required
-                value={formData.name}
-                onChange={handleInputChange}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                required
-                value={formData.email}
-                onChange={handleInputChange}
-              />
-              <textarea
-                name="question"
-                placeholder="Type your question here..."
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                rows="4"
-                required
-                value={formData.question}
-                onChange={handleInputChange}
-              ></textarea>
-              <button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
-              >
-                Submit Question
-              </button>
-            </form>
-          )}
-        </div>
+        {/* Show More / Show Less Button */}
+        {filteredFAQs.length > 5 && (
+          <div className="flex justify-center mt-6">
+            <button
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              {showAll ? "Show Less" : `Show More (${filteredFAQs.length - 5} more)`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
