@@ -8,41 +8,41 @@ import sustainableDB_logo from "../assets/sustainableDB_logo.png";
 export default function Playground() {
   const db_cards = {
     recipeDB: {
-      name: "Recipe DB",
+      name: "RecipeDB",
       short_description: "118,000+ recipes from across the globe.",
       image: recipeDB_logo,
       route: "recipedb",
     },
     flavorDB: {
-      name: "Flavor DB",
+      name: "FlavorDB",
       short_description: "Flavor profiles of ~1,000 natural ingredients.",
       image: flavorDB_logo,
       route: "flavordb",
     },
-    SustainableDB: {
-        name: "Sustainable DB",
-        short_description: "Description not available",
-        image: sustainableDB_logo,
-        route: "sustainabledb",
-    },
-    RecipeDB2: {
-        name: "Recipe DB 2.0",
-        short_description: "Description not available",
-        image: recipeDB_logo,
-        route: "recipedb2",
-    },
-    FlavorDB2: {
-        name: "Flavor DB 2.0",
-        short_description: "Description not available",
-        image: flavorDB_logo,
-        route: "flavordb2",
-    },
-    DietRx: {
-        name: "DietRx DB",
-        short_description: "Description not available",
-        image: flavorDB_logo,
-        route: "DietRx",
-    }
+    // SustainableDB: {
+    //     name: "Sustainable DB",
+    //     short_description: "Description not available",
+    //     image: sustainableDB_logo,
+    //     route: "sustainabledb",
+    // },
+    // RecipeDB2: {
+    //     name: "Recipe DB 2.0",
+    //     short_description: "Description not available",
+    //     image: recipeDB_logo,
+    //     route: "recipedb2",
+    // },
+    // FlavorDB2: {
+    //     name: "Flavor DB 2.0",
+    //     short_description: "Description not available",
+    //     image: flavorDB_logo,
+    //     route: "flavordb2",
+    // },
+    // DietRx: {
+    //     name: "DietRx DB",
+    //     short_description: "Description not available",
+    //     image: flavorDB_logo,
+    //     route: "DietRx",
+    // }
   };
 
   return (
