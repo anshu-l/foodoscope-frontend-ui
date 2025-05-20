@@ -23,6 +23,12 @@
   --patch-method: #7c3aed;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   --card-hover-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  
+  /* Add custom green colors for authorize button */
+  --auth-button-color: #059669;
+  --auth-button-hover: #047857;
+  --auth-button-bg: rgba(5, 150, 105, 0.15);
+  --auth-button-hover-bg: rgba(5, 150, 105, 0.25);
 }
 
 .dark {
@@ -50,6 +56,12 @@
   --patch-method: #a78bfa;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   --card-hover-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  
+  /* Dark mode green colors for authorize button */
+  --auth-button-color: #10b981;
+  --auth-button-hover: #059669;
+  --auth-button-bg: rgba(16, 185, 129, 0.15);
+  --auth-button-hover-bg: rgba(16, 185, 129, 0.25);
 }
 
 .swagger-container {
@@ -293,10 +305,12 @@
   background: var(--primary-light) !important;
 }
 
-.swagger-ui .btn.authorize {
-  border: 2px solid var(--primary-color) !important;
-  color: var(--primary-color) !important;
-  background: var(--primary-light) !important;
+.swagger-ui .btn.authorize,
+.swagger-ui button.btn.authorize,
+.swagger-ui .topbar .btn.authorize {
+  border: 2px solid #059669 !important;
+  color: #059669 !important;
+  background: rgba(5, 150, 105, 0.15) !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 0.4rem !important;
@@ -308,22 +322,26 @@
   overflow: hidden !important;
 }
 
-.swagger-ui .btn.authorize::before {
+.swagger-ui .btn.authorize::before,
+.swagger-ui button.btn.authorize::before,
+.swagger-ui .topbar .btn.authorize::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(45deg, transparent, var(--primary-light), transparent);
+  background: linear-gradient(45deg, transparent, rgba(5, 150, 105, 0.15), transparent);
   transform: translateX(-100%);
   transition: transform 0.6s ease;
 }
 
-.swagger-ui .btn.authorize:hover {
-  background: var(--primary-light) !important;
+.swagger-ui .btn.authorize:hover,
+.swagger-ui button.btn.authorize:hover,
+.swagger-ui .topbar .btn.authorize:hover {
+  background: rgba(5, 150, 105, 0.25) !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px var(--primary-focus) !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4) !important;
 }
 
 .swagger-ui .btn.authorize:hover::before {
@@ -331,7 +349,7 @@
 }
 
 .swagger-ui .btn.authorize svg {
-  fill: var(--primary-color) !important;
+  fill: #f59e0b !important;
   width: 1.2em !important;
   height: 1.2em !important;
   transition: transform 0.2s ease !important;
@@ -350,6 +368,7 @@
   border-bottom: 1px solid var(--border-color) !important;
   flex-wrap: wrap !important;
   box-shadow: none !important;
+  justify-content: space-between !important;
 }
 
 .swagger-ui .schemes {
@@ -357,6 +376,13 @@
   align-items: center !important;
   gap: 0.7rem !important;
   margin: 0 !important;
+}
+
+.swagger-ui .scheme-container .schemes-wrapper {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 42px !important;
 }
 
 .swagger-ui .schemes .scheme-title {
@@ -694,24 +720,28 @@
 }
 
 .swagger-ui .auth-btn-wrapper .btn.modal-btn.auth {
-  background: var(--primary-color) !important;
+  background: #047857 !important;
   color: white !important;
   border: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15) !important;
 }
 
 .swagger-ui .auth-btn-wrapper .btn.modal-btn.auth:hover {
-  background: var(--primary-hover) !important;
+  background: #059669 !important;
   transform: translateY(-1px) !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2) !important;
 }
 
 .swagger-ui .auth-btn-wrapper .btn.modal-btn.cancel {
-  background: var(--card-bg) !important;
+  background: var(--hover-bg) !important;
   color: var(--text-primary) !important;
   border: 1px solid var(--border-color) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
 }
 
 .swagger-ui .auth-btn-wrapper .btn.modal-btn.cancel:hover {
-  background: var(--hover-bg) !important;
+  background: var(--border-color) !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15) !important;
 }
 
 .swagger-ui .try-out {
@@ -1068,14 +1098,18 @@
   background-color: var(--hover-bg) !important;
 }
 
-.dark-mode .swagger-ui .btn.authorize {
+.dark-mode .swagger-ui .btn.authorize,
+.dark-mode .swagger-ui button.btn.authorize,
+.dark-mode .swagger-ui .topbar .btn.authorize {
   background-color: transparent !important;
-  border-color: var(--primary-color) !important;
-  color: var(--primary-color) !important;
+  border-color: #10b981 !important;
+  color: #10b981 !important;
 }
 
-.dark-mode .swagger-ui .btn.authorize:hover {
-  background-color: var(--primary-light) !important;
+.dark-mode .swagger-ui .btn.authorize:hover,
+.dark-mode .swagger-ui button.btn.authorize:hover,
+.dark-mode .swagger-ui .topbar .btn.authorize:hover {
+  background-color: rgba(16, 185, 129, 0.25) !important;
 }
 
 .dark-mode .swagger-ui .btn.execute {
@@ -1096,6 +1130,30 @@
 
 .dark-mode .swagger-ui .btn.cancel:hover {
   background-color: rgba(248, 113, 113, 0.1) !important;
+}
+
+.dark-mode .swagger-ui .auth-btn-wrapper .btn.modal-btn.auth {
+  background-color: #047857 !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+.dark-mode .swagger-ui .auth-btn-wrapper .btn.modal-btn.auth:hover {
+  background-color: #059669 !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+.dark-mode .swagger-ui .auth-btn-wrapper .btn.modal-btn.cancel {
+  background-color: var(--hover-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+.dark-mode .swagger-ui .auth-btn-wrapper .btn.modal-btn.cancel:hover {
+  background-color: var(--border-color) !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35) !important;
 }
 
 .dark-mode .swagger-ui .info {
@@ -1366,4 +1424,416 @@ html.dark body .swagger-ui .responses-wrapper .responses-inner .microlight span[
 .dark-mode .swagger-ui .example-value .microlight span[style*="color"] {
   color: #4ade80 !important; /* Light green */
   font-weight: 600 !important;
+}
+
+html.dark body .swagger-ui .responses-wrapper .responses-inner .microlight span[style*="color"] {
+  color: currentColor !important;
+}
+
+.dark-mode .swagger-ui .btn.authorize svg {
+  fill: #ffc107 !important; /* Bright golden for dark mode locked */
+}
+
+/* Additional specific targeting for the topbar authorize button */
+.swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize,
+.swagger-ui div.topbar .wrapper .btn.authorize,
+.swagger-ui div.topbar .topbar-wrapper .btn.authorize,
+#swagger-ui .topbar .btn.authorize {
+  background-color: rgba(5, 150, 105, 0.15) !important;
+  border: 2px solid #059669 !important;
+  color: #059669 !important;
+  fill: #f59e0b !important;
+}
+
+.swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize:hover,
+.swagger-ui div.topbar .wrapper .btn.authorize:hover,
+.swagger-ui div.topbar .topbar-wrapper .btn.authorize:hover,
+#swagger-ui .topbar .btn.authorize:hover {
+  background-color: rgba(5, 150, 105, 0.25) !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4) !important;
+}
+
+.swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize svg,
+.swagger-ui div.topbar .wrapper .btn.authorize svg,
+.swagger-ui div.topbar .topbar-wrapper .btn.authorize svg,
+#swagger-ui .topbar .btn.authorize svg {
+  fill: #f59e0b !important;
+}
+
+/* Dark mode versions */
+.dark-mode .swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize,
+.dark-mode .swagger-ui div.topbar .wrapper .btn.authorize,
+.dark-mode .swagger-ui div.topbar .topbar-wrapper .btn.authorize,
+.dark-mode #swagger-ui .topbar .btn.authorize {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+}
+
+.dark-mode .swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize:hover,
+.dark-mode .swagger-ui div.topbar .wrapper .btn.authorize:hover,
+.dark-mode .swagger-ui div.topbar .topbar-wrapper .btn.authorize:hover,
+.dark-mode #swagger-ui .topbar .btn.authorize:hover {
+  background-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.dark-mode .swagger-ui .topbar-wrapper .topbar .wrapper .btn.authorize svg,
+.dark-mode .swagger-ui div.topbar .wrapper .btn.authorize svg,
+.dark-mode .swagger-ui div.topbar .topbar-wrapper .btn.authorize svg,
+.dark-mode #swagger-ui .topbar .btn.authorize svg {
+  fill: #fbbf24 !important;
+}
+
+/* Fix vertical alignment of schemes with authorize button */
+.swagger-ui .scheme-container {
+  padding: 1.2rem 1.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  background: var(--card-bg) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  flex-wrap: wrap !important;
+  box-shadow: none !important;
+  justify-content: space-between !important;
+}
+
+.swagger-ui .schemes {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.7rem !important;
+  margin: 0 !important;
+}
+
+/* Align schemes title and dropdown vertically */
+.swagger-ui .schemes-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  height: 42px !important;
+}
+
+/* Make lock icons have correct colors - unauthorized locks should be bright gold */
+.swagger-ui .auth-wrapper .locked-icon,
+.swagger-ui .operation-tag-content .locked-icon,
+.swagger-ui .opblock-summary .authorization__btn svg,
+.swagger-ui .opblock .authorization__btn svg,
+.swagger-ui svg.svg-assets {
+  fill: #f59e0b !important; /* Bright golden color for locked icons */
+}
+
+/* Change icon when authorized (open lock) - duller gold */
+.swagger-ui .authorized .authorization__btn svg,
+.swagger-ui .unlocked-icon,
+.swagger-ui .auth-container .unlocked .authorization__btn svg {
+  fill: #d4af37 !important; /* Duller, metallic gold for unlocked icons */
+  transform: rotate(-10deg) !important;
+}
+
+/* Target lock icons specifically in the operation summary */
+.swagger-ui .opblock-summary-control .authorization__btn svg {
+  fill: #f59e0b !important; /* Bright golden for locked */
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* Dark mode */
+.dark-mode .swagger-ui .opblock-summary-control .authorization__btn svg {
+  fill: #ffc107 !important; /* Brighter golden for dark mode locked */
+}
+
+.dark-mode .swagger-ui .authorized .authorization__btn svg,
+.dark-mode .swagger-ui .unlocked-icon,
+.dark-mode .swagger-ui .auth-container .unlocked .authorization__btn svg {
+  fill: #d4af37 !important; /* Duller gold for unlocked in dark mode */
+}
+
+/* Apply transformations to entire SVG for unlock icon */
+.swagger-ui .authorization__btn.unlocked svg {
+  transform: rotate(-20deg);
+  fill: #d4af37 !important; /* Duller gold color for unlocked */
+}
+
+.swagger-ui .authorization__btn.locked svg {
+  transform: none;
+  fill: #f59e0b !important; /* Bright golden color for locked */
+}
+
+/* Dark mode versions */
+.dark-mode .swagger-ui .authorization__btn.unlocked svg {
+  fill: #d4af37 !important; /* Duller gold for dark mode unlocked */
+}
+
+.dark-mode .swagger-ui .authorization__btn.locked svg {
+  fill: #ffc107 !important; /* Bright golden for dark mode locked */
+}
+
+/* Styling for the main authorize button in the topbar */
+.swagger-ui .topbar .wrapper .btn.authorize svg path,
+.swagger-ui .topbar .topbar-wrapper .btn.authorize svg path {
+  fill: #f59e0b !important; /* Bright golden color for the lock icon */
+}
+
+/* Styling for the authorized button in the topbar */
+.swagger-ui .topbar .wrapper .authorized .btn.authorize svg path,
+.swagger-ui .topbar .topbar-wrapper .authorized .btn.authorize svg path {
+  fill: #d4af37 !important; /* Duller golden for the unlocked icon */
+}
+
+.swagger-ui .btn.authorize svg {
+  fill: #f59e0b !important; /* Bright golden for locked state */
+}
+
+.swagger-ui .btn.authorize.authorized svg {
+  fill: #d4af37 !important; /* Duller golden for unlocked state */
+}
+
+.dark-mode .swagger-ui .btn.authorize svg {
+  fill: #ffc107 !important; /* Bright golden for dark mode locked */
+}
+
+.dark-mode .swagger-ui .btn.authorize.authorized svg {
+  fill: #d4af37 !important; /* Duller gold for dark mode unlocked */
+}
+
+/* Border-color for all opblocks to ensure no white edges */
+.swagger-ui .opblock {
+  border: 1px solid transparent !important;
+}
+
+/* Ensure no white backgrounds in the API documentation even after interaction */
+.swagger-ui .opblock-body .opblock-section,
+.swagger-ui .opblock-body .opblock-description-wrapper,
+.swagger-ui .opblock-body .parameters-container,
+.swagger-ui .opblock-body .execute-wrapper,
+.swagger-ui .opblock-body .btn-group {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Ensure code blocks don't have white backgrounds */
+.swagger-ui .opblock-body pre,
+.swagger-ui .opblock-body code {
+  background-color: var(--hover-bg) !important;
+}
+
+/* Make down arrow icons light grey */
+.swagger-ui .arrow,
+.swagger-ui .opblock-summary-control button.arrow svg,
+.swagger-ui .opblock-summary-control .arrow svg,
+.swagger-ui .opblock .opblock-summary .arrow,
+.swagger-ui .model-box .model-toggle .arrow {
+  fill: #94a3b8 !important; /* Light grey color */
+  color: #94a3b8 !important;
+}
+
+.dark-mode .swagger-ui .arrow,
+.dark-mode .swagger-ui .opblock-summary-control button.arrow svg,
+.dark-mode .swagger-ui .opblock-summary-control .arrow svg,
+.dark-mode .swagger-ui .opblock .opblock-summary .arrow,
+.dark-mode .swagger-ui .model-box .model-toggle .arrow {
+  fill: #64748b !important; /* Darker grey for dark mode */
+  color: #64748b !important;
+}
+
+/* Remove any white box when expanding an API operation - stronger rules */
+.swagger-ui .opblock.opblock-get .opblock-body,
+.swagger-ui .opblock.opblock-post .opblock-body,
+.swagger-ui .opblock.opblock-put .opblock-body,
+.swagger-ui .opblock.opblock-delete .opblock-body,
+.swagger-ui .opblock.opblock-patch .opblock-body {
+  background: transparent !important;
+  border-top: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+/* Remove ALL white boxes and borders */
+.swagger-ui .opblock.is-open,
+.swagger-ui .opblock.is-open *,
+.swagger-ui .opblock-body,
+.swagger-ui .opblock-body *,
+.swagger-ui .opblock.is-open .opblock-body,
+.swagger-ui .opblock-section-header,
+.swagger-ui .parameters-container,
+.swagger-ui table,
+.swagger-ui .model,
+.swagger-ui .model-box,
+.swagger-ui .responses-wrapper,
+.swagger-ui .response,
+.swagger-ui .body-param-content-type,
+.swagger-ui .tab,
+.swagger-ui .tab-content,
+.swagger-ui .response-col_description__inner,
+.swagger-ui .render-markdown {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Make sure no white selection background appears */
+.swagger-ui *::selection {
+  background-color: rgba(14, 165, 233, 0.2) !important;
+}
+
+/* Fix outline on API selection focus */
+.swagger-ui .opblock-summary:focus,
+.swagger-ui .opblock-summary:active,
+.swagger-ui .opblock-summary-control:focus,
+.swagger-ui .opblock-summary-control:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove border that might appear on selection */
+.swagger-ui .opblock.is-open {
+  border: 1px solid var(--border-color) !important;
+}
+
+/* Direct targeting to remove all backgrounds when clicked */
+.swagger-ui .opblock,
+.swagger-ui .opblock-summary,
+.swagger-ui .opblock-summary-method,
+.swagger-ui .opblock-summary-path,
+.swagger-ui .opblock-summary-description,
+.swagger-ui .opblock.is-open,
+.swagger-ui .opblock-body,
+.swagger-ui .opblock-section,
+.swagger-ui .opblock-section-header,
+.swagger-ui .parameters-container,
+.swagger-ui .table-container,
+.swagger-ui .responses-wrapper {
+  background-color: inherit !important;
+}
+
+/* Force opblock to use card background */
+.swagger-ui .opblock {
+  background-color: var(--card-bg) !important;
+}
+
+/* More specific targeting for the white selection box issue */
+.swagger-ui .opblock:focus,
+.swagger-ui .opblock:active,
+.swagger-ui .opblock *:focus,
+.swagger-ui .opblock *:active,
+.swagger-ui .opblock.is-open .opblock-summary,
+.swagger-ui .opblock.is-open .opblock-summary-method,
+.swagger-ui .opblock.is-open .opblock-summary-path {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: inherit !important;
+}
+
+/* Even more specific rule for various elements */
+.swagger-ui .opblock.is-open .opblock-body,
+.swagger-ui .opblock.is-open .opblock-body > *,
+.swagger-ui .opblock.is-open .opblock-body .opblock-section > *,
+.swagger-ui .opblock.is-open .parameters,
+.swagger-ui .opblock.is-open .table-container,
+.swagger-ui .opblock.is-open .parameters-container {
+  background-color: transparent !important;
+}
+
+/* Fix for any additional white selections */
+.swagger-ui .opblock-body pre.highlight-code,
+.swagger-ui .response pre.microlight,
+.swagger-ui .highlighted,
+.swagger-ui .response,
+.swagger-ui .example {
+  background-color: var(--hover-bg) !important;
+}
+
+/* Remove focus ring from button elements */
+.swagger-ui button:focus,
+.swagger-ui button:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Custom Lock and Unlock Icons */
+.swagger-ui .authorization__btn.unlocked svg {
+  /* Open lock icon path */
+  d: path('M7 11V7C7 4.24 9.24 2 12 2S17 4.24 17 7v2h-2V7c0-1.66-1.34-3-3-3S9 5.34 9 7v4h8c1.1 0 2 .9 2 2v7c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2v-7c0-1.1.9-2 2-2z') !important;
+  transform: rotate(-20deg);
+}
+
+.swagger-ui .authorization__btn.locked svg {
+  /* Closed lock icon path */
+  d: path('M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z') !important;
+}
+
+/* Ensure proper sizing for lock icons */
+.swagger-ui .authorization__btn svg,
+.swagger-ui .opblock-summary-control .authorization__btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+/* Lock icon for authorize button in topbar */
+.swagger-ui .topbar .btn.authorize svg {
+  width: 20px !important;
+  height: 20px !important;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+/* Authorized button styles */
+.swagger-ui .btn.authorize.authorized {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  border-color: #059669 !important;
+  color: #059669 !important;
+}
+
+/* Animation for icon transition */
+.swagger-ui .authorization__btn svg,
+.swagger-ui .btn.authorize svg {
+  transition: all 0.3s ease;
+}
+
+/* Prevent any unwanted backgrounds */
+.swagger-ui .opblock.is-open,
+.swagger-ui .opblock.is-open .opblock-summary,
+.swagger-ui .opblock.is-open .opblock-summary-method,
+.swagger-ui .opblock.is-open .opblock-summary-path,
+.swagger-ui .opblock.is-open .opblock-summary-path__deprecated {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Make sure no white backgrounds appear on expand */
+.swagger-ui .opblock.is-open .opblock-body {
+  background-color: var(--card-bg) !important;
+}
+
+/* Ensure response sections don't have white backgrounds */
+.swagger-ui .responses-inner,
+.swagger-ui .responses-table,
+.swagger-ui .response-col_status,
+.swagger-ui .response-col_description,
+.swagger-ui .response-col_links,
+.swagger-ui .highlight-code,
+.swagger-ui .microlight {
+  background-color: var(--hover-bg) !important;
+}
+
+/* Hide focus outlines */
+.swagger-ui *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Make authorize buttons more visible */
+.swagger-ui .scheme-container .auth-wrapper .authorize {
+  margin-left: 10px !important;
+}
+
+/* Ensure the SVG icon has the right viewBox */
+.swagger-ui .authorization__btn svg,
+.swagger-ui .btn.authorize svg {
+  viewBox: 0 0 24 24 !important;
+}
+
+/* Make the lock icon more visible in the authorize button */
+.swagger-ui .btn.authorize svg, 
+.swagger-ui .topbar .btn.authorize svg {
+  width: 20px !important;
+  height: 20px !important;
+  transform-origin: center !important;
 }
