@@ -39,11 +39,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
 
   const handleLogout = async () => {
     try {
+      setDropdownOpen(false);
       await logout();
-      navigate('/');
     } catch (error) {
       console.error('Logout failed:', error);
-      navigate('/');
     }
   };
 
@@ -282,7 +281,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     <span>Tokens</span>
                   </button>
                   <button
-                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }}
+                    onClick={() => { navigate('/profile?tab=settings'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
@@ -294,10 +293,10 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                 <div className="border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                   <button
                     onClick={() => { handleLogout(); setDropdownOpen(false); }}
-                    className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors duration-200 group cursor-pointer"
+                    className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500 transition-colors duration-200 group cursor-pointer"
                   >
-                    <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-red-300" />
-                    <span className="font-medium group-hover:text-red-700 dark:group-hover:text-red-300">Log out</span>
+                    <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-white" />
+                    <span className="font-medium group-hover:text-red-700 dark:group-hover:text-white">Log out</span>
                   </button>
                 </div>
               </div>
@@ -409,11 +408,10 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
 
   const handleLogout = async () => {
     try {
+      setDropdownOpen(false);
       await logout();
-      navigate('/');
     } catch (error) {
       console.error('Logout failed:', error);
-      navigate('/');
     }
   };
 
@@ -669,7 +667,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                     <span>Tokens</span>
                   </button>
                   <button
-                    onClick={() => { navigate('/settings'); setDropdownOpen(false); }}
+                    onClick={() => { navigate('/profile?tab=settings'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
@@ -681,10 +679,10 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                 <div className="border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                   <button
                     onClick={() => { handleLogout(); setDropdownOpen(false); }}
-                    className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors duration-200 group cursor-pointer"
+                    className="flex w-full items-center px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500 transition-colors duration-200 group cursor-pointer"
                   >
-                    <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-red-300" />
-                    <span className="font-medium group-hover:text-red-700 dark:group-hover:text-red-300">Log out</span>
+                    <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-700 dark:group-hover:text-white" />
+                    <span className="font-medium group-hover:text-red-700 dark:group-hover:text-white">Log out</span>
                   </button>
                 </div>
               </div>
@@ -787,50 +785,34 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
 }
 
 export default function Navigation({ stay }) {
-  const { getProfile, logout, fetchProfile, TOKEN_UPDATE_EVENT } = useAuth();
+  const { getProfile, getToken, logout, TOKEN_UPDATE_EVENT } = useAuth();
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
-  const [userInfo, setUserInfo] = useState(() => {
-    const cachedUser = JSON.parse(localStorage.getItem("userInfo"));
-    return cachedUser || null;
-  });
-  const [tokens, setTokens] = useState(() => {
-    const cachedUser = JSON.parse(localStorage.getItem("userInfo"));
-    return cachedUser?.tokens || 0;
-  });
-  const [isLoading, setIsLoading] = useState(true);
+  const [isUserLoggedIn, setIsUserLoggedIn] = useState(() => getToken() !== 0);
+  const [userInfo, setUserInfo] = useState(() => getProfile());
+  const [tokens, setTokens] = useState(() => getToken());
+  const [openModal, setOpenModal] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
-  const updateProfile = useCallback(async () => {
-    try {
-      await fetchProfile();
-      const updatedProfile = getProfile();
-      if (updatedProfile) {
-        setUserInfo(updatedProfile);
-        if (updatedProfile.tokens !== undefined) {
-          setTokens(updatedProfile.tokens);
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching profile:', error);
-      setUserInfo(null);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [fetchProfile, getProfile]);
-
-  // Listen for token update events
   useEffect(() => {
+    // Listen for token updates, including logout
     const handleTokenUpdate = (event) => {
-      const { tokens } = event.detail;
-      if (tokens !== undefined) {
-        setTokens(tokens);
+      const { loggedOut } = event.detail || {};
+      
+      if (loggedOut) {
+        // Immediately update UI state on logout
+        setIsUserLoggedIn(false);
+        setUserInfo(null);
+      } else {
+        // For other token updates
+        const newUserInfo = getProfile();
+        setUserInfo(newUserInfo);
+        setIsUserLoggedIn(getToken() !== 0);
       }
     };
 
     window.addEventListener(TOKEN_UPDATE_EVENT, handleTokenUpdate);
-    return () => {
-      window.removeEventListener(TOKEN_UPDATE_EVENT, handleTokenUpdate);
-    };
-  }, [TOKEN_UPDATE_EVENT]);
+    return () => window.removeEventListener(TOKEN_UPDATE_EVENT, handleTokenUpdate);
+  }, [TOKEN_UPDATE_EVENT, getProfile, getToken]);
 
   useEffect(() => {
     function handleScreenSize() {
@@ -846,22 +828,24 @@ export default function Navigation({ stay }) {
   useEffect(() => {
     const token = localStorage.getItem("jwtToken");
     if (token) {
-      updateProfile();
+      setUserInfo(getProfile());
+      setIsUserLoggedIn(getToken() !== 0);
     } else {
-      setIsLoading(false);
+      setIsUserLoggedIn(false);
     }
-  }, [updateProfile]);
+  }, [getProfile, getToken]);
 
   // Use a less frequent update interval
   useEffect(() => {
     if (userInfo) {
       const intervalId = setInterval(() => {
-        updateProfile();
+        setUserInfo(getProfile());
+        setIsUserLoggedIn(getToken() !== 0);
       }, 30000); // Update every 30 seconds instead of 5 seconds
 
       return () => clearInterval(intervalId);
     }
-  }, [userInfo, updateProfile]);
+  }, [userInfo, getProfile, getToken]);
 
   const linkDashboardTo = (userInfo) => {
     if (!userInfo) return '/';
