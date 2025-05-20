@@ -25,9 +25,9 @@ export default function FooterSection({ content }) {
           </div>
 
           {/* Footer Message */}
-          <p className="text-sm text-gray-600 dark:text-gray-300 text-center sm:text-left max-w-md">
+          {/* <p className="text-sm text-gray-600 dark:text-gray-300 text-center sm:text-left max-w-md">
             {content.footer.message}
-          </p>
+          </p> */}
         </div>
 
         {/* Divider */}
