@@ -296,20 +296,20 @@ export default function FlavorDb2Playground() {
           {/* Inline style tag as additional safeguard */}
           <style dangerouslySetInnerHTML={{ __html: customStyles }} />
           
-          <div className="search-container">
-            <div className="search-wrapper">
-              <FiSearch className="search-icon" size={20} />
-              <input
-                type="text"
-                placeholder="Search endpoints"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="api-search-input"
-              />
-            </div>
-          </div>
-
           <div className={`swagger-wrapper ${isDarkMode ? 'dark-mode' : ''}`}>
+            <div className="search-container">
+              <div className="search-wrapper">
+                <FiSearch className="search-icon" size={20} />
+                <input
+                  type="text"
+                  placeholder="Search endpoints"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="api-search-input"
+                />
+              </div>
+            </div>
+            
             <SwaggerUI
               spec={filteredApiDoc}
               requestInterceptor={(req) => {

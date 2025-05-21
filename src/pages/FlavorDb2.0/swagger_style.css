@@ -74,18 +74,20 @@
 }
 
 .search-container {
-  position: absolute;
-  right: 2rem;
-  top: 25rem;
-  width: 25vw;
-  min-width: 300px;
+  position: relative;
+  width: 100%;
   max-width: 400px;
-  margin-right: 0.5rem;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .search-wrapper {
   position: relative;
   width: 100%;
+  background: none;
+  box-shadow: none;
 }
 
 .api-search-input {
@@ -169,6 +171,19 @@
   margin-top: 5.5rem;
   transition: all 0.3s ease;
   border: 1px solid var(--border-color);
+  position: relative;
+}
+
+.swagger-wrapper .search-container {
+  position: absolute;
+  top: 18rem;
+  right: 1rem;
+  width: 300px;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
 
 .swagger-ui .information-container {
@@ -929,11 +944,13 @@
     padding: 1rem !important;
   }
   
-  .search-container {
-    position: static;
+  .swagger-wrapper .search-container {
+    position: relative;
+    top: auto;
+    right: auto;
     width: 100%;
-    padding: 0 0.5rem;
-    margin-bottom: 1rem;
+    padding: 0 0 1rem 0;
+    margin: 0;
     max-width: none;
   }
 
@@ -1296,12 +1313,12 @@
 }
 
 .dark-mode .search-container {
-  background-color: #0f172a;
+  background-color: transparent;
   border-color: #334155;
 }
 
 .dark-mode .search-wrapper {
-  background-color: #1e293b;
+  background-color: transparent;
   border-color: #475569;
 }
 
