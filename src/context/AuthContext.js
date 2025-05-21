@@ -1,6 +1,7 @@
 import { createContext, useState, useContext, useEffect, useCallback } from "react";
 import axios from "../api/axios";
 import { useNavigate } from "react-router-dom";
+import { changePassword, verifyPassword as verifyPasswordApi, deleteAccount as deleteAccountApi } from "../api/profileService";
 
 // Custom event for token updates
 const TOKEN_UPDATE_EVENT = "token_update";
@@ -203,7 +204,46 @@ export function AuthProvider({ children }) {
     return response;
   }
 
-  function updatePassword() {}
+  async function updatePassword(currentPassword, newPassword) {
+    try {
+      const response = await changePassword(currentPassword, newPassword);
+      return { success: true, data: response };
+    } catch (error) {
+      console.error("Error updating password:", error);
+      return { 
+        success: false, 
+        message: error.response?.data?.message || "Failed to update password. Please try again." 
+      };
+    }
+  }
+
+  async function verifyPassword({ password }) {
+    try {
+      const response = await verifyPasswordApi(password);
+      return { success: true, data: response };
+    } catch (error) {
+      console.error("Error verifying password:", error);
+      return { 
+        success: false, 
+        message: error.response?.data?.message || "Failed to verify password. Please try again." 
+      };
+    }
+  }
+
+  async function deleteAccount() {
+    try {
+      const response = await deleteAccountApi();
+      // If deletion is successful, log the user out
+      logout();
+      return { success: true, data: response };
+    } catch (error) {
+      console.error("Error deleting account:", error);
+      return { 
+        success: false, 
+        message: error.response?.data?.message || "Failed to delete account. Please try again." 
+      };
+    }
+  }
 
   useEffect(() => {
     const storedProfile = localStorage.getItem("userInfo");
@@ -240,6 +280,8 @@ export function AuthProvider({ children }) {
     signupPassword,
     resetPassword,
     updatePassword,
+    verifyPassword,
+    deleteAccount,
     forgot,
     lastUpdated,
     TOKEN_UPDATE_EVENT

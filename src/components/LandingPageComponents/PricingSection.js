@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { submitDeveloperContact } from "../../api/profileService";
 
 export default function PricingSection({ content }) {
   const navigate = useNavigate();
@@ -15,13 +16,15 @@ export default function PricingSection({ content }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    organisation: "",
+    organizationName: "",
     contactNumber: "",
     query: "",
   });
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [apiError, setApiError] = useState("");
 
   // Handle input changes
   const handleChange = (e) => {
@@ -33,32 +36,63 @@ export default function PricingSection({ content }) {
 
   // Basic email regex for validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  // Phone number validation
+  const phoneRegex = /^\d{10}$/;
 
   // Validate required fields
   const validate = () => {
     const newErrors = {};
     if (!formData.name.trim()) newErrors.name = "Name is required";
+    
     if (!formData.email.trim()) newErrors.email = "Email is required";
     else if (!emailRegex.test(formData.email)) newErrors.email = "Email is invalid";
-    if (!formData.organisation.trim()) newErrors.organisation = "Organisation Name is required";
-    if (!formData.query.trim()) newErrors.query = "Query is required"; // ✅ Add this line
+    
+    if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
+    
+    if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim())) 
+      newErrors.contactNumber = "Please enter a valid 10-digit phone number";
+    
+    if (!formData.query.trim()) newErrors.query = "Query is required";
+    
     return newErrors;
   };
 
-
   // Handle form submit
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+    
     setErrors({});
+    setApiError("");
+    setIsSubmitting(true);
 
-    // Simulate email sending success
-    // TODO: replace with real email sending logic
-    setSubmitted(true);
+    try {
+      // Call the API
+      await submitDeveloperContact(
+        formData.name,
+        formData.email,
+        formData.organizationName,
+        formData.contactNumber,
+        formData.query
+      );
+      
+      // Show success message
+      setSubmitted(true);
+      setIsSubmitting(false);
+    } catch (error) {
+      // Handle API error
+      setIsSubmitting(false);
+      if (error.response && error.response.data && error.response.data.message) {
+        setApiError(error.response.data.message);
+      } else {
+        setApiError("Failed to submit your query. Please try again later.");
+      }
+    }
   };
 
   // Open modal handler for Contact Us button
@@ -66,12 +100,13 @@ export default function PricingSection({ content }) {
     setFormData({
       name: "",
       email: "",
-      organisation: "",
+      organizationName: "",
       contactNumber: "",
       query: "",
     });
     setErrors({});
     setSubmitted(false);
+    setApiError("");
     setModalOpen(true);
   };
 
@@ -196,10 +231,15 @@ export default function PricingSection({ content }) {
 
             {!submitted ? (
               <>
-               <h1 className="text-xl font-bold mb-4 text-center text-gray-800 dark:text-white">
-  Contact Us
-</h1>
+                <h1 className="text-xl font-bold mb-4 text-center text-gray-800 dark:text-white">
+                  Contact Us
+                </h1>
 
+                {apiError && (
+                  <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded dark:bg-red-900/20 dark:text-red-400 dark:border-red-800">
+                    {apiError}
+                  </div>
+                )}
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-4 text-sm">
                   {/* Name */}
@@ -214,10 +254,11 @@ export default function PricingSection({ content }) {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.name
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
+                        errors.name
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
@@ -234,34 +275,34 @@ export default function PricingSection({ content }) {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.email
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
+                        errors.email
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                   </div>
 
                   {/* Organisation */}
                   <div>
-                    <label htmlFor="organisation" className="block mb-1 text-gray-700 dark:text-gray-300">
+                    <label htmlFor="organizationName" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Organisation Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
-                      id="organisation"
-                      placeholder="Your Organisation Name"
-                      name="organisation"
-                      value={formData.organisation}
+                      placeholder="Your Organisation"
+                      id="organizationName"
+                      name="organizationName"
+                      value={formData.organizationName}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.organisation
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
+                        errors.organizationName
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
-                    {errors.organisation && (
-                      <p className="text-red-500 text-xs mt-1">{errors.organisation}</p>
-                    )}
+                    {errors.organizationName && <p className="text-red-500 text-xs mt-1">{errors.organizationName}</p>}
                   </div>
 
                   {/* Contact Number */}
@@ -271,63 +312,79 @@ export default function PricingSection({ content }) {
                     </label>
                     <input
                       type="tel"
-                      placeholder="Your Contact Number"
+                      placeholder="10-digit number"
                       id="contactNumber"
                       name="contactNumber"
                       value={formData.contactNumber}
                       onChange={handleChange}
-                      className="block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 focus:border-blue-400 focus:ring focus:ring-blue-400 focus:ring-opacity-40 focus:outline-none"
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
+                        errors.contactNumber
+                          ? "border-red-500 focus:ring-red-500"
+                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
+                      } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
+                    {errors.contactNumber && <p className="text-red-500 text-xs mt-1">{errors.contactNumber}</p>}
                   </div>
 
                   {/* Query */}
                   <div>
                     <label htmlFor="query" className="block mb-1 text-gray-700 dark:text-gray-300">
-                      Query <span className="text-red-500">*</span>
+                      Your Query <span className="text-red-500">*</span>
                     </label>
                     <textarea
+                      placeholder="Type your query here..."
                       id="query"
-                      placeholder="Write your query here"
                       name="query"
+                      rows="3"
                       value={formData.query}
                       onChange={handleChange}
-                      rows="3"
-                      required
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.query
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
+                        errors.query
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:ring focus:ring-opacity-40 focus:outline-none resize-none`}
-                    />
-                    {errors.query && (
-                      <p className="text-red-500 text-xs mt-1">{errors.query}</p>
-                    )}
+                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                    ></textarea>
+                    {errors.query && <p className="text-red-500 text-xs mt-1">{errors.query}</p>}
                   </div>
 
-<div className="text-center">
-  <button
-    type="submit"
-    className="inline-block px-6 py-2 text-base font-medium bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50"
-  >
-    Submit
-  </button>
-</div>
-
-
-
-
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className={`w-full py-2 px-4 text-center bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                      isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+                    }`}
+                  >
+                    {isSubmitting ? "Submitting..." : "Submit"}
+                  </button>
                 </form>
               </>
             ) : (
-              <div className="text-center p-6">
-                <h3 className="text-base font-semibold mb-3 text-gray-800 dark:text-white">
-                  Thank you for reaching out to us.
+              <div className="py-8 text-center">
+                <div className="bg-green-100 dark:bg-green-900/20 p-3 rounded-full mb-4 inline-block">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-8 w-8 text-green-500"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                  Thank You!
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm">
-                  Our team will soon get in touch with you.
+                <p className="text-gray-600 dark:text-gray-400 mb-6">
+                  Your query has been submitted successfully. Our team will contact you shortly.
                 </p>
                 <button
                   onClick={closeModal}
-                  className="px-4 py-2 bg-blue-500 text-white text-sm rounded-md hover:bg-blue-400 transition duration-200"
+                  className="py-2 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                 >
                   Close
                 </button>

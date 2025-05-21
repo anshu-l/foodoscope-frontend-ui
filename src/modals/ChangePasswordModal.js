@@ -9,8 +9,10 @@ import {
   EyeIcon,
   EyeSlashIcon
 } from "@heroicons/react/24/outline";
+import { useAuth } from "../context/AuthContext";
 
 const ChangePasswordModal = ({ isOpen, onClose, onPasswordChange }) => {
+  const { updatePassword } = useAuth();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -49,25 +51,44 @@ const ChangePasswordModal = ({ isOpen, onClose, onPasswordChange }) => {
       return;
     }
 
+    // Check password strength
+    if (passwordStrength < 2) {
+      setError("Please choose a stronger password");
+      return;
+    }
+
+    console.log("Submitting password change request");
     setIsSubmitting(true);
+    
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setShowSuccess(true);
+      // Call the updatePassword function from AuthContext
+      const response = await updatePassword(currentPassword, newPassword);
+      console.log("Password change response:", response);
       
-      setTimeout(() => {
-        onPasswordChange();
-        onClose();
+      if (response && response.success) {
+        setShowSuccess(true);
         
-        setCurrentPassword("");
-        setNewPassword("");
-        setConfirmPassword("");
-        setPasswordStrength(0);
-        setShowSuccess(false);
-        setFormTouched(false);
-      }, 1500);
-      
+        setTimeout(() => {
+          onPasswordChange();
+          onClose();
+          
+          setCurrentPassword("");
+          setNewPassword("");
+          setConfirmPassword("");
+          setPasswordStrength(0);
+          setShowSuccess(false);
+          setFormTouched(false);
+        }, 1500);
+      } else {
+        setError(response?.message || "Failed to change password. Please try again.");
+      }
     } catch (err) {
-      setError("Failed to change password. Please try again.");
+      console.error("Error changing password:", err);
+      if (err.response && err.response.data && err.response.data.message) {
+        setError(err.response.data.message);
+      } else {
+        setError("Failed to change password. Please try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }

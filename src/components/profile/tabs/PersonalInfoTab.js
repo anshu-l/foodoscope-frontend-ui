@@ -1,19 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { countryCodes } from "../common/constants";
 import PhoneNumberInput from "../common/PhoneNumberInput";
 import { isPossiblePhoneNumber } from 'react-phone-number-input';
+import { updateUserName } from "../../../api/profileService";
 
 const PersonalInfoTab = ({ userInfo }) => {
-  const [phoneNumber, setPhoneNumber] = useState(userInfo?.phone || "");
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    phone: ""
-  });
-  const [formErrors, setFormErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-
   const splitName = (fullName) => {
     if (!fullName) return { firstName: "", lastName: "" };
     const parts = fullName.trim().split(" ");
@@ -23,6 +14,25 @@ const PersonalInfoTab = ({ userInfo }) => {
   };
 
   const { firstName, lastName } = splitName(userInfo?.name);
+  const [phoneNumber, setPhoneNumber] = useState(userInfo?.phone || "");
+  const [formData, setFormData] = useState({
+    firstName: firstName,
+    lastName: lastName,
+    phone: ""
+  });
+  const [formErrors, setFormErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  // Update formData if userInfo changes
+  useEffect(() => {
+    const { firstName, lastName } = splitName(userInfo?.name);
+    setFormData(prev => ({
+      ...prev,
+      firstName: firstName,
+      lastName: lastName
+    }));
+  }, [userInfo]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -32,22 +42,68 @@ const PersonalInfoTab = ({ userInfo }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  // Validation function for name fields - only allows single letters
+  const validateNameInput = (value) => {
+    // Only allow letters (removed dots)
+    return /^[A-Za-z]+$/.test(value);
+  };
+
+  const handleNameInputChange = (e) => {
+    const { name, value } = e.target;
+    
+    // Validate input
+    if (value === '' || validateNameInput(value)) {
+      setFormData({
+        ...formData,
+        [name]: value
+      });
+      
+      // Clear error if it exists
+      if (formErrors[name]) {
+        setFormErrors({
+          ...formErrors,
+          [name]: null
+        });
+      }
+    } else {
+      // Set error message
+      setFormErrors({
+        ...formErrors,
+        [name]: "Only letters are allowed (no dots, spaces or special characters)"
+      });
+    }
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitSuccess(false);
     
+    // Get actual values (either from form or from existing data)
+    const firstNameValue = formData.firstName;
+    const lastNameValue = formData.lastName;
+    
+    console.log("Submitting profile update:", { firstName: firstNameValue, lastName: lastNameValue });
+    
     // Validate form
     const errors = {};
-    if (!formData.firstName.trim()) {
+    if (!firstNameValue.trim()) {
       errors.firstName = "First name is required";
+    } else if (!validateNameInput(firstNameValue)) {
+      errors.firstName = "Only letters are allowed (no dots, spaces or special characters)";
     }
     
+    if (lastNameValue.trim() && !validateNameInput(lastNameValue)) {
+      errors.lastName = "Only letters are allowed (no dots, spaces or special characters)";
+    }
+    
+    /* Phone validation temporarily commented out as it's not used
     if (!phoneNumber) {
       errors.phone = "Phone number is required";
     } else if (!isPossiblePhoneNumber(phoneNumber)) {
       errors.phone = "Please enter a valid phone number";
     }
+    */
     
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
@@ -55,19 +111,26 @@ const PersonalInfoTab = ({ userInfo }) => {
       return;
     }
     
-    // Simulate API call
-    setTimeout(() => {
-      // In a real app, this would be an API call to update the profile
-      console.log("Updated profile data:", {
-        firstName: formData.firstName || firstName,
-        lastName: formData.lastName || lastName,
-        phone: phoneNumber
-      });
+    try {
+      // Call the real API with the correct parameter names
+      await updateUserName(firstNameValue, lastNameValue);
       
       setSubmitSuccess(true);
-      setIsSubmitting(false);
       setFormErrors({});
-    }, 1000);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      if (error.response && error.response.data && error.response.data.message) {
+        setFormErrors({ 
+          submit: error.response.data.message 
+        });
+      } else {
+        setFormErrors({ 
+          submit: "Failed to update profile. Please try again." 
+        });
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -80,6 +143,12 @@ const PersonalInfoTab = ({ userInfo }) => {
         </div>
       )}
       
+      {formErrors.submit && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 dark:bg-red-900 dark:text-red-100 dark:border-red-800">
+          <span className="block sm:inline">{formErrors.submit}</span>
+        </div>
+      )}
+      
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -89,8 +158,8 @@ const PersonalInfoTab = ({ userInfo }) => {
               name="firstName"
               className={`w-full px-4 py-3 rounded-lg border ${formErrors.firstName ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500`}
               placeholder="Your first name"
-              defaultValue={firstName}
-              onChange={handleInputChange}
+              value={formData.firstName}
+              onChange={handleNameInputChange}
             />
             {formErrors.firstName && <p className="text-red-500 text-xs mt-1">{formErrors.firstName}</p>}
           </div>
@@ -99,11 +168,12 @@ const PersonalInfoTab = ({ userInfo }) => {
             <input
               type="text"
               name="lastName"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={`w-full px-4 py-3 rounded-lg border ${formErrors.lastName ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500`}
               placeholder="Your last name"
-              defaultValue={lastName}
-              onChange={handleInputChange}
+              value={formData.lastName}
+              onChange={handleNameInputChange}
             />
+            {formErrors.lastName && <p className="text-red-500 text-xs mt-1">{formErrors.lastName}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>

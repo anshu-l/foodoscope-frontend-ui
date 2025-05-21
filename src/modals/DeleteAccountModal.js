@@ -10,7 +10,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
-  const { verifyPassword } = useAuth();
+  const { verifyPassword, deleteAccount } = useAuth();
   const [confirmText, setConfirmText] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -43,12 +43,13 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
     setVerificationInProgress(true);
     
     try {
+      console.log("Verifying password before account deletion");
       const response = await verifyPassword({ password });
       
       if (response && response.success) {
-        await deleteAccount();
+        await performAccountDeletion();
       } else {
-        setError("Incorrect password. Please try again.");
+        setError(response?.message || "Incorrect password. Please try again.");
         setVerificationInProgress(false);
         setIsSubmitting(false);
       }
@@ -70,13 +71,23 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
     }
   };
 
-  const deleteAccount = async () => {
+  const performAccountDeletion = async () => {
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      console.log("Attempting to delete account");
+      setVerificationInProgress(false);
       
-      onDeleteAccount();
-      resetForm();
-      onClose();
+      const response = await deleteAccount();
+      
+      if (response && response.success) {
+        console.log("Account deleted successfully");
+        onDeleteAccount();
+        resetForm();
+        onClose();
+      } else {
+        console.error("Account deletion failed:", response);
+        setError(response?.message || "Failed to delete account. Please try again later.");
+        setIsSubmitting(false);
+      }
     } catch (err) {
       console.error("Account deletion error:", err);
       
@@ -87,8 +98,6 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
       } else {
         setError("Failed to delete account. Please try again later.");
       }
-    } finally {
-      setVerificationInProgress(false);
       setIsSubmitting(false);
     }
   };
