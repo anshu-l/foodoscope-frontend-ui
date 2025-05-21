@@ -38,6 +38,14 @@ function App() {
               <Route path="user" element={<UserDashboard />} exact />
               <Route path="admin" element={<AdminDashboard />} exact />
               <Route path="profile" element={<ProfilePage />} exact />
+              <Route path="playground" element={<Playground />} exact />
+              <Route path="analytics" element={<AnalyticsDashboard />} exact />
+              <Route path="playground/recipedb/*" element={<RecipeDb2 />} exact />
+              <Route path="playground/flavordb/*" element={<FlavorDb2 />} exact />
+              {/* <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} exact /> */}
+              {/* <Route path="playground/sustainabledb/*" element={<SustainableDb />} exact /> */}
+              {/* <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} exact /> */}
+              {/* <Route path="playground/dietrx/*" element={<DietRx />} exact /> */}
             </Route>
             <Route path="/" element={<LandingPage />} />
             <Route path="login" element={<LoginPage />} />
@@ -47,14 +55,6 @@ function App() {
             <Route path="forgot/" element={<ForgotPage />} />
             <Route path="notfound" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />
-            <Route path="playground" element={<Playground />} />
-            <Route path="analytics" element={<AnalyticsDashboard />} />
-            {/* <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} /> */}
-            <Route path="playground/recipedb/*" element={<RecipeDb2 />} />
-            {/* <Route path="playground/sustainabledb/*" element={<SustainableDb />} /> */}
-            {/* <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} /> */}
-            <Route path="playground/flavordb/*" element={<FlavorDb2 />} />
-            {/* <Route path="playground/dietrx/*" element={<DietRx />} /> */}
           </Routes>
         </div>
       </NotificationsProvider>
