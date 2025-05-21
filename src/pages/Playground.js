@@ -12,37 +12,29 @@ export default function Playground() {
       short_description: "118,000+ recipes from across the globe.",
       image: recipeDB_logo,
       route: "recipedb",
+      comingSoon: false
     },
     flavorDB: {
       name: "FlavorDB",
       short_description: "Flavor profiles of ~1,000 natural ingredients.",
       image: flavorDB_logo,
       route: "flavordb",
+      comingSoon: false
     },
-    // SustainableDB: {
-    //     name: "Sustainable DB",
-    //     short_description: "Description not available",
-    //     image: sustainableDB_logo,
-    //     route: "sustainabledb",
-    // },
-    // RecipeDB2: {
-    //     name: "Recipe DB 2.0",
-    //     short_description: "Description not available",
-    //     image: recipeDB_logo,
-    //     route: "recipedb2",
-    // },
-    // FlavorDB2: {
-    //     name: "Flavor DB 2.0",
-    //     short_description: "Description not available",
-    //     image: flavorDB_logo,
-    //     route: "flavordb2",
-    // },
-    // DietRx: {
-    //     name: "DietRx DB",
-    //     short_description: "Description not available",
-    //     image: flavorDB_logo,
-    //     route: "DietRx",
-    // }
+    SustainableDB: {
+        name: "SustainableDB",
+        short_description: "Environmental impact for 500+ foods",
+        image: sustainableDB_logo,
+        route: "",
+        comingSoon: true
+    },
+    DietRx: {
+        name: "DietRxDB",
+        short_description: "Food recommendations for 100+ diseases.",
+        image: flavorDB_logo,
+        route: "",
+        comingSoon: true
+    }
   };
 
   return (
@@ -69,6 +61,7 @@ export default function Playground() {
                   short_description={db.short_description}
                   imageUrl={db.image}
                   route={db.route}
+                  comingSoon={db.comingSoon}
                 />
               ))}
             </div>
