@@ -3,8 +3,10 @@ import { countryCodes } from "../common/constants";
 import PhoneNumberInput from "../common/PhoneNumberInput";
 import { isPossiblePhoneNumber } from 'react-phone-number-input';
 import { updateUserName } from "../../../api/profileService";
+import { useAuth } from "../../../context/AuthContext";
 
 const PersonalInfoTab = ({ userInfo }) => {
+  const { fetchProfile } = useAuth();
   const splitName = (fullName) => {
     if (!fullName) return { firstName: "", lastName: "" };
     const parts = fullName.trim().split(" ");
@@ -115,6 +117,9 @@ const PersonalInfoTab = ({ userInfo }) => {
       // Call the real API with the correct parameter names
       await updateUserName(firstNameValue, lastNameValue);
       
+      // Immediately fetch the updated profile to update UI
+      await fetchProfile();
+      
       setSubmitSuccess(true);
       setFormErrors({});
     } catch (error) {
@@ -138,7 +143,7 @@ const PersonalInfoTab = ({ userInfo }) => {
       <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-6">Personal Information</h2>
       
       {submitSuccess && (
-        <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4 dark:bg-green-900 dark:text-green-100 dark:border-green-800">
+        <div className="bg-green-600 border border-green-700 text-white px-4 py-3 rounded relative mb-4 dark:bg-green-700 dark:text-white dark:border-green-900">
           <span className="block sm:inline">Profile updated successfully!</span>
         </div>
       )}

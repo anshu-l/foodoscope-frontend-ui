@@ -16,7 +16,7 @@ import NotificationsTab from "./tabs/NotificationsTab";
 import SettingsTab from "./tabs/SettingsTab";
 
 const ProfilePage = () => {
-  const { getProfile, logout, getToken } = useAuth();
+  const { getProfile, logout, getToken, PROFILE_UPDATE_EVENT, TOKEN_UPDATE_EVENT } = useAuth();
   const { notifications, markAllAsRead: markAllNotificationsAsRead, markAsRead: markNotificationAsRead, deleteNotification } = useNotifications();
   const location = useLocation();
   const navigate = useNavigate();
@@ -29,6 +29,26 @@ const ProfilePage = () => {
   const [totalTokens, setTotalTokens] = useState(1000); // Default total allocation
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [isDeleteAccountModalOpen, setIsDeleteAccountModalOpen] = useState(false);
+  
+  // Add a useEffect to listen for profile updates
+  useEffect(() => {
+    const handleProfileUpdate = (event) => {
+      const updatedProfile = event.detail || getProfile();
+      setUserInfo(updatedProfile);
+      if (updatedProfile?.tokens) {
+        setAvailableTokens(updatedProfile.tokens);
+      }
+    };
+    
+    // Listen for both token and profile update events
+    window.addEventListener(TOKEN_UPDATE_EVENT, handleProfileUpdate);
+    window.addEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
+    
+    return () => {
+      window.removeEventListener(TOKEN_UPDATE_EVENT, handleProfileUpdate);
+      window.removeEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
+    };
+  }, [getProfile, TOKEN_UPDATE_EVENT, PROFILE_UPDATE_EVENT]);
   
   useEffect(() => {
     // Read tab from URL query parameter

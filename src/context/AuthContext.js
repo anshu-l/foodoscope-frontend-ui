@@ -5,6 +5,7 @@ import { changePassword, verifyPassword as verifyPasswordApi, deleteAccount as d
 
 // Custom event for token updates
 const TOKEN_UPDATE_EVENT = "token_update";
+const PROFILE_UPDATE_EVENT = "profile_update";
 
 const AuthContext = createContext({});
 
@@ -132,6 +133,9 @@ export function AuthProvider({ children }) {
           
           if (hasChanged) {
             setLastUpdated(Date.now());
+            // Emit profile update event
+            const profileEvent = new CustomEvent(PROFILE_UPDATE_EVENT, { detail: newProfile });
+            window.dispatchEvent(profileEvent);
             return newProfile;
           }
           return prevProfile;
@@ -284,7 +288,8 @@ export function AuthProvider({ children }) {
     deleteAccount,
     forgot,
     lastUpdated,
-    TOKEN_UPDATE_EVENT
+    TOKEN_UPDATE_EVENT,
+    PROFILE_UPDATE_EVENT
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
