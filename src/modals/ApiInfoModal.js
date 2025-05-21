@@ -19,7 +19,7 @@ export default function ApiInfoModal({
   const [showModal, setShowModal] = useState(false);
   const infoVarMap = {
     Description: long_description,
-    Documentation: link,
+    // Documentation: link,
   };
 
   const containerStyle = {
