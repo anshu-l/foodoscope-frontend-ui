@@ -46,6 +46,8 @@ export default function ExploreSection({ content }) {
         "Ingredient composition, quantities, nutrition profiles, cuisines, and other attributes of over 118,000 recipes from 26 world regions.",
       image: recipeDB_logo,
       link: "https://documenter.getpostman.com/view/25274592/2s93ecvVAd",
+          comingSoon: false,
+
     },
     FlavorDB: {
       short_description: "Flavor profiles of ~1,000 natural ingredients.",
@@ -53,6 +55,8 @@ export default function ExploreSection({ content }) {
         "Flavor molecule constitution, taste/odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
       image: flavorDB_logo,
       link: "",
+          comingSoon: false,
+
     },
     SustainableFoodDB: {
       short_description: "Environmental impact for 500+ foods.",
@@ -60,6 +64,8 @@ export default function ExploreSection({ content }) {
         "Detailed data on carbon footprint, water usage, and sustainability indexes for hundreds of food products to promote eco-conscious choices.",
       image: sustainableDB_logo,
       link: "#",
+          comingSoon: true,
+
     },
     DietRx: {
       short_description: "Food recommendations for 100+ diseases.",
@@ -67,6 +73,8 @@ export default function ExploreSection({ content }) {
         "A curated database connecting dietary ingredients and food items with clinical evidence for therapeutic use across various health conditions.",
       image: flavorDB_logo,
       link: "#",
+          comingSoon: true,
+
     },
   };
 
@@ -135,7 +143,8 @@ export default function ExploreSection({ content }) {
                 loop={true}
                 autoplay={{
                   delay: 1000,
-                  // disableOnInteraction: true,
+                  pauseOnMouseEnter: true,
+                 
                 }}
                 breakpoints={{
                   640: { slidesPerView: 1 },
@@ -159,6 +168,7 @@ export default function ExploreSection({ content }) {
                           imageUrl={data.image}
                           link={data.link}
                           subapis={api.subapis}
+                          comingSoon={data.comingSoon}
                         />
                       </div>
                     </SwiperSlide>
