@@ -23,6 +23,7 @@ import LatencyChart from "../components/AnalyticsDashboard/Charts/LatencyChart";
 import PerformanceChart from "../components/AnalyticsDashboard/Charts/PerformanceChart";
 import MetricCard from "../components/AnalyticsDashboard/Cards/MetricCard";
 import CalendarIcon from "../components/AnalyticsDashboard/Utilities/CalendarIcon";
+import AnalyticsInfoModal from "../modals/AnalyticsInfoModal";
 
 // Utility imports
 import { generateAnalyticsData } from "../components/AnalyticsDashboard/Utilities/helpers";
@@ -56,6 +57,7 @@ export default function AnalyticsDashboard() {
     performance: true
   });
   const [includeAnomalies, setIncludeAnomalies] = useState(true);
+  const [showInfoModal, setShowInfoModal] = useState(true);
 
   const themeColors = THEMES[selectedTheme];
 
@@ -672,6 +674,7 @@ export default function AnalyticsDashboard() {
           </MotionDiv>
         </div>
       </div>
+      <AnalyticsInfoModal show={showInfoModal} onClose={() => setShowInfoModal(false)} />
     </div>
   );
 }
