@@ -172,14 +172,15 @@
   transition: all 0.3s ease;
   border: 1px solid var(--border-color);
   position: relative;
+  z-index: 1;
 }
 
 .swagger-wrapper .search-container {
   position: absolute;
-  top: 18rem;
+  top: 1rem;
   right: 1rem;
   width: 300px;
-  z-index: 10;
+  z-index: 2;
   margin: 0;
   padding: 0;
   background: none;
