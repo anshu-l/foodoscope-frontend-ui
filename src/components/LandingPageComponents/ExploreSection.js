@@ -5,6 +5,7 @@ import ApiInfoModal from "../../modals/ApiInfoModal";
 import recipeDB_logo from "../../assets/recipeDB_logo.png";
 import flavorDB_logo from "../../assets/flavorDB_logo.png";
 import sustainableDB_logo from "../../assets/sustainableDB_logo.png";
+import dietRx_logo from "../../assets/dietRx_logo.png";
 import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -178,7 +179,7 @@ export default function ExploreSection({ content }) {
       short_description: "Food recommendations for 100+ diseases.",
       long_description:
         "A curated database connecting dietary ingredients and food items with clinical evidence for therapeutic use across various health conditions.",
-      image: flavorDB_logo,
+      image: dietRx_logo,
       link: "#",
           comingSoon: true,
 

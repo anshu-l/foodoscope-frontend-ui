@@ -4,6 +4,7 @@ import PlaygroundModal from "../modals/PlaygroundModal";
 import recipeDB_logo from "../assets/recipeDB_logo.png";
 import flavorDB_logo from "../assets/flavorDB_logo.png";
 import sustainableDB_logo from "../assets/sustainableDB_logo.png";
+import dietRx_logo from "../assets/dietRx_logo.png";
 
 export default function Playground() {
   const db_cards = {
@@ -31,7 +32,7 @@ export default function Playground() {
     DietRx: {
         name: "DietRxDB",
         short_description: "Food recommendations for 100+ diseases.",
-        image: flavorDB_logo,
+        image: dietRx_logo,
         route: "",
         comingSoon: true
     }
