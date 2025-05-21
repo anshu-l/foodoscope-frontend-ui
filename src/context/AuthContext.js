@@ -230,9 +230,9 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function deleteAccount() {
+  async function deleteAccount(password) {
     try {
-      const response = await deleteAccountApi();
+      const response = await deleteAccountApi(password);
       // If deletion is successful, log the user out
       logout();
       return { success: true, data: response };

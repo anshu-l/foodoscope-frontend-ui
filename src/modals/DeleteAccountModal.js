@@ -4,19 +4,20 @@ import {
   ExclamationTriangleIcon, 
   XCircleIcon, 
   UserMinusIcon,
-  ShieldExclamationIcon,
-  LockClosedIcon
+  LockClosedIcon,
+  EyeIcon,
+  EyeSlashIcon
 } from "@heroicons/react/24/outline";
 import { useAuth } from "../context/AuthContext";
 
 const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
-  const { verifyPassword, deleteAccount } = useAuth();
+  const { deleteAccount } = useAuth();
   const [confirmText, setConfirmText] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPasswordField, setShowPasswordField] = useState(false);
-  const [verificationInProgress, setVerificationInProgress] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const expectedConfirmation = "delete my account";
 
@@ -40,43 +41,10 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
     }
 
     setIsSubmitting(true);
-    setVerificationInProgress(true);
     
     try {
-      console.log("Verifying password before account deletion");
-      const response = await verifyPassword({ password });
-      
-      if (response && response.success) {
-        await performAccountDeletion();
-      } else {
-        setError(response?.message || "Incorrect password. Please try again.");
-        setVerificationInProgress(false);
-        setIsSubmitting(false);
-      }
-    } catch (err) {
-      console.error("Password verification error:", err);
-      
-      if (!err?.response) {
-        setError("No response from server. Please try again later.");
-      } else if (err.response?.status === 400) {
-        setError("Password verification failed. Please try again.");
-      } else if (err.response?.status === 401) {
-        setError("Incorrect password. Please check your password and try again.");
-      } else {
-        setError("An error occurred during verification. Please try again.");
-      }
-      
-      setVerificationInProgress(false);
-      setIsSubmitting(false);
-    }
-  };
-
-  const performAccountDeletion = async () => {
-    try {
       console.log("Attempting to delete account");
-      setVerificationInProgress(false);
-      
-      const response = await deleteAccount();
+      const response = await deleteAccount(password);
       
       if (response && response.success) {
         console.log("Account deleted successfully");
@@ -95,6 +63,8 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
         setError("No response from server. Please try again later.");
       } else if (err.response?.status === 403) {
         setError("You don't have permission to delete this account.");
+      } else if (err.response?.status === 401) {
+        setError("Incorrect password. Please check your password and try again.");
       } else {
         setError("Failed to delete account. Please try again later.");
       }
@@ -150,7 +120,7 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
         {!showPasswordField ? (
         <div className="bg-gray-50 dark:bg-gray-800 p-5 rounded-lg border border-gray-200 dark:border-gray-700 mb-5 shadow-sm">
           <div className="flex items-start mb-4">
-            <ShieldExclamationIcon className="h-6 w-6 mr-3 flex-shrink-0 text-amber-500 dark:text-amber-400" />
+            <LockClosedIcon className="h-6 w-6 mr-3 flex-shrink-0 text-amber-500 dark:text-amber-400" />
             <p className="text-sm text-gray-700 dark:text-gray-300">
               To confirm account deletion, please type <span className="font-medium text-red-600 dark:text-red-500 bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">delete my account</span> in the field below:
             </p>
@@ -184,12 +154,12 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
             <div className="flex items-start mb-4">
               <LockClosedIcon className="h-6 w-6 mr-3 flex-shrink-0 text-amber-500 dark:text-amber-400" />
               <p className="text-sm text-gray-700 dark:text-gray-300">
-                For security, please enter your current password to confirm account deletion:
+                For security, please enter your password to confirm account deletion:
               </p>
             </div>
             <div className="relative">
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 transition-all duration-300"
@@ -197,14 +167,25 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
                 autoComplete="current-password"
                 autoFocus
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? 
+                  <EyeIcon className="h-5 w-5" /> : 
+                  <EyeSlashIcon className="h-5 w-5" />
+                }
+              </button>
             </div>
           </div>
         )}
 
-        {verificationInProgress && (
+        {isSubmitting && (
           <div className="flex justify-center items-center gap-2 text-sm text-gray-600 dark:text-gray-400 animate-pulse">
             <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
-            <span>Verifying your password...</span>
+            <span>Processing your request...</span>
           </div>
         )}
       </Modal.Body>
@@ -222,7 +203,7 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
           {isSubmitting ? (
             <div className="flex items-center gap-2">
               <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></div>
-              <span>{verificationInProgress ? "Verifying..." : "Deleting..."}</span>
+              <span>Deleting...</span>
             </div>
           ) : showPasswordField ? (
             <span>Confirm Deletion</span>

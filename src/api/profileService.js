@@ -46,10 +46,21 @@ export const verifyPassword = async (password) => {
 };
 
 // Delete account API service
-export const deleteAccount = async () => {
+export const deleteAccount = async (password) => {
   try {
     console.log("Sending account deletion request");
-    const response = await axios.post('/profile/deleteAccount', {}, {
+    // Get the user's profile to retrieve the email
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+    const email = userInfo?.email;
+
+    if (!email) {
+      throw new Error("User email not found");
+    }
+
+    const response = await axios.post('/profile/deleteUser', {
+      email,
+      password
+    }, {
       headers: {
         ...getAuthHeader(),
         "Content-Type": "application/json"
