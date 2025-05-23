@@ -36,7 +36,7 @@ export default function PricingSection({ content }) {
 
   // Basic email regex for validation
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  
+
   // Phone number validation
   const phoneRegex = /^\d{10}$/;
 
@@ -44,17 +44,17 @@ export default function PricingSection({ content }) {
   const validate = () => {
     const newErrors = {};
     if (!formData.name.trim()) newErrors.name = "Name is required";
-    
+
     if (!formData.email.trim()) newErrors.email = "Email is required";
     else if (!emailRegex.test(formData.email)) newErrors.email = "Email is invalid";
-    
+
     if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
-    
-    if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim())) 
+
+    if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim()))
       newErrors.contactNumber = "Please enter a valid 10-digit phone number";
-    
+
     if (!formData.query.trim()) newErrors.query = "Query is required";
-    
+
     return newErrors;
   };
 
@@ -66,7 +66,7 @@ export default function PricingSection({ content }) {
       setErrors(validationErrors);
       return;
     }
-    
+
     setErrors({});
     setApiError("");
     setIsSubmitting(true);
@@ -80,7 +80,7 @@ export default function PricingSection({ content }) {
         formData.contactNumber,
         formData.query
       );
-      
+
       // Show success message
       setSubmitted(true);
       setIsSubmitting(false);
@@ -141,8 +141,8 @@ export default function PricingSection({ content }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {content.pricing.plans.map((plan) => {
                 const titleClass = `text-lg lg:text-xl font-bold text-transparent bg-clip-text ${plan.titleGradientColors.length === 1
-                    ? plan.titleGradientColors[0]
-                    : `bg-gradient-to-r ${plan.titleGradientColors.join(" ")}`
+                  ? plan.titleGradientColors[0]
+                  : `bg-gradient-to-r ${plan.titleGradientColors.join(" ")}`
                   }`;
 
                 return (
@@ -188,6 +188,7 @@ export default function PricingSection({ content }) {
                       )} */}
 
                       {/* CTA */}
+
                       <div className="mt-auto">
                         {plan.title === "Starter Plan" ? (
                           isLoggedIn ? (
@@ -201,12 +202,21 @@ export default function PricingSection({ content }) {
                             </button>
                           )
                         ) : (
-                          <button
-                            onClick={openContactModal}
-                            className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
-                          >
-                            Contact Us
-                          </button>
+                          isLoggedIn ? (
+                            <button
+                              onClick={openContactModal}
+                              className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+                            >
+                              Contact Us
+                            </button>
+                          ) : (
+                            <button
+                              onClick={() => navigate("/login")}
+                              className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+                            >
+                              Contact Us
+                            </button>
+                          )
                         )}
                       </div>
                     </div>
@@ -254,11 +264,10 @@ export default function PricingSection({ content }) {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
-                        errors.name
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.name
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                        } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
@@ -275,11 +284,10 @@ export default function PricingSection({ content }) {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
-                        errors.email
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.email
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                        } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                   </div>
@@ -296,11 +304,10 @@ export default function PricingSection({ content }) {
                       name="organizationName"
                       value={formData.organizationName}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
-                        errors.organizationName
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.organizationName
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                        } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.organizationName && <p className="text-red-500 text-xs mt-1">{errors.organizationName}</p>}
                   </div>
@@ -317,11 +324,10 @@ export default function PricingSection({ content }) {
                       name="contactNumber"
                       value={formData.contactNumber}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
-                        errors.contactNumber
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.contactNumber
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                        } focus:outline-none focus:ring focus:ring-opacity-40`}
                     />
                     {errors.contactNumber && <p className="text-red-500 text-xs mt-1">{errors.contactNumber}</p>}
                   </div>
@@ -338,11 +344,10 @@ export default function PricingSection({ content }) {
                       rows="3"
                       value={formData.query}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${
-                        errors.query
+                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.query
                           ? "border-red-500 focus:ring-red-500"
                           : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                      } focus:outline-none focus:ring focus:ring-opacity-40`}
+                        } focus:outline-none focus:ring focus:ring-opacity-40`}
                     ></textarea>
                     {errors.query && <p className="text-red-500 text-xs mt-1">{errors.query}</p>}
                   </div>
@@ -350,9 +355,8 @@ export default function PricingSection({ content }) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-2 px-4 text-center bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                      isSubmitting ? "opacity-70 cursor-not-allowed" : ""
-                    }`}
+                    className={`w-full py-2 px-4 text-center bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+                      }`}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
