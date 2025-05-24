@@ -27,13 +27,17 @@
     "font-awesome": "^4.7.0",
     "framer-motion": "^12.6.3",
     "history": "^5.3.0",
+    "jquery": "^3.7.1",
+    "jvectormap-next": "^3.1.1",
     "lucide-react": "^0.483.0",
     "react": "^18.2.0",
+    "react-chartjs-2": "^4.1.0",
     "react-copy-to-clipboard": "^5.1.0",
     "react-datepicker": "^4.25.0",
     "react-dom": "^18.2.0",
     "react-google-recaptcha": "^2.1.0",
     "react-hook-form": "^7.43.0",
+    "react-icons": "^4.3.1",
     "react-modal": "^3.16.1",
     "react-parallax": "^3.5.2",
     "react-phone-number-input": "^3.4.12",
@@ -48,6 +52,7 @@
     "swagger-ui-react": "^5.10.0",
     "swiper": "^11.2.6",
     "tailwind-merge": "^3.0.2",
+    "tailwind-scrollbar": "^2.1.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -76,6 +81,8 @@
     ]
   },
   "devDependencies": {
+    "autoprefixer": "^10.4.7",
+    "postcss": "^8.4.13",
     "tailwindcss": "^3.2.4"
   }
 }

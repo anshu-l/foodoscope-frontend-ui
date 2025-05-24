@@ -1,128 +1,313 @@
-import React, { useEffect, useState } from "react";
-import { Sidebar, Dropdown } from "flowbite-react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
-  faHistory,
-  faNetworkWired,
-  faUser,
-  faFileCsv,
-} from "@fortawesome/free-solid-svg-icons";
-import CSVUploadModal from "../modals/CSVUploadModal";
+  HiChartPie, 
+  HiUsers, 
+  HiDatabase,
+  HiOutlineDatabase, 
+  HiMail, 
+  HiCog, 
+  HiSupport, 
+  HiDocumentReport, 
+  HiCash,
+  HiChevronDown,
+  HiChevronRight,
+  HiOutlineExternalLink,
+  HiTicket,
+  HiInbox,
+  HiPencil,
+  HiHome,
+  HiCollection,
+  HiMailOpen,
+  HiChevronLeft,
+  HiQuestionMarkCircle,
+  HiBadgeCheck,
+  HiStatusOnline,
+  HiOutlineChartBar,
+  HiOutlineCog,
+  HiPaperAirplane,
+  HiOutlineMailOpen,
+  HiOutlineMail,
+  HiOutlineQuestionMarkCircle,
+  HiOutlineDocumentText,
+  HiOutlineCash,
+  HiOutlineReceiptTax
+} from "react-icons/hi";
+import { useAuth } from "../context/AuthContext";
 
-export default function AdminSidebar({ handleShowType }) {
-  const [screenWidth, setScreenWidth] = useState(window.innerWidth);
+const MENU_ITEMS = [
+  { id: 3, name: "Dashboard", icon: <HiOutlineChartBar className="w-5 h-5" /> },
+  { id: 1, name: "Users", icon: <HiUsers className="w-5 h-5" /> },
+  { id: 2, name: "APIs", icon: <HiOutlineDatabase className="w-5 h-5" /> },
+  { id: 4, name: "Subscription Inbox", icon: <HiInbox className="w-5 h-5" /> },
+  { id: 5, name: "FAQ Inbox", icon: <HiInbox className="w-5 h-5" /> },
+  { id: 0, name: "Pending Requests", icon: <HiTicket className="w-5 h-5" /> },
+];
+
+const AdminSidebar = ({ handleShowType, activeMenu }) => {
+  const { getProfile } = useAuth();
+  const [userInfo, setUserInfo] = useState({});
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [expandedSections, setExpandedSections] = useState({
+    email: false,
+    finances: false
+  });
+  const navigate = useNavigate();
 
   useEffect(() => {
-    function handleScreenSize() {
-      setScreenWidth(window.innerWidth);
-    }
-    
-    window.addEventListener("resize", handleScreenSize);
-    return () => {
-      window.removeEventListener("resize", handleScreenSize);
-    };
+    setUserInfo(getProfile());
+  }, [getProfile]);
+
+  // Remove the initial auto-collapse to avoid animation on first load
+  useEffect(() => {
+    // Removed the initial collapse timer
   }, []);
+
+  // Set expanded state based on hover
+  useEffect(() => {
+    if (isHovering) {
+      setIsExpanded(true);
+    } else {
+      const collapseTimer = setTimeout(() => {
+        setIsExpanded(false);
+      }, 1000);
+      
+      return () => clearTimeout(collapseTimer);
+    }
+  }, [isHovering]);
+
+  // Handle mouse enter/leave events
+  const handleMouseEnter = () => setIsHovering(true);
+  const handleMouseLeave = () => setIsHovering(false);
+
+  const sidebarWidth = isExpanded ? "w-64" : "w-16";
+  const adminCardHeight = "h-24";
+  
+  // Toggle section expansion
+  const toggleSection = (section) => {
+    setExpandedSections({
+      ...expandedSections,
+      [section]: !expandedSections[section]
+    });
+  };
   
   return (
-    <>
-      {screenWidth < 1024 ? (
-        <div className="p-6 bg-gray-100 dark:bg-slate-700">
-          <Dropdown
-            label="Dashboard Options"
-            dismissOnClick={false}
-            placement="bottom"
-          >
-            <Dropdown.Item
-              className="hover:cursor-pointer"
-              onClick={() => {
-                handleShowType(0);
-              }}
-            >
-              <span className="text-orange-600">Pending Requests</span>
-            </Dropdown.Item>
-            <Dropdown.Item
-              className="hover:cursor-pointer"
-              onClick={() => {
-                handleShowType(1);
-              }}
-            >
-              All Users
-            </Dropdown.Item>
-            <Dropdown.Item
-              className="hover:cursor-pointer"
-              onClick={() => {
-                handleShowType(2);
-              }}
-            >
-              API Catalog
-            </Dropdown.Item>
-          </Dropdown>
+    <aside 
+      className={`${sidebarWidth} bg-[#28292B] shadow-sm transition-all duration-300 ease-in-out z-10 overflow-hidden`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="h-full flex flex-col overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
+        {/* Admin Card */}
+        <div className={`${adminCardHeight} transition-all duration-300 flex-shrink-0 flex items-center justify-center ${isExpanded ? 'p-4' : 'p-0'}`}>
+          {isExpanded ? (
+            <div className="flex flex-col justify-center h-full w-full">
+              <div className="bg-gradient-to-br from-[#2c2c2c] to-[#1a1a1a] rounded-xl p-4 shadow-lg transition-all duration-200 h-full flex items-center justify-between transform hover:scale-[1.02] border border-gray-800">
+                <div className="flex items-center space-x-3">
+                  <div className="flex-shrink-0">
+                    <img
+                      className="h-12 w-12 rounded-full object-cover border-2 border-gray-700"
+                      src={userInfo.profile_image_url || "https://www.iiitd.ac.in/sites/default/files/gbagler_0.jpg"}
+                      alt={userInfo.name}
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-white font-bold text-sm truncate max-w-[120px]">
+                      {userInfo.name || "Admin User"}
+                    </span>
+                    <span className="text-gray-400 text-xs">
+                      Administrator
+                    </span>
+                  </div>
+                </div>
+                <button 
+                  className="p-1 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-300 transition-colors"
+                  onClick={() => navigate('/profile')}
+                  title="Profile Settings"
+                >
+                  <HiOutlineCog className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="h-12 w-12 rounded-full overflow-hidden border-2 border-gray-700 shadow-lg">
+              <img
+                className="h-full w-full object-cover"
+                src={userInfo.profile_image_url || "https://www.iiitd.ac.in/sites/default/files/gbagler_0.jpg"}
+                alt={userInfo.name}
+              />
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="w-fit h-full border-r-2 dark:border-r-slate-600">
-          <Sidebar inner="opacity-0" aria-label="Sidebar with multi-level dropdown">
-            <Sidebar.Items            >
-              <p className="text-center text-xl my-4 dark:text-white hover:cursor-pointer"
-                onClick={() => {
-                  handleShowType(4);
-                }}
-              >
-                Dashboard Options
-              </p>
-              <Sidebar.ItemGroup>
-                <Sidebar.Item
-                  className="hover:cursor-pointer"
-                  onClick={() => {
-                    handleShowType(0);
-                  }}
-                >
-                  <FontAwesomeIcon icon={faHistory} />
-                  <span className="ml-[15px] font-medium">
-                    Pending Requests
-                  </span>
-                </Sidebar.Item>
-                <Sidebar.Item
-                  className="hover:cursor-pointer"
-                  onClick={() => {
-                    handleShowType(1);
-                  }}
-                >
-                  <FontAwesomeIcon icon={faUser} />
-                  <span className="ml-[18px] font-medium">All Users</span>
-                </Sidebar.Item>
-                <Sidebar.Item
-                  className="hover:cursor-pointer"
-                  onClick={() => {
-                    handleShowType(2);
-                  }}
-                >
-                  <FontAwesomeIcon icon={faNetworkWired} />
-                  <span className="ml-[11px] font-medium">API Catalog</span>
-                </Sidebar.Item>
 
-                {/* Collapsable Sidebar, contains CSV Options */}
-                <Sidebar.Collapse
-                  label={
-                    <>
-                      <FontAwesomeIcon icon={faFileCsv} />
-                      <span className="ml-[11px] font-medium">CSV Options</span>
-                    </>
-                  }
+        {/* Menu Items */}
+        <nav className="mt-4 flex flex-col space-y-1 px-2 flex-grow overflow-y-auto">
+          {/* Dashboard */}
+          <button
+            onClick={() => handleShowType(3)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 3
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiOutlineChartBar className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">Dashboard</span>}
+          </button>
+
+          {/* Analytics */}
+          <button
+            onClick={() => handleShowType(7)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 7
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiChartPie className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">Analytics</span>}
+          </button>
+          
+          {/* Users */}
+          <button
+            onClick={() => handleShowType(1)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 1
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiUsers className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">Users</span>}
+          </button>
+          
+          {/* APIs */}
+          <button
+            onClick={() => handleShowType(2)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 2
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiOutlineDatabase className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">APIs</span>}
+          </button>
+          
+          {/* Email Section */}
+          <div>
+            <button
+              onClick={() => toggleSection('email')}
+              className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors text-gray-300 hover:bg-[#161616]`}
+            >
+              <div className="flex items-center">
+                <div className="mr-3"><HiOutlineMail className="w-5 h-5" /></div>
+                {isExpanded && <span className="text-sm font-medium">Email</span>}
+              </div>
+              {isExpanded && (
+                <div className="text-gray-400">
+                  {expandedSections.email ? (
+                    <HiChevronDown className="w-4 h-4" />
+                  ) : (
+                    <HiChevronRight className="w-4 h-4" />
+                  )}
+                </div>
+              )}
+            </button>
+            
+            {isExpanded && expandedSections.email && (
+              <div className="ml-8 mt-1 space-y-1">
+                <button
+                  onClick={() => handleShowType(4)}
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    activeMenu === 4
+                      ? "bg-blue-900/20 text-blue-400"
+                      : "text-gray-300 hover:bg-[#161616]"
+                  }`}
                 >
-                  <CSVUploadModal
-                    type={1}
-                    callToAction="Add to Educational Plan"
-                  />
-                  <CSVUploadModal
-                    type={-1}
-                    callToAction="Delete from EduPlan"
-                  />
-                </Sidebar.Collapse>
-              </Sidebar.ItemGroup>
-            </Sidebar.Items>
-          </Sidebar>
-        </div>
-      )}
-    </>
+                  <div className="mr-3"><HiInbox className="w-4 h-4" /></div>
+                  <span className="text-sm">Subscription Inbox</span>
+                </button>
+                <button
+                  onClick={() => handleShowType(5)}
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    activeMenu === 5
+                      ? "bg-blue-900/20 text-blue-400"
+                      : "text-gray-300 hover:bg-[#161616]"
+                  }`}
+                >
+                  <div className="mr-3"><HiOutlineQuestionMarkCircle className="w-4 h-4" /></div>
+                  <span className="text-sm">FAQ Inbox</span>
+                </button>
+                <button
+                  onClick={() => handleShowType(6)}
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    activeMenu === 6
+                      ? "bg-blue-900/20 text-blue-400"
+                      : "text-gray-300 hover:bg-[#161616]"
+                  }`}
+                >
+                  <div className="mr-3"><HiPaperAirplane className="w-4 h-4" /></div>
+                  <span className="text-sm">Compose</span>
+                </button>
+              </div>
+            )}
+          </div>
+          
+          {/* Finances Section */}
+          <div>
+            <button
+              onClick={() => toggleSection('finances')}
+              className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors text-gray-300 hover:bg-[#161616]`}
+            >
+              <div className="flex items-center">
+                <div className="mr-3"><HiOutlineCash className="w-5 h-5" /></div>
+                {isExpanded && <span className="text-sm font-medium">Finances</span>}
+              </div>
+              {isExpanded && (
+                <div className="text-gray-400">
+                  {expandedSections.finances ? (
+                    <HiChevronDown className="w-4 h-4" />
+                  ) : (
+                    <HiChevronRight className="w-4 h-4" />
+                  )}
+                </div>
+              )}
+            </button>
+            
+            {isExpanded && expandedSections.finances && (
+              <div className="ml-8 mt-1 space-y-1">
+                <button
+                  onClick={() => handleShowType(8)}
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    activeMenu === 8
+                      ? "bg-blue-900/20 text-blue-400"
+                      : "text-gray-300 hover:bg-[#161616]"
+                  }`}
+                >
+                  <div className="mr-3"><HiOutlineDocumentText className="w-4 h-4" /></div>
+                  <span className="text-sm">Transactions</span>
+                </button>
+                <button
+                  onClick={() => handleShowType(9)}
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                    activeMenu === 9
+                      ? "bg-blue-900/20 text-blue-400"
+                      : "text-gray-300 hover:bg-[#161616]"
+                  }`}
+                >
+                  <div className="mr-3"><HiOutlineReceiptTax className="w-4 h-4" /></div>
+                  <span className="text-sm">Invoices</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </nav>
+      </div>
+    </aside>
   );
-}
+};
+
+export default AdminSidebar;

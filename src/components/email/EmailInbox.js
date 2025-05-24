@@ -1,0 +1,335 @@
+import React, { useState } from 'react';
+import { 
+  HiStar, 
+  HiOutlineStar, 
+  HiTrash, 
+  HiReply, 
+  HiDotsVertical,
+  HiOutlineSearch,
+  HiCheck,
+  HiX,
+  HiRefresh,
+  HiMailOpen,
+  HiMail,
+  HiPhone,
+  HiOfficeBuilding,
+  HiOutlineDocumentText
+} from 'react-icons/hi';
+
+const EmailInbox = ({ title, emails, setEmails, onReply }) => {
+  const [selectedEmails, setSelectedEmails] = useState([]);
+  const [activeEmail, setActiveEmail] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Handler for toggling email selection
+  const toggleSelectEmail = (id) => {
+    if (selectedEmails.includes(id)) {
+      setSelectedEmails(selectedEmails.filter(emailId => emailId !== id));
+    } else {
+      setSelectedEmails([...selectedEmails, id]);
+    }
+  };
+
+  // Handler for selecting all emails
+  const toggleSelectAll = () => {
+    if (selectedEmails.length === filteredEmails.length) {
+      setSelectedEmails([]);
+    } else {
+      setSelectedEmails(filteredEmails.map(email => email.id));
+    }
+  };
+
+  // Handler for marking emails as read
+  const markAsRead = (ids) => {
+    setEmails(emails.map(email => 
+      ids.includes(email.id) ? { ...email, read: true } : email
+    ));
+    setSelectedEmails([]);
+  };
+
+  // Handler for marking emails as unread
+  const markAsUnread = (ids) => {
+    setEmails(emails.map(email => 
+      ids.includes(email.id) ? { ...email, read: false } : email
+    ));
+    setSelectedEmails([]);
+  };
+
+  // Handler for toggling importance
+  const toggleImportance = (id) => {
+    setEmails(emails.map(email => 
+      email.id === id ? { ...email, important: !email.important } : email
+    ));
+  };
+
+  // Handler for deleting emails
+  const deleteEmails = (ids) => {
+    setEmails(emails.filter(email => !ids.includes(email.id)));
+    setSelectedEmails([]);
+    if (activeEmail && ids.includes(activeEmail.id)) {
+      setActiveEmail(null);
+    }
+  };
+
+  // Filter emails based on search query
+  const filteredEmails = emails.filter(email => 
+    email.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    email.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    email.message.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  // Handler for viewing an email
+  const handleViewEmail = (email) => {
+    // Mark as read when viewed
+    if (!email.read) {
+      markAsRead([email.id]);
+    }
+    setActiveEmail(email);
+  };
+
+  return (
+    <div className="flex flex-col bg-[#28292B] rounded-lg shadow-sm h-[calc(100vh-130px)] max-h-[800px] min-h-[600px]">
+      <div className="border-b border-gray-700">
+        <div className="flex justify-between items-center p-4">
+          <h1 className="text-xl font-semibold text-white">{title}</h1>
+          <div className="flex items-center space-x-2">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search emails..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-64 px-10 py-2 text-sm rounded-lg bg-[#161616] border-0 focus:ring-2 focus:ring-blue-500 text-gray-200 placeholder-gray-400"
+              />
+              <HiOutlineSearch className="absolute left-3 top-2.5 text-gray-500 h-5 w-5" />
+              {searchQuery && (
+                <button 
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-2.5 text-gray-500 hover:text-gray-300"
+                >
+                  <HiX className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <button 
+              onClick={() => setActiveEmail(null)}
+              className={`rounded-full p-2 ${!activeEmail ? 'bg-gray-700 text-gray-200' : 'text-gray-400 hover:bg-[#161616]'}`}
+            >
+              <HiRefresh className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+        
+        {/* Toolbar */}
+        <div className="flex items-center justify-between px-4 py-2 bg-[#161616]">
+          <div className="flex items-center space-x-2">
+            <div className="flex items-center">
+              <input
+                type="checkbox"
+                checked={selectedEmails.length === filteredEmails.length && filteredEmails.length > 0}
+                onChange={toggleSelectAll}
+                className="h-4 w-4 text-blue-600 rounded border-gray-600 focus:ring-blue-600 bg-gray-700"
+              />
+              <span className="text-xs text-gray-400 ml-2">
+                {selectedEmails.length > 0 ? `${selectedEmails.length} selected` : 'Select all'}
+              </span>
+            </div>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            {selectedEmails.length > 0 && (
+              <>
+                <button 
+                  onClick={() => markAsRead(selectedEmails)}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-700"
+                  title="Mark as read"
+                >
+                  <HiMailOpen className="h-4 w-4" />
+                </button>
+                <button 
+                  onClick={() => markAsUnread(selectedEmails)}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-700"
+                  title="Mark as unread"
+                >
+                  <HiMail className="h-4 w-4" />
+                </button>
+                <button 
+                  onClick={() => deleteEmails(selectedEmails)}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-700"
+                  title="Delete"
+                >
+                  <HiTrash className="h-4 w-4" />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Email List and Detail View Container */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Email List */}
+        <div className={`${activeEmail ? 'hidden md:block md:w-1/3' : 'w-full'} border-r border-gray-700 overflow-y-auto`}>
+          {filteredEmails.length > 0 ? (
+            <ul className="divide-y divide-gray-700">
+              {filteredEmails.map(email => (
+                <li 
+                  key={email.id} 
+                  onClick={() => handleViewEmail(email)}
+                  className={`relative cursor-pointer ${
+                    email.read ? 'bg-[#28292B]' : 'bg-gray-800/50'
+                  } hover:bg-gray-800 transition-colors`}
+                >
+                  <div className="flex items-center px-4 py-3">
+                    <div className="flex items-center min-w-0 flex-1">
+                      <div className="mr-2">
+                        <input
+                          type="checkbox"
+                          checked={selectedEmails.includes(email.id)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            toggleSelectEmail(email.id);
+                          }}
+                          className="h-4 w-4 text-blue-600 rounded border-gray-600 focus:ring-blue-500 bg-gray-700"
+                        />
+                      </div>
+                      <button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleImportance(email.id);
+                        }}
+                        className="mr-3 text-gray-500 hover:text-yellow-300"
+                      >
+                        {email.important ? 
+                          <HiStar className="h-5 w-5 text-yellow-300" /> : 
+                          <HiOutlineStar className="h-5 w-5" />
+                        }
+                      </button>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex justify-between">
+                          <span className="flex items-center text-sm font-medium text-gray-300">
+                            {email.from}
+                            {!email.read && (
+                              <span className="ml-2 w-2 h-2 rounded-full bg-blue-500"></span>
+                            )}
+                          </span>
+                          <span className="text-xs text-gray-400">
+                            {email.timestamp}
+                          </span>
+                        </div>
+                        <p className={`truncate text-sm ${email.read ? 'text-gray-400' : 'text-gray-100 font-medium'}`}>
+                          {email.subject}
+                        </p>
+                        <p className="text-xs text-gray-400 truncate">
+                          {email.message}
+                        </p>
+                        {!email.read && <div className="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-64">
+              <HiMailOpen className="h-12 w-12 text-gray-600" />
+              <p className="mt-2 text-gray-400 text-sm">No emails found</p>
+            </div>
+          )}
+        </div>
+
+        {/* Email Detail View */}
+        {activeEmail ? (
+          <div className="w-full md:w-2/3 overflow-y-auto p-5 bg-[#28292B]">
+            <div className="mb-5 flex justify-between items-start">
+              <div>
+                <h2 className="text-xl font-medium text-white mb-2">
+                  {activeEmail.subject}
+                </h2>
+                <div className="flex items-center mb-1">
+                  <span className="text-sm font-medium text-gray-300">From: {activeEmail.from}</span>
+                  <span className="text-sm text-gray-400 ml-4">&lt;{activeEmail.email}&gt;</span>
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  {activeEmail.contactNumber && (
+                    <div className="flex items-center text-sm">
+                      <HiPhone className="h-4 w-4 text-gray-400 mr-2" />
+                      <span className="text-gray-300">{activeEmail.contactNumber}</span>
+                    </div>
+                  )}
+
+                  {activeEmail.organisationName && (
+                    <div className="flex items-center text-sm">
+                      <HiOfficeBuilding className="h-4 w-4 text-gray-400 mr-2" />
+                      <span className="text-gray-300">{activeEmail.organisationName}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-xs text-gray-400 mt-4">
+                  Received: {activeEmail.timestamp}
+                </div>
+              </div>
+              <div className="flex space-x-1">
+                <button 
+                  onClick={() => toggleImportance(activeEmail.id)}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-800"
+                >
+                  {activeEmail.important ? 
+                    <HiStar className="h-5 w-5 text-yellow-300" /> : 
+                    <HiOutlineStar className="h-5 w-5" />
+                  }
+                </button>
+                <button 
+                  onClick={() => deleteEmails([activeEmail.id])}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-800"
+                >
+                  <HiTrash className="h-5 w-5" />
+                </button>
+                <button 
+                  onClick={() => onReply(activeEmail)}
+                  className="p-1.5 rounded-full text-gray-400 hover:bg-gray-800"
+                >
+                  <HiReply className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="border-t border-gray-700 pt-4 mt-4">
+              <div className="flex items-center mb-3">
+                <HiOutlineDocumentText className="h-5 w-5 text-gray-400 mr-2" />
+                <h3 className="text-sm font-medium text-gray-300">Message</h3>
+              </div>
+              <div className="prose prose-invert prose-sm max-w-none text-gray-200 bg-[#161616] p-4 rounded-lg">
+                <p className="whitespace-pre-line">{activeEmail.message}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-6 border-t border-gray-700">
+              <button
+                onClick={() => onReply(activeEmail)}
+                className="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-medium text-xs text-white hover:bg-blue-700"
+              >
+                <HiReply className="mr-2 h-4 w-4" />
+                Reply
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="hidden md:flex md:flex-col md:items-center md:justify-center md:w-2/3">
+            <div className="text-center">
+              <HiMailOpen className="mx-auto h-12 w-12 text-gray-600" />
+              <h3 className="mt-2 text-sm font-medium text-gray-100">Select an email to read</h3>
+              <p className="mt-1 text-sm text-gray-400">
+                Click on an email from the list to view its contents
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default EmailInbox; 
