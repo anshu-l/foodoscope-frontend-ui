@@ -6,13 +6,6 @@ import axios from "../api/axios";
 import AdminNavbar from "../components/AdminNavbar";
 import AdminSidebar from "../components/AdminSidebar";
 import UsersList from "../components/UsersList";
-import ApiCatalog from "./ApiCatalog";
-import StatCard from "../components/dashboard/StatCard";
-import VisitorsChart from "../components/dashboard/VisitorsChart";
-import RegionMap from "../components/dashboard/RegionMap";
-import ProductRanking from "../components/dashboard/ProductRanking";
-import ActivityLog from "../components/dashboard/ActivityLog";
-import BrowserStats from "../components/dashboard/BrowserStats";
 import EmailInbox from "../components/email/EmailInbox";
 import EmailCompose from "../components/email/EmailCompose";
 import { 
