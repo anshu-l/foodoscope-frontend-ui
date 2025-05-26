@@ -242,7 +242,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             <Avatar
               rounded
               alt="User profile"
-              img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+              img={userInfo?.imageUrl || "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"}
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="cursor-pointer"
             />
@@ -628,7 +628,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             <Avatar
               rounded
               alt="User profile"
-              img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+              img={userInfo?.imageUrl || "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"}
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="cursor-pointer"
             />

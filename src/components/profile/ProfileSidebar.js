@@ -22,7 +22,7 @@ const ProfileSidebar = ({
   notifications 
 }) => {
   const [selectedAvatar, setSelectedAvatar] = useState(
-    userInfo?.profile_image_url || "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+    userInfo?.imageUrl || "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
   );
   const [showModal, setShowModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

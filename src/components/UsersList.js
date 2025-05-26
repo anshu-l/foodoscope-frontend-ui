@@ -446,9 +446,9 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center">
                           <div className="flex-shrink-0 h-8 w-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white text-sm font-bold">
-                            {user.image_url ? (
+                            {user.imageUrl ? (
                               <img
-                                src={user.image_url}
+                                src={user.imageUrl}
                                 alt={getUserDisplayName(user)}
                                 className="h-8 w-8 rounded-full object-cover"
                               />
@@ -616,9 +616,9 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
                 <div className="flex flex-col items-center">
                   <div className="mb-4">
                     <div className="h-24 w-24 rounded-full overflow-hidden flex items-center justify-center bg-blue-500 text-white text-3xl font-bold">
-                      {selectedUser.image_url ? (
+                      {selectedUser.imageUrl ? (
                         <img
-                          src={selectedUser.image_url}
+                          src={selectedUser.imageUrl}
                           alt={getUserDisplayName(selectedUser)}
                           className="h-full w-full object-cover"
                         />

@@ -135,7 +135,7 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
             <div className="h-12 w-12 rounded-full overflow-hidden border-2 border-gray-700 shadow-lg">
               <img
                 className="h-full w-full object-cover"
-                src={userInfo.profile_image_url || "https://www.iiitd.ac.in/sites/default/files/gbagler_0.jpg"}
+                src={userInfo.imageUrl || "https://www.iiitd.ac.in/sites/default/files/gbagler_0.jpg"}
                 alt={userInfo.name}
               />
             </div>
