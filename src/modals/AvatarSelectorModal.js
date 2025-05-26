@@ -16,7 +16,7 @@ const AvatarSelectorModal = ({ onClose, onSelect, onRemove, currentAvatar, isLoa
   const handleSelect = () => {
     if (selectedAvatar) {
       // Create full URL for the avatar
-      const avatarUrl = `www.foodoscope.com/${selectedAvatar}`;
+      const avatarUrl = `${selectedAvatar}`;
       onSelect(avatarUrl);
     }
   };
