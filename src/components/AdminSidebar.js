@@ -239,7 +239,7 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
                   }`}
                 >
                   <div className="mr-3"><HiOutlineQuestionMarkCircle className="w-4 h-4" /></div>
-                  <span className="text-sm">FAQ Inbox</span>
+                  <span className="text-sm">Inquiry Inbox</span>
                 </button>
                 <button
                   onClick={() => handleShowType(6)}

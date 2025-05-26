@@ -73,18 +73,7 @@ const AdminDashboard = () => {
   // Sample email data (will be replaced with API data)
   const [subscriptionEmails, setSubscriptionEmails] = useState([]);
   
-  const [faqEmails, setFaqEmails] = useState([
-    {
-      id: 1,
-      from: "Test User",
-      email: "testcase@example.com",
-      subject: "Query",
-      message: "Testing",
-      timestamp: "5 hours ago",
-      read: false,
-      important: false
-    }
-  ]);
+  const [inquiryEmails, setInquiryEmails] = useState([]);
 
   const [searchHighlightedUser, setSearchHighlightedUser] = useState(null);
 
@@ -177,6 +166,46 @@ const AdminDashboard = () => {
     }
   };
 
+  const fetchInquiryEmails = async () => {
+    try {
+      const token = await getToken();
+      const response = await axios.get("/contact", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      
+      // Transform the data into the format our EmailInbox component expects
+      const formattedEmails = response.data.map((inquiry, index) => ({
+        id: index + 1,
+        from: inquiry.fullname || 'Anonymous',
+        email: inquiry.email || '',
+        subject: 'Website Inquiry',
+        message: inquiry.message || '',
+        timestamp: inquiry.createdAt || "Recently", // Use timestamp if available
+        read: false,
+        important: false
+      }));
+      
+      setInquiryEmails(formattedEmails);
+    } catch (error) {
+      console.error("Error fetching inquiry emails:", error);
+      // Fall back to sample data if API fails
+      setInquiryEmails([
+        {
+          id: 1,
+          from: "Test User",
+          email: "testcase@example.com",
+          subject: "General Inquiry",
+          message: "I have a question about your services.",
+          timestamp: "5 hours ago",
+          read: false,
+          important: false
+        }
+      ]);
+    }
+  };
+
   const fetchUsers = async () => {
     // fetches the list of users that have registered on the platform
     try {
@@ -222,6 +251,7 @@ const AdminDashboard = () => {
     await fetchUsers();
     await fetchApiList();
     await fetchSubscriptionEmails();
+    await fetchInquiryEmails();
     // Reset to first page after refresh
     setCurrentPage(1);
   };
@@ -251,6 +281,7 @@ const AdminDashboard = () => {
         await fetchUsers();
         await fetchApiList();
         await fetchSubscriptionEmails();
+        await fetchInquiryEmails();
         setShowType(3); // Set default to dashboard overview
       } catch {
         console.log("ERROR: While fetching users on mount");
@@ -290,13 +321,13 @@ const AdminDashboard = () => {
     );
   };
 
-  // Render Email FAQ Inbox
-  const renderFaqInbox = () => {
+  // Render Email Inquiry Inbox
+  const renderInquiryInbox = () => {
     return (
       <EmailInbox
-        title="FAQ Inbox"
-        emails={faqEmails}
-        setEmails={setFaqEmails}
+        title="Inquiry Inbox"
+        emails={inquiryEmails}
+        setEmails={setInquiryEmails}
         onReply={handleReply}
       />
     );
@@ -352,7 +383,7 @@ const AdminDashboard = () => {
                 case 4:
                   return renderSubscriptionInbox();
                 case 5:
-                  return renderFaqInbox();
+                  return renderInquiryInbox();
                 case 6:
                   return renderEmailCompose();
                 case 7:
