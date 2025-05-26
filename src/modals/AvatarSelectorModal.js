@@ -1,10 +1,10 @@
 import React from 'react';
 
 const placeholderAvatars = [
-    'https://api.dicebear.com/7.x/adventurer/svg?seed=Ava1',
-    'https://api.dicebear.com/7.x/adventurer/svg?seed=Ava2',
-    'https://api.dicebear.com/7.x/adventurer/svg?seed=Ava3',
-    'https://api.dicebear.com/7.x/adventurer/svg?seed=Ava4'
+    'assets/avatars/ava1.png',
+    'assets/avatars/ava2.png',
+    'assets/avatars/ava3.png',
+    'assets/avatars/ava4.png'
   ]; // Replace these with your actual avatar paths later
 const AvatarSelectorModal = ({ onClose, onSelect }) => {
   return (
