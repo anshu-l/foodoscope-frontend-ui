@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Avatar, Badge } from "flowbite-react";
 import { 
   HiOutlineUser, 
@@ -9,6 +9,8 @@ import {
   HiOutlineBell,
   HiOutlineCog
 } from "react-icons/hi";
+import { FaPencilAlt } from "react-icons/fa";
+import AvatarSelectorModal from "../../modals/AvatarSelectorModal";
 
 const ProfileSidebar = ({ 
   userInfo, 
@@ -17,6 +19,16 @@ const ProfileSidebar = ({
   handleLogout,
   notifications 
 }) => {
+  const [selectedAvatar, setSelectedAvatar] = useState(
+    "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+  );
+  const [showModal, setShowModal] = useState(false);
+
+  const handleAvatarChange = (avatarPath) => {
+    setSelectedAvatar(avatarPath);
+    setShowModal(false);
+  };
+
   return (
     <div className="w-full lg:w-64 border-r border-gray-200 dark:border-gray-700">
       <div className="flex flex-col items-center p-6 border-b border-gray-200 dark:border-gray-700">
@@ -24,8 +36,13 @@ const ProfileSidebar = ({
           <Avatar
             size="xl"
             rounded
-            img="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+            img={selectedAvatar}
             className="mb-3"
+          />
+          <FaPencilAlt
+            onClick={() => setShowModal(true)}
+            className="absolute bottom-0 right-0 bg-white dark:bg-gray-800 rounded-full p-1 text-gray-600 dark:text-white cursor-pointer text-2xl"
+            title="Change Avatar"
           />
           {userInfo && ("isAdmin" in userInfo || userInfo.isModerator) && (
             <Badge
@@ -50,95 +67,57 @@ const ProfileSidebar = ({
           {userInfo?.email || ""}
         </span>
       </div>
+
+      {showModal && (
+        <AvatarSelectorModal
+          onClose={() => setShowModal(false)}
+          onSelect={handleAvatarChange}
+        />
+      )}
       
       <nav className="space-y-1 p-3">
-        <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "personal-info"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("personal-info")}
-        >
-          <HiOutlineUser className="mr-3 h-5 w-5" />
-          <span>Personal Info</span>
-        </button>
-        
-        <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "api-key"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("api-key")}
-        >
-          <HiOutlineKey className="mr-3 h-5 w-5" />
-          <span>API Key</span>
-        </button>
-        
-        <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "tokens"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("tokens")}
-        >
-          <HiOutlineCash className="mr-3 h-5 w-5" />
-          <span>Tokens</span>
-        </button>
-        
-        <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "transactions"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("transactions")}
-        >
-          <HiOutlineCreditCard className="mr-3 h-5 w-5" />
-          <span>Payment History</span>
-        </button>
+        {[
+          { key: "personal-info", label: "Personal Info", icon: <HiOutlineUser className="mr-3 h-5 w-5" /> },
+          { key: "api-key", label: "API Key", icon: <HiOutlineKey className="mr-3 h-5 w-5" /> },
+          { key: "tokens", label: "Tokens", icon: <HiOutlineCash className="mr-3 h-5 w-5" /> },
+          { key: "transactions", label: "Payment History", icon: <HiOutlineCreditCard className="mr-3 h-5 w-5" /> },
+          {
+            key: "notifications",
+            label: "Notifications",
+            icon: <HiOutlineBell className="mr-3 h-5 w-5" />,
+            notificationCount: notifications.filter(n => !n.read).length
+          },
+          { key: "settings", label: "Settings", icon: <HiOutlineCog className="mr-3 h-5 w-5" /> },
+        ].map(({ key, label, icon, notificationCount }) => (
+          <button
+            key={key}
+            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
+              activeTab === key
+                ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
+                : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+            }`}
+            onClick={() => handleTabChange(key)}
+          >
+            {icon}
+            <span className="flex-1 text-left">{label}</span>
+            {notificationCount > 0 && (
+              <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full bg-red-100 text-red-800 dark:bg-red-800 dark:text-red-100">
+                {notificationCount}
+              </span>
+            )}
+          </button>
+        ))}
 
         <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "notifications"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("notifications")}
-        >
-          <HiOutlineBell className="mr-3 h-5 w-5" />
-          <span className="flex-1 text-left">Notifications</span>
-          {notifications.filter(n => !n.read).length > 0 && (
-            <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full bg-red-100 text-red-800 dark:bg-red-800 dark:text-red-100">
-              {notifications.filter(n => !n.read).length}
-            </span>
-          )}
-        </button>
-
-        <button
-          className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-            activeTab === "settings"
-              ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-              : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-          }`}
-          onClick={() => handleTabChange("settings")}
-        >
-          <HiOutlineCog className="mr-3 h-5 w-5" />
-          <span>Settings</span>
-        </button>
-        
-        <button
-          className="w-full flex items-center px-4 py-3 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500 transition-colors duration-200 group"
+          className="w-full flex items-center px-4 py-3 rounded-lg text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-gray-700 transition-colors duration-200"
           onClick={handleLogout}
         >
-          <HiOutlineLogout className="mr-3 h-5 w-5 group-hover:text-red-700 dark:group-hover:text-white" />
-          <span className="group-hover:text-red-700 dark:group-hover:text-white">Logout</span>
+          <HiOutlineLogout className="mr-3 h-5 w-5" />
+          <span>Logout</span>
         </button>
       </nav>
     </div>
   );
 };
 
-export default ProfileSidebar; 
+export default ProfileSidebar;
