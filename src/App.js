@@ -3,6 +3,8 @@ import { createBrowserHistory } from "history";
 import PrivateRoute from "./functions/PrivateRoute";
 import { Flowbite } from "flowbite-react";
 import { NotificationsProvider } from "./context/NotificationsContext";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
@@ -56,6 +58,18 @@ function App() {
             <Route path="notfound" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <ToastContainer
+            position="top-right"
+            autoClose={3000}
+            hideProgressBar={false}
+            newestOnTop
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="light"
+          />
         </div>
       </NotificationsProvider>
     </Flowbite>

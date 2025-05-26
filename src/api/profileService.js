@@ -128,4 +128,40 @@ export const submitDeveloperContact = async (name, email, organisationName, cont
   } catch (error) {
     throw error;
   }
+};
+
+// Set profile image API service
+export const setProfileImage = async (imageUrl) => {
+  try {
+    console.log("Setting profile image with URL:", imageUrl);
+    const response = await axios.post('/profile/setImage', {
+      imageUrl
+    }, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Profile image update error:", error);
+    throw error;
+  }
+};
+
+// Remove profile image API service
+export const removeProfileImage = async () => {
+  try {
+    console.log("Removing profile image");
+    const response = await axios.post('/profile/removeImage', {}, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Profile image removal error:", error);
+    throw error;
+  }
 }; 

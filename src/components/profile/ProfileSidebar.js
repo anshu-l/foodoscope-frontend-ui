@@ -11,6 +11,8 @@ import {
 } from "react-icons/hi";
 import { FaPencilAlt } from "react-icons/fa";
 import AvatarSelectorModal from "../../modals/AvatarSelectorModal";
+import { setProfileImage, removeProfileImage } from "../../api/profileService";
+import { toast } from 'react-toastify';
 
 const ProfileSidebar = ({ 
   userInfo, 
@@ -20,13 +22,57 @@ const ProfileSidebar = ({
   notifications 
 }) => {
   const [selectedAvatar, setSelectedAvatar] = useState(
-    "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
+    userInfo?.profile_image_url || "https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
   );
   const [showModal, setShowModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleAvatarChange = (avatarPath) => {
-    setSelectedAvatar(avatarPath);
-    setShowModal(false);
+  const handleAvatarChange = async (avatarUrl) => {
+    try {
+      setIsLoading(true);
+      // Call the API to update the profile image
+      await setProfileImage(avatarUrl);
+      
+      // Update UI with the new avatar
+      setSelectedAvatar(avatarUrl);
+      
+      // Close the modal and show success message
+      setShowModal(false);
+      toast.success("Avatar updated successfully");
+      
+      // Dispatch event to update profile in other components
+      const event = new CustomEvent("profile_update");
+      window.dispatchEvent(event);
+    } catch (error) {
+      toast.error("Failed to update avatar. Please try again.");
+      console.error("Avatar update error:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  const handleRemoveAvatar = async () => {
+    try {
+      setIsLoading(true);
+      // Call the API to remove the profile image
+      await removeProfileImage();
+      
+      // Reset to default avatar
+      setSelectedAvatar("https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png");
+      
+      // Close the modal and show success message
+      setShowModal(false);
+      toast.success("Avatar removed successfully");
+      
+      // Dispatch event to update profile in other components
+      const event = new CustomEvent("profile_update");
+      window.dispatchEvent(event);
+    } catch (error) {
+      toast.error("Failed to remove avatar. Please try again.");
+      console.error("Avatar removal error:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -72,6 +118,9 @@ const ProfileSidebar = ({
         <AvatarSelectorModal
           onClose={() => setShowModal(false)}
           onSelect={handleAvatarChange}
+          onRemove={handleRemoveAvatar}
+          currentAvatar={selectedAvatar}
+          isLoading={isLoading}
         />
       )}
       
