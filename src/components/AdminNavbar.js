@@ -335,7 +335,7 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
               <Avatar 
                 rounded 
                 size="sm"
-                img={adminProfile?.imageUrl || userInfo?.imageUrl || "https://www.iiitd.ac.in/sites/default/files/gbagler_0.jpg"}
+                img={userInfo.imageUrl}
                 alt={adminName} 
               />
               <div className="hidden md:flex flex-col ml-2 text-left">
