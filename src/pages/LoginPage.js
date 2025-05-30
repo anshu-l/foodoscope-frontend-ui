@@ -36,8 +36,8 @@ const LoginPage = () => {
     const userInfo = getProfile();
     navigate(
       (() => {
-        if ("isAdmin" in userInfo) return "/admin";
-        if (userInfo.isModerator) return "/admin";
+        if (userInfo.isAdmin === true) return "/admin";
+        if (userInfo.isModerator === true) return "/admin";
         return "/";
       })()
     );

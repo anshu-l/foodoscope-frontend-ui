@@ -849,10 +849,10 @@ export default function Navigation({ stay }) {
 
   const linkDashboardTo = (userInfo) => {
     if (!userInfo) return '/';
-    if ("isAdmin" in userInfo || userInfo.isModerator) {
+    if (userInfo.isAdmin === true || userInfo.isModerator === true) {
       return "/admin";
     }
-    return "/user";
+    return "/";
   };
 
   return (

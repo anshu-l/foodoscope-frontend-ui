@@ -84,8 +84,8 @@ const AdminDashboard = () => {
 
   // REDIRECTION
   // Redirect without Authorization
-  if (!userInfo.isModerator) {
-    navigate("/user");
+  if (!userInfo.isAdmin && !userInfo.isModerator) {
+    navigate("/");
   }
 
   // FETCHING FUNCTIONS
