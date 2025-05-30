@@ -75,12 +75,12 @@ const UsageChart = ({ data, timeRange, themeColors, showComparison, includeAnoma
                 else if (tick.includes(',') || tick.includes(' ')) {
                   return tick;
                 } 
-                // Fallback for any other format - try to parse as date
+                // Format date as DD/MM for 30-day view
                 else {
                   try {
                     const date = new Date(tick);
                     if (!isNaN(date)) {
-                      return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getFullYear().toString().slice(-2)}`;
+                      return `${date.getDate().toString().padStart(2, '0')}/${(date.getMonth() + 1).toString().padStart(2, '0')}`;
                     }
                   } catch (e) {
                     // If parsing fails, return the original tick
@@ -142,12 +142,8 @@ const UsageChart = ({ data, timeRange, themeColors, showComparison, includeAnoma
               }}
               // Static dots shown without interaction
               dot={({ cx, cy, payload, index }) => {
-                // Only show the live indicator at the most recent valid data point in 24h view
-                const isLastValidPoint = timeRange === '24h' && 
-                                        payload.requests !== null && 
-                                        index === data.usage.findLastIndex(item => item.requests !== null);
-                
-                if (isLastValidPoint) {
+                // Show live indicator for today's date in any view
+                if (payload.isLive) {
                   return (
                     <g className="live-indicator">
                       {/* Glow effect underneath */}

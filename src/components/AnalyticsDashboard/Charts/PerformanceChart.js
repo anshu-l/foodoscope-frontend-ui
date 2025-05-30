@@ -10,6 +10,12 @@ import {
 } from 'recharts';
 
 const PerformanceChart = ({ data, themeColors }) => {
+  // Ensure all values are formatted with at most 2 decimal places
+  const formattedData = data?.map(item => ({
+    ...item,
+    value: typeof item.value === 'number' ? parseFloat(item.value.toFixed(2)) : item.value
+  }));
+
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 md:p-6 h-[420px]">
       <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-5">
@@ -17,7 +23,7 @@ const PerformanceChart = ({ data, themeColors }) => {
       </h2>
       <div className="h-[350px]">
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart outerRadius={110} data={data}>
+          <RadarChart outerRadius={110} data={formattedData}>
             <PolarGrid 
               stroke="#e2e8f0" 
               strokeOpacity={0.5}
@@ -53,16 +59,16 @@ const PerformanceChart = ({ data, themeColors }) => {
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
-                      <p className="font-semibold text-gray-800 dark:text-gray-200">
+                    <div className="backdrop-blur-md bg-gray-800/95 dark:bg-gray-800/95 p-3 rounded-lg shadow-xl border border-gray-700 dark:border-gray-600 transform transition-all">
+                      <p className="font-semibold text-gray-100 dark:text-gray-200">
                         {payload[0].payload.metric}
                       </p>
-                      <div className="mt-2 text-sm">
-                        <p className="text-gray-600 dark:text-gray-300">
-                          Value: {payload[0].value}
+                      <div className="mt-2 text-sm border-t border-gray-700/50 dark:border-gray-600 pt-2">
+                        <p className="text-gray-300 dark:text-gray-300">
+                          Value: <span className="font-medium text-gray-200">{payload[0].value}</span>
                         </p>
-                        <p className="text-gray-600 dark:text-gray-300">
-                          Max: {payload[0].payload.maxValue}
+                        <p className="text-gray-300 dark:text-gray-300">
+                          Max: <span className="font-medium text-gray-200">{payload[0].payload.maxValue}</span>
                         </p>
                       </div>
                     </div>

@@ -522,8 +522,6 @@ input:focus, select:focus {
   }
 }
 
-
-
 /* Add these styles to your CSS file */
 @keyframes smoothPulse {
   0% {
@@ -618,4 +616,21 @@ input:focus, select:focus {
 .active-glow {
   filter: blur(4px);
   opacity: 0.8;
+}
+
+/* Add custom hover background for API charts */
+.api-chart-container .recharts-layer.recharts-bar-rectangles:hover rect {
+  filter: brightness(0.9);
+}
+
+.api-chart-container .recharts-bar-rectangle:hover {
+  fill-opacity: 0.9;
+  transition: all 0.3s;
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Custom hover background for ReCharts grid areas */
+.api-chart-container .recharts-rectangle.recharts-tooltip-cursor {
+  fill: rgba(0, 0, 0, 0.7) !important;
+  opacity: 0.4 !important;
 }

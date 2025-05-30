@@ -6,16 +6,15 @@ import {
   ResponsiveContainer, 
   Tooltip 
 } from 'recharts';
-import { motion } from 'framer-motion';
 import { colorScale } from '../Utilities/helpers';
 
 const ErrorsChart = ({ data, themeColors }) => {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 md:p-6 h-[420px] flex flex-col">
-      <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-5">
-        Error Distribution
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 md:p-6 h-[400px] flex flex-col">
+      <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
+        Status Code Distribution
       </h2>
-      <div className="h-[200px] relative">
+      <div className="flex-grow relative">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -23,18 +22,23 @@ const ErrorsChart = ({ data, themeColors }) => {
               cx="50%"
               cy="50%"
               labelLine={false}
-              outerRadius={80}
-              innerRadius={40}
+              outerRadius={100}
+              innerRadius={60}
               dataKey="count"
               nameKey="code"
-              label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
+              label={({ percent }) => `${(percent * 100).toFixed(0)}%`} 
               stroke="transparent"
               className="[&_.recharts-sector]:stroke-white dark:[&_.recharts-sector]:stroke-gray-800"
             >
               {data?.map((entry, index) => (
                 <Cell 
                   key={`cell-${index}`} 
-                  fill={index === 0 ? themeColors.warning : colorScale(index / 5)}
+                  fill={
+                    entry.code.startsWith('2') ? '#10b981' :  // Success - green
+                    entry.code.startsWith('3') ? '#3b82f6' :  // Redirection - blue
+                    entry.code.startsWith('4') ? '#f59e0b' :  // Client Error - yellow/orange
+                    '#ef4444'                                 // Server Error - red
+                  }
                   className="transition-transform duration-300 hover:scale-105 origin-center"
                   strokeWidth={2}
                   stroke={themeColors.primary}
@@ -57,23 +61,30 @@ const ErrorsChart = ({ data, themeColors }) => {
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   const data = payload[0].payload;
+                  // Choose color based on status code type
+                  const statusColor = 
+                    data.code.startsWith('2') ? '#10b981' :  // Success
+                    data.code.startsWith('3') ? '#3b82f6' :  // Redirection
+                    data.code.startsWith('4') ? '#f59e0b' :  // Client Error
+                    '#ef4444';                              // Server Error
+                  
                   return (
-                    <div className="backdrop-blur-md bg-white/90 dark:bg-gray-700/95 p-3 rounded-lg shadow-xl border border-gray-200 dark:border-gray-600 transform transition-all">
+                    <div className="backdrop-blur-md bg-gray-800/95 dark:bg-gray-800/95 p-3 rounded-lg shadow-xl border border-gray-700 dark:border-gray-600 transform transition-all">
                       <div className="w-full h-1 rounded-full mb-2" style={{ 
-                        backgroundColor: payload[0].color,
-                        boxShadow: `0 0 8px ${payload[0].color}33`
+                        backgroundColor: statusColor,
+                        boxShadow: `0 0 8px ${statusColor}33`
                       }}></div>
                       <div className="space-y-2">
-                        <p className="font-bold text-gray-800 dark:text-gray-100">
-                          Error {data.code}
-                          <span className="font-normal text-gray-600 dark:text-gray-300">
+                        <p className="font-bold text-gray-100 dark:text-gray-100">
+                          HTTP {data.code}
+                          <span className="font-normal text-gray-300 dark:text-gray-300">
                             {' '}({data.description})
                           </span>
                         </p>
-                        <div className="pt-2 border-t border-gray-200/50 dark:border-gray-600">
-                          <p className="text-lg font-bold text-gray-800 dark:text-gray-100">
+                        <div className="pt-2 border-t border-gray-700/50 dark:border-gray-600">
+                          <p className="text-lg font-bold text-gray-100 dark:text-gray-100">
                             {data.count}
-                            <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
+                            <span className="text-sm font-normal text-gray-400 dark:text-gray-400">
                               {' '}occurrences
                             </span>
                           </p>
@@ -87,29 +98,6 @@ const ErrorsChart = ({ data, themeColors }) => {
             />
           </PieChart>
         </ResponsiveContainer>
-      </div>
-      
-      {/* Enhanced legend with hover states */}
-      <div className="mt-4 grid grid-cols-2 gap-3 flex-grow overflow-auto">
-        {data?.map((error, index) => (
-          <motion.div 
-            key={`legend-${index}`} 
-            className="flex items-center p-2 rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-all cursor-pointer"
-            whileHover={{ scale: 1.00 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div 
-              className="w-3 h-3 rounded-full mr-2 flex-shrink-0 shadow-sm" 
-              style={{ 
-                backgroundColor: index === 0 ? themeColors.warning : colorScale(index / 5),
-                boxShadow: `0 0 8px ${(index === 0 ? themeColors.warning : colorScale(index / 5))}40`
-              }}
-            />
-            <span className="text-sm text-gray-700 dark:text-gray-300 truncate">
-              {error.description}
-            </span>
-          </motion.div>
-        ))}
       </div>
     </div>
   );
