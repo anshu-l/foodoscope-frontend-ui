@@ -37,7 +37,7 @@ function App() {
         <div>
           <Routes>
             <Route element={<PrivateRoute />}>
-              <Route path="user" element={<UserDashboard />} exact />
+              {/* <Route path="user" element={<UserDashboard />} exact /> */}
               <Route path="admin" element={<AdminDashboard />} exact />
               <Route path="profile" element={<ProfilePage />} exact />
               <Route path="playground" element={<Playground />} exact />
