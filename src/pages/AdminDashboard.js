@@ -8,6 +8,7 @@ import AdminSidebar from "../components/AdminSidebar";
 import UsersList from "../components/UsersList";
 import EmailInbox from "../components/email/EmailInbox";
 import EmailCompose from "../components/email/EmailCompose";
+import APICatalog from "../components/APICatalog";
 import { 
   HiUsers, 
   HiCurrencyDollar, 
@@ -58,6 +59,7 @@ const AdminDashboard = () => {
   const [users, setUsers] = useState([]); // list of users
   const [apisList, setApisList] = useState([]); // list of apis
   const [currentPage, setCurrentPage] = useState(1);
+  const [metricsStatus, setMetricsStatus] = useState(null); 
   const [dashboardStats, setDashboardStats] = useState({
     totalUsers: 1958,
     totalUsersChange: 12,
@@ -69,6 +71,7 @@ const AdminDashboard = () => {
   const [dateRange, setDateRange] = useState("16 May 2025 - 23 May 2025");
   const [replyToEmail, setReplyToEmail] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  
 
   // Sample email data (will be replaced with API data)
   const [subscriptionEmails, setSubscriptionEmails] = useState([]);
@@ -246,12 +249,28 @@ const AdminDashboard = () => {
     }
   };
 
+  const fetchMetricsStatus = async () => {
+    try {
+      const token = await getToken();
+      const response = await axios.get("/metrics/status", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setMetricsStatus(response.data);
+    } catch (error) {
+      console.error("Error fetching metrics status:", error);
+      setMetricsStatus(null);
+    }
+  };
+
   const handleUpdates = async () => {
     // does a one time update of useState variables
     await fetchUsers();
     await fetchApiList();
     await fetchSubscriptionEmails();
     await fetchInquiryEmails();
+    await fetchMetricsStatus();
     // Reset to first page after refresh
     setCurrentPage(1);
   };
@@ -282,6 +301,7 @@ const AdminDashboard = () => {
         await fetchApiList();
         await fetchSubscriptionEmails();
         await fetchInquiryEmails();
+        await fetchMetricsStatus();
         setShowType(3); // Set default to dashboard overview
       } catch {
         console.log("ERROR: While fetching users on mount");
@@ -338,6 +358,17 @@ const AdminDashboard = () => {
     return <EmailCompose replyTo={replyToEmail} onCancel={() => setShowType(4)} />;
   };
 
+
+  const renderApiCatalog = () => {
+    return (
+      <APICatalog 
+        apis={apisList} 
+        metricsStatus={metricsStatus}
+        onApiClick={(api) => console.log("API clicked:", api)} 
+      />
+    );
+  }
+
   return (
     <div className="flex flex-col h-screen bg-[#161616]">
       {/* Admin Navbar */}
@@ -377,7 +408,7 @@ const AdminDashboard = () => {
                     />
                   );
                 case 2:
-                  return <ComingSoonMessage featureName="API Catalog" />;
+                  return renderApiCatalog();
                 case 3: 
                   return <ComingSoonMessage featureName="Dashboard" />;
                 case 4:
