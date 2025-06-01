@@ -1,11 +1,18 @@
+// App.js
+import React from "react";
 import { Routes, Route } from "react-router-dom";
 import { createBrowserHistory } from "history";
-import PrivateRoute from "./functions/PrivateRoute";
 import { Flowbite } from "flowbite-react";
 import { NotificationsProvider } from "./context/NotificationsContext";
-import { ToastContainer } from 'react-toastify';
+import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
+// Public Info Pages
+import AboutPage from './pages/AboutPage';
+import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+
+// Auth & Core Pages
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import UserDashboard from "./pages/UserDashboard";
@@ -17,6 +24,7 @@ import ForgotPage from "./pages/ForgotPage";
 import SignupPasswordPage from "./pages/SignupPasswordPage";
 import ProfilePage from "./pages/ProfilePage";
 
+// Apps & Tools
 import Playground from "./pages/Playground";
 import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 import RecipeDbPlayground from "./pages/RecipeDbPlayground";
@@ -25,6 +33,9 @@ import RecipeDb2 from "./pages/RecipeDb2.0";
 import SustainableDb from "./pages/SustainableDb";
 import FlavorDb2 from "./pages/FlavorDb2.0";
 import DietRx from "./pages/DietRx";
+
+// Auth Route Protection
+import PrivateRoute from "./functions/PrivateRoute";
 
 export const history = createBrowserHistory({
   basename: process.env.PUBLIC_URL,
@@ -36,6 +47,12 @@ function App() {
       <NotificationsProvider>
         <div>
           <Routes>
+            {/* 🔓 Public Static Pages */}
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/termsandcondition" element={<TermsAndConditionsPage />} />
+            <Route path="/privacy" element={<PrivacyPolicyPage />} />
+
+            {/* 🔒 Authenticated Pages */}
             <Route element={<PrivateRoute />}>
               {/* <Route path="user" element={<UserDashboard />} exact /> */}
               <Route path="admin" element={<AdminDashboard />} exact />
@@ -44,11 +61,14 @@ function App() {
               <Route path="analytics" element={<AnalyticsDashboard />} exact />
               <Route path="playground/recipedb/*" element={<RecipeDb2 />} exact />
               <Route path="playground/flavordb/*" element={<FlavorDb2 />} exact />
+              {/* Optional routes below */}
               {/* <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} exact /> */}
               {/* <Route path="playground/sustainabledb/*" element={<SustainableDb />} exact /> */}
               {/* <Route path="playground/flavordb/*" element={<FlavorDbPlayground />} exact /> */}
               {/* <Route path="playground/dietrx/*" element={<DietRx />} exact /> */}
             </Route>
+
+            {/* 🔓 Auth & Landing Pages */}
             <Route path="/" element={<LandingPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="signup" element={<SignupPage />} />
@@ -58,6 +78,7 @@ function App() {
             <Route path="notfound" element={<NotFound />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+
           <ToastContainer
             position="top-right"
             autoClose={3000}
