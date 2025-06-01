@@ -36,7 +36,9 @@ export default function FooterSection({ content }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center sm:text-left text-gray-600 dark:text-gray-300">
           {/* About Us */}
           <div>
-            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">About Us</h3>
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">
+              Who We Are
+              </h3>
             <p className="text-sm">
               We are a passionate team committed to bringing the best food discovery experience. Join us and explore amazing dishes and recipes.
             </p>
