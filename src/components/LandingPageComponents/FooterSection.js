@@ -65,7 +65,7 @@ export default function FooterSection({ content }) {
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Contact Us</h3>
             <p className="text-sm">Email ID:</p>
             <p className="text-sm">
-              <a href="mailto:ganesh.bagler+foodoscope@gmail.com" className="text-blue-500 hover:underline">
+              <a href="mailto:bagler@foodoscope.com" className="text-blue-500 hover:underline">
                 bagler@foodoscope.com
               </a>
             </p>

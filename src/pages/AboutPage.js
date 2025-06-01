@@ -17,7 +17,7 @@ const AboutPage = () => {
           1A,2,3,6,7A, 2nd Floor, Indure House,<br/>
           Savitri Cinema Complex, Greater Kailash 2, New Delhi 110048<br/>
           CIN: U62099DL2025PTC448083<br/>
-          GSTIN: [Insert once available]
+          {/* GSTIN: [Insert once available] */}
         </p>
       </div>
       <FooterSection />
