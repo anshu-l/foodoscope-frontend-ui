@@ -2,6 +2,7 @@ import fullLightLogo from "../../assets/white-logo.png";
 import fullDarkLogo from "../../assets/black-logo.png";
 import logo_2 from "../../assets/logo_2.png";
 import logo_2_withname from "../../assets/logo_2_withname.png";
+import { Link } from "react-router-dom";
 
 export default function FooterSection({ content }) {
   return (
@@ -10,19 +11,17 @@ export default function FooterSection({ content }) {
         {/* Top Logo & Message Section */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Logo and Title */}
-          <div className="flex items-center space-x-4">
+          <Link to="/" className="flex items-center space-x-4 hover:opacity-80 transition-opacity">
             <img src={logo_2} className="h-10" alt="Foodoscope Logo" />
             <span className="text-xl font-semibold text-gray-900 dark:text-white">
               <span style={{ color: "#04c389" }}>Foodo</span>
-              <span
-                className="dark:text-[#d9d9d9]"
-                style={{ color: "#313131" }}
-              >
+              <span className="dark:text-[#d9d9d9]" style={{ color: "#313131" }}>
                 scope
               </span>
               <span style={{ color: "#04c389" }}>.</span>
             </span>
-          </div>
+          </Link>
+
 
           {/* Footer Message */}
           {/* <p className="text-sm text-gray-600 dark:text-gray-300 text-center sm:text-left max-w-md">
@@ -65,7 +64,7 @@ export default function FooterSection({ content }) {
             <p className="text-sm">Email ID:</p>
             <p className="text-sm">
               <a href="mailto:ganesh.bagler+foodoscope@gmail.com" className="text-blue-500 hover:underline">
-                ganesh.bagler+foodoscope@gmail.com
+                bagler@foodoscope.com
               </a>
             </p>
           </div>
@@ -75,9 +74,9 @@ export default function FooterSection({ content }) {
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Quick Links</h3>
             <ul className="text-sm space-y-1">
               <li><a href="https://cosylab.iiitd.edu.in/" className="hover:text-green-500 transition-colors">CoSyLab</a></li>
-              {/* <li><a href="#terms" className="hover:text-green-500 transition-colors">Terms of Service</a></li>
-              <li><a href="#privacy" className="hover:text-green-500 transition-colors">Privacy Policy</a></li>
-              <li><a href="#contact" className="hover:text-green-500 transition-colors">Contact</a></li> */}
+              <li><Link to="/termsandcondition" className="hover:text-green-500 transition-colors">Terms and Conditions</Link></li>
+              <li><Link to="/privacy" className="hover:text-green-500 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/about" className="hover:text-green-500 transition-colors">About</Link></li>
             </ul>
           </div>
         </div>

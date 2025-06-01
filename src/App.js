@@ -33,6 +33,7 @@ import RecipeDb2 from "./pages/RecipeDb2.0";
 import SustainableDb from "./pages/SustainableDb";
 import FlavorDb2 from "./pages/FlavorDb2.0";
 import DietRx from "./pages/DietRx";
+import ScrollToTop from "./components/ScrollToTop";
 
 // Auth Route Protection
 import PrivateRoute from "./functions/PrivateRoute";
@@ -44,6 +45,7 @@ export const history = createBrowserHistory({
 function App() {
   return (
     <Flowbite>
+      <ScrollToTop /> 
       <NotificationsProvider>
         <div>
           <Routes>
