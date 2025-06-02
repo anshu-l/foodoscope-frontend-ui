@@ -362,7 +362,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           <Navbar.Link>
             {isHome ? (
               <SmoothLink
-                to="about"
+                to="explore"
                 offset={-87}
                 smooth={true}
                 className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
@@ -784,7 +784,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
 <Navbar.Link>
   {isHome ? (
     <SmoothLink
-      to="about"
+      to="explore"
       offset={-87}
       smooth={true}
       className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
