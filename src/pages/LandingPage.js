@@ -3,6 +3,8 @@ import Navigation from "../components/Navigation";
 import { Spinner } from "flowbite-react";
 import axios from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import { scroller, Element } from "react-scroll";
+import { useLocation } from "react-router-dom";
 // Section import
 import ExploreSection from "../components/LandingPageComponents/ExploreSection";
 import ContactSection from "../components/LandingPageComponents/ContactSection";
@@ -18,6 +20,8 @@ export default function LandingPage() {
   const [apisList, setApisList] = useState([]);
   const [showInfoBar, setShowInfoBar] = useState(false);
   const { logout } = useAuth();
+  const location = useLocation();
+
 
   // FUNCITONS
   // fetches the list of apis
@@ -57,6 +61,30 @@ export default function LandingPage() {
     fetchContent();
   }, []);
 
+  useEffect(() => {
+  if (location.state && location.state.scrollTo) {
+    // Try to scroll after a short delay to ensure sections are rendered
+    const scrollToSection = () => {
+      const el = document.querySelector(`[name='${location.state.scrollTo}']`);
+      if (el) {
+        scroller.scrollTo(location.state.scrollTo, {
+          duration: 600,
+          delay: 0,
+          smooth: "easeInOutQuart",
+          offset: location.state.scrollTo === "contact" ? -38 : -87,
+        });
+      } else {
+        // If not found, try again shortly (max 10 tries)
+        if (scrollToSection.tries < 10) {
+          scrollToSection.tries++;
+          setTimeout(scrollToSection, 100);
+        }
+      }
+    };
+    scrollToSection.tries = 0;
+    scrollToSection();
+  }
+}, [location.state]);
   return (
     <>
       {!content || Object.keys(content) == 0 ? (
@@ -68,11 +96,25 @@ export default function LandingPage() {
           <Navigation stay={true} />
           {showInfoBar && <InfoBar content={content} setShowInfoBar={setShowInfoBar} />}
           {/* Following are a list of components of the landing page sections */}
-          <HeroSection content={content} />
-          <ExploreSection content={content} apisList={apisList} />
-          <PricingSection content={content} />
-          <FAQSection content={content} />
-          <ContactSection content={content} />
+          <Element name="hero">
+            <HeroSection content={content} />
+          </Element>
+
+          <Element name="explore">
+            <ExploreSection content={content} apisList={apisList} />
+          </Element>
+
+          <Element name="pricing">
+            <PricingSection content={content} />
+          </Element>
+
+          <Element name="faq">
+            <FAQSection content={content} />
+          </Element>
+
+          <Element name="contact">
+            <ContactSection content={content} />
+          </Element>
           <FooterSection content={content} />
         </main>
       )}

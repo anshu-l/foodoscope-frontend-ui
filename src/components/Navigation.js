@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   Navbar,
   Dropdown,
@@ -36,6 +36,8 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
   const [bellShake, setBellShake] = useState(false);
   const dropdownRef = useRef(null);
   const notificationDropdownRef = useRef(null);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   const handleLogout = async () => {
     try {
@@ -346,50 +348,80 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
         </Navbar.Collapse>
       ) : (
         <Navbar.Collapse>
-          <Navbar.Link>
-            <SmoothLink to="hero" className="hover:text-green-500 transition-colors duration-200 cursor-pointer">
-              Home
-            </SmoothLink>
+           <Navbar.Link>
+            {isHome ? (
+              <SmoothLink to="hero" className="hover:text-green-500 transition-colors duration-200 cursor-pointer">
+                Home
+              </SmoothLink>
+            ) : (
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200">
+                Home
+              </Link>
+            )}
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink
-              to="about"
-              offset={-87}
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              About
-            </SmoothLink>
+            {isHome ? (
+              <SmoothLink
+                to="about"
+                offset={-87}
+                smooth={true}
+                className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+              >
+                About
+              </SmoothLink>
+            ) : (
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "about" }}>
+                About
+              </Link>
+            )}
+          </Navbar.Link>
+         <Navbar.Link>
+            {isHome ? (
+              <SmoothLink
+                to="pricing"
+                offset={-87}
+                smooth={true}
+                className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+              >
+                Pricing
+              </SmoothLink>
+            ) : (
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "pricing" }}>
+                Pricing
+              </Link>
+            )}
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink
-              to="pricing"
-              offset={-87}
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              Pricing
-            </SmoothLink>
+            {isHome ? (
+              <SmoothLink
+                to="faq"
+                offset={-87}
+                smooth={true}
+                className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+              >
+                FAQs
+              </SmoothLink>
+            ) : (
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "faq" }}>
+                FAQs
+              </Link>
+            )}
           </Navbar.Link>
           <Navbar.Link>
-            <SmoothLink
-              to="faq"
-              offset={-87}
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              FAQs
-            </SmoothLink>
-          </Navbar.Link>
-          <Navbar.Link>
-            <SmoothLink
-              to="contact"
-              offset={-38}
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              Contact
-            </SmoothLink>
+            {isHome ? (
+              <SmoothLink
+                to="contact"
+                offset={-38}
+                smooth={true}
+                className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+              >
+                Contact
+              </SmoothLink>
+            ) : (
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "contact" }}>
+                Contact
+              </Link>
+            )}
           </Navbar.Link>
         </Navbar.Collapse>
       )}
@@ -405,6 +437,9 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
   const [bellShake, setBellShake] = useState(false);
   const dropdownRef = useRef(null);
   const notificationDropdownRef = useRef(null);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+
 
   const handleLogout = async () => {
     try {
@@ -727,43 +762,109 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
         </Navbar.Collapse>
       ) : (
         <Navbar.Collapse>
-          <Navbar.Link>
-            <SmoothLink to="hero" className="hover:text-green-500 transition-colors duration-200 cursor-pointer">
-              Home
-            </SmoothLink>
-          </Navbar.Link>
-          <Navbar.Link>
-            <SmoothLink
-              to="about"
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              About
-            </SmoothLink>
-          </Navbar.Link>
-          <Navbar.Link>
-            <SmoothLink
-              to="pricing"
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              Pricing
-            </SmoothLink>
-          </Navbar.Link>
-          <Navbar.Link>
-            <SmoothLink to="faq" smooth={true} className="hover:text-green-500 transition-colors duration-200 cursor-pointer">
-              FAQs
-            </SmoothLink>
-          </Navbar.Link>
-          <Navbar.Link>
-            <SmoothLink
-              to="contact"
-              smooth={true}
-              className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
-            >
-              Contact
-            </SmoothLink>
-          </Navbar.Link>
+         <Navbar.Link>
+  {isHome ? (
+    <SmoothLink
+      to="hero"
+      smooth={true}
+      className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+    >
+      Home
+    </SmoothLink>
+  ) : (
+    <Link
+      to="/"
+      className="hover:text-green-500 transition-colors duration-200"
+    >
+      Home
+    </Link>
+  )}
+</Navbar.Link>
+
+<Navbar.Link>
+  {isHome ? (
+    <SmoothLink
+      to="about"
+      offset={-87}
+      smooth={true}
+      className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+    >
+      About
+    </SmoothLink>
+  ) : (
+    <Link
+      to="/"
+      state={{ scrollTo: "about" }}
+      className="hover:text-green-500 transition-colors duration-200"
+    >
+      About
+    </Link>
+  )}
+</Navbar.Link>
+
+<Navbar.Link>
+  {isHome ? (
+    <SmoothLink
+      to="pricing"
+      offset={-87}
+      smooth={true}
+      className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+    >
+      Pricing
+    </SmoothLink>
+  ) : (
+    <Link
+      to="/"
+      state={{ scrollTo: "pricing" }}
+      className="hover:text-green-500 transition-colors duration-200"
+    >
+      Pricing
+    </Link>
+  )}
+</Navbar.Link>
+
+<Navbar.Link>
+  {isHome ? (
+    <SmoothLink
+      to="faq"
+      offset={-87}
+      smooth={true}
+      className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+    >
+      FAQs
+    </SmoothLink>
+  ) : (
+    <Link
+      to="/"
+      state={{ scrollTo: "faq" }}
+      className="hover:text-green-500 transition-colors duration-200"
+    >
+      FAQs
+    </Link>
+  )}
+</Navbar.Link>
+
+<Navbar.Link>
+  {isHome ? (
+    <SmoothLink
+      to="contact"
+      offset={-38}
+      smooth={true}
+      className="hover:text-green-500 transition-colors duration-200 cursor-pointer"
+    >
+      Contact
+    </SmoothLink>
+  ) : (
+    <Link
+      to="/"
+      state={{ scrollTo: "contact" }}
+      className="hover:text-green-500 transition-colors duration-200"
+    >
+      Contact
+    </Link>
+  )}
+</Navbar.Link>
+
 
           <div className="flex justify-between mt-4">
             <Flowbite>
