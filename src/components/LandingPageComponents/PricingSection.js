@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { submitDeveloperContact } from "../../api/profileService";
+import PhoneNumberInput from "../profile/common/PhoneNumberInput";
+import { isPossiblePhoneNumber } from "react-phone-number-input";
 
 export default function PricingSection({ content }) {
   const navigate = useNavigate();
@@ -50,9 +52,12 @@ export default function PricingSection({ content }) {
 
     if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
 
-    if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim()))
-      newErrors.contactNumber = "Please enter a valid 10-digit phone number";
+    // if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim()))
+    //   newErrors.contactNumber = "Please enter a valid 10-digit phone number";
 
+    // if (formData.contactNumber && !isPossiblePhoneNumber(formData.contactNumber)) {
+    //   newErrors.contactNumber = "Please enter a valid phone number";
+    // }
     if (!formData.query.trim()) newErrors.query = "Query is required";
 
     return newErrors;
@@ -264,10 +269,7 @@ export default function PricingSection({ content }) {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.name
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      className={`w-full rounded-lg border ${errors.name ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.name ? "" : ""}`}
                     />
                     {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
@@ -284,10 +286,7 @@ export default function PricingSection({ content }) {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.email
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      className={`w-full rounded-lg border ${errors.email ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.email ? "" : ""}`}
                     />
                     {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                   </div>
@@ -304,10 +303,7 @@ export default function PricingSection({ content }) {
                       name="organizationName"
                       value={formData.organizationName}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.organizationName
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      className={`w-full rounded-lg border ${errors.organizationName ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.organizationName ? "" : ""}`}
                     />
                     {errors.organizationName && <p className="text-red-500 text-xs mt-1">{errors.organizationName}</p>}
                   </div>
@@ -317,17 +313,17 @@ export default function PricingSection({ content }) {
                     <label htmlFor="contactNumber" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Contact Number
                     </label>
-                    <input
-                      type="tel"
-                      placeholder="10-digit number"
-                      id="contactNumber"
-                      name="contactNumber"
+                    <PhoneNumberInput
                       value={formData.contactNumber}
-                      onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.contactNumber
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      onChange={(value) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          contactNumber: value || "",
+                        }))
+                      }
+                      defaultCountry="IN"
+                      placeholder="Your mobile number"
+                      className={errors.contactNumber ? "border-red-500" : ""}
                     />
                     {errors.contactNumber && <p className="text-red-500 text-xs mt-1">{errors.contactNumber}</p>}
                   </div>
@@ -344,10 +340,7 @@ export default function PricingSection({ content }) {
                       rows="3"
                       value={formData.query}
                       onChange={handleChange}
-                      className={`block w-full px-3 py-2 rounded-md bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 border ${errors.query
-                          ? "border-red-500 focus:ring-red-500"
-                          : "border-gray-200 dark:border-gray-700 focus:border-blue-400"
-                        } focus:outline-none focus:ring focus:ring-opacity-40`}
+                      className={`w-full rounded-lg border ${errors.query ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.query ? "" : ""}`}
                     ></textarea>
                     {errors.query && <p className="text-red-500 text-xs mt-1">{errors.query}</p>}
                   </div>
