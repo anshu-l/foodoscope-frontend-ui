@@ -385,7 +385,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                 About
               </SmoothLink>
             ) : (
-              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "about" }}>
+              <Link to="/" className="hover:text-green-500 transition-colors duration-200" state={{ scrollTo: "explore" }}>
                 About
               </Link>
             )}
