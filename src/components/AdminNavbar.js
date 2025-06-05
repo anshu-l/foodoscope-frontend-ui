@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Avatar, DarkThemeToggle, Flowbite } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import { CSSTransition } from 'react-transition-group';
@@ -198,7 +198,7 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
           
           <div className="flex items-center mr-6">
             <img src={logo} className="h-8 mr-2" alt="Logo" />
-            <span className="text-lg font-semibold hidden md:block">
+            <span className="text-lg font-semibold hidden md:block" style={{ cursor: 'default' }}>
               <span style={{ color: "#04c389" }}>Foodo</span>
               <span className="text-[#d9d9d9]">scope</span>
               <span style={{ color: "#04c389" }}>.</span>
@@ -398,11 +398,20 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
                     <HiOutlineCog className="w-4 h-4 mr-2" />
                     Settings
                   </button>
+                  
+                  <Link 
+                    to="/"
+                    className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                    onClick={() => setDropdownOpen(false)}
+                  >
+                    <HiOutlineArrowCircleRight className="w-4 h-4 mr-2" />
+                    Exit to Website
+                  </Link>
                 </div>
 
                 <div className="py-1 border-t border-gray-700">
                   <button 
-                    className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                    className="flex items-center w-full px-4 py-2 text-sm text-gray-300 hover:bg-red-600 hover:text-white"
                     onClick={handleLogout}
                   >
                     <HiOutlineLogout className="w-4 h-4 mr-2" />

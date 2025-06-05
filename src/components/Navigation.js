@@ -256,6 +256,20 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
+
+                {userInfo?.isAdmin && (
+                    <button 
+                      onClick={() => { navigate('/admin'); setDropdownOpen(false); }}
+                      className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                      <span>Admin Panel</span>
+                    </button>
+                  )}
+
+
                   <button
                     onClick={() => { navigate('/profile'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
@@ -263,6 +277,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     <HiOutlineUserCircle className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" />
                     <span>Profile</span>
                   </button>
+                  
                   <button
                     onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
@@ -675,6 +690,20 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
+
+                {userInfo?.isAdmin && (
+                    <button 
+                      onClick={() => { navigate('/admin'); setDropdownOpen(false); }}
+                      className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                      <span>Admin Panel</span>
+                    </button>
+                  )}
+
+                  
                   <button
                     onClick={() => { navigate('/profile'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
@@ -682,6 +711,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
                     <HiOutlineUserCircle className="h-5 w-5 text-gray-500 dark:text-gray-400 mr-2.5" />
                     <span>Profile</span>
                   </button>
+                  
                   <button
                     onClick={() => { navigate('/profile?tab=api-key'); setDropdownOpen(false); }}
                     className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
