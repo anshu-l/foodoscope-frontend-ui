@@ -55,8 +55,10 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     // Plan filter
     const matchesPlan = 
       statusFilter === "all" || 
-      (statusFilter === "paid" && user.plan !== "trial" && user.plan !== "free") || 
-      (statusFilter === "free" && (user.plan === "trial" || user.plan === "free"));
+      (statusFilter === "trial" && user.plan === "trial") ||
+      (statusFilter === "developer" && user.plan === "developer") ||
+      (statusFilter === "enterprise" && user.plan === "enterprise") ||
+      (statusFilter === "educational" && (user.educationalAccount || user.plan === "educational"));
     
     return matchesSearch && matchesRole && matchesPlan;
   });
@@ -383,8 +385,10 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
               className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#161616] text-gray-800 dark:text-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
             >
               <option value="all">All Plans</option>
-              <option value="paid">Paid</option>
-              <option value="free">Free</option>
+              <option value="trial">Trial</option>
+              <option value="developer">Developer</option>
+              <option value="enterprise">Enterprise</option>
+              <option value="educational">Educational</option>
             </select>
           </div>
 
