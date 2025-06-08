@@ -1,0 +1,981 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Recipe DB API Endpoint Playground",
+    "description": "Description",
+    "contact": {
+      "name": "RecipeDB Team",
+			"email": "ganesh.bagler+foodoscope@gmail.com"
+		}
+  },
+  "host": "api.foodoscope.com",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "recipe",
+      "description": "118,000+ recipes from across the globe"
+    }
+  ],
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "recipe2-api/recipe/recipesinfo": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe/recipeofday": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe/recipe-day/with-ingredients-categories": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "excludeIngredients",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "excludeCategories",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-nutri/nutritioninfo": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-micronutri/micronutritioninfo": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipes/range": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "min",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipes_cuisine/cuisine/{region}": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "continent",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "subRegion",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-bytitle/recipeByTitle": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipes-calories/calories": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "minCalories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "maxCalories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe/region-diet/region-diet": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "diet",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-diet/recipe-diet": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "diet",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-carbo/recipes-by-carbs": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "minCarbs",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "maxCarbs",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/instructions/{recipe_id}": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "recipe_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/mealplan/meal-plan": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "diet_type": {
+                  "example": "any"
+                },
+                "calories_per_day": {
+                  "example": "any"
+                },
+                "days": {
+                  "example": "any"
+                },
+                "exclude_ingredients": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/ingredients/flavor/{flavor}": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "flavor",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/byutensils/utensils": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "utensils",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipes-method/{method}": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "method",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/byenergy/energy": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "minEnergy",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "maxEnergy",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipebyingredient/by-ingredients-categories-title": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "includeIngredients",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "excludeIngredients",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "includeCategories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "excludeCategories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/category/": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "includeDietrxCategories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "excludeDietrxCategories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/search-recipe/{id}": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/protein/protein-range": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "min",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    },
+    "recipe2-api/recipe-Day-category/": {
+      "get": {
+        "tags": [
+					"recipe"
+				],
+        "description": "",
+        "parameters": [
+          {
+            "name": "excludeDietrxCategories",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+				"security": [
+					{
+						"Authorization": []
+					}
+				]
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Authorization": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "To access the API, provide a valid JWT token in the 'Authorization' header. The 'Bearer' prefix is automatically added, so you only need to enter the token itself. The token is generated by the API.\n\nExample value: <API_KEY>"
+    }
+  }
+
+}
