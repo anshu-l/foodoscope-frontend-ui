@@ -40,7 +40,7 @@ export default function FooterSection({ content }) {
               Who We Are
               </h3>
             <p className="text-sm">
-              We are a passionate team committed to bringing the best food discovery experience. Join us and explore amazing dishes and recipes.
+We are a deep-tech company making food computable through science and structured data. Our APIs power innovation across AI, health, and sustainability.  
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export default function FooterSection({ content }) {
           <div className="mx-auto w-fit">
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Follow Us</h3>
             <div className="flex justify-center sm:justify-start space-x-6">
-              <a href="#twitter" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
+              <a href="https://x.com/foodoscopetech" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
                 <i className="fab fa-twitter fa-lg"></i>
               </a>
               <a href="https://linkedin.com/company/foodoscope" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
