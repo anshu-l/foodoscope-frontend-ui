@@ -9,6 +9,8 @@ import { Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
 import Validate from "../components/Validate";
 import { AnimatePresence, motion } from "framer-motion";
+// Import eye icons - you can use react-icons or any icon library
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
 const SignupPage = () => {
 	const { signup } = useAuth();
@@ -16,6 +18,7 @@ const SignupPage = () => {
 	const [submitError, setSubmitError] = useState("");
 	const [email, setEmail] = useState("");
 	const [loading, setLoading] = useState(false);
+	const [showPassword, setShowPassword] = useState(false);
 	const recaptchaRef = useRef(null);
 
 	const {
@@ -58,10 +61,15 @@ const SignupPage = () => {
 		console.log("Error: While sending email for signing up");
 	};
 
+	const togglePasswordVisibility = () => {
+		setShowPassword(!showPassword);
+	};
+
 	return (
 		<AuthorizationPage>
 			<AnimatePresence mode="wait">
 				{!showValidate ? (
+				<div className="scale-[0.8]">
 					<motion.div 
 						key="signup-form"
 						initial={{ opacity: 1 }}
@@ -170,6 +178,52 @@ const SignupPage = () => {
 								/>
 							</div>
 
+							{/* Password with Eye Icon */}
+							<div>
+								<div className="mb-1 block">
+									<Label htmlFor="password" value="Password" className="text-sm font-medium" />
+								</div>
+								<div className="relative">
+									<TextInput
+										className="dark:text-black"
+										id="password"
+										type={showPassword ? "text" : "password"}
+										color={errors.password ? "failure" : null}
+										placeholder="Enter a strong password"
+										helperText={
+											errors.password && errors.password.type === "required"
+												? "Password is required"
+												: errors.password && errors.password.type === "minLength"
+												? "Password must be at least 8 characters"
+												: errors.password && errors.password.type === "pattern"
+												? "Password must contain uppercase, lowercase, number, and special character"
+												: null
+										}
+										required={true}
+										{...register("password", {
+											required: true,
+											minLength: 8,
+											pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).+$/,
+										})}
+										style={{ paddingRight: '2.5rem' }}
+									/>
+									<button
+										type="button"
+										className="absolute top-1/2 right-3 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-none"
+										onClick={togglePasswordVisibility}
+									>
+										{showPassword ? (
+											<EyeSlashIcon className="h-5 w-5" />
+										) : (
+											<EyeIcon className="h-5 w-5" />
+										)}
+									</button>
+								</div>
+								<div className="text-xs text-gray-500 mt-1">
+									Password must be at least 8 characters and include uppercase, lowercase, number, and special character.
+								</div>
+							</div>
+
 							<div className="flex justify-center scale-90 transform origin-top mt-1">
 								<ReCAPTCHA
 									ref={recaptchaRef}
@@ -219,6 +273,7 @@ const SignupPage = () => {
 							</div>
 						</form>
 					</motion.div>
+					</div>
 				) : (
 					<motion.div
 						key="verification-screen"
