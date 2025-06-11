@@ -53,8 +53,8 @@ export function AuthProvider({ children }) {
       ...data, 
       captchaToken,
       // Only include first name and last name
-      firstName: data.firstName,
-      lastName: data.lastName
+      firstname: data.firstName,
+      lastname: data.lastName
     };
     const response = await axios.post("/register", JSON.stringify(data), {
       headers: {
