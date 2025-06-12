@@ -21,7 +21,7 @@ import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ForgotPage from "./pages/ForgotPage";
-import SignupPasswordPage from "./pages/SignupPasswordPage";
+import VerificationPage from "./pages/VerificationPage";
 import ProfilePage from "./pages/ProfilePage";
 
 // Apps & Tools
@@ -79,7 +79,7 @@ function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="signup" element={<SignupPage />} />
-            <Route path="verify/*" element={<SignupPasswordPage />} />
+            <Route path="verify/*" element={<VerificationPage />} />
             <Route path="resetpassword/*" element={<ResetPasswordPage />} />
             <Route path="forgot/" element={<ForgotPage />} />
             <Route path="notfound" element={<NotFound />} />
