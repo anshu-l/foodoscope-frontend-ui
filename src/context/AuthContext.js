@@ -76,6 +76,44 @@ export function AuthProvider({ children }) {
     return response;
   }
 
+  async function verifyEmail(token) {
+    try {
+      console.log(`Calling verify endpoint with token: ${token}`);
+      
+      // Note: The backend decodes the token from base64, so we don't need to do anything special here
+      // The token in the URL should already be in the correct format
+      
+      // Make request to the verification endpoint
+      const response = await axios.post(`verify/${token}`, {}, {
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        }
+      });
+      
+      console.log("Verification API response:", response);
+      return { success: true, data: response.data };
+    } catch (error) {
+      console.error("Error verifying email:", error);
+      console.error("Error response:", error.response?.data);
+      console.error("Error status:", error.response?.status);
+      
+      const status = error.response?.status;
+      let errorMessage = error.response?.data?.error || "Failed to verify your email. Please try again.";
+      
+      if (status === 404) {
+        errorMessage = "Verification link not found. It may have expired.";
+      } else if (status === 400) {
+        errorMessage = "Invalid verification token. Please request a new verification email.";
+      } else if (status === 401 || status === 403) {
+        // According to the backend code, 401 is returned when verifyUser(token) fails
+        errorMessage = "Unauthorized access. The verification link may have expired or is invalid.";
+      }
+      
+      return { success: false, message: errorMessage };
+    }
+  }
+
   async function forgot(data, captchaToken) {
     data = { ...data, captchaToken };
     const response = await axios.post("/profile/reset", JSON.stringify(data), {
@@ -287,6 +325,7 @@ export function AuthProvider({ children }) {
     verifyPassword,
     deleteAccount,
     forgot,
+    verifyEmail,
     lastUpdated,
     TOKEN_UPDATE_EVENT,
     PROFILE_UPDATE_EVENT
