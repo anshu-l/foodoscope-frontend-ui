@@ -9,7 +9,7 @@ import "react-toastify/dist/ReactToastify.css";
 import CancellationRefundPage from "./pages/CancellationRefundPage";
 
 // Public Info Pages
-import ReachUsPage from "./pages/ReachUsPage";
+import ContactUsPage from "./pages/ContactUsPage";
 import AboutPage from "./pages/AboutPage";
 import TermsAndConditionsPage from "./pages/TermsAndConditionsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
@@ -59,7 +59,7 @@ function App() {
 
             <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
 
-            <Route path="/reach-us" element={<ReachUsPage />} />
+            <Route path="/contact-us" element={<ContactUsPage />} />
             <Route
               path="/cancellation-refund"
               element={<CancellationRefundPage />}

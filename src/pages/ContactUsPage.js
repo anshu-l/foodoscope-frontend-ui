@@ -2,7 +2,7 @@ import React from "react";
 import Navigation from "../components/Navigation";
 import FooterSection from "../components/LandingPageComponents/FooterSection";
 
-const ReachUsPage = () => {
+const ContactUsPage = () => {
   return (
     <main className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100">
       <Navigation stay={true} />
@@ -11,7 +11,7 @@ const ReachUsPage = () => {
       <div className="w-full bg-gray-50 dark:bg-gray-800 pt-28 pb-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Reach{" "}
+            Contact{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-teal-500">
               Us
             </span>
@@ -87,4 +87,4 @@ const ReachUsPage = () => {
   );
 };
 
-export default ReachUsPage;
+export default ContactUsPage;
