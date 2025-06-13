@@ -5,12 +5,15 @@ import { createBrowserHistory } from "history";
 import { Flowbite } from "flowbite-react";
 import { NotificationsProvider } from "./context/NotificationsContext";
 import { ToastContainer } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
+import CancellationRefundPage from "./pages/CancellationRefundPage";
 
 // Public Info Pages
-import AboutPage from './pages/AboutPage';
-import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import ReachUsPage from "./pages/ReachUsPage";
+import AboutPage from "./pages/AboutPage";
+import TermsAndConditionsPage from "./pages/TermsAndConditionsPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import ShippingPolicyPage from "./pages/ShippingPolicyPage";
 
 // Auth & Core Pages
 import LoginPage from "./pages/LoginPage";
@@ -48,15 +51,26 @@ export const history = createBrowserHistory({
 function App() {
   return (
     <Flowbite>
-      <ScrollToTop /> 
+      <ScrollToTop />
       <NotificationsProvider>
         <div>
           <Routes>
             {/* 🔓 Public Static Pages */}
+
+            <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
+
+            <Route path="/reach-us" element={<ReachUsPage />} />
+            <Route
+              path="/cancellation-refund"
+              element={<CancellationRefundPage />}
+            />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/termsandcondition" element={<TermsAndConditionsPage />} />
+            <Route
+              path="/termsandcondition"
+              element={<TermsAndConditionsPage />}
+            />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
-            
+
             <Route path="/testing" element={<ApiDocsPage />} />
 
             {/* 🔒 Authenticated Pages */}
@@ -66,8 +80,16 @@ function App() {
               <Route path="profile" element={<ProfilePage />} exact />
               <Route path="playground" element={<Playground />} exact />
               <Route path="analytics" element={<AnalyticsDashboard />} exact />
-              <Route path="playground/recipedb/*" element={<RecipeDb2 />} exact />
-              <Route path="playground/flavordb/*" element={<FlavorDb2 />} exact />
+              <Route
+                path="playground/recipedb/*"
+                element={<RecipeDb2 />}
+                exact
+              />
+              <Route
+                path="playground/flavordb/*"
+                element={<FlavorDb2 />}
+                exact
+              />
               {/* Optional routes below */}
               {/* <Route path="playground/recipedb/*" element={<RecipeDbPlayground />} exact /> */}
               {/* <Route path="playground/sustainabledb/*" element={<SustainableDb />} exact /> */}
