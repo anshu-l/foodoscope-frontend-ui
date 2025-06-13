@@ -71,7 +71,7 @@ const SignupPage = () => {
 		<AuthorizationPage>
 			<AnimatePresence mode="wait">
 				{!showValidate ? (
-					<div className="scale-[0.8]">
+					<div className="scale-[0.7]">
 						<motion.div
 							key="signup-form"
 							initial={{ opacity: 1 }}
@@ -220,6 +220,42 @@ const SignupPage = () => {
 													: "Password must be at least 8 characters and include uppercase, lowercase, number, and special character."
 										}
 									</div>
+								</div>
+
+								{/* Confirm Password */}
+								<div>
+									<div className="mb-1 block">
+										<Label htmlFor="confirmPassword" value="Confirm Password" className="text-sm font-medium" />
+									</div>
+									<div className="relative" style={{ minHeight: "44px" }}>
+										<TextInput
+											className="dark:text-black"
+											id="confirmPassword"
+											type={showPassword ? "text" : "password"}
+											color={errors.confirmPassword ? "failure" : null}
+											placeholder="Re-enter your password"
+											required={true}
+											{...register("confirmPassword", {
+												required: "Confirm password is required",
+												validate: (value) => value === watch("password") || "Passwords do not match",
+											})}
+											style={{ paddingRight: '2.5rem' }}
+										/>
+										<button
+											type="button"
+											className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-none"
+											style={{ height: "24px", width: "24px", display: "flex", alignItems: "center", justifyContent: "center" }}
+											onClick={togglePasswordVisibility}
+											tabIndex={-1}
+										>
+											<FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} className="h-5 w-5" />
+										</button>
+									</div>
+									{errors.confirmPassword && (
+										<div className="text-xs mt-1 text-red-600 min-h-[18px]">
+											{errors.confirmPassword.message}
+										</div>
+									)}
 								</div>
 
 								<div className="flex justify-center scale-90 transform origin-top mt-1">
