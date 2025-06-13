@@ -45,7 +45,7 @@ We are a deep-tech company making food computable through science and structured
           </div>
 
           {/* Social Links */}
-          <div className="mx-auto w-fit">
+          <div>
             <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Follow Us</h3>
             <div className="flex justify-center sm:justify-start space-x-6">
               <a href="https://x.com/foodoscopetech" target="_blank" rel="noopener noreferrer" className="hover:text-green-500 transition-colors">
@@ -60,25 +60,24 @@ We are a deep-tech company making food computable through science and structured
             </div>
           </div>
 
-          {/* Contact Us */}
+          {/* Legal */}
           <div>
-            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Contact Us</h3>
-            <p className="text-sm">Email ID:</p>
-            <p className="text-sm">
-              <a href="mailto:bagler@foodoscope.com" className="text-blue-500 hover:underline">
-                bagler@foodoscope.com
-              </a>
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Quick Links</h3>
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Legal</h3>
             <ul className="text-sm space-y-1">
-              <li><a href="https://cosylab.iiitd.edu.in/" className="hover:text-green-500 transition-colors">CoSyLab</a></li>
               <li><Link to="/termsandcondition" className="hover:text-green-500 transition-colors">Terms and Conditions</Link></li>
               <li><Link to="/privacy" className="hover:text-green-500 transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/about" className="hover:text-green-500 transition-colors">About</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-green-500 transition-colors">Shipping Policy</Link></li>
+              <li><Link to="/cancellation-refund" className="hover:text-green-500 transition-colors">Cancellation & Refunds</Link></li>
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">Company</h3>
+            <ul className="text-sm space-y-1">
+              <li><a href="https://cosylab.iiitd.edu.in/" className="hover:text-green-500 transition-colors">CoSyLab</a></li>
+              <li><Link to="/about" className="hover:text-green-500 transition-colors">About Us</Link></li>
+              <li><Link to="/contact-us" className="hover:text-green-500 transition-colors">Contact Us</Link></li>
             </ul>
           </div>
         </div>

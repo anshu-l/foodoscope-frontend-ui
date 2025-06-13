@@ -48,10 +48,10 @@ const ShippingPolicyPage = () => {
           <p className="mt-6 text-gray-700 dark:text-gray-300">
             For enterprise onboarding or technical support, reach out to
             <a
-              href="mailto:support@foodoscope.com"
+              href="mailto:contact@foodoscope.com"
               className="text-green-500 hover:underline ml-1"
             >
-              support@foodoscope.com
+              contact@foodoscope.com
             </a>
             .
           </p>

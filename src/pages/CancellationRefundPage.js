@@ -48,10 +48,10 @@ const CancellationRefundPage = () => {
               In case of erroneous charges or technical issues, please contact
               us at
               <a
-                href="mailto:support@foodoscope.com"
+                href="mailto:contact@foodoscope.com"
                 className="text-green-500 hover:underline ml-1"
               >
-                support@foodoscope.com
+                contact@foodoscope.com
               </a>
               within 7 days of the transaction. We will review the request on a
               case-by-case basis.
@@ -64,10 +64,10 @@ const CancellationRefundPage = () => {
           <p className="mt-6 text-gray-700 dark:text-gray-300">
             For any queries or concerns, please write to us at
             <a
-              href="mailto:support@foodoscope.com"
+              href="mailto:contact@foodoscope.com"
               className="text-green-500 hover:underline ml-1"
             >
-              support@foodoscope.com
+              contact@foodoscope.com
             </a>
             .
           </p>

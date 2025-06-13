@@ -52,10 +52,10 @@ const ContactUsPage = () => {
             <div>
               <strong>📧 Email:</strong>{" "}
               <a
-                href="mailto:support@foodoscope.com"
+                href="mailto:contact@foodoscope.com"
                 className="text-green-500 hover:underline"
               >
-                support@foodoscope.com
+                contact@foodoscope.com
               </a>
             </div>
             <div>
