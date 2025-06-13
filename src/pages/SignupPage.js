@@ -297,11 +297,11 @@ const SignupPage = () => {
 
 								<div className="text-center text-xs text-gray-500 dark:text-gray-400">
 									By creating an account, you agree to our{" "}
-									<a href="#" className="text-blue-600 hover:underline dark:text-blue-500">
+									<a href="/termsandcondition" className="text-blue-600 hover:underline dark:text-blue-500">
 										Terms
 									</a>{" "}
 									and{" "}
-									<a href="#" className="text-blue-600 hover:underline dark:text-blue-500">
+									<a href="/privacy" className="text-blue-600 hover:underline dark:text-blue-500">
 										Privacy Policy
 									</a>
 								</div>
