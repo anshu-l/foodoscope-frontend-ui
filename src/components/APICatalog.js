@@ -53,51 +53,95 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
     const [maxApiUsage, setMaxApiUsage] = useState(10000);
 
     useEffect(() => {
-        if (!apis || !metricsStatus) return;
+        if (!apis || !Array.isArray(apis) || apis.length === 0) {
+            // Create default API entries if the API list is empty or invalid
+            const baseApis = [
+                { _id: "recipedb", name: "RecipeDB", description: "Recipe database API", subapis: [] },
+                { _id: "flavordb", name: "FlavorDB", description: "Flavor database API", subapis: [] }
+            ];
+            
+            // Create a default enriched API structure even if we don't have metrics data
+            const enriched = baseApis.map((api) => {
+                return {
+                    ...api,
+                    usage: 0,
+                    subapis: api.subapis || []
+                };
+            });
 
+            // If we have metrics data, enhance the enriched APIs
+            if (metricsStatus) {
+                // Try to extract target usage data if available
         const targetUsageMap = {};
-        (metricsStatus.proxy?.allTargets || []).forEach(({ target, count }) => {
+                if (metricsStatus?.proxy?.allTargets && Array.isArray(metricsStatus.proxy.allTargets)) {
+                    metricsStatus.proxy.allTargets.forEach(({ target, count }) => {
+                        if (target && count !== undefined) {
             targetUsageMap[target] = count;
-        });
-
-        const endpointList = metricsStatus.allEndpoints || [];
-
-        const getApiTypeFromEndpoint = (endpoint) => {
-            if (endpoint.includes("/recipe2-api")) return "RecipeDB";
-            if (endpoint.includes("/api/")) return "FlavorDB";
-            return null;
-        };
-
-        const groupedSubApis = {};
-        endpointList.forEach(({ endpoint, count, avgResponseTime, errorCount }) => {
-            const apiType = getApiTypeFromEndpoint(endpoint);
+                        }
+                    });
+                }
+                
+                // Try to extract endpoint data if available
+                let endpointList = [];
+                if (metricsStatus.allEndpoints && Array.isArray(metricsStatus.allEndpoints)) {
+                    endpointList = metricsStatus.allEndpoints;
+                } else if (metricsStatus.proxy?.allProxiedEndpoints && Array.isArray(metricsStatus.proxy.allProxiedEndpoints)) {
+                    endpointList = metricsStatus.proxy.allProxiedEndpoints;
+                }
+                
+                if (Array.isArray(endpointList) && endpointList.length > 0) {
+                    // Map the endpoints to their corresponding API
+                    const groupedSubApis = {};
+                    
+                    endpointList.forEach((endpoint) => {
+                        if (!endpoint) return;
+                        
+                        const endpointStr = typeof endpoint === 'string' ? endpoint : endpoint.endpoint || endpoint.url || endpoint.path || "";
+                        const count = typeof endpoint === 'object' ? (endpoint.count || endpoint.requests || 0) : 0;
+                        const avgResponseTime = typeof endpoint === 'object' ? (endpoint.avgResponseTime || 0) : 0;
+                        const errorCount = typeof endpoint === 'object' ? (endpoint.errorCount || 0) : 0;
+                        
+                        if (!endpointStr) return;
+                        
+                        // Determine which API this endpoint belongs to
+                        let apiType = null;
+                        if (endpointStr.includes("/recipe") || endpointStr.includes("recipe2-api")) apiType = "RecipeDB";
+                        else if (endpointStr.includes("/api/") || endpointStr.includes("flavor")) apiType = "FlavorDB";
+                        
             if (!apiType) return;
 
             if (!groupedSubApis[apiType]) groupedSubApis[apiType] = [];
 
             groupedSubApis[apiType].push({
-                _id: endpoint,
-                name: endpoint.split(" ").pop(),
-                url: endpoint,
+                            _id: endpointStr,
+                            name: endpointStr.split("/").pop() || endpointStr,
+                            url: endpointStr,
                 usage: count,
                 avgResponseTime,
                 errorCount
             });
         });
 
-        const enriched = apis.map((api) => {
+                    // Update the enriched APIs with this data
+                    enriched.forEach((api, index) => {
             const name = api.name;
             const target =
-                name === "RecipeDB" ? "recipe2-api"
-                : name === "FlavorDB" ? "api"
-                : null;
-
-            return {
-                ...api,
-                usage: targetUsageMap[target] || 0,
-                subapis: groupedSubApis[name] || []
-            };
-        });
+                            name === "RecipeDB" ? "recipe2-api" :
+                            name === "FlavorDB" ? "api" :
+                            null;
+                        
+                        // Update usage data if available
+                        if (target && targetUsageMap[target] !== undefined) {
+                            enriched[index].usage = targetUsageMap[target];
+                        }
+                        
+                        // Update subapis if available
+                        if (groupedSubApis[name]) {
+                            enriched[index].subapis = groupedSubApis[name];
+                        }
+                    });
+                }
+            }
 
         setEnrichedApis(enriched);
         
@@ -107,7 +151,100 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
             const maxUsage = Math.max(...allUsages);
             setMaxApiUsage(maxUsage > 0 ? maxUsage : 10000);
         }
-    }, [apis, metricsStatus]);
+        } else {
+            // Process actual API data
+            const enriched = apis.map((api) => {
+                return {
+                    ...api,
+                    usage: 0,
+                    subapis: api.subapis || []
+                };
+            });
+
+            // If we have metrics data, enhance the enriched APIs
+            if (metricsStatus) {
+                // Try to extract target usage data if available
+                const targetUsageMap = {};
+                if (metricsStatus?.proxy?.allTargets && Array.isArray(metricsStatus.proxy.allTargets)) {
+                    metricsStatus.proxy.allTargets.forEach(({ target, count }) => {
+                        if (target && count !== undefined) {
+                            targetUsageMap[target] = count;
+                        }
+                    });
+                }
+                
+                // Try to extract endpoint data if available
+                let endpointList = [];
+                if (metricsStatus.allEndpoints && Array.isArray(metricsStatus.allEndpoints)) {
+                    endpointList = metricsStatus.allEndpoints;
+                } else if (metricsStatus.proxy?.allProxiedEndpoints && Array.isArray(metricsStatus.proxy.allProxiedEndpoints)) {
+                    endpointList = metricsStatus.proxy.allProxiedEndpoints;
+                }
+                
+                if (Array.isArray(endpointList) && endpointList.length > 0) {
+                    // Map the endpoints to their corresponding API
+                    const groupedSubApis = {};
+                    
+                    endpointList.forEach((endpoint) => {
+                        if (!endpoint) return;
+                        
+                        const endpointStr = typeof endpoint === 'string' ? endpoint : endpoint.endpoint || endpoint.url || endpoint.path || "";
+                        const count = typeof endpoint === 'object' ? (endpoint.count || endpoint.requests || 0) : 0;
+                        const avgResponseTime = typeof endpoint === 'object' ? (endpoint.avgResponseTime || 0) : 0;
+                        const errorCount = typeof endpoint === 'object' ? (endpoint.errorCount || 0) : 0;
+                        
+                        if (!endpointStr) return;
+                        
+                        // Determine which API this endpoint belongs to
+                        let apiType = null;
+                        if (endpointStr.includes("/recipe") || endpointStr.includes("recipe2-api")) apiType = "RecipeDB";
+                        else if (endpointStr.includes("/api/") || endpointStr.includes("flavor")) apiType = "FlavorDB";
+                        
+                        if (!apiType) return;
+                        
+                        if (!groupedSubApis[apiType]) groupedSubApis[apiType] = [];
+                        
+                        groupedSubApis[apiType].push({
+                            _id: endpointStr,
+                            name: endpointStr.split("/").pop() || endpointStr,
+                            url: endpointStr,
+                            usage: count,
+                            avgResponseTime,
+                            errorCount
+                        });
+                    });
+                    
+                    // Update the enriched APIs with this data
+                    enriched.forEach((api, index) => {
+                        const name = api.name;
+                        const target =
+                            name === "RecipeDB" ? "recipe2-api" :
+                            name === "FlavorDB" ? "api" :
+                            null;
+                        
+                        // Update usage data if available
+                        if (target && targetUsageMap[target] !== undefined) {
+                            enriched[index].usage = targetUsageMap[target];
+                        }
+                        
+                        // Update subapis if available
+                        if (groupedSubApis[name]) {
+                            enriched[index].subapis = groupedSubApis[name];
+                        }
+                    });
+                }
+            }
+
+            setEnrichedApis(enriched);
+            
+            // Calculate max usage across all APIs for the main catalog view
+            if (enriched.length > 0) {
+                const allUsages = enriched.map(api => api.usage || 0);
+                const maxUsage = Math.max(...allUsages);
+                setMaxApiUsage(maxUsage > 0 ? maxUsage : 10000);
+            }
+        }
+    }, [apis, metricsStatus]); // Only run when apis or metricsStatus change
 
     const apiLogos = {
         RecipeDB: recipeDB_logo,
@@ -190,6 +327,7 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
     };
 
     const formatNumber = (num) => {
+        if (num === undefined || num === null) return '0';
         if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
         if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
         return num.toString();
@@ -399,10 +537,12 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
 
     const filteredApis = filterAndSort(
         (enrichedApis || [])
-            .filter(api => api.name === "RecipeDB" || api.name === "FlavorDB")
+            .filter(api => api && api.name)
             .sort((a, b) => {
                 const order = ["RecipeDB", "FlavorDB"];
-                return order.indexOf(a.name) - order.indexOf(b.name);
+                const indexA = order.indexOf(a.name);
+                const indexB = order.indexOf(b.name);
+                return (indexA !== -1 ? indexA : 999) - (indexB !== -1 ? indexB : 999);
             })
     );
     

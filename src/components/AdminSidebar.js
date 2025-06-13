@@ -118,7 +118,13 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
                       {userInfo.name || "Admin User"}
                     </span>
                     <span className="text-gray-400 text-xs">
-                      Administrator
+                      {(() => {
+                        if (userInfo.accessLevel === 0) return "SuperAdmin";
+                        if (userInfo.accessLevel === 1) return "CRMAdmin";
+                        if (userInfo.accessLevel === 2) return "APIManager";
+                        if (userInfo.accessLevel === 3) return "Support";
+                        return "User";
+                      })()}
                     </span>
                   </div>
                 </div>

@@ -44,7 +44,13 @@ export function AuthProvider({ children }) {
     });
 
     storeToken(response.data.token);
-    await fetchProfile();
+    const userProfile = await fetchProfile();
+    
+    // If user is accessLevel 0 or 1, set a flag to redirect to admin panel
+    if (userProfile && (userProfile.accessLevel === 0 || userProfile.accessLevel === 1)) {
+      localStorage.setItem("redirectToAdmin", "true");
+    }
+    
     return response;
   }
 
@@ -208,10 +214,11 @@ export function AuthProvider({ children }) {
   }
 
   function getProfile() {
+    // Only return what we already have in state or from localStorage
+    // but don't update state during render
     if (profile) return profile;
-    const returnVal = JSON.parse(localStorage.getItem("userInfo"));
-    if (returnVal) setProfile(returnVal);
-    return returnVal;
+    const storedProfile = JSON.parse(localStorage.getItem("userInfo"));
+    return storedProfile || null;
   }
 
   function logout() {
@@ -287,27 +294,22 @@ export function AuthProvider({ children }) {
     }
   }
 
+  // Load profile from localStorage on mount
   useEffect(() => {
-    const storedProfile = localStorage.getItem("userInfo");
-    if (storedProfile) {
-      setProfile(JSON.parse(storedProfile));
+    if (!profile) {
+      const storedProfile = JSON.parse(localStorage.getItem("userInfo"));
+      if (storedProfile) {
+        setProfile(storedProfile);
+      }
     }
-    
+  }, []);
+
+  useEffect(() => {
     // Only attempt to fetch profile if there's a token (user is logged in)
     const token = getToken();
     if (token && token !== 0) {
       fetchProfile();
-      
-      // Set up a polling interval for profile updates, but only for logged-in users
-      const intervalId = setInterval(() => {
-        // Check if token still exists before making API call
-        const currentToken = getToken();
-        if (currentToken && currentToken !== 0) {
-          fetchProfile();
-        }
-      }, 30000); // Check every 30 seconds
-      
-      return () => clearInterval(intervalId);
+      // No polling interval - just fetch once
     }
   }, []);
 

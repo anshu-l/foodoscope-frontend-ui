@@ -256,8 +256,7 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
-
-                {userInfo?.isAdmin && (
+                {(userInfo?.accessLevel === 0 || userInfo?.accessLevel === 1) && (
                     <button 
                       onClick={() => { navigate('/admin'); setDropdownOpen(false); }}
                       className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
@@ -529,21 +528,6 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             </>
           )}
 
-          {("isAdmin" in userInfo || userInfo.isModerator) && (
-            <Badge
-              color={(() => {
-                if ("isAdmin" in userInfo) return "purple";
-                if (userInfo.isModerator) return "pink";
-              })()}
-              size="sm"
-            >
-              {(() => {
-                if ("isAdmin" in userInfo) return "Admin";
-                if (userInfo.isModerator) return "Moderator";
-              })()}
-            </Badge>
-          )}
-
           <div className="relative" ref={notificationDropdownRef}>
             <button
               className="relative p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-700"
@@ -690,8 +674,7 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
             >
               <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-gray-800 ring-1 ring-black ring-opacity-5 border border-gray-100 dark:border-gray-700 overflow-hidden z-50 dropdown-menu">
                 <div className="py-1 bg-white dark:bg-gray-800">
-
-                {userInfo?.isAdmin && (
+                {(userInfo?.accessLevel === 0 || userInfo?.accessLevel === 1) && (
                     <button 
                       onClick={() => { navigate('/admin'); setDropdownOpen(false); }}
                       className="flex w-full items-center px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
@@ -980,7 +963,8 @@ export default function Navigation({ stay }) {
 
   const linkDashboardTo = (userInfo) => {
     if (!userInfo) return '/';
-    if (userInfo.isAdmin === true || userInfo.isModerator === true) {
+    // Allow both accessLevel 0 (SuperAdmin) and accessLevel 1 (CRMAdmin) to access the admin panel
+    if (userInfo.accessLevel !== undefined && (userInfo.accessLevel === 0 || userInfo.accessLevel === 1)) {
       return "/admin";
     }
     return "/";

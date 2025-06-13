@@ -116,7 +116,7 @@ export default function ManageEducationPlanModal({
 
   return (
     <>
-      {userInfo.isModerator ? (
+      {userInfo.accessLevel === 3 ? (
         <Button disabled={true} color="gray" className="w-44">
           Already Educational
         </Button>

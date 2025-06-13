@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Avatar, Badge } from "flowbite-react";
+import { Avatar } from "flowbite-react";
 import { 
   HiOutlineUser, 
   HiOutlineKey, 
@@ -90,20 +90,22 @@ const ProfileSidebar = ({
             className="absolute bottom-0 right-0 bg-white dark:bg-gray-800 rounded-full p-1 text-gray-600 dark:text-white cursor-pointer text-2xl"
             title="Change Avatar"
           />
-          {userInfo && ("isAdmin" in userInfo || userInfo.isModerator) && (
-            <Badge
-              color={(() => {
-                if ("isAdmin" in userInfo) return "purple";
-                if (userInfo.isModerator) return "pink";
-              })()}
-              size="sm"
-              className="absolute top-0 right-0"
-            >
+          {userInfo && (userInfo.accessLevel !== undefined && userInfo.accessLevel < 4) && (
+            <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-medium ${
+              userInfo.accessLevel === 0 ? "bg-yellow-100 text-yellow-600 dark:bg-yellow-500 dark:text-yellow-200" :
+              userInfo.accessLevel === 1 ? "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300" :
+              userInfo.accessLevel === 2 ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300" :
+              userInfo.accessLevel === 3 ? "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300" :
+              "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"
+            }`}>
               {(() => {
-                if ("isAdmin" in userInfo) return "Admin";
-                if (userInfo.isModerator) return "Moderator";
+                if (userInfo.accessLevel === 0) return "SuperAdmin";
+                if (userInfo.accessLevel === 1) return "CRMAdmin";
+                if (userInfo.accessLevel === 2) return "APIManager";
+                if (userInfo.accessLevel === 3) return "Support";
+                return "User";
               })()}
-            </Badge>
+            </div>
           )}
         </div>
         <h5 className="text-xl font-medium text-gray-900 dark:text-white">

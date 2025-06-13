@@ -30,8 +30,7 @@ export default function LoginModal() {
     const userInfo = getProfile();
     navigate(
       (() => {
-        if (userInfo.isAdmin === true) return "/admin";
-        if (userInfo.isModerator === true) return "/admin";
+        if (userInfo.accessLevel === 0 || userInfo.accessLevel === 1 || userInfo.accessLevel === 2 || userInfo.accessLevel === 3) return "/admin";
         return "/";
       })()
     );

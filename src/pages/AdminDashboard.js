@@ -83,62 +83,63 @@ const AdminDashboard = () => {
   // MISC
   const { getToken, getProfile, logout } = useAuth();
   const navigate = useNavigate();
-  const userInfo = getProfile();
+  const userInfo = getProfile() || {};
 
   // REDIRECTION
   // Redirect without Authorization
-  if (!userInfo.isAdmin && !userInfo.isModerator) {
-    navigate("/");
-  }
+  useEffect(() => {
+    // Allow both accessLevel 0 (SuperAdmin) and accessLevel 1 to access the admin panel
+    if (userInfo && userInfo.accessLevel !== undefined && userInfo.accessLevel !== 0 && userInfo.accessLevel !== 1) {
+      navigate("/");
+    }
+  }, [userInfo, navigate]);
 
   // FETCHING FUNCTIONS
   // these functions fetch the information for state variables above
   const fetchApiList = async () => {
     // fetches the list of apis
-    const token = await getToken();
-    const result = await axios
-      .get("/apis", {
+    try {
+      const token = await getToken();
+      const result = await axios.get("/apis", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      })
-      .catch(async (error) => {
-        if (error.response.status === 401) {
-          logout();
-        } else {
-          console.log("Unable to fetch APIs");
-        }
       });
-
-    setApisList(result.data.apis);
+      
+      setApisList(result.data.apis || []);
+    } catch (error) {
+      if (error.response?.status === 401) {
+        logout();
+      }
+      setApisList([]);
+    }
   };
 
   const fetchSubscriptionEmails = async () => {
     try {
       const token = await getToken();
-      const response = await axios.get("https://api.foodoscope.com/developerContact", {
+      const response = await axios.get("/developerContact", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
       
       // Transform the data into the format our EmailInbox component expects
-      const formattedEmails = response.data.map((contact, index) => ({
+      const formattedEmails = Array.isArray(response.data) ? response.data.map((contact, index) => ({
         id: index + 1,
-        from: contact.name,
-        email: contact.email,
+        from: contact.name || 'Unknown',
+        email: contact.email || '',
         subject: `Query from ${contact.organisationName || 'Organization'}`,
-        message: contact.query,
-        timestamp: "Recently", // Can improve with actual timestamp if provided by API
+        message: contact.query || '',
+        timestamp: contact.createdAt ? new Date(contact.createdAt).toLocaleDateString() : "Recently",
         read: false,
         important: false,
         contactNumber: contact.contactNumber,
         organisationName: contact.organisationName
-      }));
+      })) : [];
       
       setSubscriptionEmails(formattedEmails);
     } catch (error) {
-      console.error("Error fetching subscription emails:", error);
       // Fall back to sample data if API fails
       setSubscriptionEmails([
         {
@@ -152,18 +153,6 @@ const AdminDashboard = () => {
           important: true,
           contactNumber: "+1234567890",
           organisationName: "Tech Solutions Inc."
-        },
-        {
-          id: 2,
-          from: "Sarah Johnson",
-          email: "sarah@foodtech.com",
-          subject: "Subscription Plan Questions",
-          message: "We're interested in your premium plan. Could you provide more details about the features?",
-          timestamp: "Yesterday",
-          read: true,
-          important: false,
-          contactNumber: "+1987654321",
-          organisationName: "FoodTech Innovations"
         }
       ]);
     }
@@ -179,20 +168,19 @@ const AdminDashboard = () => {
       });
       
       // Transform the data into the format our EmailInbox component expects
-      const formattedEmails = response.data.map((inquiry, index) => ({
+      const formattedEmails = Array.isArray(response.data) ? response.data.map((inquiry, index) => ({
         id: index + 1,
         from: inquiry.fullname || 'Anonymous',
         email: inquiry.email || '',
-        subject: 'Website Inquiry',
+        subject: inquiry.subject || 'Website Inquiry',
         message: inquiry.message || '',
-        timestamp: inquiry.createdAt || "Recently", // Use timestamp if available
+        timestamp: inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString() : "Recently",
         read: false,
         important: false
-      }));
+      })) : [];
       
       setInquiryEmails(formattedEmails);
     } catch (error) {
-      console.error("Error fetching inquiry emails:", error);
       // Fall back to sample data if API fails
       setInquiryEmails([
         {
@@ -214,6 +202,14 @@ const AdminDashboard = () => {
     try {
       setIsLoading(true);
       const token = await getToken();
+      
+      // Skip the API call if there's no valid token
+      if (!token || token === 0) {
+        console.log("No valid token available");
+        setIsLoading(false);
+        return;
+      }
+      
       const result = await axios.get("/users", {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -233,17 +229,19 @@ const AdminDashboard = () => {
       const paidUsers = allUsers.filter(user => user.plan && user.plan !== "trial" && user.plan !== "free").length;
       
       // Update dashboard stats with real data
-      setDashboardStats({
-        ...dashboardStats,
+      setDashboardStats(prev => ({
+        ...prev,
         totalUsers: allUsers.length,
         activeUsers: activeUsers,
         paidUsers: paidUsers
-      });
+      }));
     } catch (error) {
       console.error("Error fetching users:", error);
       if (error.response?.status === 401) {
         logout();
       }
+      // Set empty users array to prevent undefined errors
+      setUsers([]);
     } finally {
       setIsLoading(false);
     }
@@ -257,22 +255,50 @@ const AdminDashboard = () => {
           Authorization: `Bearer ${token}`,
         },
       });
-      setMetricsStatus(response.data);
+      
+      // Process the metrics data before setting it
+      const metricsData = response.data;
+      
+      // Make sure the allEndpoints array is properly formatted
+      if (!metricsData.allEndpoints && metricsData.proxy?.allProxiedEndpoints) {
+        metricsData.allEndpoints = metricsData.proxy.allProxiedEndpoints.map(endpoint => {
+          return {
+            endpoint: endpoint,
+            count: 1, // Default count
+            method: 'GET' // Default method
+          };
+        });
+      }
+      
+      setMetricsStatus(metricsData);
     } catch (error) {
-      console.error("Error fetching metrics status:", error);
       setMetricsStatus(null);
     }
   };
 
+  // Handle updates for all data
   const handleUpdates = async () => {
-    // does a one time update of useState variables
-    await fetchUsers();
-    await fetchApiList();
-    await fetchSubscriptionEmails();
-    await fetchInquiryEmails();
-    await fetchMetricsStatus();
-    // Reset to first page after refresh
-    setCurrentPage(1);
+    try {
+      setIsLoading(true);
+      // Only fetch data if user is authenticated
+      const token = await getToken();
+      if (!token || token === 0) {
+        console.log("No valid token available for updates");
+        return;
+      }
+      
+      await fetchUsers();
+      await fetchApiList();
+      await fetchSubscriptionEmails();
+      await fetchInquiryEmails();
+      await fetchMetricsStatus();
+      // Reset to first page after refresh
+      setCurrentPage(1);
+    } catch (error) {
+      console.error("Error updating data:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   // Handle starting a reply to an email
@@ -293,29 +319,49 @@ const AdminDashboard = () => {
     }, 3000); // Highlight for 3 seconds
   };
 
+  // Initial data loading
   useEffect(() => {
-    (async () => {
-      // calls and fetchUsers function
+    // This effect will run only once when the component mounts
+    const loadInitialData = async () => {
       try {
+        // Check if user is authenticated before loading data
+        const token = getToken();
+        if (!token || token === 0) {
+          return;
+        }
+        
+        setIsLoading(true);
         await fetchUsers();
         await fetchApiList();
         await fetchSubscriptionEmails();
         await fetchInquiryEmails();
         await fetchMetricsStatus();
-        setShowType(3); // Set default to dashboard overview
-      } catch {
-        console.log("ERROR: While fetching users on mount");
+        setShowType(1); // Set default to user list
+      } catch (error) {
+        // Handle errors silently
+      } finally {
+        setIsLoading(false);
       }
-    })();
-  }, []);
+    };
+    
+    loadInitialData();
+  }, []); // Empty dependency array ensures this runs only once
 
   // fetch users on page change
-  useEffect(
-    () => async () => {
-      await fetchUsers();
-    },
-    [currentPage]
-  );
+  useEffect(() => {
+    const loadUsers = async () => {
+      try {
+        // Only fetch if we have a valid page and the component is mounted
+        if (currentPage > 0) {
+          await fetchUsers();
+        }
+      } catch (error) {
+        console.error("Error loading users for page:", error);
+      }
+    };
+    
+    loadUsers();
+  }, [currentPage]);
 
   const handleShowType = (val) => {
     // sets the show type
@@ -364,7 +410,10 @@ const AdminDashboard = () => {
       <APICatalog 
         apis={apisList} 
         metricsStatus={metricsStatus}
-        onApiClick={(api) => console.log("API clicked:", api)} 
+        onApiClick={(api) => {
+          // Pass the clicked API to the catalog component
+          return api;
+        }} 
       />
     );
   }

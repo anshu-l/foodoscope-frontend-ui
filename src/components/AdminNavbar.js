@@ -343,7 +343,13 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
                   {adminName}
                 </span>
                 <span className="text-xs text-gray-400">
-                  {adminProfile?.role || userInfo?.role || "Administrator"}
+                  {(() => {
+                    if (userInfo.accessLevel === 0) return "SuperAdmin";
+                    if (userInfo.accessLevel === 1) return "CRMAdmin";
+                    if (userInfo.accessLevel === 2) return "APIManager";
+                    if (userInfo.accessLevel === 3) return "Support";
+                    return "User";
+                  })()}
                 </span>
               </div>
               <svg 

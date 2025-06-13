@@ -32,7 +32,7 @@ export default function ApiCatalog({ apisList, handleUpdates }) {
                   handleUpdates={handleUpdates}
                 />
                 {
-                  (!userInfo.isModerator) && (
+                  (userInfo.accessLevel === 0) && (
                     <><ManageAPIModal
                       action="Edit"
                       apiID={api._id}
@@ -69,7 +69,7 @@ export default function ApiCatalog({ apisList, handleUpdates }) {
                       <Table.Cell>{subAPI.url}</Table.Cell>
                       <Table.Cell className="flex flex-row-reverse gap-4">
                       {
-                        (!userInfo.isModerator) && (<DeleteEntityModal
+                        (userInfo.accessLevel === 0) && (<DeleteEntityModal
                           entity={"SubAPI"}
                           apiID={api._id}
                           subApiID={subAPI._id}

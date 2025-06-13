@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Spinner, Modal, Button, Tooltip } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
+import UserProfileDetailModal from "../modals/userProfileDetailModal";
 import { 
   HiSearch, 
   HiOutlineFilter, 
@@ -25,7 +26,7 @@ import {
 const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, highlightedUser }) => {
   const { getToken } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortField, setSortField] = useState("createdAt");
+  const [sortField, setSortField] = useState("joiningDate");
   const [sortDirection, setSortDirection] = useState("desc");
   const [showFilters, setShowFilters] = useState(false);
   const [roleFilter, setRoleFilter] = useState("all");
@@ -48,9 +49,11 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     // Role filter
     const matchesRole = 
       roleFilter === "all" || 
-      (roleFilter === "admin" && user.isAdmin) ||
-      (roleFilter === "moderator" && user.isModerator) ||
-      (roleFilter === "user" && !user.isAdmin && !user.isModerator);
+      (roleFilter === "admin" && user.accessLevel === 0) ||
+      (roleFilter === "crm" && user.accessLevel === 1) ||
+      (roleFilter === "api" && user.accessLevel === 2) ||
+      (roleFilter === "moderator" && user.accessLevel === 3) ||
+      (roleFilter === "user" && (user.accessLevel === 4 || user.accessLevel === undefined));
     
     // Plan filter
     const matchesPlan = 
@@ -85,9 +88,12 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     // Handle role sorting with case insensitivity
     else if (sortField === "role") {
       const getRoleValue = (user) => {
-        if (user.isAdmin) return "admin";
-        if (user.isModerator) return "moderator";
-        return "user";
+        // Return a value that can be sorted based on accessLevel
+        if (user.accessLevel === 0) return "0-SuperAdmin";
+        if (user.accessLevel === 1) return "1-CRMAdmin";
+        if (user.accessLevel === 2) return "2-APIManager";
+        if (user.accessLevel === 3) return "3-SupportCoordinator";
+        return "4-User";
       };
       valA = getRoleValue(a);
       valB = getRoleValue(b);
@@ -219,22 +225,33 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
   const updateUserRole = async (userId, role) => {
     try {
       const token = await getToken();
-      const roleUpdate = {};
+      let accessLevel = 4; // Default regular user
       
       if (role === "admin") {
-        roleUpdate.isAdmin = true;
-        roleUpdate.isModerator = false;
+        accessLevel = 0; // SuperAdmin
+      } else if (role === "crm") {
+        accessLevel = 1; // CRMAdmin
+      } else if (role === "api") {
+        accessLevel = 2; // APIManager
       } else if (role === "moderator") {
-        roleUpdate.isAdmin = false;
-        roleUpdate.isModerator = true;
-      } else {
-        roleUpdate.isAdmin = false;
-        roleUpdate.isModerator = false;
+        accessLevel = 3; // SupportCoordinator
+      } else if (role === "educational") {
+        // For educational, we keep the user level but set the educational flag
+        await axios.put(
+          `/users/${userId}`,
+          { educationalAccount: true },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        setToastMessage(`User set to Educational successfully`);
+        setShowToast(true);
+        setIsUserModalOpen(false);
+        handleUpdates();
+        return;
       }
       
       await axios.put(
         `/users/${userId}`,
-        roleUpdate,
+        { accessLevel },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       
@@ -252,9 +269,15 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
   // Get user role badge color
   const getRoleBadgeColor = (role) => {
     switch (role) {
-      case "admin": return "bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-300";
-      case "moderator": return "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300";
-      case "educational": return "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300";
+      case "SuperAdmin": return "bg-yellow-100 text-yellow-600 dark:bg-yellow-500/20 dark:text-yellow-200"; // Brighter golden for highest authority
+      case "CRMAdmin": return "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300"; // Elegant purple for high status
+      case "APIManager": return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"; // Clean professional blue
+      case "SupportCoordinator": return "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300"; // Distinct professional teal
+      case "User": return "bg-gray-100 text-gray-800 dark:bg-gray-700/30 dark:text-gray-300";
+      // Keeping old cases for backward compatibility
+      case "admin": return "bg-yellow-100 text-yellow-600 dark:bg-yellow-500/20 dark:text-yellow-200"; // Match SuperAdmin
+      case "moderator": return "bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300"; // Match SupportCoordinator
+      case "educational": return "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300"; // Match CRMAdmin
       default: return "bg-gray-100 text-gray-800 dark:bg-gray-700/30 dark:text-gray-300";
     }
   };
@@ -279,13 +302,22 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
       );
     }
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-300">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-pink-50 text-pink-600 dark:bg-pink-900/10 dark:text-pink-200">
         Pending
       </span>
     );
   };
 
-  // Get user plan (updated to use the API's plan field)
+  // Get user role from accessLevel
+  const getUserRole = (user) => {
+    if (user.accessLevel === 0) return "SuperAdmin";
+    if (user.accessLevel === 1) return "CRMAdmin";
+    if (user.accessLevel === 2) return "APIManager";
+    if (user.accessLevel === 3) return "SupportCoordinator";
+    return "User";
+  };
+
+  // Get user plan
   const getUserPlan = (user) => {
     if (user.educationalAccount) return "Educational";
     return user.plan ? (user.plan === "trial" ? "Trial" : user.plan.charAt(0).toUpperCase() + user.plan.slice(1)) : "Free";
@@ -319,7 +351,7 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
               setSearchTerm("");
               setRoleFilter("all");
               setStatusFilter("all");
-              setSortField("createdAt");
+              setSortField("joiningDate");
               setSortDirection("desc");
               setCurrentPage(1);
               handleUpdates();
@@ -372,8 +404,10 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
             >
               <option value="all">All Roles</option>
               <option value="user">User</option>
-              <option value="moderator">Moderator</option>
-              <option value="admin">Admin</option>
+              <option value="moderator">Support Coordinator</option>
+              <option value="admin">Super Admin</option>
+              <option value="crm">CRM Admin</option>
+              <option value="api">API Manager</option>
             </select>
           </div>
 
@@ -399,7 +433,7 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
               onChange={(e) => handleSort(e.target.value)}
               className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#161616] text-gray-800 dark:text-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
             >
-              <option value="createdAt">Date Created</option>
+              <option value="joiningDate">Date Created</option>
               <option value="name">Name</option>
               <option value="email">Email</option>
               <option value="tokens">Tokens</option>
@@ -468,8 +502,8 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
                         </div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleBadgeColor(user.isAdmin ? "admin" : user.isModerator ? "moderator" : "user")}`}>
-                          {user.isAdmin ? "Admin" : user.isModerator ? "Moderator" : "User"}
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getRoleBadgeColor(getUserRole(user))}`}>
+                          {getUserRole(user)}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
@@ -588,286 +622,19 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
 
       {/* User Details Modal */}
       {selectedUser && (
-        <Modal
-          show={isUserModalOpen}
+        <UserProfileDetailModal
+          isOpen={isUserModalOpen}
           onClose={() => setIsUserModalOpen(false)}
-          size="5xl"
-          position="center"
-          popup
-          theme={{
-            root: {
-              base: "fixed top-0 right-0 left-0 z-50 h-modal h-screen overflow-y-auto overflow-x-hidden md:inset-0 md:h-full",
-              show: {
-                on: "flex bg-gray-900 bg-opacity-80 dark:bg-opacity-90 backdrop-blur-sm",
-                off: "hidden"
-              }
-            },
-            content: {
-              base: "relative h-full w-full p-4 md:h-auto",
-              inner: "relative rounded-xl bg-white shadow-2xl dark:bg-[#28292B] flex flex-col max-h-[85vh] max-w-7xl mx-auto"
-            }
-          }}
-        >
-          <Modal.Header className="px-6 pt-4 pb-3 border-b dark:border-gray-700 flex justify-between items-center" theme={{ close: { base: "ml-auto inline-flex items-center rounded-lg bg-transparent p-1.5 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white" } }}>
-            <div className="flex items-center">
-              <span className="text-xl font-semibold text-gray-900 dark:text-white">User Profile Details</span>
-            </div>
-          </Modal.Header>
-          <Modal.Body className="p-0 overflow-y-auto">
-            <div className="grid grid-cols-12 h-full">
-              {/* Left sidebar with user profile */}
-              <div className="col-span-3 bg-gray-100 dark:bg-[#1E1F21] py-8 px-6">
-                <div className="flex flex-col items-center">
-                  <div className="mb-4">
-                    <div className="h-24 w-24 rounded-full overflow-hidden flex items-center justify-center bg-blue-500 text-white text-3xl font-bold">
-                      {selectedUser.imageUrl ? (
-                        <img
-                          src={selectedUser.imageUrl}
-                          alt={getUserDisplayName(selectedUser)}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        getUserInitial(selectedUser).toUpperCase()
-                      )}
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-white text-center">
-                    {getUserDisplayName(selectedUser)}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mt-1 text-center">
-                    {selectedUser.email}
-                  </p>
-                  
-                  {/* <div className="mt-4 flex justify-center">
-                    <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
-                      Active Account
-                    </span>
-                  </div>
-                  <div className="mt-2 flex justify-center">
-                    {getVerificationBadge(selectedUser)}
-                  </div>
-                  <div className="mt-2 flex justify-center">
-                    <span className={`inline-flex items-center px-3 py-1 rounded-md text-xs font-medium ${getPlanBadgeColor(getUserPlan(selectedUser))}`}>
-                      {getUserPlan(selectedUser)} Plan
-                    </span>
-                  </div> */}
-
-                  {/* Token & Joined information */}
-                  {/* <div className="w-full mt-8 grid grid-cols-2 gap-3">
-                    <div className="bg-white dark:bg-[#161616] rounded-md p-3 text-center shadow-sm">
-                      <div className="font-bold text-gray-800 dark:text-white text-lg">
-                        {getUserTokens(selectedUser).toLocaleString()}
-                      </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Tokens</p>
-                    </div>
-                    <div className="bg-white dark:bg-[#161616] rounded-md p-3 text-center shadow-sm">
-                      <div className="text-gray-800 dark:text-white text-sm">
-                        {selectedUser.createdAt ? new Date(selectedUser.createdAt).toLocaleDateString() : "Unknown"}
-                      </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Joined</p>
-                    </div>
-                  </div> */}
-                </div>
-              </div>
-
-              {/* Right side content */}
-              <div className="col-span-9 py-4 px-5 overflow-y-auto max-h-[60vh]">
-                <div className="grid grid-cols-2 gap-4">
-                  {/* Left column */}
-                  <div className="space-y-4">
-                    {/* Account Information */}
-                    <div className="bg-white dark:bg-[#1E1F21] rounded-lg p-5 shadow-sm">
-                      <h4 className="uppercase text-gray-600 dark:text-gray-400 text-sm font-medium mb-3">ACCOUNT INFORMATION</h4>
-                      <div className="space-y-4">
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-blue-600 dark:text-blue-400 mt-0.5">
-                            <HiIdentification className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">User ID</p>
-                            <p className="text-sm text-gray-800 dark:text-white break-words max-w-full pr-4">
-                              {selectedUser._id ? selectedUser._id : "N/A"}
-                            </p>
-                          </div>
-                        </div>
-                        
-                        {/* <div className="flex items-start">
-                          <div className="flex-shrink-0 text-green-600 dark:text-green-400 mt-0.5">
-                            <HiShieldCheck className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Verification Status</p>
-                            <p className="text-sm text-gray-800 dark:text-white">
-                              {selectedUser.verified ? "Verified" : "Pending Verification"}
-                            </p>
-                          </div>
-                        </div> */}
-                        
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-purple-600 dark:text-purple-400 mt-0.5">
-                            <HiAcademicCap className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Subscription Plan</p>
-                            <p className="text-sm text-gray-800 dark:text-white">
-                              {getUserPlan(selectedUser)}
-                            </p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-amber-600 dark:text-amber-400 mt-0.5">
-                            <HiCalendar className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Joined Date</p>
-                            <p className="text-sm text-gray-800 dark:text-white">
-                              {selectedUser.createdAt ? new Date(selectedUser.createdAt).toLocaleDateString() : "Not available"}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Right column */}
-                  <div className="space-y-4">
-                    {/* Contact Information */}
-                    <div className="bg-white dark:bg-[#1E1F21] rounded-lg p-5 shadow-sm">
-                      <h4 className="uppercase text-gray-600 dark:text-gray-400 text-sm font-medium mb-3">CONTACT</h4>
-                      <div className="space-y-4">
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-blue-600 dark:text-blue-400 mt-0.5">
-                            <HiMail className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Email Address</p>
-                            <p className="text-sm text-gray-800 dark:text-white">{selectedUser.email || "Not provided"}</p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-indigo-600 dark:text-indigo-400 mt-0.5">
-                            <HiPhone className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Phone</p>
-                            <p className="text-sm text-gray-800 dark:text-white">
-                              {selectedUser.phone || "Not provided"}
-                            </p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-start">
-                          <div className="flex-shrink-0 text-red-600 dark:text-red-400 mt-0.5">
-                            <HiLocationMarker className="h-5 w-5" />
-                          </div>
-                          <div className="ml-3">
-                            <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
-                            <p className="text-sm text-gray-800 dark:text-white">
-                              {selectedUser.location || "Not provided"}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Management Actions & Activity sections */}
-                <div className="grid grid-cols-1 gap-4 mt-4">
-                  {/* User Management Actions */}
-                  <div className="bg-white dark:bg-[#1E1F21] rounded-lg p-5 shadow-sm">
-                    <h4 className="uppercase text-gray-600 dark:text-gray-400 text-sm font-medium mb-4">USER MANAGEMENT ACTIONS</h4>
-                    <div className="flex flex-wrap gap-3">
-                      <Button 
-                        color="purple"
-                        size="sm"
-                        pill
-                        className="bg-purple-600 hover:bg-purple-700 border-none text-white"
-                        onClick={() => updateUserRole(selectedUser._id, "educational")}
-                      >
-                        <span className="flex items-center">
-                          Make Educational
-                        </span>
-                      </Button>
-                      
-                      <Button 
-                        color="blue"
-                        size="sm"
-                        pill
-                        className="bg-blue-600 hover:bg-blue-700 border-none text-white"
-                        onClick={() => updateUserRole(selectedUser._id, "moderator")}
-                      >
-                        <span className="flex items-center">
-                          Make Moderator
-                        </span>
-                      </Button>
-                      
-                      <Button 
-                        color={selectedUser.verified ? "dark" : "success"}
-                        size="sm"
-                        pill
-                        className={`${selectedUser.verified ? 'bg-gray-700 hover:bg-gray-800' : 'bg-green-600 hover:bg-green-700'} border-none text-white`}
-                        onClick={() => toggleUserStatus(selectedUser._id, selectedUser.verified, {stopPropagation: () => {}})}
-                      >
-                        <span className="flex items-center">
-                          {selectedUser.verified ? "Disable" : "Enable"}
-                        </span>
-                      </Button>
-                      
-                      <Button 
-                        color="failure"
-                        size="sm"
-                        pill
-                        className="bg-red-600 hover:bg-red-700 border-none text-white"
-                        onClick={() => {
-                          setIsUserModalOpen(false);
-                          setIsDeleteModalOpen(true);
-                        }}
-                      >
-                        <span className="flex items-center">
-                          Delete
-                        </span>
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Recent Activity */}
-                  <div className="bg-white dark:bg-[#1E1F21] rounded-lg p-5 shadow-sm">
-                    <h4 className="uppercase text-gray-600 dark:text-gray-400 text-sm font-medium mb-4">RECENT ACTIVITY</h4>
-                    <div className="grid grid-cols-3 gap-4">
-                      <div className="bg-gray-100 dark:bg-[#161616] rounded-lg p-4 text-center">
-                        <div className="text-2xl font-bold text-gray-800 dark:text-white">
-                          {getUserTokens(selectedUser).toLocaleString()}
-                        </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                          Remaining Tokens
-                        </div>
-                      </div>
-                      <div className="bg-gray-100 dark:bg-[#161616] rounded-lg p-4 text-center">
-                        <div className="text-2xl font-bold text-gray-800 dark:text-white">
-                          -
-                        </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                          Last Active
-                        </div>
-                      </div>
-                      <div className="bg-gray-100 dark:bg-[#161616] rounded-lg p-4 text-center">
-                        <div className="text-2xl font-bold text-gray-800 dark:text-white">
-                          -
-                        </div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                          API Calls Today
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Modal.Body>
-        </Modal>
+          selectedUser={selectedUser}
+          updateUserRole={updateUserRole}
+          toggleUserStatus={toggleUserStatus}
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          setIsUserModalOpen={setIsUserModalOpen}
+          getUserDisplayName={getUserDisplayName}
+          getUserInitial={getUserInitial}
+          getUserPlan={getUserPlan}
+          getUserTokens={getUserTokens}
+        />
       )}
 
       {/* Delete Confirmation Modal */}

@@ -34,10 +34,21 @@ const LoginPage = () => {
 
   const navigateAccordingToRole = () => {
     const userInfo = getProfile();
+    
+    // Check for the redirect flag
+    const shouldRedirectToAdmin = localStorage.getItem("redirectToAdmin") === "true";
+    if (shouldRedirectToAdmin) {
+      localStorage.removeItem("redirectToAdmin"); // Clear the flag
+      navigate("/admin");
+      return;
+    }
+    
+    // Fallback navigation based on role
     navigate(
       (() => {
-        if (userInfo.isAdmin === true) return "/admin";
-        if (userInfo.isModerator === true) return "/admin";
+        if (userInfo && (userInfo.accessLevel === 0 || userInfo.accessLevel === 1)) {
+          return "/admin";
+        }
         return "/";
       })()
     );
