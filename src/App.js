@@ -9,6 +9,7 @@ import "react-toastify/dist/ReactToastify.css";
 import CancellationRefundPage from "./pages/CancellationRefundPage";
 
 // Public Info Pages
+import PricingPlansPage from "./pages/PricingPlansPage"; 
 import ContactUsPage from "./pages/ContactUsPage";
 import AboutPage from "./pages/AboutPage";
 import TermsAndConditionsPage from "./pages/TermsAndConditionsPage";
@@ -57,6 +58,7 @@ function App() {
           <Routes>
             {/* 🔓 Public Static Pages */}
 
+            <Route path="/pricing" element={<PricingPlansPage />} />
             <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
 
             <Route path="/contact-us" element={<ContactUsPage />} />
