@@ -9,6 +9,30 @@ import {
 import { colorScale } from '../Utilities/helpers';
 
 const ErrorsChart = ({ data, themeColors }) => {
+  // Generate a distinct color for each status code
+  const getStatusCodeColor = (code, index) => {
+    // Base colors for different status code types
+    const baseColors = {
+      '2': ['#10b981', '#059669', '#34d399', '#6ee7b7', '#a7f3d0'],  // Success - green variants
+      '3': ['#3b82f6', '#2563eb', '#60a5fa', '#93c5fd', '#bfdbfe'],  // Redirection - blue variants
+      '4': ['#f59e0b', '#d97706', '#fbbf24', '#fcd34d', '#fef3c7'],  // Client Error - yellow/orange variants
+      '5': ['#ef4444', '#dc2626', '#f87171', '#fca5a5', '#fee2e2']   // Server Error - red variants
+    };
+    
+    // Get the first digit of the status code to determine the category
+    const category = code.charAt(0);
+    
+    // If we have a predefined color for this exact code, use it
+    if (baseColors[category]) {
+      // Use the index to pick a different variant within the same color family
+      const colorIndex = index % baseColors[category].length;
+      return baseColors[category][colorIndex];
+    }
+    
+    // Fallback to a generic color if we don't have a match
+    return colorScale(index, data.length);
+  };
+
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 md:p-6 h-[400px] flex flex-col">
       <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
@@ -33,12 +57,7 @@ const ErrorsChart = ({ data, themeColors }) => {
               {data?.map((entry, index) => (
                 <Cell 
                   key={`cell-${index}`} 
-                  fill={
-                    entry.code.startsWith('2') ? '#10b981' :  // Success - green
-                    entry.code.startsWith('3') ? '#3b82f6' :  // Redirection - blue
-                    entry.code.startsWith('4') ? '#f59e0b' :  // Client Error - yellow/orange
-                    '#ef4444'                                 // Server Error - red
-                  }
+                  fill={getStatusCodeColor(entry.code, index)}
                   className="transition-transform duration-300 hover:scale-105 origin-center"
                   strokeWidth={2}
                   stroke={themeColors.primary}
@@ -61,12 +80,8 @@ const ErrorsChart = ({ data, themeColors }) => {
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   const data = payload[0].payload;
-                  // Choose color based on status code type
-                  const statusColor = 
-                    data.code.startsWith('2') ? '#10b981' :  // Success
-                    data.code.startsWith('3') ? '#3b82f6' :  // Redirection
-                    data.code.startsWith('4') ? '#f59e0b' :  // Client Error
-                    '#ef4444';                              // Server Error
+                  // Get unique color for this status code
+                  const statusColor = getStatusCodeColor(data.code, payload[0].index);
                   
                   return (
                     <div className="backdrop-blur-md bg-gray-800/95 dark:bg-gray-800/95 p-3 rounded-lg shadow-xl border border-gray-700 dark:border-gray-600 transform transition-all">

@@ -9,6 +9,8 @@ import {
   faDownload,
   faSync,
   faPalette,
+  faLock,
+  faCrown
 } from "@fortawesome/free-solid-svg-icons";
 import { format, parse, isValid, isSameDay, isWithinInterval } from 'date-fns';
 import DatePicker from "react-datepicker";
@@ -28,6 +30,7 @@ import AnalyticsInfoModal from "../modals/AnalyticsInfoModal";
 // Utility imports
 import { detectAnomalies } from "../components/AnalyticsDashboard/Utilities/helpers";
 import THEMES from "../components/AnalyticsDashboard/Constants/themes";
+import { useAuth } from "../context/AuthContext";
 
 // API imports
 import { getUserMetrics, getUserMetricsRange } from "../api/analyticsService";
@@ -38,6 +41,10 @@ import '../styles/AnalyticsDashboard.css';
 const MotionDiv = motion.div;
 
 export default function AnalyticsDashboard() {
+  // Get user profile from auth context
+  const { getProfile, fetchProfile, PROFILE_UPDATE_EVENT } = useAuth();
+  const [userProfile, setUserProfile] = useState(getProfile());
+  
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [timeRange, setTimeRange] = useState('30d');
@@ -64,13 +71,118 @@ export default function AnalyticsDashboard() {
 
   const themeColors = THEMES[selectedTheme];
 
+  // Listen for profile updates
+  useEffect(() => {
+    const handleProfileUpdate = (event) => {
+      if (event.detail) {
+        setUserProfile(event.detail);
+      }
+    };
+    
+    window.addEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
+    
+    // Initial fetch of profile
+    fetchProfile().then(profile => {
+      if (profile) {
+        setUserProfile(profile);
+      }
+    });
+    
+    return () => {
+      window.removeEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
+    };
+  }, [PROFILE_UPDATE_EVENT, fetchProfile]);
+
+  // Check if user is on a paid plan: not 'trial' is considered paid
+  const isPaidUser = useCallback(() => {
+    return userProfile && userProfile.plan && userProfile.plan !== 'trial';
+  }, [userProfile]);
+  
+  // Set date range based on subscription level
   useEffect(() => {
     const now = new Date();
-        setStartDate(new Date(now.getTime() - 30 * 86400000));
+    if (userProfile?.plan === 'developer') {
+      // Developer: Show last 14 days including today
+      setStartDate(new Date(now.getTime() - 13 * 86400000)); // 13 days ago + today = 14 days
+    } else {
+      // Enterprise or default: Show last 30 days including today
+      setStartDate(new Date(now.getTime() - 29 * 86400000)); // 29 days ago + today = 30 days
+    }
         setEndDate(now);
-  }, [timeRange]);
+  }, [timeRange, userProfile]);
 
   const loadData = useCallback(async () => {
+    // For trial users, load dummy data for the blurred background effect
+    if (!isPaidUser()) {
+      try {
+        setLoading(true);
+        // Create rich dummy data for trial users
+        const dummyData = {
+          usage: Array.from({ length: 30 }, (_, i) => {
+            const date = new Date();
+            date.setDate(date.getDate() - 29 + i);
+            const formattedDate = format(date, 'yyyy-MM-dd');
+            const isToday = format(new Date(), 'yyyy-MM-dd') === formattedDate;
+            
+            // Generate some realistic-looking data
+            const requests = Math.floor(Math.random() * 200) + 100;
+            const errors = Math.floor(requests * (Math.random() * 0.05));
+            const latency = Math.floor(Math.random() * 100) + 50;
+            
+            return {
+              date: formattedDate,
+              requests,
+              errors,
+              latency,
+              isLive: isToday
+            };
+          }),
+          endpoints: Array.from({ length: 6 }, (_, i) => ({
+            endpoint: [`recipe2-api`, `api`, `flavorDB`, `flavordb2`, `user-api`, `search-api`][i],
+            count: Math.floor(Math.random() * 500) + 100,
+            avgLatency: Math.floor(Math.random() * 100) + 20,
+            trend: Math.random() > 0.5 ? Math.random() * 10 : -Math.random() * 10
+          })),
+          errors: [
+            { code: '200', count: Math.floor(Math.random() * 500) + 1000, description: 'OK' },
+            { code: '304', count: Math.floor(Math.random() * 100) + 50, description: 'Not Modified' },
+            { code: '404', count: Math.floor(Math.random() * 100) + 20, description: 'Not Found' },
+            { code: '502', count: Math.floor(Math.random() * 50) + 10, description: 'Bad Gateway' },
+            { code: '503', count: Math.floor(Math.random() * 20) + 5, description: 'Service Unavailable' }
+          ],
+          latency: Array.from({ length: 6 }, (_, i) => ({
+            endpoint: [`recipe2-api`, `api`, `flavorDB`, `flavordb2`, `user-api`, `search-api`][i],
+            minLatency: Math.floor(Math.random() * 20),
+            maxLatency: Math.floor(Math.random() * 200) + 300,
+            avgLatency: Math.floor(Math.random() * 100) + 100,
+            count: Math.floor(Math.random() * 500) + 100,
+            totalLatency: Math.floor(Math.random() * 10000) + 10000
+          })),
+          performanceMetrics: [
+            { metric: 'Response Time', value: Math.floor(Math.random() * 200) + 100, maxValue: 1000 },
+            { metric: 'Success Rate', value: Math.floor(Math.random() * 10) + 90, maxValue: 100 },
+            { metric: 'Error Rate', value: Math.floor(Math.random() * 5) + 1, maxValue: 100 },
+            { metric: 'Resource Usage', value: Math.floor(Math.random() * 20) + 40, maxValue: 100 },
+            { metric: 'API Efficiency', value: Math.floor(Math.random() * 10) + 85, maxValue: 100 }
+          ],
+          metrics: {
+            totalRequests: 5432,
+            successfulRequests: 5215,
+            failedRequests: 217,
+            averageResponseTime: 78.25
+          }
+        };
+        
+        setData(dummyData);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error loading dummy data:', error);
+        setLoading(false);
+      }
+      return;
+    }
+
+    // Normal data loading for paid users
     try {
       setLoading(true);
       
@@ -100,15 +212,20 @@ export default function AnalyticsDashboard() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [startDate, endDate, includeAnomalies, timeRange]);
+  }, [startDate, endDate, includeAnomalies, timeRange, isPaidUser]);
 
   useEffect(() => {
     loadData();
   }, [loadData]);
 
   const refreshData = async () => {
+    await fetchProfile();
     setRefreshing(true);
     await loadData();
+  };
+  
+  const handleSubscribe = () => {
+    window.location.href = "/pricing";
   };
 
   const handleExportData = () => {
@@ -141,13 +258,11 @@ export default function AnalyticsDashboard() {
   };
 
   // Calculate metrics
-  const totalRequests = data?.usage.reduce((sum, day) => sum + (day.requests || 0), 0) || 0;
-  const errorRate = data?.usage 
-    ? (data.usage.reduce((sum, day) => sum + (day.errors || 0), 0) / totalRequests * 100).toFixed(2)
-    : 0;
-  const avgLatency = data?.usage 
-    ? (data.usage.reduce((sum, day) => sum + (day.latency || 0), 0) / data.usage.filter(day => day.latency !== null).length).toFixed(2)
-    : 0;
+  const totalRequests = data?.metrics?.totalRequests || 0;
+  const successfulRequests = data?.metrics?.successfulRequests || 0;
+  const successRate = totalRequests > 0 ? ((successfulRequests / totalRequests) * 100).toFixed(2) : 0;
+  const errorRate = totalRequests > 0 ? (100 - successRate).toFixed(2) : 0;
+  const avgLatency = data?.metrics?.averageResponseTime ? parseFloat(data.metrics.averageResponseTime.toFixed(2)) : 0;
     
   // Calculate previous period metrics for comparison
   const prevTotalRequests = data?.prevPeriodUsage?.reduce((sum, day) => sum + day.requests, 0) || 0;
@@ -192,15 +307,20 @@ export default function AnalyticsDashboard() {
     
     const { metrics } = apiData;
     
-    // Process daily usage data - ensure continuous 30-day date range
+    // Process daily usage data - ensure continuous date range based on subscription
     let usageData = [];
     
-    // Generate array of all dates in the last 30 days
+    // Generate array of all dates in the date range
     const endDate = new Date();
     const startDate = new Date();
-    startDate.setDate(startDate.getDate() - 29); // Get 30 days including today
+    // Set range based on subscription level
+    if (userProfile?.plan === 'developer') {
+      startDate.setDate(startDate.getDate() - 13); // Last 14 days including today
+    } else {
+      startDate.setDate(startDate.getDate() - 29); // Last 30 days including today
+    }
     
-    // Create array of all dates in the 30-day range
+    // Create array of all dates in the range
       const allDates = [];
       const currentDate = new Date(startDate);
       while (currentDate <= endDate) {
@@ -208,17 +328,20 @@ export default function AnalyticsDashboard() {
         currentDate.setDate(currentDate.getDate() + 1);
       }
       
-    // Create usage data with all 30 days, using 0 for missing dates
+    // Create usage data with all days, using 0 for missing dates
       usageData = allDates.map(date => {
         const formattedDate = date;
-      const isToday = format(new Date(), 'yyyy-MM-dd') === formattedDate;
+        const isToday = format(new Date(), 'yyyy-MM-dd') === formattedDate;
+      // Use the dailyUsage data directly from the API, which now includes requests and errors
+        const dailyData = metrics.dailyUsage[formattedDate] || { requests: 0, errors: 0 };
       
         return {
           date: formattedDate,
-          requests: metrics.dailyUsage[formattedDate] || 0,
-        errors: calculateErrorsForDay(formattedDate, metrics) || 0,
-        latency: calculateLatencyForDay(formattedDate, metrics) || 0,
-        isLive: isToday // Mark today's date for live radiating circle
+          requests: dailyData.requests || 0,
+        // Use errors directly from the API response instead of calculating
+          errors: dailyData.errors || 0,
+          latency: calculateLatencyForDay(formattedDate, metrics) || 0,
+          isLive: isToday // Mark today's date for live radiating circle
         };
       });
 
@@ -227,20 +350,19 @@ export default function AnalyticsDashboard() {
     
     // Ensure we have all proxy endpoints with their data
     const endpointsData = [];
-    // Get all proxy endpoints from both proxyRequests and proxyLatency
+    // Get all proxy endpoints from proxyLatency
     const allEndpoints = new Set([
-      ...Object.keys(metrics.proxyRequests || {}),
       ...Object.keys(metrics.proxyLatency || {})
     ]);
     
     // Create endpoint data for each endpoint
     allEndpoints.forEach(endpoint => {
-      const count = metrics.proxyRequests?.[endpoint] || 0;
+      // Get latency data for this endpoint
       const latencyData = metrics.proxyLatency?.[endpoint] || {};
       
       endpointsData.push({
         endpoint,
-        count,
+        count: latencyData.count || 0,
         avgLatency: latencyData.avg || 0,
         trend: 0 // API doesn't provide trend data
       });
@@ -284,10 +406,10 @@ export default function AnalyticsDashboard() {
       if (data) {
         latencyData.push({
           endpoint,
-          minLatency: data.min,
-          maxLatency: data.max,
-          avgLatency: data.avg,
-          count: data.count || metrics.proxyRequests?.[endpoint] || 0,
+          minLatency: data.min || 0,
+          maxLatency: data.max || 0,
+          avgLatency: data.avg || 0,
+          count: data.count || 0,
           totalLatency: data.total || 0
         });
       }
@@ -307,7 +429,8 @@ export default function AnalyticsDashboard() {
       endpoints: endpointsData,
       errors: errorsData,
       latency: latencyData,
-      performanceMetrics
+      performanceMetrics,
+      metrics: metrics
     };
   };
   
@@ -337,23 +460,27 @@ export default function AnalyticsDashboard() {
       // Create a map for easy lookup
       const dataMap = {};
       rangeData.data.forEach(item => {
-        dataMap[item.date] = item.requests;
+        dataMap[item.date] = {
+          requests: item.requests || 0,
+          errors: item.errors || 0
+        };
       });
       
       // Create usage data with all dates, using 0 for missing dates
       usageData = allDates.map(date => {
+        const dayData = dataMap[date] || { requests: 0, errors: 0 };
         return {
           date,
-          requests: dataMap[date] || 0,
-          errors: 0, // Range API doesn't provide errors
+          requests: dayData.requests,
+          errors: dayData.errors,
           latency: 0  // Range API doesn't provide latency
         };
       });
     } else {
       usageData = rangeData.data.map(day => ({
         date: day.date,
-        requests: day.requests,
-        errors: 0, 
+        requests: day.requests || 0,
+        errors: day.errors || 0, 
         latency: 0
       }));
     }
@@ -373,13 +500,13 @@ export default function AnalyticsDashboard() {
   
   // Helper to calculate errors for a specific day
   const calculateErrorsForDay = (date, metrics) => {
-    // This is a simplification - real implementation would need to match dates with error counts
-    // For now, we distribute errors proportionally to requests
-    const totalRequests = metrics.totalRequests || 1;
-    const totalErrors = metrics.failedRequests || 0;
-    const dayRequests = metrics.dailyUsage[date] || 0;
+    // Directly use the errors count from the dailyUsage object if available
+    if (metrics.dailyUsage && metrics.dailyUsage[date]) {
+      return metrics.dailyUsage[date].errors || 0;
+    }
     
-    return Math.round((dayRequests / totalRequests) * totalErrors);
+    // Fallback to 0 if no data is available for this date
+    return 0;
   };
   
   // Helper to calculate latency for a specific day
@@ -485,7 +612,8 @@ export default function AnalyticsDashboard() {
               </div>
             </MotionDiv>
             
-            {/* Controls Section */}
+            {/* Controls Section - Only show for paid users */}
+            {isPaidUser() && (
             <MotionDiv variants={itemVariants} className="mb-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Action Buttons */}
@@ -769,25 +897,13 @@ export default function AnalyticsDashboard() {
                       </div>
                     </div>
                   )}
-                  
-                  {/* Time Range Selector - Commented out as backend only supports 30-day data */}
-                  {/* <div className="w-full md:w-40">
-                    <select
-                      value={timeRange}
-                      onChange={(e) => setTimeRange(e.target.value)}
-                      className="w-full h-10 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-blue-300/50 dark:focus:ring-blue-600/30 pl-4 pr-8 py-2 border border-gray-200/80 dark:border-gray-700 transition-all duration-300 hover:border-blue-300 dark:hover:border-blue-600 shadow-sm hover:shadow-md appearance-none"
-                    >
-                      <option value="24h">Last 24h</option>
-                      <option value="7d">Last 7d</option>
-                      <option value="30d">Last 30d</option>
-                      <option value="custom">Custom</option>
-                    </select>
-                  </div> */}
                 </div>
               </div>
             </MotionDiv>
+            )}
 
-            {/* Chart Toggle Options */}
+            {/* Chart Toggle Options - Only show for paid users */}
+            {isPaidUser() && (
             <MotionDiv variants={itemVariants} className="mb-6">
               <div className="flex flex-wrap gap-3">
                 <Button.Group>
@@ -827,8 +943,237 @@ export default function AnalyticsDashboard() {
                 </Button>
               </div>
             </MotionDiv>
+            )}
 
-            {loading ? (
+            {/* Trial User Subscription Prompt with blur effect over real analytics */}
+            {!isPaidUser() ? (
+              <MotionDiv 
+                variants={itemVariants}
+                className="relative rounded-xl overflow-hidden"
+              >
+                {/* Show actual analytics UI but with blur effect */}
+                <div className="filter blur-[6px] pointer-events-none opacity-90">
+                  {/* Using the ACTUAL analytics dashboard components but with dummy data */}
+                  <MotionDiv variants={containerVariants} className="space-y-8">
+                    <AnimatePresence mode="wait">
+                      <MotionDiv 
+                        variants={itemVariants} 
+                        className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                        key="metrics"
+                      >
+                        <MetricCard
+                          icon={faRocket}
+                          title="Total Requests"
+                          value={data?.metrics?.totalRequests?.toLocaleString() || "0"}
+                          trend={5.2}
+                          color={themeColors.primary}
+                        />
+                        <MetricCard
+                          icon={faChartLine}
+                          title="Success Rate"
+                          value={`${data?.metrics?.totalRequests ? ((data.metrics.successfulRequests / data.metrics.totalRequests) * 100).toFixed(2) : "0"}%`}
+                          trend={2.1}
+                          color={themeColors.secondary}
+                        />
+                        <MetricCard
+                          icon={faClock}
+                          title="Avg. Latency"
+                          value={`${data?.metrics?.averageResponseTime?.toFixed(2) || "0"}ms`}
+                          trend={-5.7}
+                          color={themeColors.warning}
+                        />
+                      </MotionDiv>
+                    </AnimatePresence>
+
+                    {/* Use the real UsageChart component with dummy data */}
+                    {visibleCharts.usage && (
+                      <AnimatePresence mode="wait">
+                        <MotionDiv 
+                          variants={itemVariants}
+                          initial="hidden"
+                          animate="visible"
+                          exit="hidden"
+                          key="usage-chart"
+                        >
+                          <UsageChart 
+                            data={data}
+                            timeRange={timeRange}
+                            themeColors={themeColors}
+                            showComparison={false}
+                            includeAnomalies={includeAnomalies}
+                          />
+                        </MotionDiv>
+                      </AnimatePresence>
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Real EndpointsChart component */}
+                      {visibleCharts.endpoints && (
+                        <AnimatePresence mode="wait">
+                          <MotionDiv 
+                            variants={itemVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="hidden"
+                            key="endpoints-chart"
+                          >
+                            <EndpointsChart
+                              data={data?.endpoints || []}
+                              themeColors={themeColors}
+                            />
+                          </MotionDiv>
+                        </AnimatePresence>
+                      )}
+
+                      {/* Real ErrorsChart component */}
+                      {visibleCharts.errors && (
+                        <AnimatePresence mode="wait">
+                          <MotionDiv 
+                            variants={itemVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="hidden"
+                            key="errors-chart"
+                          >
+                            <ErrorsChart
+                              data={data?.errors || []}
+                              themeColors={themeColors}
+                            />
+                          </MotionDiv>
+                        </AnimatePresence>
+                      )}
+
+                      {/* Real LatencyChart component */}
+                      {visibleCharts.latency && (
+                        <AnimatePresence mode="wait">
+                          <MotionDiv 
+                            variants={itemVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="hidden"
+                            key="latency-chart"
+                          >
+                            <LatencyChart
+                              data={data?.latency || []}
+                              themeColors={themeColors}
+                            />
+                          </MotionDiv>
+                        </AnimatePresence>
+                      )}
+
+                      {/* Real PerformanceChart component */}
+                      {visibleCharts.performance && (
+                        <AnimatePresence mode="wait">
+                          <MotionDiv 
+                            variants={itemVariants}
+                            initial="hidden"
+                            animate="visible"
+                            exit="hidden"
+                            key="performance-chart"
+                          >
+                            <PerformanceChart
+                              data={data?.performanceMetrics || []}
+                              themeColors={themeColors}
+                            />
+                          </MotionDiv>
+                        </AnimatePresence>
+                      )}
+                    </div>
+                  </MotionDiv>
+                </div>
+                
+                {/* Premium content message - enhanced beautiful version */}
+                <div className="absolute inset-0 flex items-center justify-center px-4">
+                  <MotionDiv 
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ 
+                      duration: 0.6, 
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: 0.3
+                    }}
+                    className="z-10 text-center w-full max-w-md"
+                  >
+                    {/* Glass morphism card */}
+                    <div className="bg-gradient-to-br from-white/95 to-white/90 dark:from-gray-900/95 dark:to-gray-800/90 backdrop-blur-xl p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/20 dark:border-gray-700/30 overflow-hidden relative">
+                      {/* Decorative elements */}
+                      <div className="absolute top-0 -left-24 w-64 h-64 bg-gradient-to-br from-blue-200 to-blue-300 dark:from-blue-900 dark:to-blue-800 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-2xl opacity-70 animate-blob"></div>
+                      <div className="absolute -bottom-16 -right-16 w-56 h-56 bg-gradient-to-br from-amber-200 to-yellow-300 dark:from-amber-900 dark:to-yellow-800 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
+                      <div className="absolute -top-6 right-6 w-56 h-56 bg-gradient-to-br from-purple-200 to-indigo-300 dark:from-purple-900 dark:to-indigo-800 rounded-full mix-blend-multiply dark:mix-blend-soft-light filter blur-2xl opacity-70 animate-blob animation-delay-4000"></div>
+                      
+                      {/* Content */}
+                      <div className="relative">
+                        {/* Premium badge */}
+                        <div className="absolute -top-2 -right-2">
+                          <div className="bg-gradient-to-r from-amber-500 to-yellow-500 text-xs text-white font-semibold px-2.5 py-0.5 rounded-full shadow-lg flex items-center gap-1">
+                            <FontAwesomeIcon icon={faCrown} className="text-yellow-100" />
+                            <span>PREMIUM</span>
+                          </div>
+                        </div>
+                        
+                        {/* Lock icon with shine effect */}
+                        <div className="mx-auto relative mb-6 w-24 h-24">
+                          <div className="absolute inset-0 bg-gradient-to-br from-amber-300 to-yellow-500 dark:from-amber-400 dark:to-yellow-600 rounded-full shadow-[0_0_30px_rgba(251,191,36,0.4)] dark:shadow-[0_0_20px_rgba(251,191,36,0.3)]"></div>
+                          <div className="absolute inset-2 bg-gradient-to-br from-yellow-200 to-amber-500 dark:from-yellow-300 dark:to-amber-600 rounded-full overflow-hidden">
+                            <div className="absolute -inset-[60%] top-0 left-0 bg-white/40 dark:bg-white/30 blur-md transform -rotate-45"></div>
+                          </div>
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <FontAwesomeIcon icon={faLock} className="text-white text-3xl drop-shadow-md" />
+                          </div>
+                        </div>
+                        
+                        <h2 className="text-3xl font-extrabold text-gray-800 dark:text-white mb-3 tracking-tight">
+                          Analytics Dashboard
+                        </h2>
+                        <div className="w-16 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mb-5"></div>
+                        <p className="text-gray-600 dark:text-gray-300 mb-7 text-lg leading-relaxed">
+                          Unlock powerful insights into your API performance and usage patterns with our advanced analytics dashboard.
+                        </p>
+                        
+                        {/* Features list */}
+                        <div className="flex flex-col gap-3 mb-8 text-left">
+                          <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                            <div className="w-5 h-5 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span>Real-time metrics & performance insights</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                            <div className="w-5 h-5 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span>Detailed endpoint & status code analysis</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                            <div className="w-5 h-5 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span>Anomaly detection & usage trends</span>
+                          </div>
+                        </div>
+                        
+                        {/* CTA Button */}
+                        <button 
+                          onClick={handleSubscribe}
+                          className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium px-8 py-3.5 rounded-xl w-full transform transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex items-center justify-center group"
+                        >
+                          <span className="mr-2">Upgrade to Pro</span>
+                          <svg className="w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </MotionDiv>
+                </div>
+              </MotionDiv>
+            ) : loading ? (
               <div className="h-96 flex items-center justify-center">
                 <div className="text-center">
                   <Spinner aria-label="Loading analytics..." size="xl" />
@@ -854,7 +1199,7 @@ export default function AnalyticsDashboard() {
                     <MetricCard
                       icon={faChartLine}
                       title="Success Rate"
-                      value={`${(100 - errorRate)}%`}
+                      value={`${successRate}%`}
                       trend={2.1}
                       color={themeColors.secondary}
                       previousValue={showComparison ? "96.8%" : null}
@@ -966,6 +1311,33 @@ export default function AnalyticsDashboard() {
       </div>
       {/* Analytics Coming Soon Modal - Commented out as requested */}
       {/* <AnalyticsInfoModal show={showInfoModal} onClose={() => setShowInfoModal(false)} /> */}
+      
+      {/* Add the necessary CSS for animations */}
+      <style jsx>{`
+        @keyframes blob {
+          0% {
+            transform: translate(0px, 0px) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+          100% {
+            transform: translate(0px, 0px) scale(1);
+          }
+        }
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+      `}</style>
     </div>
   );
 }
