@@ -16,7 +16,7 @@ import {
   HiOutlineDocumentText
 } from 'react-icons/hi';
 
-const EmailInbox = ({ title, emails, setEmails, onReply }) => {
+const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
   const [selectedEmails, setSelectedEmails] = useState([]);
   const [activeEmail, setActiveEmail] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -41,29 +41,64 @@ const EmailInbox = ({ title, emails, setEmails, onReply }) => {
 
   // Handler for marking emails as read
   const markAsRead = (ids) => {
-    setEmails(emails.map(email => 
-      ids.includes(email.id) ? { ...email, read: true } : email
-    ));
+    if (onUpdateEmail) {
+      // If onUpdateEmail is provided, use it to update the emails
+      ids.forEach(id => {
+        const email = emails.find(e => e.id === id);
+        if (email && !email.read) {
+          // Use the original _id if it exists, otherwise use the id
+          onUpdateEmail(email._id || email.id, { read: true });
+        }
+      });
+    } else {
+      // Otherwise, just update the local state
+      setEmails(emails.map(email => 
+        ids.includes(email.id) ? { ...email, read: true } : email
+      ));
+    }
     setSelectedEmails([]);
   };
 
   // Handler for marking emails as unread
   const markAsUnread = (ids) => {
-    setEmails(emails.map(email => 
-      ids.includes(email.id) ? { ...email, read: false } : email
-    ));
+    if (onUpdateEmail) {
+      // If onUpdateEmail is provided, use it to update the emails
+      ids.forEach(id => {
+        const email = emails.find(e => e.id === id);
+        if (email && email.read) {
+          // Use the original _id if it exists, otherwise use the id
+          onUpdateEmail(email._id || email.id, { read: false });
+        }
+      });
+    } else {
+      // Otherwise, just update the local state
+      setEmails(emails.map(email => 
+        ids.includes(email.id) ? { ...email, read: false } : email
+      ));
+    }
     setSelectedEmails([]);
   };
 
   // Handler for toggling importance
   const toggleImportance = (id) => {
-    setEmails(emails.map(email => 
-      email.id === id ? { ...email, important: !email.important } : email
-    ));
+    const email = emails.find(e => e.id === id);
+    if (!email) return;
+    
+    if (onUpdateEmail) {
+      // If onUpdateEmail is provided, use it to update the email
+      onUpdateEmail(email._id || email.id, { important: !email.important });
+    } else {
+      // Otherwise, just update the local state
+      setEmails(emails.map(email => 
+        email.id === id ? { ...email, important: !email.important } : email
+      ));
+    }
   };
 
   // Handler for deleting emails
   const deleteEmails = (ids) => {
+    // For now, just update the local state
+    // In the future, implement API-based deletion if needed
     setEmails(emails.filter(email => !ids.includes(email.id)));
     setSelectedEmails([]);
     if (activeEmail && ids.includes(activeEmail.id)) {

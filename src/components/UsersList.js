@@ -3,6 +3,7 @@ import { Spinner, Modal, Button, Tooltip } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import axios from "../api/axios";
 import UserProfileDetailModal from "../modals/userProfileDetailModal";
+import * as adminService from "../api/adminService";
 import { 
   HiSearch, 
   HiOutlineFilter, 
@@ -179,22 +180,23 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
 
   // Handle user deletion
   const handleDeleteUser = async () => {
-    if (!selectedUser) return;
-    
-    setIsLoading(true);
     try {
-        const token = await getToken();
+      setIsLoading(true);
+      const token = await getToken();
       await axios.delete(`/users/${selectedUser._id}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}` }
       });
-      setToastMessage("User deleted successfully");
+      
+      setToastMessage(`User ${selectedUser.name || selectedUser.email} deleted successfully`);
       setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
       setIsDeleteModalOpen(false);
       handleUpdates();
     } catch (error) {
       console.error("Failed to delete user:", error);
       setToastMessage("Failed to delete user");
       setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
     } finally {
       setIsLoading(false);
     }
@@ -205,25 +207,43 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     e.stopPropagation(); // Prevent opening the user modal
     
     try {
-      const token = await getToken();
-      await axios.put(
-        `/users/${userId}`,
-        { verified: !isVerified },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      setToastMessage(`User ${isVerified ? "disabled" : "enabled"} successfully`);
+      // Find the user to get their email
+      const user = usersList.find(u => u._id === userId);
+      if (!user || !user.email) {
+        throw new Error("User email not found");
+      }
+
+      // Use the new admin service endpoint for blocking/unblocking
+      if (isVerified) {
+        // If verified, block the user
+        await adminService.blockUser(user.email);
+        setToastMessage(`User ${user.name || user.email} blocked successfully`);
+      } else {
+        // If not verified, unblock the user
+        await adminService.unblockUser(user.email);
+        setToastMessage(`User ${user.name || user.email} unblocked successfully`);
+      }
+      
       setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
       handleUpdates();
     } catch (error) {
       console.error("Failed to update user status:", error);
       setToastMessage("Failed to update user status");
       setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
     }
   };
 
   // Utility function to update user role
-  const updateUserRole = async (userId, role) => {
+  const updateUserRole = async (userId, role, closeModal = true) => {
     try {
+      // Find the user to get their email
+      const user = usersList.find(u => u._id === userId);
+      if (!user || !user.email) {
+        throw new Error("User email not found");
+      }
+
       const token = await getToken();
       let accessLevel = 4; // Default regular user
       
@@ -235,6 +255,8 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
         accessLevel = 2; // APIManager
       } else if (role === "moderator") {
         accessLevel = 3; // SupportCoordinator
+      } else if (role === "user") {
+        accessLevel = 4; // Regular User - explicitly set
       } else if (role === "educational") {
         // For educational, we keep the user level but set the educational flag
         await axios.put(
@@ -244,25 +266,25 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
         );
         setToastMessage(`User set to Educational successfully`);
         setShowToast(true);
-        setIsUserModalOpen(false);
+        setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+        if (closeModal) setIsUserModalOpen(false);
         handleUpdates();
         return;
       }
       
-      await axios.put(
-        `/users/${userId}`,
-        { accessLevel },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      // Use the new admin service endpoint for changing access level
+      await adminService.changeUserAccessLevel(user.email, accessLevel);
       
       setToastMessage(`User role updated to ${role} successfully`);
       setShowToast(true);
-      setIsUserModalOpen(false);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+      if (closeModal) setIsUserModalOpen(false);
       handleUpdates();
     } catch (error) {
       console.error("Failed to update user role:", error);
       setToastMessage("Failed to update user role");
       setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
     }
   };
 
@@ -706,8 +728,8 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
 
       {/* Toast notification */}
       {showToast && (
-        <div className="fixed bottom-5 right-5 z-50">
-          <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-lg p-4 flex items-center space-x-3">
+        <div className="fixed bottom-5 right-5 z-[9999]">
+          <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-lg p-4 flex items-center space-x-3 animate-fadeIn">
             <div className="flex-shrink-0">
               <HiCheck className="h-5 w-5 text-green-500" />
             </div>

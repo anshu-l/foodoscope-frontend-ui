@@ -19,6 +19,7 @@ import {
   HiUserGroup,
   HiOutlineExclamation
 } from "react-icons/hi";
+import * as adminService from "../api/adminService";
 
 // Coming Soon Component for features under development
 const ComingSoonMessage = ({ featureName }) => {
@@ -117,33 +118,31 @@ const AdminDashboard = () => {
 
   const fetchSubscriptionEmails = async () => {
     try {
-      const token = await getToken();
-      const response = await axios.get("/developerContact", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      // Use the new admin service endpoint for developers
+      const response = await adminService.getAllDevelopers(1, 50); // Get more items at once
       
       // Transform the data into the format our EmailInbox component expects
-      const formattedEmails = Array.isArray(response.data) ? response.data.map((contact, index) => ({
-        id: index + 1,
+      const formattedEmails = Array.isArray(response.data) ? response.data.map((contact) => ({
+        id: contact._id,
         from: contact.name || 'Unknown',
         email: contact.email || '',
         subject: `Query from ${contact.organisationName || 'Organization'}`,
         message: contact.query || '',
         timestamp: contact.createdAt ? new Date(contact.createdAt).toLocaleDateString() : "Recently",
-        read: false,
-        important: false,
+        read: contact.read || false,
+        important: contact.star || false,
         contactNumber: contact.contactNumber,
-        organisationName: contact.organisationName
+        organisationName: contact.organisationName,
+        _id: contact._id // Keep the original ID
       })) : [];
       
       setSubscriptionEmails(formattedEmails);
     } catch (error) {
+      console.error("Error fetching developer contacts:", error);
       // Fall back to sample data if API fails
       setSubscriptionEmails([
         {
-          id: 1,
+          id: "sample1",
           from: "John Smith",
           email: "john.smith@company.com",
           subject: "API Integration Query",
@@ -160,31 +159,29 @@ const AdminDashboard = () => {
 
   const fetchInquiryEmails = async () => {
     try {
-      const token = await getToken();
-      const response = await axios.get("/contact", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      // Use the new admin service endpoint for contacts
+      const response = await adminService.getAllContacts(1, 50); // Get more items at once
       
       // Transform the data into the format our EmailInbox component expects
-      const formattedEmails = Array.isArray(response.data) ? response.data.map((inquiry, index) => ({
-        id: index + 1,
+      const formattedEmails = Array.isArray(response.data) ? response.data.map((inquiry) => ({
+        id: inquiry._id,
         from: inquiry.fullname || 'Anonymous',
         email: inquiry.email || '',
-        subject: inquiry.subject || 'Website Inquiry',
+        subject: 'Website Inquiry',
         message: inquiry.message || '',
         timestamp: inquiry.createdAt ? new Date(inquiry.createdAt).toLocaleDateString() : "Recently",
-        read: false,
-        important: false
+        read: inquiry.read || false,
+        important: inquiry.star || false,
+        _id: inquiry._id // Keep the original ID
       })) : [];
       
       setInquiryEmails(formattedEmails);
     } catch (error) {
+      console.error("Error fetching contact inquiries:", error);
       // Fall back to sample data if API fails
       setInquiryEmails([
         {
-          id: 1,
+          id: "sample1",
           from: "Test User",
           email: "testcase@example.com",
           subject: "General Inquiry",
@@ -375,7 +372,7 @@ const AdminDashboard = () => {
     return <ComingSoonMessage featureName="Dashboard" />;
   };
 
-  // Render Email Subscription Inbox
+  // Render Email Subscription Inbox with updated handling for the new endpoints
   const renderSubscriptionInbox = () => {
     return (
       <EmailInbox
@@ -383,11 +380,23 @@ const AdminDashboard = () => {
         emails={subscriptionEmails}
         setEmails={setSubscriptionEmails}
         onReply={handleReply}
+        onUpdateEmail={async (emailId, updates) => {
+          try {
+            await adminService.updateDeveloper(emailId, {
+              read: updates.read,
+              star: updates.important
+            });
+            // Refresh the list after update
+            fetchSubscriptionEmails();
+          } catch (error) {
+            console.error("Error updating developer contact:", error);
+          }
+        }}
       />
     );
   };
 
-  // Render Email Inquiry Inbox
+  // Render Email Inquiry Inbox with updated handling for the new endpoints
   const renderInquiryInbox = () => {
     return (
       <EmailInbox
@@ -395,6 +404,18 @@ const AdminDashboard = () => {
         emails={inquiryEmails}
         setEmails={setInquiryEmails}
         onReply={handleReply}
+        onUpdateEmail={async (emailId, updates) => {
+          try {
+            await adminService.updateContact(emailId, {
+              read: updates.read,
+              star: updates.important
+            });
+            // Refresh the list after update
+            fetchInquiryEmails();
+          } catch (error) {
+            console.error("Error updating contact:", error);
+          }
+        }}
       />
     );
   };
