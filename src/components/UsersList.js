@@ -278,13 +278,20 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
       setToastMessage(`User role updated to ${role} successfully`);
       setShowToast(true);
       setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
-      if (closeModal) setIsUserModalOpen(false);
+      
+      // Don't close the modal automatically
+      // if (closeModal) setIsUserModalOpen(false);
+      
+      // Make sure to update the UI regardless of success or failure
       handleUpdates();
     } catch (error) {
       console.error("Failed to update user role:", error);
       setToastMessage("Failed to update user role");
       setShowToast(true);
       setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+      
+      // Still call handleUpdates to refresh the UI
+      handleUpdates();
     }
   };
 

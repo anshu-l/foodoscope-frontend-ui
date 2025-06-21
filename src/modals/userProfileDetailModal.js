@@ -177,29 +177,28 @@ const UserProfileDetailModal = ({
   // Handle save role changes
   const handleSaveRoleChanges = () => {
     if (selectedRole) {
-      let accessLevel;
-      switch (selectedRole) {
-        case "crm":
-          accessLevel = 1;
-          break;
-        case "api":
-          accessLevel = 2;
-          break;
-        case "moderator":
-          accessLevel = 3;
-          break;
-        case "user":
-          accessLevel = 4;
-          break;
-        default:
-          accessLevel = 4;
-      }
-      
-      // Call the updateUserRole with the correct accessLevel
+      // Call the updateUserRole with the correct role string
       if (typeof updateUserRole === 'function') {
-        updateUserRole(selectedUser._id, accessLevel, true); // Changed to true to indicate success
+        updateUserRole(selectedUser._id, selectedRole, true);
         
         // Update the local state for immediate UI feedback
+        let accessLevel;
+        switch (selectedRole) {
+          case "crm":
+            accessLevel = 1;
+            break;
+          case "api":
+            accessLevel = 2;
+            break;
+          case "moderator":
+            accessLevel = 3;
+            break;
+          case "user":
+            accessLevel = 4;
+            break;
+          default:
+            accessLevel = 4;
+        }
         selectedUser.accessLevel = accessLevel;
       }
       setIsRoleChanged(false);
@@ -884,21 +883,21 @@ const UserProfileDetailModal = ({
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {selectedPlan || getUserPlan(selectedUser)}
                         </span>
-                      </div>
+                </div>
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600 dark:text-gray-300">Token Limit</span>
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {(selectedPlan || getUserPlan(selectedUser)) === "Trial" ? "200" : "Custom"}
                         </span>
-                      </div>
+                        </div>
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600 dark:text-gray-300">API Rate Limit</span>
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {(selectedPlan || getUserPlan(selectedUser)) === "Enterprise" ? "-- req/min" : 
                            (selectedPlan || getUserPlan(selectedUser)) === "Developer" ? "-- req/min" :
                            (selectedPlan || getUserPlan(selectedUser)) === "Educational" ? "-- req/min" : "-- req/min"}
-                        </span>
-                      </div>
+                          </span>
+                        </div>
                     </div>
                   </div>
                 </div>
@@ -967,27 +966,27 @@ const UserProfileDetailModal = ({
                       </div>
                       
                       <div className="grid grid-cols-2 gap-3">
-                        <Button 
+                    <Button 
                           color="light"
-                          size="sm"
+                      size="sm"
                           className="bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 border-none flex justify-center items-center"
-                        >
+                    >
                           <HiLockClosed className="mr-2 h-4 w-4" />
-                          Block Account
-                        </Button>
-                        
-                        <Button 
-                          color="failure"
-                          size="sm"
+                        Block Account
+                    </Button>
+                    
+                    <Button 
+                      color="failure"
+                      size="sm"
                           className="bg-red-600 hover:bg-red-700 text-white border-none flex justify-center items-center"
-                          onClick={() => {
-                            setIsUserModalOpen(false);
-                            setIsDeleteModalOpen(true);
-                          }}
-                        >
+                      onClick={() => {
+                        setIsUserModalOpen(false);
+                        setIsDeleteModalOpen(true);
+                      }}
+                    >
                           <HiExclamation className="mr-2 h-4 w-4" />
-                          Delete Account
-                        </Button>
+                        Delete Account
+                    </Button>
                       </div>
                     </div>
                   </div>

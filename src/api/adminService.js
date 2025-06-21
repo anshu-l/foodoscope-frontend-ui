@@ -55,6 +55,7 @@ export const changeUserAccessLevel = async (email, newAccessLevel) => {
         "Content-Type": "application/json"
       }
     });
+    
     return response.data;
   } catch (error) {
     console.error("Error changing user access level:", error);
