@@ -22,9 +22,7 @@
   "paths": {
     "recipe2-api/recipe/recipesinfo": {
       "get": {
-        "tags": [
-					"recipe"
-				],
+        "alias": "Recipe Info",
         "description": "",
         "parameters": [
           {
@@ -55,9 +53,8 @@
     },
     "recipe2-api/recipe/recipeofday": {
       "get": {
-        "tags": [
-					"recipe"
-				],
+        "alias": "Recipe of the day",
+
         "description": "",
         "responses": {
           "200": {
@@ -79,9 +76,7 @@
     },
     "recipe2-api/recipe/recipe-day/with-ingredients-categories": {
       "get": {
-        "tags": [
-					"recipe"
-				],
+         "alias": "Recipe With Ingredients Categories",
         "description": "",
         "parameters": [
           {
@@ -115,10 +110,8 @@
     },
     "recipe2-api/recipe-nutri/nutritioninfo": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "Recipe Nutrition Info",
         "parameters": [
           {
             "name": "page",
@@ -148,10 +141,8 @@
     },
     "recipe2-api/recipe-micronutri/micronutritioninfo": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "Recipe Micronutrition Info",
         "parameters": [
           {
             "name": "page",
@@ -181,10 +172,8 @@
     },
     "recipe2-api/recipes/range": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "Recipe Range",
         "parameters": [
           {
             "name": "min",
@@ -232,16 +221,44 @@
     },
     "recipe2-api/recipes_cuisine/cuisine/{region}": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "Recipe By Cuisine",
         "parameters": [
           {
             "name": "region",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "single",
+            "x-enum-values": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ],
+            "description": "Cuisine region"
           },
           {
             "name": "continent",
@@ -251,7 +268,85 @@
           {
             "name": "subRegion",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "Angolan",
+              "Argentine",
+              "Australian",
+              "Austrian",
+              "Bangladeshi",
+              "Belgian",
+              "Brazilian",
+              "Cambodian",
+              "Canadian",
+              "Chilean",
+              "Chinese",
+              "Colombian",
+              "Costa Rican",
+              "Cuban",
+              "Czech",
+              "Danish",
+              "Dutch",
+              "Ecuadorean",
+              "Egyptian",
+              "English",
+              "Ethiopian",
+              "Filipino",
+              "Finnish",
+              "French",
+              "German",
+              "Greek",
+              "Guatemalan",
+              "Honduran",
+              "Hungarian",
+              "Icelandic",
+              "Indian",
+              "Indonesian",
+              "Iraqi",
+              "Irish",
+              "Israeli",
+              "Italian",
+              "Jamaican",
+              "Japanese",
+              "Korean",
+              "Laotian",
+              "Lebanese",
+              "Libyan",
+              "Malaysian",
+              "Mexican",
+              "Mongolian",
+              "Moroccan",
+              "Namibian",
+              "Nepalese",
+              "New Zealander",
+              "Nigerian",
+              "Norwegian",
+              "Pakistani",
+              "Palestinian",
+              "Peruvian",
+              "Polish",
+              "Portuguese",
+              "Puerto Rican",
+              "Rest Caribbean",
+              "Rest Eastern European",
+              "Rest Middle Eastern",
+              "Russian",
+              "Saudi Arabian",
+              "Scottish",
+              "Somalian",
+              "Spanish",
+              "Sudanese",
+              "Swedish",
+              "Swiss",
+              "Thai",
+              "Turkish",
+              "UK",
+              "US",
+              "Venezuelan",
+              "Vietnamese",
+              "Welsh"
+            ]
           },
           {
             "name": "min",
@@ -299,15 +394,46 @@
     },
     "recipe2-api/recipe-bytitle/recipeByTitle": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByTitle",
         "parameters": [
           {
             "name": "title",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "Baklava",
+              "Shepherd's Pie",
+              "Tabbouleh",
+              "Saffron Rice",
+              "Cucumber Salad",
+              "Rice Pudding",
+              "Couscous Salad",
+              "Beef Stroganoff",
+              "Lentil Soup",
+              "Tomato Rice",
+              "Mexican Rice",
+              "Chicken Curry",
+              "Potato Soup",
+              "Fried Rice",
+              "Wiener Schnitzel",
+              "Pita Bread",
+              "Creme Brulee",
+              "Chicken Fried Rice",
+              "Potato Pancakes",
+              "Mango Salsa",
+              "Coconut Rice",
+              "Arroz Con Pollo",
+              "Falafel",
+              "Hummus",
+              "Mushroom Risotto",
+              "Vegetable Biryani",
+              "Tabouli",
+              "Moroccan Chicken",
+              "Chicken Biryani",
+              "Beef Rendang"
+            ]
           }
         ],
         "responses": {
@@ -333,10 +459,15 @@
     },
     "recipe2-api/recipes-calories/calories": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeBycalories",
+        "x-statistics": {
+          "min": 0,
+          "max": 612854.6,
+          "mean": 473.77048601407483,
+          "stdDev": 2177.807815939577,
+          "field": "Calories"
+        },
         "parameters": [
           {
             "name": "minCalories",
@@ -377,25 +508,61 @@
     },
     "recipe2-api/recipe/region-diet/region-diet": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByregion-diet",
         "parameters": [
           {
             "name": "region",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "Australian",
+              "Belgian",
+              "Canadian",
+              "Caribbean",
+              "Central American",
+              "Chinese and Mongolian",
+              "Deutschland",
+              "Eastern European",
+              "French",
+              "Greek",
+              "Indian Subcontinent",
+              "Irish",
+              "Italian",
+              "Japanese",
+              "Korean",
+              "Mexican",
+              "Middle Eastern",
+              "Northern Africa",
+              "Rest Africa",
+              "Scandinavian",
+              "South American",
+              "Southeast Asian",
+              "Spanish and Portuguese",
+              "Thai",
+              "UK",
+              "US"
+            ]
           },
           {
             "name": "diet",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "vegan",
+              "pescetarian",
+              "ovo_vegetarian",
+              "lacto_vegetarian",
+              "ovo_lacto_vegetarian"
+            ]
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":10
           }
         ],
         "responses": {
@@ -421,20 +588,27 @@
     },
     "recipe2-api/recipe-diet/recipe-diet": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByrecipe-diet",
         "parameters": [
           {
             "name": "diet",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "vegan",
+              "pescetarian",
+              "ovo_vegetarian",
+              "lacto_vegetarian",
+              "ovo_lacto_vegetarian"
+            ]
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":10
           }
         ],
         "responses": {
@@ -460,10 +634,15 @@
     },
     "recipe2-api/recipe-carbo/recipes-by-carbs": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeBy-carbs",
+        "x-statistics": {
+          "min": 0,
+          "max": 252062.68,
+          "mean": 835.972819519989,
+          "stdDev": 6758.1080145060205,
+          "field": "Carbohydrates (g)"
+        },
         "parameters": [
           {
             "name": "minCarbs",
@@ -501,10 +680,8 @@
     },
     "recipe2-api/instructions/{recipe_id}": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeInstructions",
         "parameters": [
           {
             "name": "recipe_id",
@@ -534,6 +711,7 @@
     "recipe2-api/mealplan/meal-plan": {
       "post": {
         "description": "",
+         "alias": "RecipeMeal-plan",
         "parameters": [
           {
             "name": "body",
@@ -542,7 +720,14 @@
               "type": "object",
               "properties": {
                 "diet_type": {
-                  "example": "any"
+                  "example": "any",
+                  "x-enum-values": [
+                    "vegan",
+                    "pescetarian",
+                    "ovo_vegetarian",
+                    "lacto_vegetarian",
+                    "ovo_lacto_vegetarian"
+                  ]
                 },
                 "calories_per_day": {
                   "example": "any"
@@ -580,16 +765,45 @@
     },
     "recipe2-api/ingredients/flavor/{flavor}": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByingredientsflavor",
         "parameters": [
           {
             "name": "flavor",
             "in": "path",
             "required": true,
-            "type": "string"
+            "collectionFormat":"single",
+            "x-enum-values": [
+              "Beverage",
+              "Vegetable-Bulb",
+              "Nuts and Seeds",
+              "Condiment",
+              "Dairy",
+              "cereal",
+              "Cereal",
+              "Alcoholic Beverages",
+              "Sauce",
+              "Plant",
+              "Condiment-Sauce",
+              "fruit",
+              "egg",
+              "Bakery",
+              "MISC-Oil",
+              "Legume-Flour",
+              "Vegetable-Leaf",
+              "Vegetable-Root",
+              "Vegetable-Gourd",
+              "Herb",
+              "dairy",
+              "Seafood",
+              "plant",
+              "meat",
+              "herbs",
+              "Dish-Meat",
+              "Herbs and Spices",
+              "None"
+            ],
+            "description": "Flavor category"
           }
         ],
         "responses": {
@@ -612,20 +826,53 @@
     },
     "recipe2-api/byutensils/utensils": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "Recipebyutensils",
         "parameters": [
           {
             "name": "utensils",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "basin",
+              "basket",
+              "beater",
+              "blade",
+              "blender",
+              "board",
+              "boiler",
+              "bottle",
+              "bowl",
+              "box",
+              "casserole",
+              "container",
+              "cooker",
+              "corer",
+              "crock",
+              "crockpot",
+              "cup",
+              "cutter",
+              "disc",
+              "dish",
+              "foil",
+              "fork",
+              "fryer",
+              "frying-pan",
+              "frypan",
+              "grinder",
+              "jar",
+              "jug",
+              "kettle",
+              "knife"
+            ],
+            "description": "Select one or more utensils"
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default" : 10 
           }
         ],
         "responses": {
@@ -651,21 +898,212 @@
     },
     "recipe2-api/recipes-method/{method}": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByrecipes-method",
         "parameters": [
           {
             "name": "method",
             "in": "path",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-enum-values": [
+              "absorbed",
+              "add",
+              "arrange",
+              "assemble",
+              "bake",
+              "barbecue",
+              "baste",
+              "beat",
+              "blanch",
+              "blend",
+              "blitz",
+              "blot",
+              "boil",
+              "braise",
+              "break",
+              "broil",
+              "brush",
+              "bubble",
+              "bubbling",
+              "burn",
+              "butter",
+              "caramelize",
+              "caramelized",
+              "carve",
+              "char",
+              "charred",
+              "check",
+              "chill",
+              "chop",
+              "clean",
+              "coat",
+              "combine",
+              "condense",
+              "cook",
+              "cool",
+              "cover",
+              "cream",
+              "crimp",
+              "crockpot",
+              "crumble",
+              "crush",
+              "curdle",
+              "cut",
+              "dash",
+              "decorate",
+              "deflate",
+              "defrost",
+              "deglaze",
+              "devein",
+              "dice",
+              "dip",
+              "dissolve",
+              "distribute",
+              "divide",
+              "dollop",
+              "drain",
+              "dredge",
+              "dress",
+              "dress",
+              "drip",
+              "dripping",
+              "drizzle",
+              "drop",
+              "dry",
+              "dump",
+              "dust",
+              "evaporate",
+              "evaporated",
+              "fill",
+              "flake",
+              "flatten",
+              "flip",
+              "flour",
+              "foam",
+              "foil",
+              "fold",
+              "freezing",
+              "frost",
+              "fry",
+              "garnish",
+              "glaze",
+              "grate",
+              "grease",
+              "griddle",
+              "grind",
+              "heat",
+              "hold",
+              "ice",
+              "immerse",
+              "insert",
+              "invert",
+              "knead",
+              "ladle",
+              "marinate",
+              "mash",
+              "measure",
+              "melt",
+              "mince",
+              "mix",
+              "moist",
+              "moisten",
+              "mound",
+              "muddle",
+              "open",
+              "overcook",
+              "overmix",
+              "pan-fry",
+              "parboil",
+              "pat",
+              "peel",
+              "pierce",
+              "place",
+              "poach",
+              "pour",
+              "preheat",
+              "press",
+              "puree",
+              "reduce",
+              "refrigerate",
+              "reheat",
+              "remove",
+              "rest",
+              "rinse",
+              "rise",
+              "roast",
+              "roll",
+              "rotate",
+              "rub",
+              "saute",
+              "scald",
+              "scoop",
+              "scramble",
+              "scrape",
+              "scrub",
+              "seal",
+              "sear",
+              "season",
+              "serve",
+              "set",
+              "shake",
+              "shape",
+              "shred",
+              "sift",
+              "simmer",
+              "sit",
+              "sizzle",
+              "skim",
+              "slice",
+              "smoke",
+              "smooth",
+              "soak",
+              "soften",
+              "sort",
+              "split",
+              "sprinkle",
+              "sprout",
+              "stack",
+              "steam",
+              "stew",
+              "stir",
+              "stir-fry",
+              "store",
+              "strain",
+              "stretch",
+              "stuff",
+              "submerge",
+              "sweat",
+              "sweeten",
+              "swirl",
+              "taste",
+              "thaw",
+              "thicken",
+              "thread",
+              "tilt",
+              "toast",
+              "toss",
+              "transfer",
+              "trim",
+              "turn",
+              "uncover",
+              "unfold",
+              "unwrap",
+              "warm",
+              "wash",
+              "whip",
+              "whisk",
+              "wrap",
+              "yield",
+              "zest"
+            ],
+            "collectionFormat":"single"
           },
           {
             "name": "page",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":1
           }
         ],
         "responses": {
@@ -691,10 +1129,8 @@
     },
     "recipe2-api/byenergy/energy": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByenergy",
         "parameters": [
           {
             "name": "minEnergy",
@@ -709,14 +1145,23 @@
           {
             "name": "page",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":1
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":10
           }
         ],
+        "x-statistics": {
+              "min": 0,
+              "max": 3440456.64,
+              "mean": 9697.01,
+              "std": 61226.59,
+              "field": "Energy (kcal)"
+            },
         "responses": {
           "200": {
             "description": "OK"
@@ -740,30 +1185,198 @@
     },
     "recipe2-api/recipebyingredient/by-ingredients-categories-title": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeBy-ingredients-categories-titleo",
         "parameters": [
           {
             "name": "includeIngredients",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "water",
+              "cinnamon",
+              "breadcrumb",
+              "flour tortilla",
+              "lemon juice",
+              "lime juice",
+              "white wine",
+              "red wine",
+              "flour",
+              "purpose flour",
+              "soy sauce",
+              "Tomato sauce",
+              "butter",
+              "milk",
+              "vegetable broth",
+              "cream mushroom soup",
+              "sesame oil",
+              "avocado",
+              "steak",
+              "salmon fillet",
+              "broccoli",
+              "artichoke heart",
+              "lemon",
+              "orange juice",
+              "mushroom",
+              "button mushroom",
+              "garlic clove",
+              "garlic",
+              "vanilla",
+              "black bean",
+              "cornstarch",
+              "corn",
+              "egg",
+              "beef",
+              "almond",
+              "walnut",
+              "bay leaf",
+              "black olive",
+              "olive oil",
+              "vegetable oil",
+              "shallot",
+              "shrimp",
+              "black pepper",
+              "pepper",
+              "onion",
+              "tomato"
+            ],
+            "description": "Select one or more ingredients"
           },
           {
             "name": "excludeIngredients",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "water",
+              "cinnamon",
+              "breadcrumb",
+              "flour tortilla",
+              "lemon juice",
+              "lime juice",
+              "white wine",
+              "red wine",
+              "flour",
+              "purpose flour",
+              "soy sauce",
+              "Tomato sauce",
+              "butter",
+              "milk",
+              "vegetable broth",
+              "cream mushroom soup",
+              "sesame oil",
+              "avocado",
+              "steak",
+              "salmon fillet",
+              "broccoli",
+              "artichoke heart",
+              "lemon",
+              "orange juice",
+              "mushroom",
+              "button mushroom",
+              "garlic clove",
+              "garlic",
+              "vanilla",
+              "black bean",
+              "cornstarch",
+              "corn",
+              "egg",
+              "beef",
+              "almond",
+              "walnut",
+              "bay leaf",
+              "black olive",
+              "olive oil",
+              "vegetable oil",
+              "shallot",
+              "shrimp",
+              "black pepper",
+              "pepper",
+              "onion",
+              "tomato"
+            ],
+            "description": "Select one or more ingredients"
           },
           {
             "name": "includeCategories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "Additive",
+              "Additive-Salt",
+              "Additive-Sugar",
+              "Additive-Vinegar",
+              "Additive-Yeast",
+              "Bakery",
+              "Berry",
+              "Beverage",
+              "Beverage Caffeinated",
+              "Beverage-Alcoholic",
+              "Cereal",
+              "Condiment",
+              "Dairy",
+              "Dish",
+              "Essential Oil",
+              "Fish",
+              "Flower",
+              "Fruit",
+              "Fungi",
+              "Fungus",
+              "Gourd",
+              "Herb",
+              "Legume",
+              "Maize",
+              "Meat",
+              "Nuts and Seeds",
+              "Plant",
+              "Plant Derivative",
+              "Seafood",
+              "Seed",
+              "Vegetable"
+            ],
+            "description": "Select one or more categories"
           },
           {
             "name": "excludeCategories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "Additive",
+              "Additive-Salt",
+              "Additive-Sugar",
+              "Additive-Vinegar",
+              "Additive-Yeast",
+              "Bakery",
+              "Berry",
+              "Beverage",
+              "Beverage Caffeinated",
+              "Beverage-Alcoholic",
+              "Cereal",
+              "Condiment",
+              "Dairy",
+              "Dish",
+              "Essential Oil",
+              "Fish",
+              "Flower",
+              "Fruit",
+              "Fungi",
+              "Fungus",
+              "Gourd",
+              "Herb",
+              "Legume",
+              "Maize",
+              "Meat",
+              "Nuts and Seeds",
+              "Plant",
+              "Plant Derivative",
+              "Seafood",
+              "Seed",
+              "Vegetable"
+            ],
+            "description": "Select one or more categories"
           },
           {
             "name": "title",
@@ -773,12 +1386,14 @@
           {
             "name": "page",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":1
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":10
           }
         ],
         "responses": {
@@ -804,30 +1419,100 @@
     },
     "recipe2-api/category/": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeBycategory",
         "parameters": [
           {
             "name": "includeDietrxCategories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "Additive",
+              "Additive-Salt",
+              "Additive-Sugar",
+              "Additive-Vinegar",
+              "Additive-Yeast",
+              "Bakery",
+              "Berry",
+              "Beverage",
+              "Beverage Caffeinated",
+              "Beverage-Alcoholic",
+              "Cereal",
+              "Condiment",
+              "Dairy",
+              "Dish",
+              "Essential Oil",
+              "Fish",
+              "Flower",
+              "Fruit",
+              "Fungi",
+              "Fungus",
+              "Gourd",
+              "Herb",
+              "Legume",
+              "Maize",
+              "Meat",
+              "Nuts and Seeds",
+              "Plant",
+              "Plant Derivative",
+              "Seafood",
+              "Seed",
+              "Vegetable"
+            ],
+            "description": "Categories to include"
           },
           {
             "name": "excludeDietrxCategories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "collectionFormat": "multi",
+            "x-enum-values": [
+              "Additive",
+              "Additive-Salt",
+              "Additive-Sugar",
+              "Additive-Vinegar",
+              "Additive-Yeast",
+              "Bakery",
+              "Berry",
+              "Beverage",
+              "Beverage Caffeinated",
+              "Beverage-Alcoholic",
+              "Cereal",
+              "Condiment",
+              "Dairy",
+              "Dish",
+              "Essential Oil",
+              "Fish",
+              "Flower",
+              "Fruit",
+              "Fungi",
+              "Fungus",
+              "Gourd",
+              "Herb",
+              "Legume",
+              "Maize",
+              "Meat",
+              "Nuts and Seeds",
+              "Plant",
+              "Plant Derivative",
+              "Seafood",
+              "Seed",
+              "Vegetable"
+            ],
+            "description": "Categories to exclude"
           },
           {
             "name": "page",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":1
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default":10
           }
         ],
         "responses": {
@@ -850,10 +1535,8 @@
     },
     "recipe2-api/search-recipe/{id}": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeById",
         "parameters": [
           {
             "name": "id",
@@ -885,10 +1568,8 @@
     },
     "recipe2-api/protein/protein-range": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByprotein-range",
         "parameters": [
           {
             "name": "min",
@@ -911,6 +1592,13 @@
             "type": "string"
           }
         ],
+        "x-statistics": {
+              "min": 0,
+              "max": 178134.3738,
+              "avg": 509.47426125052334,
+              "stdDev": 4077.4740351631253,
+              "field": "Protein (g)"
+            },
         "responses": {
           "200": {
             "description": "OK"
@@ -934,10 +1622,8 @@
     },
     "recipe2-api/recipe-Day-category/": {
       "get": {
-        "tags": [
-					"recipe"
-				],
         "description": "",
+         "alias": "RecipeByrecipe-Day-category",
         "parameters": [
           {
             "name": "excludeDietrxCategories",

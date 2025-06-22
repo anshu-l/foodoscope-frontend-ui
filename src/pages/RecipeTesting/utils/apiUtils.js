@@ -38,7 +38,7 @@ export const categorizeEndpoints = (apiSpec) => {
         method,
         summary: operation.summary || '',
         description: operation.description || '',
-        operationId: operation.operationId,
+        alias: operation.alias || '',
         deprecated: operation.deprecated || false,
         parameters: operation.parameters || [],
         responses: operation.responses || {},
@@ -77,7 +77,8 @@ export const filterEndpoints = (groupedEndpoints, query) => {
         endpoint.path.toLowerCase().includes(lowerQuery) ||
         endpoint.summary.toLowerCase().includes(lowerQuery) ||
         endpoint.description.toLowerCase().includes(lowerQuery) ||
-        endpoint.method.toLowerCase().includes(lowerQuery)
+        endpoint.method.toLowerCase().includes(lowerQuery) ||
+        (endpoint.alias && endpoint.alias.toLowerCase().includes(lowerQuery))
       );
     });
     

@@ -7,7 +7,8 @@ import {
   faTag, 
   faLayerGroup, 
   faBookOpen, 
-  faCircle 
+  faCircle,
+  faSignature
 } from '@fortawesome/free-solid-svg-icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -100,6 +101,9 @@ const ApiSidebar = ({ endpoints, activeEndpoint, onSelectEndpoint }) => {
                       hoveredEndpoint.path === endpoint.path && 
                       hoveredEndpoint.method === endpoint.method;
                     
+                    const displayName = endpoint.alias || endpoint.path;
+                    const hasAlias = !!endpoint.alias;
+                    
                     return (
                       <motion.button
                         key={`${endpoint.path}-${endpoint.method}`}
@@ -126,11 +130,13 @@ const ApiSidebar = ({ endpoints, activeEndpoint, onSelectEndpoint }) => {
                         </span>
                         
                         <div className="flex flex-col flex-1 min-w-0">
-                          <span className={`truncate transition-colors text-xs ${isActive ? 'font-medium' : 'text-gray-700'}`}>
-                            {endpoint.path.length > 25 
-                              ? `${endpoint.path.substring(0, 25)}...` 
-                              : endpoint.path}
-                          </span>
+                          <div className="flex items-center">
+                            <span className={`truncate transition-colors text-xs ${isActive ? 'font-medium' : 'text-gray-700'}`}>
+                              {displayName.length > 25 
+                                ? `${displayName.substring(0, 25)}...` 
+                                : displayName}
+                            </span>
+                          </div>
                           
                           {endpoint.description && (
                             <span className="text-xs text-gray-500 truncate mt-0.5 opacity-80">

@@ -48,6 +48,114 @@ const CodeExamples = ({ path, method, parameters, requiresAuth, apiKey, spec, is
   };
 
   const generateCodeExample = (language) => {
+    const baseUrl = spec ? spec.host : 'https://api.example.com';
+    const basePath = spec ? spec.basePath || '' : '';
+    let paramPath = path;
+    const queryParams = [];
+    let hasBody = false;
+    let bodyParams = {};
+
+    // Replace path parameters and collect query parameters
+    if (parameters) {
+      const pathParams = parameters.filter(p => p.in === 'path');
+      const queryParamsArray = parameters.filter(p => p.in === 'query');
+      const bodyParamsArray = parameters.filter(p => p.in === 'body');
+      
+      // Replace path parameters
+      pathParams.forEach(param => {
+        if (param.value) {
+          paramPath = paramPath.replace(`{${param.name}}`, encodeURIComponent(param.value));
+        }
+      });
+      
+      // Collect query parameters
+      queryParamsArray.forEach(param => {
+        if (param.value !== undefined && param.value !== '') {
+          queryParams.push(`${encodeURIComponent(param.name)}=${encodeURIComponent(param.value)}`);
+        }
+      });
+      
+      // Collect body parameters
+      if (bodyParamsArray.length > 0) {
+        hasBody = true;
+        try {
+          bodyParams = JSON.parse(bodyParamsArray[0].value || '{}');
+        } catch (e) {
+          bodyParams = {};
+        }
+      }
+    }
+    
+    const url = `${baseUrl}${basePath}${paramPath}${queryParams.length ? `?${queryParams.join('&')}` : ''}`;
+    
+    switch (language) {
+      case 'curl':
+        let curlCommand = `curl -X ${method.toUpperCase()} "${url}"`;
+        
+        if (requiresAuth && apiKey) {
+          curlCommand += ` -H "Authorization: Bearer ${apiKey}"`;
+        }
+        
+        curlCommand += ` -H "Content-Type: application/json"`;
+        
+        if (hasBody) {
+          curlCommand += ` -d '${JSON.stringify(bodyParams, null, 2)}'`;
+        }
+        
+        return curlCommand;
+        
+      case 'javascript':
+        let jsCode = `const options = {\n`;
+        jsCode += `  method: "${method.toUpperCase()}",\n`;
+        jsCode += `  headers: {\n`;
+        jsCode += `    "Content-Type": "application/json"`;
+        
+        if (requiresAuth && apiKey) {
+          jsCode += `,\n    "Authorization": "Bearer ${apiKey}"`;
+        }
+        
+        jsCode += `\n  }`;
+        
+        if (hasBody) {
+          jsCode += `,\n  body: JSON.stringify(${JSON.stringify(bodyParams, null, 2)})`;
+        }
+        
+        jsCode += `\n};\n\n`;
+        jsCode += `fetch("${url}", options)\n`;
+        jsCode += `  .then(response => response.json())\n`;
+        jsCode += `  .then(data => console.log(data))\n`;
+        jsCode += `  .catch(error => console.error('Error:', error));`;
+        
+        return jsCode;
+        
+      case 'python':
+        let pyCode = `import requests\n\n`;
+        pyCode += `url = "${url}"\n`;
+        
+        if (hasBody) {
+          pyCode += `payload = ${JSON.stringify(bodyParams, null, 2).replace(/"/g, "'")}\n`;
+        } else {
+          pyCode += `payload = {}\n`;
+        }
+        
+        pyCode += `headers = {\n`;
+        pyCode += `    "Content-Type": "application/json"`;
+        
+        if (requiresAuth && apiKey) {
+          pyCode += `,\n    "Authorization": "Bearer ${apiKey}"`;
+        }
+        
+        pyCode += `\n}\n\n`;
+        pyCode += `response = requests.${method.toLowerCase()}(url, json=payload, headers=headers)\n`;
+        pyCode += `print(response.json())`;
+        
+        return pyCode;
+        
+      // Add other languages as needed
+      
+      default:
+        return `// Code example for ${language} not implemented yet`;
+    }
   };
 
   const codeExample = generateCodeExample(selectedLanguage);

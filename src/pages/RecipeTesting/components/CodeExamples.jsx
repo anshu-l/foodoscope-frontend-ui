@@ -90,18 +90,31 @@ const CodeExamples = ({ path, method, parameters, requiresAuth, apiKey, spec, is
     const baseUrl = `${spec.schemes[0]}://${spec.host}${spec.basePath}${path}`;
     const authHeader = requiresAuth && apiKey ? `Bearer ${apiKey}` : 'YOUR_API_KEY';
     
-    const bodyParamExample = parameters.find(p => p.in === 'body') 
-      ? '{"example": "value", "nested": {"key": "value"}}' 
-      : null;
+    // Get body parameter with actual value if available
+    const bodyParam = parameters.find(p => p.in === 'body');
+    let bodyParamExample = null;
+    
+    if (bodyParam) {
+      if (bodyParam.value) {
+        try {
+          bodyParamExample = bodyParam.value;
+        } catch (e) {
+          bodyParamExample = '{"example": "value", "nested": {"key": "value"}}';
+        }
+      } else {
+        bodyParamExample = '{"example": "value", "nested": {"key": "value"}}';
+      }
+    }
     
     const pathParams = {};
     parameters.filter(p => p.in === 'path').forEach(param => {
-      pathParams[param.name] = param.example || `{${param.name}}`;
+      // Use the value passed from ApiEndpoint
+      pathParams[param.name] = param.value || param.example || `{${param.name}}`;
     });
     
     const queryParams = {};
     parameters.filter(p => p.in === 'query').forEach(param => {
-      queryParams[param.name] = param.example || `{${param.name}}`;
+      queryParams[param.name] = param.value || param.example || `{${param.name}}`;
     });
     
     let url = baseUrl;
@@ -110,6 +123,7 @@ const CodeExamples = ({ path, method, parameters, requiresAuth, apiKey, spec, is
     });
     
     const queryString = Object.entries(queryParams)
+      .filter(([_, value]) => value !== undefined && value !== '')
       .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
       .join('&');
       

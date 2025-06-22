@@ -14,7 +14,9 @@ import {
   faKey,
   faExclamationCircle,
   faLink,
-  faAngleDown
+  faAngleDown,
+  faTimes,
+  faSearch
 } from '@fortawesome/free-solid-svg-icons';
 import { formatParameterType, getMethodColor } from '../utils/apiUtils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -39,13 +41,27 @@ const PARAM_SUGGESTIONS = {
   max: ['100', '500', '1000'],
   title: ['pasta', 'curry', 'salad', 'soup', 'cake'],
   utensils: ['pan', 'pot', 'oven', 'knife', 'blender'],
-  includeIngredients: ['tomato', 'onion', 'garlic', 'chicken', 'beef'],
-  excludeIngredients: ['peanuts', 'milk', 'gluten', 'shellfish', 'eggs'],
+  includeIngredients: ['tomato', 'onion', 'garlic', 'chicken', 'beef', 'rice', 'potato', 'carrot', 'spinach', 'bell pepper', 'mushroom', 'pasta', 'lemon', 'ginger', 'cucumber', 'avocado', 'olive oil', 'butter', 'cheese', 'yogurt'],
+  excludeIngredients: ['peanuts', 'milk', 'gluten', 'shellfish', 'eggs', 'soy', 'fish', 'tree nuts', 'wheat', 'sesame', 'mustard'],
   includeCategories: ['breakfast', 'lunch', 'dinner', 'dessert', 'snack'],
   excludeCategories: ['spicy', 'fried', 'raw'],
   continent: ['Asia', 'Europe', 'Africa', 'North America', 'South America', 'Oceania'],
   subRegion: ['Eastern', 'Western', 'Northern', 'Southern', 'Central'],
   field: ['calories', 'protein', 'fat', 'carbs']
+};
+
+// Default min-max values for sliders
+const SLIDER_DEFAULTS = {
+  min: { min: 0, max: 200, default: 0 },
+  max: { min: 0, max: 1000, default: 100 },
+  limit: { min: 1, max: 100, default: 10 },
+  page: { min: 1, max: 10, default: 1 },
+  minCalories: { min: 0, max: 1000, default: 100 },
+  maxCalories: { min: 0, max: 2000, default: 500 },
+  minCarbs: { min: 0, max: 200, default: 10 },
+  maxCarbs: { min: 0, max: 300, default: 50 },
+  minEnergy: { min: 0, max: 1000, default: 100 },
+  maxEnergy: { min: 0, max: 3000, default: 500 },
 };
 
 const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTryItOut }) => {
@@ -59,12 +75,15 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   const [paramValues, setParamValues] = useState({});
   const [paramErrors, setParamErrors] = useState({});
   const [activeSuggestionField, setActiveSuggestionField] = useState(null);
+  const [selectedIngredients, setSelectedIngredients] = useState({});
+  const [searchQueries, setSearchQueries] = useState({});
   const suggestionRef = useRef(null);
   
   const endpointSpec = spec.paths[path][method];
   const parameters = endpointSpec.parameters || [];
   const responses = endpointSpec.responses || {};
   const security = endpointSpec.security || spec.security || [];
+  const alias = endpointSpec.alias || '';
   
   const hasBodyParam = parameters.some(p => p.in === 'body');
   const hasPathParams = parameters.some(p => p.in === 'path');
@@ -126,6 +145,43 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         return newErrors;
       });
     }
+    
+    // If this is a min/max parameter, we need to make sure that if CodeExamples is rendered,
+    // it has the latest values as well
+    if (onTryItOut && (paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max'))) {
+      // Find the current parameter in the parameters array
+      const param = parameters.find(p => p.name === paramName);
+      if (param && param['x-statistics']) {
+        // Dynamically update if there's a change to min/max values
+        onTryItOut({...paramValues, [paramName]: value});
+      }
+    }
+  };
+
+  const handleMultiSelectChange = (paramName, ingredient, isSelected) => {
+    setSelectedIngredients(prev => {
+      const currentItems = prev[paramName] || [];
+      let newItems;
+      
+      if (isSelected) {
+        newItems = [...currentItems, ingredient];
+      } else {
+        newItems = currentItems.filter(item => item !== ingredient);
+      }
+      
+      // Update the param value with comma-separated string
+      const valueString = newItems.join(',');
+      handleParamChange(paramName, valueString);
+      
+      return {
+        ...prev,
+        [paramName]: newItems
+      };
+    });
+  };
+
+  const removeIngredient = (paramName, ingredient) => {
+    handleMultiSelectChange(paramName, ingredient, false);
   };
   
   const handleApiKeyChange = (e) => {
@@ -149,7 +205,24 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     }
     
     if (onTryItOut) {
-      onTryItOut(paramValues);
+      // Make sure all min/max values use their statistical data if available
+      const enhancedParamValues = {...paramValues};
+      
+      parameters.forEach(param => {
+        const paramName = param.name;
+        if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max')) && 
+            param['x-statistics'] && !enhancedParamValues[paramName]) {
+          // Set default values from statistics if not already set
+          const stats = param['x-statistics'];
+          if (paramName.toLowerCase().includes('min')) {
+            enhancedParamValues[paramName] = String(stats.min || 0);
+          } else if (paramName.toLowerCase().includes('max')) {
+            enhancedParamValues[paramName] = String(stats.max || 100);
+          }
+        }
+      });
+      
+      onTryItOut(enhancedParamValues);
     }
   };
   
@@ -172,12 +245,51 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     return [];
   };
   
+  const isIntegerParam = (paramName) => {
+    return ['min', 'max', 'limit', 'page', 'minCalories', 'maxCalories', 
+            'minCarbs', 'maxCarbs', 'minEnergy', 'maxEnergy'].includes(paramName) ||
+           paramName.toLowerCase().includes('min') || 
+           paramName.toLowerCase().includes('max') ||
+           paramName.toLowerCase().includes('limit') ||
+           paramName.toLowerCase().includes('page');
+  };
+  
+  const isIngredientsParam = (paramName) => {
+    return paramName.toLowerCase().includes('ingredients');
+  };
+  
+  const isMultiSelectParam = (param) => {
+    return param.collectionFormat === 'multi';
+  };
+
+  const isSingleSelectParam = (param) => {
+    return param.collectionFormat === 'single';
+  };
+
+  const handleSearchInputChange = (paramName, value) => {
+    setSearchQueries(prev => ({
+      ...prev,
+      [paramName]: value
+    }));
+  };
+  
+  const fuzzySearch = (searchTerm, items) => {
+    if (!searchTerm || searchTerm.trim() === '') return items;
+    
+    searchTerm = searchTerm.toLowerCase();
+    
+    return items.filter(item => 
+      item.toLowerCase().includes(searchTerm)
+    );
+  };
+
   const renderParameterInput = (param) => {
     const paramName = param.name;
-    const suggestions = getParamSuggestions(paramName);
+    const suggestions = param['x-enum-values'] || getParamSuggestions(paramName);
     const hasError = !!paramErrors[paramName];
-    const hasSuggestions = suggestions.length > 0;
+    const hasSuggestions = suggestions && suggestions.length > 0;
     
+    // Special case for body parameters
     if (param.in === 'body') {
       return (
         <div className="relative">
@@ -206,6 +318,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       );
     }
     
+    // Special case for enum parameters
     if (param.enum) {
       return (
         <div>
@@ -239,7 +352,547 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         </div>
       );
     }
+
+    // Handle page parameter (always use input field, not slider)
+    if (paramName === 'page') {
+      return (
+        <div className="relative space-y-2">
+          <div className="flex items-center">
+            <input
+              type="text"
+              id={`param-${paramName}`}
+              className={`w-24 rounded-md shadow-sm text-sm
+                ${hasError 
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+              value={paramValues[paramName] || ''}
+              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              placeholder="Enter page number"
+            />
+          </div>
+          
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+          
+          <div className="mt-1 text-xs text-gray-500 flex items-start">
+            <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
+            <span>Please enter an integer value</span>
+          </div>
+        </div>
+      );
+    }
     
+    // Handle limit parameter (slider with range 1-10)
+    if (paramName === 'limit') {
+      const minLimit = 1;
+      const maxLimit = 10;
+      const defaultLimit = 10;
+      
+      const currentValue = paramValues[paramName] ? parseInt(paramValues[paramName], 10) : defaultLimit;
+      const fillPercentage = ((currentValue - minLimit) / (maxLimit - minLimit)) * 100;
+      
+      return (
+        <div className="relative space-y-2">
+          <div className="flex items-center justify-between">
+            <input
+              type="text"
+              id={`param-${paramName}`}
+              className={`w-24 rounded-md shadow-sm text-sm
+                ${hasError 
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+              value={paramValues[paramName] || ''}
+              onChange={(e) => {
+                const value = e.target.value;
+                const numValue = parseInt(value, 10);
+                if (value === '' || (numValue >= minLimit && numValue <= maxLimit)) {
+                  handleParamChange(paramName, value);
+                }
+              }}
+              placeholder="Enter limit"
+            />
+            <span className="text-xs text-gray-500 ml-2">
+              {minLimit} - {maxLimit}
+            </span>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <span className="text-xs text-gray-600">{minLimit}</span>
+            <div className="relative w-full">
+              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 rounded-lg"></div>
+              <div 
+                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 rounded-lg" 
+                style={{ width: `${fillPercentage}%` }}
+              ></div>
+              <input
+                type="range"
+                min={minLimit}
+                max={maxLimit}
+                value={currentValue}
+                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
+                style={{ 
+                  WebkitAppearance: 'none',
+                  appearance: 'none'
+                }}
+              />
+            </div>
+            <span className="text-xs text-gray-600">{maxLimit}</span>
+          </div>
+          
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+          
+          <div className="mt-1 text-xs text-gray-500 flex items-start">
+            <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
+            <span>Please enter a value between {minLimit} and {maxLimit}</span>
+          </div>
+        </div>
+      );
+    }
+
+    // Handle min/max parameters with two-way slider
+    if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max')) && 
+        param['x-statistics']) {
+      
+      const stats = param['x-statistics'];
+      const isMinParam = paramName.toLowerCase().includes('min');
+      const isMaxParam = paramName.toLowerCase().includes('max');
+      
+      // Get the complementary parameter name (if this is min, find max and vice versa)
+      const baseParamName = paramName.replace(/min|max/i, '').toLowerCase();
+      const complementaryParamName = isMinParam 
+        ? Object.keys(paramValues).find(p => p.toLowerCase().includes('max') && p.toLowerCase().includes(baseParamName))
+        : Object.keys(paramValues).find(p => p.toLowerCase().includes('min') && p.toLowerCase().includes(baseParamName));
+      
+      if ((isMinParam || isMaxParam) && stats) {
+        const minPossible = stats.min || 0;
+        const maxPossible = stats.max || 100;
+        
+        // Get current values
+        const currentMinValue = isMinParam 
+          ? (paramValues[paramName] ? parseFloat(paramValues[paramName]) : minPossible)
+          : (complementaryParamName && paramValues[complementaryParamName] 
+              ? parseFloat(paramValues[complementaryParamName]) 
+              : minPossible);
+        
+        const currentMaxValue = isMaxParam 
+          ? (paramValues[paramName] ? parseFloat(paramValues[paramName]) : maxPossible)
+          : (complementaryParamName && paramValues[complementaryParamName] 
+              ? parseFloat(paramValues[complementaryParamName]) 
+              : maxPossible);
+
+        // Calculate percentages for positioning
+        const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
+        const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
+        
+        return (
+          <div className="relative space-y-4">
+            <div className="flex justify-between items-center mb-1">
+              <div className="w-20">
+                <input
+                  type="text"
+                  id={isMinParam ? `param-${paramName}` : `param-${complementaryParamName}`}
+                  className={`w-full rounded-md shadow-sm text-sm
+                    ${isMinParam && hasError 
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  value={isMinParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
+                  onChange={(e) => {
+                    const newMin = parseFloat(e.target.value);
+                    if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue - 1)) {
+                      if (isMinParam) {
+                        handleParamChange(paramName, e.target.value);
+                      } else if (complementaryParamName) {
+                        handleParamChange(complementaryParamName, e.target.value);
+                      }
+                    }
+                  }}
+                  placeholder="Min"
+                />
+              </div>
+              
+              <div className="flex-1 px-4 text-xs text-gray-500 text-center">
+                {stats.field || 'Value Range'}
+              </div>
+              
+              <div className="w-20">
+                <input
+                  type="text"
+                  id={isMaxParam ? `param-${paramName}` : `param-${complementaryParamName}`}
+                  className={`w-full rounded-md shadow-sm text-sm
+                    ${isMaxParam && hasError 
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  value={isMaxParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
+                  onChange={(e) => {
+                    const newMax = parseFloat(e.target.value);
+                    if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue + 1)) {
+                      if (isMaxParam) {
+                        handleParamChange(paramName, e.target.value);
+                      } else if (complementaryParamName) {
+                        handleParamChange(complementaryParamName, e.target.value);
+                      }
+                    }
+                  }}
+                  placeholder="Max"
+                />
+              </div>
+            </div>
+            
+            {/* Two-way slider implementation */}
+            <div className="px-1 py-4 relative">
+              {/* Slider track background */}
+              <div className="absolute w-full h-2 bg-gray-200 rounded top-1/2 -mt-1"></div>
+              
+              {/* Active range */}
+              <div 
+                className="absolute h-2 bg-indigo-500 rounded top-1/2 -mt-1" 
+                style={{
+                  left: `${minPercent}%`,
+                  width: `${maxPercent - minPercent}%`
+                }}
+              ></div>
+              
+              {/* Min thumb */}
+              <div className="absolute top-0 left-0 w-full">
+                <input
+                  type="range"
+                  min={minPossible}
+                  max={maxPossible}
+                  step="1"
+                  value={currentMinValue}
+                  onChange={(e) => {
+                    const newMin = parseFloat(e.target.value);
+                    if (newMin <= currentMaxValue - 1) {
+                      if (isMinParam) {
+                        handleParamChange(paramName, newMin.toString());
+                      } else if (complementaryParamName) {
+                        handleParamChange(complementaryParamName, newMin.toString());
+                      }
+                    }
+                  }}
+                  className="absolute w-full h-10 appearance-none bg-transparent cursor-pointer"
+                  style={{ 
+                    WebkitAppearance: 'none',
+                    appearance: 'none',
+                    pointerEvents: isMinParam || complementaryParamName ? 'auto' : 'none',
+                    zIndex: 20
+                  }}
+                />
+                <div 
+                  className="absolute w-5 h-5 bg-white border-2 border-indigo-500 rounded-full -ml-2.5 top-1/2 -mt-2.5 pointer-events-none"
+                  style={{ left: `${minPercent}%` }}
+                ></div>
+              </div>
+              
+              {/* Max thumb */}
+              <div className="absolute top-0 left-0 w-full">
+                <input
+                  type="range"
+                  min={minPossible}
+                  max={maxPossible}
+                  step="1"
+                  value={currentMaxValue}
+                  onChange={(e) => {
+                    const newMax = parseFloat(e.target.value);
+                    if (newMax >= currentMinValue + 1) {
+                      if (isMaxParam) {
+                        handleParamChange(paramName, newMax.toString());
+                      } else if (complementaryParamName) {
+                        handleParamChange(complementaryParamName, newMax.toString());
+                      }
+                    }
+                  }}
+                  className="absolute w-full h-10 appearance-none bg-transparent cursor-pointer"
+                  style={{ 
+                    WebkitAppearance: 'none',
+                    appearance: 'none',
+                    pointerEvents: isMaxParam || complementaryParamName ? 'auto' : 'none',
+                    zIndex: 30
+                  }}
+                />
+                <div 
+                  className="absolute w-5 h-5 bg-white border-2 border-indigo-500 rounded-full -ml-2.5 top-1/2 -mt-2.5 pointer-events-none"
+                  style={{ left: `${maxPercent}%` }}
+                ></div>
+              </div>
+            </div>
+            
+            <div className="flex justify-between text-xs text-gray-500 px-1">
+              <span>{minPossible}</span>
+              <span>{maxPossible}</span>
+            </div>
+            
+            {hasError && (
+              <div className="mt-1 text-sm text-red-600">
+                <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+                {paramErrors[paramName]}
+              </div>
+            )}
+          </div>
+        );
+      }
+    }
+
+    // Handle integer parameters with sliders (other than page and min/max)
+    if (isIntegerParam(paramName) && paramName !== 'page' && 
+        !paramName.toLowerCase().includes('min') && !paramName.toLowerCase().includes('max')) {
+      // Use x-statistics if available, otherwise use defaults
+      let sliderDefaults = SLIDER_DEFAULTS[paramName] || SLIDER_DEFAULTS.limit;
+      
+      if (param['x-statistics']) {
+        sliderDefaults = {
+          min: param['x-statistics'].min || 0,
+          max: param['x-statistics'].max || 100,
+          default: param['x-statistics'].mean || 0
+        };
+      }
+      
+      const currentValue = paramValues[paramName] ? parseFloat(paramValues[paramName]) : sliderDefaults.default;
+      
+      // Calculate the percentage for the slider fill
+      const fillPercentage = ((currentValue - sliderDefaults.min) / (sliderDefaults.max - sliderDefaults.min)) * 100;
+      
+      return (
+        <div className="relative space-y-2">
+          <div className="flex items-center justify-between">
+            <input
+              type="text"
+              id={`param-${paramName}`}
+              className={`w-24 rounded-md shadow-sm text-sm
+                ${hasError 
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+              value={paramValues[paramName] || ''}
+              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              placeholder={param.example || `Enter ${paramName}`}
+            />
+            <span className="text-xs text-gray-500 ml-2">
+              {sliderDefaults.min} - {sliderDefaults.max}
+            </span>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <span className="text-xs text-gray-600">{sliderDefaults.min}</span>
+            <div className="relative w-full">
+              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 rounded-lg"></div>
+              <div 
+                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 rounded-lg" 
+                style={{ width: `${fillPercentage}%` }}
+              ></div>
+              <input
+                type="range"
+                min={sliderDefaults.min}
+                max={sliderDefaults.max}
+                value={currentValue}
+                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
+                style={{ 
+                  WebkitAppearance: 'none',
+                  appearance: 'none'
+                }}
+              />
+            </div>
+            <span className="text-xs text-gray-600">{sliderDefaults.max}</span>
+          </div>
+          
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+        </div>
+      );
+    }
+    
+    // Handle parameters with collectionFormat: "single" (fuzzy search with single selection)
+    if (isSingleSelectParam(param) && param['x-enum-values']) {
+      const suggestions = param['x-enum-values'];
+      const searchTerm = searchQueries[paramName] || '';
+      const filteredSuggestions = fuzzySearch(searchTerm, suggestions);
+      
+      return (
+        <div className="relative">
+          <div className="flex">
+            <div className="relative flex-grow">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <FontAwesomeIcon icon={faSearch} className="text-gray-400" />
+              </div>
+              <input
+                type="text" 
+                id={`param-${paramName}`}
+                className={`block w-full pl-10 pr-3 rounded-md shadow-sm sm:text-sm
+                  ${hasError 
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}
+                  rounded-r-none`}
+                placeholder={`Search for ${paramName}`}
+                onFocus={() => setActiveSuggestionField(paramName)}
+                value={paramValues[paramName] || searchTerm}
+                onChange={(e) => {
+                  handleSearchInputChange(paramName, e.target.value);
+                  handleParamChange(paramName, e.target.value);
+                }}
+              />
+            </div>
+            
+            <button
+              id={`param-btn-${paramName}`}
+              type="button"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100"
+              onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
+            >
+              <FontAwesomeIcon icon={faChevronDown} />
+            </button>
+          </div>
+          
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+          
+          <AnimatePresence>
+            {activeSuggestionField === paramName && filteredSuggestions && filteredSuggestions.length > 0 && (
+              <motion.div
+                ref={suggestionRef}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.1 }}
+                className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
+                style={{ backgroundColor: 'white' }}
+              >
+                {filteredSuggestions.length > 0 ? (
+                  filteredSuggestions.map((suggestion, idx) => (
+                      <div
+                        key={idx}
+                      className="w-full text-left px-4 py-2 hover:bg-indigo-50 text-sm border-b border-gray-100 last:border-0 cursor-pointer"
+                      onClick={() => handleSuggestionClick(paramName, suggestion)}
+                      >
+                        {suggestion}
+                      </div>
+                  ))
+                ) : (
+                  <div className="p-3 text-sm text-gray-500">No matching options found</div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    }
+    
+    // Handle multi-select parameters with collectionFormat: "multi"
+    if (isMultiSelectParam(param) && param['x-enum-values']) {
+      const selectedItems = selectedIngredients[paramName] || [];
+      const searchTerm = searchQueries[paramName] || '';
+      const filteredSuggestions = fuzzySearch(searchTerm, param['x-enum-values']);
+      
+      return (
+        <div className="relative">
+          {selectedItems.length > 0 && (
+          <div className="flex flex-wrap border rounded-md p-2 bg-white mb-2 min-h-[38px]">
+            {selectedItems.map((item, idx) => (
+              <div 
+                key={idx} 
+                className="bg-indigo-100 text-indigo-800 rounded-full px-2 py-1 text-xs m-1 flex items-center"
+              >
+                <span>{item}</span>
+                <button 
+                  onClick={() => removeIngredient(paramName, item)}
+                  className="ml-1 text-indigo-500 hover:text-indigo-700"
+                >
+                  <FontAwesomeIcon icon={faTimes} size="xs" />
+                </button>
+              </div>
+            ))}
+          </div>
+          )}
+          
+          <div className="flex">
+            <div className="relative flex-grow">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <FontAwesomeIcon icon={faSearch} className="text-gray-400" />
+              </div>
+            <input
+              type="text" 
+              id={`param-${paramName}`}
+                className={`block w-full pl-10 pr-3 rounded-md shadow-sm sm:text-sm
+                ${hasError 
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}
+                rounded-r-none`}
+                placeholder={`Search for ${paramName}`}
+              onFocus={() => setActiveSuggestionField(paramName)}
+                value={searchTerm}
+                onChange={(e) => handleSearchInputChange(paramName, e.target.value)}
+            />
+            </div>
+            
+            <button
+              id={`param-btn-${paramName}`}
+              type="button"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100"
+              onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
+            >
+              <FontAwesomeIcon icon={faChevronDown} />
+            </button>
+          </div>
+          
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+          
+          <AnimatePresence>
+            {activeSuggestionField === paramName && filteredSuggestions && filteredSuggestions.length > 0 && (
+              <motion.div
+                ref={suggestionRef}
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.1 }}
+                className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
+                style={{ backgroundColor: 'white' }}
+              >
+                {filteredSuggestions.length > 0 ? (
+                  filteredSuggestions.map((suggestion, idx) => {
+                  const isSelected = selectedItems.includes(suggestion);
+                  return (
+                    <div
+                      key={idx}
+                        className={`w-full text-left px-4 py-2 hover:bg-indigo-50 text-sm border-b border-gray-100 last:border-0 cursor-pointer ${isSelected ? 'bg-indigo-50' : 'bg-white'}`}
+                      onClick={() => handleMultiSelectChange(paramName, suggestion, !isSelected)}
+                    >
+                      {suggestion}
+                    </div>
+                  );
+                  })
+                ) : (
+                  <div className="p-3 text-sm text-gray-500">No matching options found</div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      );
+    }
+    
+    // Default text input for other cases
     return (
       <div className="relative">
         <div className="flex">
@@ -284,7 +937,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.1 }}
-              className="absolute z-[100] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
+              className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
               style={{ backgroundColor: 'white' }}
             >
               {suggestions.map((suggestion, idx) => (

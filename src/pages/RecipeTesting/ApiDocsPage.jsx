@@ -49,6 +49,7 @@ const ApiDocsPage = () => {
   const [apiResponse, setApiResponse] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [paramValues, setParamValues] = useState({});
   const searchInputRef = useRef(null);
   
   const searchRef = useRef(null);
@@ -170,7 +171,8 @@ const ApiDocsPage = () => {
     localStorage.setItem('api_portal_key', value);
   };
   
-  const handleTryItOut = async (paramValues) => {
+  const handleTryItOut = async (values) => {
+    setParamValues(values);
     setIsLoading(true);
     
     try {
@@ -187,12 +189,12 @@ const ApiDocsPage = () => {
       let url = `${apiSpec.schemes[0]}://${apiSpec.host}${apiSpec.basePath}${path}`;
       
       endpointDetails.parameters.filter(p => p.in === 'path').forEach(param => {
-        url = url.replace(`{${param.name}}`, paramValues[param.name] || '');
+        url = url.replace(`{${param.name}}`, values[param.name] || '');
       });
       
       const queryParams = endpointDetails.parameters
-        .filter(p => p.in === 'query' && paramValues[p.name])
-        .map(p => `${p.name}=${encodeURIComponent(paramValues[p.name])}`)
+        .filter(p => p.in === 'query' && values[p.name])
+        .map(p => `${p.name}=${encodeURIComponent(values[p.name])}`)
         .join('&');
       
       if (queryParams) {
@@ -211,9 +213,9 @@ const ApiDocsPage = () => {
       }
       
       const bodyParam = endpointDetails.parameters.find(p => p.in === 'body');
-      if (bodyParam && paramValues[bodyParam.name]) {
+      if (bodyParam && values[bodyParam.name]) {
         try {
-          options.body = JSON.stringify(JSON.parse(paramValues[bodyParam.name]));
+          options.body = JSON.stringify(JSON.parse(values[bodyParam.name]));
         } catch (e) {
           setApiResponse({
             status: 'error',
@@ -328,12 +330,15 @@ const ApiDocsPage = () => {
                   <CodeExamples 
                     path={activeEndpoint.path}
                     method={activeEndpoint.method}
-                    parameters={activeEndpointDetails.parameters}
+                    parameters={activeEndpointDetails.parameters.map(param => ({
+                      ...param,
+                      value: paramValues[param.name]
+                    }))}
                     requiresAuth={activeEndpointDetails.requiresAuth}
                     apiKey={apiKey}
                     spec={apiSpec}
-                apiResponse={apiResponse}
-                isLoading={isLoading}
+                    apiResponse={apiResponse}
+                    isLoading={isLoading}
                   />
             ) : (
               <div className="flex items-center justify-center h-full text-gray-400">
