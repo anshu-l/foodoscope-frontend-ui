@@ -299,18 +299,18 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             className={`block w-full rounded-md shadow-sm sm:text-sm font-mono 
               ${hasError 
                 ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}`}
             placeholder={`{"example": "value"}`}
             value={paramValues[paramName] || ''}
             onChange={(e) => handleParamChange(paramName, e.target.value)}
           />
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
           )}
-          <div className="mt-1 text-xs text-gray-500 flex items-start">
+          <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
             <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
             <span>Enter a valid JSON object for the request body</span>
           </div>
@@ -328,7 +328,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               className={`block w-full rounded-md shadow-sm sm:text-sm appearance-none
                 ${hasError 
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
             >
@@ -340,11 +340,11 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               ))}
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-              <FontAwesomeIcon icon={faAngleDown} className="text-gray-400" />
+              <FontAwesomeIcon icon={faAngleDown} className="text-gray-400 dark:text-gray-500" />
             </div>
           </div>
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
@@ -902,7 +902,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             className={`block w-full rounded-md shadow-sm sm:text-sm
               ${hasError 
                 ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}
               ${hasSuggestions ? 'rounded-r-none' : ''}`}
             placeholder={param.example || `Enter ${paramName}`}
             value={paramValues[paramName] || ''}
@@ -914,7 +914,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <button
               id={`param-btn-${paramName}`}
               type="button"
-              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
               onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
             >
               <FontAwesomeIcon icon={faChevronDown} />
@@ -923,7 +923,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         </div>
         
         {hasError && (
-          <div className="mt-1 text-sm text-red-600">
+          <div className="mt-1 text-sm text-red-600 dark:text-red-400">
             <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
             {paramErrors[paramName]}
           </div>
@@ -937,13 +937,12 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.1 }}
-              className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
-              style={{ backgroundColor: 'white' }}
+              className="absolute z-[9999] mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
             >
               {suggestions.map((suggestion, idx) => (
                 <button
                   key={idx}
-                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 text-sm border-b border-gray-100 last:border-0 bg-white"
+                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-900 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 bg-white dark:bg-gray-800 dark:text-gray-200"
                   onClick={() => handleSuggestionClick(paramName, suggestion)}
                 >
                   {suggestion}
@@ -987,9 +986,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             {method}
           </div>
           <div className="ml-2">
-            <h3 className="text-sm font-medium text-gray-900 break-all">{path}</h3>
+            <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 break-all">{path}</h3>
             {endpointSpec.summary && (
-              <p className="text-xs text-gray-600 mt-0.5">{endpointSpec.summary}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{endpointSpec.summary}</p>
             )}
           </div>
         </div>
@@ -1004,21 +1003,21 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         </div>
       </div>
       
-      <div className="mb-2 border rounded-md bg-white overflow-hidden">
+      <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
         <div 
-          className="flex justify-between items-center px-3 py-2 bg-gray-50 border-b cursor-pointer"
+          className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 cursor-pointer"
           onClick={() => toggleSection('description')}
         >
           <div className="flex items-center">
             <FontAwesomeIcon 
               icon={faInfoCircle} 
-              className="text-gray-500 w-4 h-4 mr-2" 
+              className="text-gray-500 dark:text-gray-400 w-4 h-4 mr-2" 
             />
-            <h4 className="text-xs font-medium text-gray-700">Description</h4>
+            <h4 className="text-xs font-medium text-gray-700 dark:text-gray-300">Description</h4>
           </div>
           <FontAwesomeIcon 
             icon={expandedSection.description ? faChevronUp : faChevronDown} 
-            className="text-gray-500 w-3 h-3" 
+            className="text-gray-500 dark:text-gray-400 w-3 h-3" 
           />
         </div>
         <AnimatePresence>
@@ -1029,7 +1028,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.1 }}
             >
-              <div className="p-3 text-xs text-gray-600">
+              <div className="p-3 text-xs text-gray-600 dark:text-gray-300">
                 {endpointSpec.description ? (
                   <p>{endpointSpec.description}</p>
                 ) : (
@@ -1042,9 +1041,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       </div>
       
       {requiresAuth && (
-        <div className="mb-2 border rounded-md bg-white overflow-hidden">
+        <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
           <div 
-            className="flex justify-between items-center px-3 py-2 bg-gray-50 border-b cursor-pointer"
+            className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 cursor-pointer"
             onClick={() => toggleSection('auth')}
           >
             <div className="flex items-center">
@@ -1052,11 +1051,11 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 icon={faKey} 
                 className="text-amber-500 w-4 h-4 mr-2" 
               />
-              <h4 className="text-xs font-medium text-gray-700">Authentication</h4>
+              <h4 className="text-xs font-medium text-gray-700 dark:text-gray-300">Authentication</h4>
             </div>
             <FontAwesomeIcon 
               icon={expandedSection.auth ? faChevronUp : faChevronDown} 
-              className="text-gray-500 w-3 h-3" 
+              className="text-gray-500 dark:text-gray-400 w-3 h-3" 
             />
           </div>
           <AnimatePresence>
@@ -1071,13 +1070,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   <div className="relative">
                   <input
                     type="text"
-                      className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-200 text-xs"
                       placeholder="Enter your API key"
                       value={apiKey}
                     onChange={handleApiKeyChange}
                   />
-                    <div className="mt-1 text-xs text-gray-500 flex items-start">
-                      <FontAwesomeIcon icon={faInfoCircle} className="mr-1 mt-0.5 text-gray-400" />
+                    <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
+                      <FontAwesomeIcon icon={faInfoCircle} className="mr-1 mt-0.5 text-gray-400 dark:text-gray-500" />
                       <span>Enter your API key without the "Bearer" prefix. This will be automatically added to the request header.</span>
                     </div>
                   </div>
@@ -1089,9 +1088,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       )}
       
       {parameters.length > 0 && (
-        <div className="mb-2 border rounded-md bg-white overflow-hidden">
+        <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
         <div 
-            className="flex justify-between items-center px-3 py-2 bg-gray-50 border-b cursor-pointer"
+            className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 cursor-pointer"
           onClick={() => toggleSection('parameters')}
         >
             <div className="flex items-center">
@@ -1099,11 +1098,11 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 icon={faServer} 
                 className="text-blue-500 w-4 h-4 mr-2" 
               />
-              <h4 className="text-xs font-medium text-gray-700">Parameters</h4>
+              <h4 className="text-xs font-medium text-gray-700 dark:text-gray-300">Parameters</h4>
             </div>
           <FontAwesomeIcon 
             icon={expandedSection.parameters ? faChevronUp : faChevronDown} 
-              className="text-gray-500 w-3 h-3" 
+              className="text-gray-500 dark:text-gray-400 w-3 h-3" 
           />
         </div>
         
@@ -1120,31 +1119,31 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                     params.length > 0 && (
                       <div key={type} className="mb-4 last:mb-0">
                         <div className={`inline-block px-2 py-1 mb-2 text-xs font-medium rounded ${
-                          type === 'query' ? 'bg-green-100 text-green-800' :
-                          type === 'path' ? 'bg-blue-100 text-blue-800' :
-                          type === 'body' ? 'bg-purple-100 text-purple-800' :
-                          'bg-gray-100 text-gray-800'
+                          type === 'query' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
+                          type === 'path' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' :
+                          type === 'body' ? 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200' :
+                          'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
                         }`}>
                           {type.charAt(0).toUpperCase() + type.slice(1)} Parameters
                             </div>
                         <div className="space-y-3">
                           {params.map(param => (
-                            <div key={param.name} className="border rounded-md p-2 bg-gray-50">
+                            <div key={param.name} className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                               <div className="flex flex-wrap items-start justify-between">
                                 <div className="mb-1">
                                   <div className="flex items-center">
-                                    <span className="font-medium text-xs text-gray-900">{param.name}</span>
+                                    <span className="font-medium text-xs text-gray-900 dark:text-gray-200">{param.name}</span>
                                     {param.required && (
-                                      <span className="ml-1 text-xs text-red-500">*</span>
+                                      <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
                               )}
                             </div>
-                                  <div className="text-xs text-gray-500 mt-0.5">
+                                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                                 {formatParameterType(param)}
                       </div>
                     </div>
                                 
                                 {param.description && (
-                                  <div className="text-xs text-gray-600 mb-2 w-full">
+                                  <div className="text-xs text-gray-600 dark:text-gray-400 mb-2 w-full">
                                     {param.description}
                                   </div>
                                 )}
@@ -1162,7 +1161,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   
                   <div className="flex justify-end mt-4">
                     <button 
-                      className="px-4 py-2 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700 flex items-center shadow-sm"
+                      className="px-4 py-2 bg-indigo-600 dark:bg-indigo-700 text-white rounded-md text-xs font-medium hover:bg-indigo-700 dark:hover:bg-indigo-600 flex items-center shadow-sm"
                       onClick={handleTryItOut}
                     >
                       <FontAwesomeIcon icon={faPlay} className="mr-2" />
@@ -1176,9 +1175,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       </div>
       )}
       
-      <div className="mb-2 border rounded-md bg-white overflow-hidden">
+      <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
         <div 
-          className="flex justify-between items-center px-3 py-2 bg-gray-50 border-b cursor-pointer"
+          className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 cursor-pointer"
           onClick={() => toggleSection('responses')}
         >
           <div className="flex items-center">
@@ -1186,11 +1185,11 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               icon={faLink} 
               className="text-green-500 w-4 h-4 mr-2" 
             />
-            <h4 className="text-xs font-medium text-gray-700">Responses</h4>
+            <h4 className="text-xs font-medium text-gray-700 dark:text-gray-300">Responses</h4>
           </div>
           <FontAwesomeIcon 
             icon={expandedSection.responses ? faChevronUp : faChevronDown} 
-            className="text-gray-500 w-3 h-3" 
+            className="text-gray-500 dark:text-gray-400 w-3 h-3" 
           />
         </div>
         
@@ -1204,10 +1203,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             >
               <div className="p-2 space-y-2">
                 {Object.entries(responses).map(([code, response]) => (
-                  <div key={code} className="bg-gray-50 p-2 rounded">
+                  <div key={code} className="bg-gray-50 dark:bg-gray-700 p-2 rounded">
                     <div className="flex items-center">
                             <StatusCode code={code} />
-                      <span className="ml-2 text-xs text-gray-700">{response.description}</span>
+                      <span className="ml-2 text-xs text-gray-700 dark:text-gray-300">{response.description}</span>
                     </div>
                   </div>
                 ))}
@@ -1220,7 +1219,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       {parameters.length === 0 && (
         <div className="flex justify-end mt-2 mb-2">
         <button
-            className="px-4 py-2 bg-indigo-600 text-white rounded-md text-xs font-medium hover:bg-indigo-700 flex items-center shadow-sm"
+            className="px-4 py-2 bg-indigo-600 dark:bg-indigo-700 text-white rounded-md text-xs font-medium hover:bg-indigo-700 dark:hover:bg-indigo-600 flex items-center shadow-sm"
           onClick={handleTryItOut}
         >
           <FontAwesomeIcon icon={faPlay} className="mr-2" />
@@ -1236,15 +1235,15 @@ const StatusCode = ({ code }) => {
   let color;
   
   if (code.startsWith('2')) {
-    color = 'bg-green-100 text-green-800';
+    color = 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
   } else if (code.startsWith('3')) {
-    color = 'bg-blue-100 text-blue-800';
+    color = 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
   } else if (code.startsWith('4')) {
-    color = 'bg-yellow-100 text-yellow-800';
+    color = 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
   } else if (code.startsWith('5')) {
-    color = 'bg-red-100 text-red-800';
+    color = 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
   } else {
-    color = 'bg-gray-100 text-gray-800';
+    color = 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
   }
   
   return (
