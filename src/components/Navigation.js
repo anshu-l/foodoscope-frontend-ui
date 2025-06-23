@@ -80,9 +80,9 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
   return (
     <Navbar
       fluid={true}
-      className={`border bg-white ${stay
+      className={`border bg-white ${isHome && stay
         ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
-        : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
+        : "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-full top-0 left-0 z-10 transition-all duration-300"
         } z-10`}
     >
       <Navbar.Brand href="/" className="flex items-center">
@@ -496,9 +496,9 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
   return (
     <Navbar
       fluid={true}
-      className={`border bg-white ${stay
+      className={`border bg-white ${isHome && stay
         ? "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
-        : "bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl absolute-position w-[calc(100%-2rem)] p-4 -translate-x-1/2 lg:max-w-7xl left-1/2 top-6 rounded-[30px] transition-all duration-300"
+        : "fixed bg-opacity-90 dark:bg-opacity-90 backdrop-blur-md dark:backdrop-blur-md shadow-xl w-full top-0 left-0 z-10 transition-all duration-300"
         } z-10`}
     >
       <Navbar.Brand href="/" className="">

@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom utilities */
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}
+
 html {
   margin: 0;
   padding: 0;
@@ -48,6 +59,36 @@ code {
 
 .absolute-position{
   position: absolute !important;
+}
+
+/* Global dropdown styles */
+.dropdown-menu,
+[role="listbox"],
+.suggestions-list,
+.autocomplete-dropdown {
+  z-index: 9999 !important;
+  background-color: #ffffff !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+.dropdown-item,
+.suggestion-item,
+.autocomplete-item {
+  background-color: #ffffff;
+}
+
+.dark .dropdown-menu,
+.dark [role="listbox"],
+.dark .suggestions-list,
+.dark .autocomplete-dropdown {
+  background-color: #1f2937 !important;
+}
+
+.dark .dropdown-item,
+.dark .suggestion-item,
+.dark .autocomplete-item {
+  background-color: #1f2937;
 }
 
 @keyframes fadeIn {
