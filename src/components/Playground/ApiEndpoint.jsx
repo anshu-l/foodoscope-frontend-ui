@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faCode, 
@@ -101,17 +101,6 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         delete newErrors[paramName];
         return newErrors;
       });
-    }
-    
-    // If this is a min/max parameter, we need to make sure that if CodeExamples is rendered,
-    // it has the latest values as well
-    if (onTryItOut && (paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max'))) {
-      // Find the current parameter in the parameters array
-      const param = parameters.find(p => p.name === paramName);
-      if (param && param['x-statistics']) {
-        // Dynamically update if there's a change to min/max values
-        onTryItOut({...paramValues, [paramName]: value});
-      }
     }
   };
 
@@ -366,6 +355,479 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     );
   };
 
+  // Find all min/max parameter pairs and group them
+  const findMinMaxPairs = useCallback(() => {
+    // Create a map to store pairs by base name
+    const pairs = {};
+
+    // First pass: identify all min/max parameters
+    parameters.forEach(param => {
+      if (param.name.toLowerCase().includes('min') || param.name.toLowerCase().includes('max')) {
+        // Extract the base parameter name (remove min/max prefix)
+        const baseParamName = normalizeFieldName(param.name.replace(/^(min|max)/i, ''));
+        
+        if (!pairs[baseParamName]) {
+          pairs[baseParamName] = { 
+            min: null, 
+            max: null,
+            displayName: baseParamName,
+            field: null
+          };
+        }
+        
+        // Assign to min or max
+        if (param.name.toLowerCase().includes('min')) {
+          pairs[baseParamName].min = param;
+        } else {
+          pairs[baseParamName].max = param;
+        }
+        
+        // If parameter has statistics, use them
+        if (param['x-statistics']) {
+          pairs[baseParamName].stats = param['x-statistics'];
+          pairs[baseParamName].field = param['x-statistics'].field || baseParamName;
+        }
+      }
+    });
+    
+    // Second pass: Enhance with more display information
+    Object.keys(pairs).forEach(key => {
+      const pair = pairs[key];
+      
+      // If field is still null, try to get from statistics
+      if (!pair.field) {
+        const stats = getParameterStatistics(pair.min || pair.max);
+        pair.stats = stats;
+        pair.field = stats.field || key;
+      }
+      
+      // Format the display name nicely
+      if (pair.field) {
+        pair.displayName = pair.field;
+      } else {
+        // Make the base parameter name more readable
+        pair.displayName = key
+          .replace(/([A-Z])/g, ' $1') // Insert a space before all capital letters
+          .replace(/^./, str => str.toUpperCase()); // Uppercase the first character
+      }
+    });
+    
+    return pairs;
+  }, [parameters]);
+
+  const minMaxPairs = useMemo(() => findMinMaxPairs(), [findMinMaxPairs]);
+
+  const renderCombinedMinMaxParameters = (paramGroup) => {
+    const combinedParameters = [];
+    
+    // First add special case for energy
+    if (paramGroup === 'query' && parameters.find(p => p.name === 'minEnergy') && parameters.find(p => p.name === 'maxEnergy')) {
+      combinedParameters.push(renderEnergyRangeBlock());
+    }
+    
+    // Then add all other min/max pairs
+    Object.values(minMaxPairs).forEach(pair => {
+      // Skip the energy pair since we already handled it
+      if ((pair.min && pair.min.name === 'minEnergy') || (pair.max && pair.max.name === 'maxEnergy')) {
+        return;
+      }
+      
+      // Only process pairs where both min and max exist
+      if (pair.min && pair.max) {
+        // Check if the parameters belong to the current parameter group
+        if ((pair.min.in === paramGroup && pair.max.in === paramGroup)) {
+          combinedParameters.push(renderMinMaxRangeBlock(pair));
+        }
+      }
+    });
+    
+    return combinedParameters.length > 0 ? combinedParameters : null;
+  };
+  
+  const renderEnergyRangeBlock = () => {
+    // Keep existing energy range implementation
+    const minEnergyParam = parameters.find(p => p.name === 'minEnergy');
+    const maxEnergyParam = parameters.find(p => p.name === 'maxEnergy');
+    
+    if (!minEnergyParam || !maxEnergyParam) return null;
+    
+    // Get statistics from our helper function
+    const stats = getParameterStatistics(minEnergyParam);
+    const minPossible = stats.min !== undefined ? stats.min : 0;
+    const maxPossible = stats.max !== undefined ? stats.max : 3440456.64;
+    
+    // Get current values
+    const currentMinValue = paramValues['minEnergy'] ? parseFloat(paramValues['minEnergy']) : minPossible;
+    const currentMaxValue = paramValues['maxEnergy'] ? parseFloat(paramValues['maxEnergy']) : maxPossible;
+
+    // Calculate percentages for positioning
+    const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
+    const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
+    
+    const hasMinError = !!paramErrors['minEnergy'];
+    const hasMaxError = !!paramErrors['maxEnergy'];
+
+    // Handle direct click on slider track
+    const handleSliderTrackClick = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickPosition = e.clientX - rect.left;
+      const percentPosition = (clickPosition / rect.width) * 100;
+      const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
+      
+      // Determine whether to move min or max slider based on which one is closer
+      const distanceToMin = Math.abs(percentPosition - minPercent);
+      const distanceToMax = Math.abs(percentPosition - maxPercent);
+      
+      if (distanceToMin <= distanceToMax) {
+        handleParamChange('minEnergy', value.toString());
+      } else {
+        handleParamChange('maxEnergy', value.toString());
+      }
+    };
+    
+    return (
+      <div key="energy-combined" className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
+        <div className="flex flex-wrap items-start justify-between">
+          <div className="mb-1">
+            <div className="flex items-center">
+              <span className="font-medium text-xs text-gray-900 dark:text-gray-200">Energy (kcal)</span>
+              {(minEnergyParam.required || maxEnergyParam.required) && (
+                <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
+              )}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              Energy range in kilocalories
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-2 relative space-y-2">
+          <div className="flex justify-between items-center">
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
+              <input
+                type="text"
+                id="param-minEnergy"
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMinError 
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues['minEnergy'] || ''}
+                onChange={(e) => {
+                  const newMin = parseFloat(e.target.value);
+                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
+                    handleParamChange('minEnergy', e.target.value);
+                  }
+                }}
+                placeholder="Min"
+              />
+            </div>
+            
+            <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
+              Energy (kcal)
+            </div>
+            
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
+              <input
+                type="text"
+                id="param-maxEnergy"
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMaxError
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues['maxEnergy'] || ''}
+                onChange={(e) => {
+                  const newMax = parseFloat(e.target.value);
+                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
+                    handleParamChange('maxEnergy', e.target.value);
+                  }
+                }}
+                placeholder="Max"
+              />
+            </div>
+          </div>
+          
+          {/* Improved two-way slider implementation */}
+          <div className="relative pt-5 pb-2">
+            {/* Slider track background - made clickable */}
+            <div 
+              className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
+              onClick={handleSliderTrackClick}
+            ></div>
+            
+            {/* Active range - brighter fill color */}
+            <div 
+              className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
+              style={{
+                left: `${minPercent}%`,
+                width: `${Math.max(0, maxPercent - minPercent)}%`
+              }}
+            ></div>
+            
+            {/* Custom thumbs */}
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${minPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMinValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+                  handleParamChange('minEnergy', newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+            
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${maxPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMaxValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+                  handleParamChange('maxEnergy', newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+          </div>
+          
+          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
+            <span>{minPossible}</span>
+            <span>{maxPossible}</span>
+          </div>
+          
+          {(hasMinError || hasMaxError) && (
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors['minEnergy'] || paramErrors['maxEnergy']}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+  
+  const renderMinMaxRangeBlock = (pair) => {
+    const { min: minParam, max: maxParam, displayName, stats } = pair;
+    
+    if (!minParam || !maxParam) return null;
+    
+    // Get statistics from our helper function
+    const pairStats = stats || getParameterStatistics(minParam);
+    const minPossible = pairStats.min !== undefined ? pairStats.min : 0;
+    const maxPossible = pairStats.max !== undefined ? pairStats.max : 100;
+    
+    // Get current values
+    const currentMinValue = paramValues[minParam.name] ? parseFloat(paramValues[minParam.name]) : minPossible;
+    const currentMaxValue = paramValues[maxParam.name] ? parseFloat(paramValues[maxParam.name]) : maxPossible;
+
+    // Calculate percentages for positioning
+    const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
+    const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
+    
+    const hasMinError = !!paramErrors[minParam.name];
+    const hasMaxError = !!paramErrors[maxParam.name];
+
+    // Handle direct click on slider track
+    const handleSliderTrackClick = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickPosition = e.clientX - rect.left;
+      const percentPosition = (clickPosition / rect.width) * 100;
+      const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
+      
+      // Determine whether to move min or max slider based on which one is closer
+      const distanceToMin = Math.abs(percentPosition - minPercent);
+      const distanceToMax = Math.abs(percentPosition - maxPercent);
+      
+      if (distanceToMin <= distanceToMax) {
+        handleParamChange(minParam.name, value.toString());
+      } else {
+        handleParamChange(maxParam.name, value.toString());
+      }
+    };
+    
+    return (
+      <div key={`${minParam.name}-${maxParam.name}-combined`} className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
+        <div className="flex flex-wrap items-start justify-between">
+          <div className="mb-1">
+            <div className="flex items-center">
+              <span className="font-medium text-xs text-gray-900 dark:text-gray-200">{displayName}</span>
+              {(minParam.required || maxParam.required) && (
+                <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
+              )}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              {minParam.description || maxParam.description || `Range for ${displayName}`}
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-2 relative space-y-2">
+          <div className="flex justify-between items-center">
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
+              <input
+                type="text"
+                id={`param-${minParam.name}`}
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMinError 
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues[minParam.name] || ''}
+                onChange={(e) => {
+                  const newMin = parseFloat(e.target.value);
+                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
+                    handleParamChange(minParam.name, e.target.value);
+                  }
+                }}
+                placeholder="Min"
+              />
+            </div>
+            
+            <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
+              {displayName}
+            </div>
+            
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
+              <input
+                type="text"
+                id={`param-${maxParam.name}`}
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMaxError
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues[maxParam.name] || ''}
+                onChange={(e) => {
+                  const newMax = parseFloat(e.target.value);
+                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
+                    handleParamChange(maxParam.name, e.target.value);
+                  }
+                }}
+                placeholder="Max"
+              />
+            </div>
+          </div>
+          
+          {/* Two-way slider implementation */}
+          <div className="relative pt-5 pb-2">
+            {/* Slider track background - made clickable */}
+            <div 
+              className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
+              onClick={handleSliderTrackClick}
+            ></div>
+            
+            {/* Active range - brighter fill color */}
+            <div 
+              className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
+              style={{
+                left: `${minPercent}%`,
+                width: `${Math.max(0, maxPercent - minPercent)}%`
+              }}
+            ></div>
+            
+            {/* Custom thumbs */}
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${minPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMinValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+                  handleParamChange(minParam.name, newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+            
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${maxPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMaxValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+                  handleParamChange(maxParam.name, newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+          </div>
+          
+          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
+            <span>{minPossible}</span>
+            <span>{maxPossible}</span>
+          </div>
+          
+          {(hasMinError || hasMaxError) && (
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[minParam.name] || paramErrors[maxParam.name]}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+  
   const renderParameterInput = (param) => {
     const paramName = param.name;
     const suggestions = param['x-enum-values'] || getParamSuggestions(paramName);
@@ -594,245 +1056,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       );
     }
 
-    // Handle min/max parameters with two-way slider
+    // Skip min/max parameters that are handled by the combined blocks
     if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max'))) {
-      // Get the complementary parameter name (if this is min, find max and vice versa)
-      const baseParamName = paramName.toLowerCase().replace(/(min|max)/i, '');
-      const isMinParam = paramName.toLowerCase().includes('min');
-      const isMaxParam = paramName.toLowerCase().includes('max');
-      
-      // Find the complementary parameter with a more robust approach
-      let complementaryParamName;
-      
-      if (isMinParam) {
-        // If this is a min parameter, look for the corresponding max parameter
-        complementaryParamName = parameters.find(p => 
-          p.name.toLowerCase().includes('max') && 
-          p.name.toLowerCase().replace(/(min|max)/i, '').trim() === baseParamName.trim()
-        )?.name;
-        
-        // If not found with exact match, try a more flexible approach
-        if (!complementaryParamName) {
-          complementaryParamName = parameters.find(p => 
-            p.name.toLowerCase().includes('max') && 
-            (baseParamName.includes(p.name.toLowerCase().replace(/(min|max)/i, '')) ||
-             p.name.toLowerCase().replace(/(min|max)/i, '').includes(baseParamName))
-          )?.name;
-        }
-      } else if (isMaxParam) {
-        // If this is a max parameter, look for the corresponding min parameter
-        complementaryParamName = parameters.find(p => 
-          p.name.toLowerCase().includes('min') && 
-          p.name.toLowerCase().replace(/(min|max)/i, '').trim() === baseParamName.trim()
-        )?.name;
-        
-        // If not found with exact match, try a more flexible approach
-        if (!complementaryParamName) {
-          complementaryParamName = parameters.find(p => 
-            p.name.toLowerCase().includes('min') && 
-            (baseParamName.includes(p.name.toLowerCase().replace(/(min|max)/i, '')) ||
-             p.name.toLowerCase().replace(/(min|max)/i, '').includes(baseParamName))
-          )?.name;
-        }
-      }
-      
-      // Get statistics from our helper function
-      const stats = getParameterStatistics(param);
-      
-      // If we have either stats or a complementary parameter, show the two-way slider
-      if (complementaryParamName || (stats && (stats.min !== undefined || stats.max !== undefined))) {
-        const minPossible = stats.min !== undefined ? stats.min : 0;
-        const maxPossible = stats.max !== undefined ? stats.max : 10000; // Default to a reasonable max if not specified
-        
-        // Get current values
-        const currentMinValue = isMinParam 
-          ? (paramValues[paramName] ? parseFloat(paramValues[paramName]) : minPossible)
-          : (complementaryParamName && paramValues[complementaryParamName] 
-              ? parseFloat(paramValues[complementaryParamName]) 
-              : minPossible);
-        
-        const currentMaxValue = isMaxParam 
-          ? (paramValues[paramName] ? parseFloat(paramValues[paramName]) : maxPossible)
-          : (complementaryParamName && paramValues[complementaryParamName] 
-              ? parseFloat(paramValues[complementaryParamName]) 
-              : maxPossible);
-
-        // Calculate percentages for positioning
-        const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
-        const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
-        
-        // Handle direct click on slider track
-        const handleSliderTrackClick = (e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const clickPosition = e.clientX - rect.left;
-          const percentPosition = (clickPosition / rect.width) * 100;
-          const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
-          
-          // Determine whether to move min or max slider based on which one is closer
-          const distanceToMin = Math.abs(percentPosition - minPercent);
-          const distanceToMax = Math.abs(percentPosition - maxPercent);
-          
-          if (distanceToMin <= distanceToMax) {
-            if (isMinParam) {
-              handleParamChange(paramName, value.toString());
-            } else if (complementaryParamName) {
-              handleParamChange(complementaryParamName, value.toString());
-            } else {
-              handleParamChange('minEnergy', value.toString());
-            }
-          } else {
-            if (isMaxParam) {
-              handleParamChange(paramName, value.toString());
-            } else if (complementaryParamName) {
-              handleParamChange(complementaryParamName, value.toString());
-            } else {
-              handleParamChange('maxEnergy', value.toString());
-            }
-          }
-        };
-        
-        return (
-          <div className="relative space-y-2">
-            <div className="flex justify-between items-center">
-              <div className="w-24">
-                <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
-                <input
-                  type="text"
-                  id={isMinParam ? `param-${paramName}` : `param-${complementaryParamName}`}
-                  className={`w-full rounded-md shadow-sm text-sm
-                    ${isMinParam && hasError 
-                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
-                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
-                  value={isMinParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
-                  onChange={(e) => {
-                    const newMin = parseFloat(e.target.value);
-                    if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
-                      if (isMinParam) {
-                        handleParamChange(paramName, e.target.value);
-                      } else if (complementaryParamName) {
-                        handleParamChange(complementaryParamName, e.target.value);
-                      }
-                    }
-                  }}
-                  placeholder="Min"
-                />
-              </div>
-              
-              <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
-                {stats.field || baseParamName || 'Value Range'}
-              </div>
-              
-              <div className="w-24">
-                <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
-                <input
-                  type="text"
-                  id={isMaxParam ? `param-${paramName}` : `param-${complementaryParamName}`}
-                  className={`w-full rounded-md shadow-sm text-sm
-                    ${isMaxParam && hasError 
-                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
-                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
-                  value={isMaxParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
-                  onChange={(e) => {
-                    const newMax = parseFloat(e.target.value);
-                    if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
-                      if (isMaxParam) {
-                        handleParamChange(paramName, e.target.value);
-                      } else if (complementaryParamName) {
-                        handleParamChange(complementaryParamName, e.target.value);
-                      }
-                    }
-                  }}
-                  placeholder="Max"
-                />
-              </div>
-            </div>
-            
-            {/* Improved two-way slider implementation */}
-            <div className="relative pt-5 pb-2">
-              {/* Slider track background - made clickable */}
-              <div 
-                className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
-                onClick={handleSliderTrackClick}
-              ></div>
-              
-              {/* Active range - brighter fill color */}
-              <div 
-                className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
-                style={{
-                  left: `${minPercent}%`,
-                  width: `${Math.max(0, maxPercent - minPercent)}%`
-                }}
-              ></div>
-              
-              {/* Custom thumbs */}
-              <div 
-                className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
-                style={{ left: `${minPercent}%` }}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  const startX = e.clientX;
-                  const startValue = currentMinValue;
-                  const range = maxPossible - minPossible;
-                  
-                  const handleMouseMove = (moveEvent) => {
-                    const dx = moveEvent.clientX - startX;
-                    const containerWidth = e.currentTarget.parentElement.clientWidth;
-                    const valueChange = (dx / containerWidth) * range;
-                    const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
-                    handleParamChange('minEnergy', newValue.toString());
-                  };
-                  
-                  const handleMouseUp = () => {
-                    document.removeEventListener('mousemove', handleMouseMove);
-                    document.removeEventListener('mouseup', handleMouseUp);
-                  };
-                  
-                  document.addEventListener('mousemove', handleMouseMove);
-                  document.addEventListener('mouseup', handleMouseUp);
-                }}
-              ></div>
-              
-              <div 
-                className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
-                style={{ left: `${maxPercent}%` }}
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  const startX = e.clientX;
-                  const startValue = currentMaxValue;
-                  const range = maxPossible - minPossible;
-                  
-                  const handleMouseMove = (moveEvent) => {
-                    const dx = moveEvent.clientX - startX;
-                    const containerWidth = e.currentTarget.parentElement.clientWidth;
-                    const valueChange = (dx / containerWidth) * range;
-                    const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
-                    handleParamChange('maxEnergy', newValue.toString());
-                  };
-                  
-                  const handleMouseUp = () => {
-                    document.removeEventListener('mousemove', handleMouseMove);
-                    document.removeEventListener('mouseup', handleMouseUp);
-                  };
-                  
-                  document.addEventListener('mousemove', handleMouseMove);
-                  document.addEventListener('mouseup', handleMouseUp);
-                }}
-              ></div>
-            </div>
-            
-            <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
-              <span>{minPossible}</span>
-              <span>{maxPossible}</span>
-            </div>
-            
-            {hasError && (
-              <div className="mt-1 text-sm text-red-600 dark:text-red-400">
-                <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
-                {paramErrors[paramName]}
-              </div>
-            )}
-          </div>
-        );
+      const baseParamName = normalizeFieldName(paramName.replace(/(min|max)/i, ''));
+      const pair = minMaxPairs[baseParamName];
+      if (pair && pair.min && pair.max) {
+        // Return null for parameters that are part of min/max pairs
+        return null;
       }
     }
 
@@ -962,20 +1192,20 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.1 }}
-                className="absolute z-[9999] mt-1 w-full bg-gray-50 dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
+                className="absolute z-[9999] mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
               >
                 {filteredSuggestions.length > 0 ? (
                   filteredSuggestions.map((suggestion, idx) => (
                     <div
                       key={idx}
-                      className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 cursor-pointer bg-gray-50 dark:bg-gray-800 dark:text-gray-200"
+                      className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 cursor-pointer bg-white dark:bg-gray-800 dark:text-gray-200"
                       onClick={() => handleSuggestionClick(paramName, suggestion)}
                     >
                       {suggestion}
                     </div>
                   ))
                 ) : (
-                  <div className="p-3 text-sm text-gray-500 dark:text-gray-400">No matching options found</div>
+                  <div className="p-3 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800">No matching options found</div>
                 )}
               </motion.div>
             )}
@@ -1072,7 +1302,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             {activeSuggestionField === paramName && filteredSuggestions.length > 0 && (
               <div 
                 ref={suggestionRef}
-                className="absolute z-10 mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 py-1 max-h-48 overflow-y-auto"
+                className="absolute z-[9999] mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 py-1 max-h-48 overflow-y-auto"
               >
                 {filteredSuggestions.map(suggestion => {
                   const isItemSelected = selected.includes(suggestion);
@@ -1081,7 +1311,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                     <div 
                       key={suggestion}
                       className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${
-                        isItemSelected ? 'bg-indigo-50 dark:bg-indigo-900' : ''
+                        isItemSelected ? 'bg-indigo-50 dark:bg-indigo-900 text-gray-900 dark:text-gray-200' : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200'
                       }`}
                       onClick={() => handleMultiSelectChange(paramName, suggestion, !isItemSelected)}
                     >
@@ -1156,12 +1386,12 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.1 }}
-              className="absolute z-[9999] mt-1 w-full bg-gray-50 dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
+              className="absolute z-[9999] mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
             >
               {suggestions.map((suggestion, idx) => (
                 <button
                   key={idx}
-                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 bg-gray-50 dark:bg-gray-800 dark:text-gray-200"
+                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 bg-white dark:bg-gray-800 dark:text-gray-200"
                   onClick={() => handleSuggestionClick(paramName, suggestion)}
                 >
                   {suggestion}
@@ -1194,199 +1424,6 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   };
   
   const paramGroups = groupParametersByType();
-  
-  const renderCombinedMinMaxParameters = () => {
-    // Find min/max energy parameters
-    const minEnergyParam = parameters.find(p => p.name === 'minEnergy');
-    const maxEnergyParam = parameters.find(p => p.name === 'maxEnergy');
-    
-    if (!minEnergyParam || !maxEnergyParam) return null;
-    
-    // Get statistics from our helper function
-    const stats = getParameterStatistics(minEnergyParam);
-    const minPossible = stats.min !== undefined ? stats.min : 0;
-    const maxPossible = stats.max !== undefined ? stats.max : 3440456.64;
-    
-    // Get current values
-    const currentMinValue = paramValues['minEnergy'] ? parseFloat(paramValues['minEnergy']) : minPossible;
-    const currentMaxValue = paramValues['maxEnergy'] ? parseFloat(paramValues['maxEnergy']) : maxPossible;
-
-    // Calculate percentages for positioning
-    const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
-    const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
-    
-    const hasMinError = !!paramErrors['minEnergy'];
-    const hasMaxError = !!paramErrors['maxEnergy'];
-
-    // Handle direct click on slider track
-    const handleSliderTrackClick = (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const clickPosition = e.clientX - rect.left;
-      const percentPosition = (clickPosition / rect.width) * 100;
-      const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
-      
-      // Determine whether to move min or max slider based on which one is closer
-      const distanceToMin = Math.abs(percentPosition - minPercent);
-      const distanceToMax = Math.abs(percentPosition - maxPercent);
-      
-      if (distanceToMin <= distanceToMax) {
-        handleParamChange('minEnergy', value.toString());
-      } else {
-        handleParamChange('maxEnergy', value.toString());
-      }
-    };
-    
-    return (
-      <div key="energy-combined" className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
-        <div className="flex flex-wrap items-start justify-between">
-          <div className="mb-1">
-            <div className="flex items-center">
-              <span className="font-medium text-xs text-gray-900 dark:text-gray-200">Energy (kcal)</span>
-              {(minEnergyParam.required || maxEnergyParam.required) && (
-                <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
-              )}
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Energy range in kilocalories
-            </div>
-          </div>
-        </div>
-        
-        <div className="mt-2 relative space-y-2">
-          <div className="flex justify-between items-center">
-            <div className="w-24">
-              <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
-              <input
-                type="text"
-                id="param-minEnergy"
-                className={`w-full rounded-md shadow-sm text-sm
-                  ${hasMinError 
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
-                value={paramValues['minEnergy'] || ''}
-                onChange={(e) => {
-                  const newMin = parseFloat(e.target.value);
-                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
-                    handleParamChange('minEnergy', e.target.value);
-                  }
-                }}
-                placeholder="Min"
-              />
-            </div>
-            
-            <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
-              Energy (kcal)
-            </div>
-            
-            <div className="w-24">
-              <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
-              <input
-                type="text"
-                id="param-maxEnergy"
-                className={`w-full rounded-md shadow-sm text-sm
-                  ${hasMaxError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
-                value={paramValues['maxEnergy'] || ''}
-                onChange={(e) => {
-                  const newMax = parseFloat(e.target.value);
-                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
-                    handleParamChange('maxEnergy', e.target.value);
-                  }
-                }}
-                placeholder="Max"
-              />
-            </div>
-          </div>
-          
-          {/* Improved two-way slider implementation */}
-          <div className="relative pt-5 pb-2">
-            {/* Slider track background - made clickable */}
-            <div 
-              className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
-              onClick={handleSliderTrackClick}
-            ></div>
-            
-            {/* Active range - brighter fill color */}
-            <div 
-              className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
-              style={{
-                left: `${minPercent}%`,
-                width: `${Math.max(0, maxPercent - minPercent)}%`
-              }}
-            ></div>
-            
-            {/* Custom thumbs */}
-            <div 
-              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
-              style={{ left: `${minPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMinValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
-                  handleParamChange('minEnergy', newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
-            ></div>
-            
-            <div 
-              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
-              style={{ left: `${maxPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMaxValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
-                  handleParamChange('maxEnergy', newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
-            ></div>
-          </div>
-          
-          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
-            <span>{minPossible}</span>
-            <span>{maxPossible}</span>
-          </div>
-          
-          {(hasMinError || hasMaxError) && (
-            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
-              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
-              {paramErrors['minEnergy'] || paramErrors['maxEnergy']}
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
   
   return (
     <div className="w-full">
@@ -1539,8 +1576,21 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                           {type.charAt(0).toUpperCase() + type.slice(1)} Parameters
                         </div>
                         <div className="space-y-3">
-                          {type === 'query' && renderCombinedMinMaxParameters()}
-                          {params.filter(param => !(type === 'query' && (param.name === 'minEnergy' || param.name === 'maxEnergy'))).map(param => (
+                          {/* Render combined min/max blocks first */}
+                          {renderCombinedMinMaxParameters(type)}
+                          
+                          {/* Render remaining parameters */}
+                          {params.filter(param => {
+                            // Filter out parameters that are part of min/max pairs
+                            if (param.name.toLowerCase().includes('min') || param.name.toLowerCase().includes('max')) {
+                              const baseParamName = normalizeFieldName(param.name.replace(/(min|max)/i, ''));
+                              const pair = minMaxPairs[baseParamName];
+                              if (pair && pair.min && pair.max) {
+                                return false;
+                              }
+                            }
+                            return true;
+                          }).map(param => (
                             <div key={param.name} className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                               <div className="flex flex-wrap items-start justify-between">
                                 <div className="mb-1">
