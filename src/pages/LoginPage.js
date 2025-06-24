@@ -195,7 +195,7 @@ const LoginPage = () => {
 
           <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
+            sitekey="6Ld9gGorAAAAAOX-H39gGulVguXW6uVFcaGNiqFf"
           />
 
           <div className="flex flex-col gap-3 mt-4">
