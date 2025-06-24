@@ -164,7 +164,7 @@ export default function LoginModal() {
 
                 <ReCAPTCHA
                   ref={recaptchaRef}
-                  sitekey="6Ld9gGorAAAAAOX-H39gGulVguXW6uVFcaGNiqFf"
+                  sitekey="6LeP0IkpAAAAAGXRJvBuiv86G5NP_FkstoWWY35C"
                   className="mt-4"
                 />
 
