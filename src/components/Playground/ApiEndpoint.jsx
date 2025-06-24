@@ -485,6 +485,78 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       }
     };
     
+    // Handle min slider drag
+    const handleMinSliderDrag = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const slider = e.currentTarget.parentElement;
+      const rect = slider.getBoundingClientRect();
+      const startX = e.clientX;
+      const startValue = currentMinValue;
+      const range = maxPossible - minPossible;
+      const sliderWidth = rect.width;
+      
+      const handleMouseMove = (moveEvent) => {
+        // Use requestAnimationFrame for smoother updates
+        requestAnimationFrame(() => {
+          const dx = moveEvent.clientX - startX;
+          const percentChange = dx / sliderWidth;
+          const valueChange = percentChange * range;
+          const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+          
+          // Only update if value has changed significantly to avoid unnecessary renders
+          if (Math.abs(newValue - currentMinValue) > (range / 1000)) {
+            handleParamChange('minEnergy', newValue.toString());
+          }
+        });
+      };
+      
+      const handleMouseUp = () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+      
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    };
+    
+    // Handle max slider drag
+    const handleMaxSliderDrag = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const slider = e.currentTarget.parentElement;
+      const rect = slider.getBoundingClientRect();
+      const startX = e.clientX;
+      const startValue = currentMaxValue;
+      const range = maxPossible - minPossible;
+      const sliderWidth = rect.width;
+      
+      const handleMouseMove = (moveEvent) => {
+        // Use requestAnimationFrame for smoother updates
+        requestAnimationFrame(() => {
+          const dx = moveEvent.clientX - startX;
+          const percentChange = dx / sliderWidth;
+          const valueChange = percentChange * range;
+          const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+          
+          // Only update if value has changed significantly to avoid unnecessary renders
+          if (Math.abs(newValue - currentMaxValue) > (range / 1000)) {
+            handleParamChange('maxEnergy', newValue.toString());
+          }
+        });
+      };
+      
+      const handleMouseUp = () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+      
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    };
+    
     return (
       <div key="energy-combined" className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
         <div className="flex flex-wrap items-start justify-between">
@@ -569,55 +641,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <div 
               className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
               style={{ left: `${minPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMinValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
-                  handleParamChange('minEnergy', newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
+              onMouseDown={handleMinSliderDrag}
             ></div>
             
             <div 
               className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
               style={{ left: `${maxPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMaxValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
-                  handleParamChange('maxEnergy', newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
+              onMouseDown={handleMaxSliderDrag}
             ></div>
           </div>
           
@@ -674,6 +704,78 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       } else {
         handleParamChange(maxParam.name, value.toString());
       }
+    };
+    
+    // Handle min slider drag
+    const handleMinSliderDrag = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const slider = e.currentTarget.parentElement;
+      const rect = slider.getBoundingClientRect();
+      const startX = e.clientX;
+      const startValue = currentMinValue;
+      const range = maxPossible - minPossible;
+      const sliderWidth = rect.width;
+      
+      const handleMouseMove = (moveEvent) => {
+        // Use requestAnimationFrame for smoother updates
+        requestAnimationFrame(() => {
+          const dx = moveEvent.clientX - startX;
+          const percentChange = dx / sliderWidth;
+          const valueChange = percentChange * range;
+          const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+          
+          // Only update if value has changed significantly to avoid unnecessary renders
+          if (Math.abs(newValue - currentMinValue) > (range / 1000)) {
+            handleParamChange(minParam.name, newValue.toString());
+          }
+        });
+      };
+      
+      const handleMouseUp = () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+      
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+    };
+    
+    // Handle max slider drag
+    const handleMaxSliderDrag = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const slider = e.currentTarget.parentElement;
+      const rect = slider.getBoundingClientRect();
+      const startX = e.clientX;
+      const startValue = currentMaxValue;
+      const range = maxPossible - minPossible;
+      const sliderWidth = rect.width;
+      
+      const handleMouseMove = (moveEvent) => {
+        // Use requestAnimationFrame for smoother updates
+        requestAnimationFrame(() => {
+          const dx = moveEvent.clientX - startX;
+          const percentChange = dx / sliderWidth;
+          const valueChange = percentChange * range;
+          const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+          
+          // Only update if value has changed significantly to avoid unnecessary renders
+          if (Math.abs(newValue - currentMaxValue) > (range / 1000)) {
+            handleParamChange(maxParam.name, newValue.toString());
+          }
+        });
+      };
+      
+      const handleMouseUp = () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+      
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
     };
     
     return (
@@ -760,55 +862,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <div 
               className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
               style={{ left: `${minPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMinValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
-                  handleParamChange(minParam.name, newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
+              onMouseDown={handleMinSliderDrag}
             ></div>
             
             <div 
               className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
               style={{ left: `${maxPercent}%` }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                const startX = e.clientX;
-                const startValue = currentMaxValue;
-                const range = maxPossible - minPossible;
-                
-                const handleMouseMove = (moveEvent) => {
-                  const dx = moveEvent.clientX - startX;
-                  const containerWidth = e.currentTarget.parentElement.clientWidth;
-                  const valueChange = (dx / containerWidth) * range;
-                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
-                  handleParamChange(maxParam.name, newValue.toString());
-                };
-                
-                const handleMouseUp = () => {
-                  document.removeEventListener('mousemove', handleMouseMove);
-                  document.removeEventListener('mouseup', handleMouseUp);
-                };
-                
-                document.addEventListener('mousemove', handleMouseMove);
-                document.addEventListener('mouseup', handleMouseUp);
-              }}
+              onMouseDown={handleMaxSliderDrag}
             ></div>
           </div>
           
