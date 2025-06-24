@@ -348,8 +348,18 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
 
   // Get user plan
   const getUserPlan = (user) => {
-    if (user.educationalAccount) return "Educational";
-    return user.plan ? (user.plan === "trial" ? "Trial" : user.plan.charAt(0).toUpperCase() + user.plan.slice(1)) : "Free";
+
+    if (typeof user.plan === "number") {
+      switch (user.plan) {
+        case 0: return "Trial";
+        case 1: return "Developer";
+        case 2: return "Enterprise";
+        case 3: return "Educational";
+        default: return "NA";
+      }
+    }
+    
+    return "NA";
   };
 
   // Get user tokens (using the API's tokens field)
