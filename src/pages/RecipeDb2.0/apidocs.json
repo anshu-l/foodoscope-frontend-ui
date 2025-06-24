@@ -643,6 +643,7 @@
           "min": 0,
           "max": 612854.6,
           "mean": 473.77048601407483,
+          "avg": 473.77048601407483,
           "stdDev": 2177.807815939577,
           "field": "Calories"
         },
@@ -650,17 +651,36 @@
           {
             "name": "minCalories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Minimum calories value",
+            "x-statistics": {
+              "min": 0,
+              "max": 612854.6,
+              "mean": 473.77048601407483,
+              "avg": 473.77048601407483,
+              "stdDev": 2177.807815939577,
+              "field": "Calories"
+            }
           },
           {
             "name": "maxCalories",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Maximum calories value",
+            "x-statistics": {
+              "min": 0,
+              "max": 612854.6,
+              "mean": 473.77048601407483,
+              "avg": 473.77048601407483,
+              "stdDev": 2177.807815939577,
+              "field": "Calories"
+            }
           },
           {
             "name": "limit",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "default": 10
           }
         ],
         "responses": {
@@ -1425,12 +1445,14 @@
           {
             "name": "minEnergy",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Minimum energy value in kcal"
           },
           {
             "name": "maxEnergy",
             "in": "query",
-            "type": "string"
+            "type": "string",
+            "description": "Maximum energy value in kcal"
           },
           {
             "name": "page",
@@ -1449,7 +1471,8 @@
           "min": 0,
           "max": 3440456.64,
           "mean": 9697.01,
-          "std": 61226.59,
+          "avg": 9697.01,
+          "stdDev": 61226.59,
           "field": "Energy (kcal)"
         },
         "responses": {

@@ -21,49 +21,6 @@ import {
 import { formatParameterType, getMethodColor } from '../../utils/apiUtils';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const PARAM_SUGGESTIONS = {
-  region: ['Asia', 'Europe', 'Africa', 'North America', 'South America', 'Oceania'],
-  recipe_id: ['1234', '5678', '91011'],
-  method: ['baking', 'frying', 'boiling', 'steaming', 'grilling'],
-  id: ['recipe_12345', 'recipe_67890', 'recipe_24680'],
-  flavor: ['sweet', 'sour', 'bitter', 'salty', 'umami'],
-  
-  limit: ['10', '20', '50', '100'],
-  page: ['1', '2', '3'],
-  diet: ['vegetarian', 'vegan', 'pescatarian', 'paleo', 'keto'],
-  minCalories: ['100', '200', '500'],
-  maxCalories: ['500', '800', '1000'],
-  minCarbs: ['10', '20', '50'],
-  maxCarbs: ['50', '100', '200'],
-  minEnergy: ['100', '200', '500'],
-  maxEnergy: ['500', '1000', '2000'],
-  min: ['0', '10', '100'],
-  max: ['100', '500', '1000'],
-  title: ['pasta', 'curry', 'salad', 'soup', 'cake'],
-  utensils: ['pan', 'pot', 'oven', 'knife', 'blender'],
-  includeIngredients: ['tomato', 'onion', 'garlic', 'chicken', 'beef', 'rice', 'potato', 'carrot', 'spinach', 'bell pepper', 'mushroom', 'pasta', 'lemon', 'ginger', 'cucumber', 'avocado', 'olive oil', 'butter', 'cheese', 'yogurt'],
-  excludeIngredients: ['peanuts', 'milk', 'gluten', 'shellfish', 'eggs', 'soy', 'fish', 'tree nuts', 'wheat', 'sesame', 'mustard'],
-  includeCategories: ['breakfast', 'lunch', 'dinner', 'dessert', 'snack'],
-  excludeCategories: ['spicy', 'fried', 'raw'],
-  continent: ['Asia', 'Europe', 'Africa', 'North America', 'South America', 'Oceania'],
-  subRegion: ['Eastern', 'Western', 'Northern', 'Southern', 'Central'],
-  field: ['calories', 'protein', 'fat', 'carbs']
-};
-
-// Default min-max values for sliders
-const SLIDER_DEFAULTS = {
-  min: { min: 0, max: 200, default: 0 },
-  max: { min: 0, max: 1000, default: 100 },
-  limit: { min: 1, max: 100, default: 10 },
-  page: { min: 1, max: 10, default: 1 },
-  minCalories: { min: 0, max: 1000, default: 100 },
-  maxCalories: { min: 0, max: 2000, default: 500 },
-  minCarbs: { min: 0, max: 200, default: 10 },
-  maxCarbs: { min: 0, max: 300, default: 50 },
-  minEnergy: { min: 0, max: 1000, default: 100 },
-  maxEnergy: { min: 0, max: 3000, default: 500 },
-};
-
 const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTryItOut }) => {
   const [expandedSection, setExpandedSection] = useState({
     description: true,
@@ -211,9 +168,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       parameters.forEach(param => {
         const paramName = param.name;
         if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max')) && 
-            param['x-statistics'] && !enhancedParamValues[paramName]) {
+            !enhancedParamValues[paramName]) {
           // Set default values from statistics if not already set
-          const stats = param['x-statistics'];
+          const stats = getParameterStatistics(param);
           if (paramName.toLowerCase().includes('min')) {
             enhancedParamValues[paramName] = String(stats.min || 0);
           } else if (paramName.toLowerCase().includes('max')) {
@@ -227,12 +184,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   };
   
   const getParamSuggestions = (paramName) => {
-    if (PARAM_SUGGESTIONS[paramName]) {
-      return PARAM_SUGGESTIONS[paramName];
-    }
-    
+    // Check for x-enum-values in the parameter definition
     const param = parameters.find(p => p.name === paramName);
     if (!param) return [];
+    
+    if (param['x-enum-values']) {
+      return param['x-enum-values'];
+    }
     
     if (param.enum) {
       return param.enum;
@@ -266,6 +224,131 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     return param.collectionFormat === 'single';
   };
 
+  const normalizeFieldName = (fieldName) => {
+    // Normalize field names by removing spaces, dashes, underscores, and parentheses
+    if (!fieldName) return '';
+    return fieldName.toLowerCase()
+      .replace(/\s+/g, '')
+      .replace(/-/g, '')
+      .replace(/_/g, '')
+      .replace(/\(|\)/g, '');
+  };
+
+  const getParameterStatistics = (param) => {
+    // First check if the parameter itself has statistics
+    if (param['x-statistics']) {
+      return param['x-statistics'];
+    }
+    
+    // If not, check if there are endpoint-level statistics for this parameter
+    if (endpointSpec['x-statistics']) {
+      // Handle array of statistics objects
+      if (Array.isArray(endpointSpec['x-statistics'])) {
+        // Normalize the parameter name (remove min/max prefix)
+        const normalizedParamName = normalizeFieldName(param.name.replace(/^(min|max)/i, ''));
+        
+        // Look for a matching field name
+        const matchingStat = endpointSpec['x-statistics'].find(stat => {
+          if (!stat.field) return false;
+          const normalizedStatField = normalizeFieldName(stat.field);
+          return normalizedStatField === normalizedParamName || 
+                 normalizedStatField.includes(normalizedParamName) ||
+                 normalizedParamName.includes(normalizedStatField);
+        });
+        
+        if (matchingStat) {
+          return matchingStat;
+        }
+      } 
+      // Handle single statistics object
+      else if (typeof endpointSpec['x-statistics'] === 'object') {
+        // Normalize the parameter name (remove min/max prefix)
+        const normalizedParamName = normalizeFieldName(param.name.replace(/^(min|max)/i, ''));
+        
+        // Check if the field name matches
+        if (endpointSpec['x-statistics'].field) {
+          const normalizedStatField = normalizeFieldName(endpointSpec['x-statistics'].field);
+          if (normalizedStatField === normalizedParamName || 
+              normalizedStatField.includes(normalizedParamName) ||
+              normalizedParamName.includes(normalizedStatField)) {
+            return endpointSpec['x-statistics'];
+          }
+        }
+      }
+    }
+    
+    // Also check if there are statistics in x-enum-values
+    if (endpointSpec['x-enum-values']) {
+      // Handle array of statistics objects
+      if (Array.isArray(endpointSpec['x-enum-values'])) {
+        // Normalize the parameter name (remove min/max prefix)
+        const normalizedParamName = normalizeFieldName(param.name.replace(/^(min|max)/i, ''));
+        
+        // Look for a matching field name
+        const matchingStat = endpointSpec['x-enum-values'].find(stat => {
+          if (!stat.field) return false;
+          const normalizedStatField = normalizeFieldName(stat.field);
+          return normalizedStatField === normalizedParamName || 
+                 normalizedStatField.includes(normalizedParamName) ||
+                 normalizedParamName.includes(normalizedStatField);
+        });
+        
+        if (matchingStat) {
+          return matchingStat;
+        }
+      }
+    }
+    
+    // Look for other parameters with the same base name
+    const normalizedParamName = normalizeFieldName(param.name.replace(/^(min|max)/i, ''));
+    const relatedParams = parameters.filter(p => {
+      if (p.name.toLowerCase() === param.name.toLowerCase()) return false;
+      const normalizedOtherName = normalizeFieldName(p.name.replace(/^(min|max)/i, ''));
+      return normalizedOtherName === normalizedParamName;
+    });
+    
+    for (const relatedParam of relatedParams) {
+      if (relatedParam['x-statistics']) {
+        return relatedParam['x-statistics'];
+      }
+    }
+    
+    // If we couldn't find any statistics, use default values
+    return {
+      min: 0,
+      max: 100,
+      avg: 50,
+      mean: 50,
+      stdDev: 25
+    };
+  };
+
+  // Handle field parameter which has different enum values based on the endpoint
+  const getEnumValuesForField = (paramName) => {
+    // First check if the parameter has x-enum-values
+    const param = parameters.find(p => p.name === paramName);
+    if (param && param['x-enum-values']) {
+      return param['x-enum-values'];
+    }
+    
+    // If it's a field parameter and there are x-enum-values at the endpoint level
+    if (paramName === 'field' && endpointSpec['x-enum-values']) {
+      return endpointSpec['x-enum-values'];
+    }
+    
+    // For field parameter, check if there are field statistics that can be used
+    if (paramName === 'field' && endpointSpec['x-statistics']) {
+      if (Array.isArray(endpointSpec['x-statistics'])) {
+        // Return an array of field names from the statistics
+        return endpointSpec['x-statistics'].map(stat => stat.field).filter(Boolean);
+      } else if (endpointSpec['x-statistics'].field) {
+        return [endpointSpec['x-statistics'].field];
+      }
+    }
+    
+    return [];
+  };
+
   const handleSearchInputChange = (paramName, value) => {
     setSearchQueries(prev => ({
       ...prev,
@@ -291,6 +374,58 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     
     // Special case for body parameters
     if (param.in === 'body') {
+      // Check if we have request body schema information in the API docs
+      const bodySchema = endpointSpec.requestBody?.content?.['application/json']?.schema;
+      let defaultBodyValue = '{}';
+      let bodyDescription = 'Enter a valid JSON object for the request body';
+      
+      if (bodySchema) {
+        // Create a template from the schema
+        try {
+          // Create a template with example values where available
+          const template = {};
+          
+          if (bodySchema.properties) {
+            Object.entries(bodySchema.properties).forEach(([propName, propSchema]) => {
+              // Use example if available, otherwise use appropriate default value for type
+              if (propSchema.example !== undefined) {
+                template[propName] = propSchema.example;
+              } else if (propSchema.type === 'string') {
+                template[propName] = '';
+              } else if (propSchema.type === 'number' || propSchema.type === 'integer') {
+                template[propName] = 0;
+              } else if (propSchema.type === 'boolean') {
+                template[propName] = false;
+              } else if (propSchema.type === 'array') {
+                template[propName] = [];
+              } else if (propSchema.type === 'object') {
+                template[propName] = {};
+              }
+              
+              // If there are x-enum-values, show them in the description
+              if (propSchema['x-enum-values'] && propSchema['x-enum-values'].length > 0) {
+                bodyDescription += `\nOptions for ${propName}: ${propSchema['x-enum-values'].join(', ')}`;
+              }
+              
+              // If there are x-statistics, show them in the description
+              if (propSchema['x-statistics']) {
+                const stats = propSchema['x-statistics'];
+                bodyDescription += `\nRange for ${propName}: ${stats.min || 0} - ${stats.max || 100}`;
+              }
+            });
+          }
+          
+          defaultBodyValue = JSON.stringify(template, null, 2);
+        } catch (error) {
+          console.error('Error parsing body schema:', error);
+        }
+      }
+      
+      // If the param value is not set yet, use the default
+      if (!paramValues[paramName]) {
+        handleParamChange(paramName, defaultBodyValue);
+      }
+      
       return (
         <div className="relative">
           <textarea
@@ -298,9 +433,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             rows={5}
             className={`block w-full rounded-md shadow-sm sm:text-sm font-mono 
               ${hasError 
-                ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}`}
-            placeholder={`{"example": "value"}`}
+                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+            placeholder={defaultBodyValue}
             value={paramValues[paramName] || ''}
             onChange={(e) => handleParamChange(paramName, e.target.value)}
           />
@@ -312,7 +447,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           )}
           <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
             <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
-            <span>Enter a valid JSON object for the request body</span>
+            <span className="whitespace-pre-line">{bodyDescription}</span>
           </div>
         </div>
       );
@@ -327,14 +462,14 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`block w-full rounded-md shadow-sm sm:text-sm appearance-none
                 ${hasError 
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
             >
               <option value="">Select a value</option>
               {param.enum.map(value => (
-                <option key={value} value={value}>
+                <option key={value} value={value} className="dark:bg-gray-700">
                   {value}
                 </option>
               ))}
@@ -363,8 +498,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError 
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
               placeholder="Enter page number"
@@ -372,13 +507,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
           
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
           )}
           
-          <div className="mt-1 text-xs text-gray-500 flex items-start">
+          <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
             <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
             <span>Please enter an integer value</span>
           </div>
@@ -403,8 +538,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError 
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => {
                 const value = e.target.value;
@@ -415,17 +550,17 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               }}
               placeholder="Enter limit"
             />
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
               {minLimit} - {maxLimit}
             </span>
           </div>
           
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-600">{minLimit}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{minLimit}</span>
             <div className="relative w-full">
-              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 rounded-lg"></div>
+              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
               <div 
-                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 rounded-lg" 
+                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 dark:bg-indigo-400 rounded-lg" 
                 style={{ width: `${fillPercentage}%` }}
               ></div>
               <input
@@ -441,17 +576,17 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 }}
               />
             </div>
-            <span className="text-xs text-gray-600">{maxLimit}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{maxLimit}</span>
           </div>
           
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
           )}
           
-          <div className="mt-1 text-xs text-gray-500 flex items-start">
+          <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
             <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
             <span>Please enter a value between {minLimit} and {maxLimit}</span>
           </div>
@@ -460,22 +595,54 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     }
 
     // Handle min/max parameters with two-way slider
-    if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max')) && 
-        param['x-statistics']) {
-      
-      const stats = param['x-statistics'];
+    if ((paramName.toLowerCase().includes('min') || paramName.toLowerCase().includes('max'))) {
+      // Get the complementary parameter name (if this is min, find max and vice versa)
+      const baseParamName = paramName.toLowerCase().replace(/(min|max)/i, '');
       const isMinParam = paramName.toLowerCase().includes('min');
       const isMaxParam = paramName.toLowerCase().includes('max');
       
-      // Get the complementary parameter name (if this is min, find max and vice versa)
-      const baseParamName = paramName.replace(/min|max/i, '').toLowerCase();
-      const complementaryParamName = isMinParam 
-        ? Object.keys(paramValues).find(p => p.toLowerCase().includes('max') && p.toLowerCase().includes(baseParamName))
-        : Object.keys(paramValues).find(p => p.toLowerCase().includes('min') && p.toLowerCase().includes(baseParamName));
+      // Find the complementary parameter with a more robust approach
+      let complementaryParamName;
       
-      if ((isMinParam || isMaxParam) && stats) {
-        const minPossible = stats.min || 0;
-        const maxPossible = stats.max || 100;
+      if (isMinParam) {
+        // If this is a min parameter, look for the corresponding max parameter
+        complementaryParamName = parameters.find(p => 
+          p.name.toLowerCase().includes('max') && 
+          p.name.toLowerCase().replace(/(min|max)/i, '').trim() === baseParamName.trim()
+        )?.name;
+        
+        // If not found with exact match, try a more flexible approach
+        if (!complementaryParamName) {
+          complementaryParamName = parameters.find(p => 
+            p.name.toLowerCase().includes('max') && 
+            (baseParamName.includes(p.name.toLowerCase().replace(/(min|max)/i, '')) ||
+             p.name.toLowerCase().replace(/(min|max)/i, '').includes(baseParamName))
+          )?.name;
+        }
+      } else if (isMaxParam) {
+        // If this is a max parameter, look for the corresponding min parameter
+        complementaryParamName = parameters.find(p => 
+          p.name.toLowerCase().includes('min') && 
+          p.name.toLowerCase().replace(/(min|max)/i, '').trim() === baseParamName.trim()
+        )?.name;
+        
+        // If not found with exact match, try a more flexible approach
+        if (!complementaryParamName) {
+          complementaryParamName = parameters.find(p => 
+            p.name.toLowerCase().includes('min') && 
+            (baseParamName.includes(p.name.toLowerCase().replace(/(min|max)/i, '')) ||
+             p.name.toLowerCase().replace(/(min|max)/i, '').includes(baseParamName))
+          )?.name;
+        }
+      }
+      
+      // Get statistics from our helper function
+      const stats = getParameterStatistics(param);
+      
+      // If we have either stats or a complementary parameter, show the two-way slider
+      if (complementaryParamName || (stats && (stats.min !== undefined || stats.max !== undefined))) {
+        const minPossible = stats.min !== undefined ? stats.min : 0;
+        const maxPossible = stats.max !== undefined ? stats.max : 10000; // Default to a reasonable max if not specified
         
         // Get current values
         const currentMinValue = isMinParam 
@@ -494,21 +661,52 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
         const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
         
+        // Handle direct click on slider track
+        const handleSliderTrackClick = (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const clickPosition = e.clientX - rect.left;
+          const percentPosition = (clickPosition / rect.width) * 100;
+          const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
+          
+          // Determine whether to move min or max slider based on which one is closer
+          const distanceToMin = Math.abs(percentPosition - minPercent);
+          const distanceToMax = Math.abs(percentPosition - maxPercent);
+          
+          if (distanceToMin <= distanceToMax) {
+            if (isMinParam) {
+              handleParamChange(paramName, value.toString());
+            } else if (complementaryParamName) {
+              handleParamChange(complementaryParamName, value.toString());
+            } else {
+              handleParamChange('minEnergy', value.toString());
+            }
+          } else {
+            if (isMaxParam) {
+              handleParamChange(paramName, value.toString());
+            } else if (complementaryParamName) {
+              handleParamChange(complementaryParamName, value.toString());
+            } else {
+              handleParamChange('maxEnergy', value.toString());
+            }
+          }
+        };
+        
         return (
-          <div className="relative space-y-4">
-            <div className="flex justify-between items-center mb-1">
-              <div className="w-20">
+          <div className="relative space-y-2">
+            <div className="flex justify-between items-center">
+              <div className="w-24">
+                <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
                 <input
                   type="text"
                   id={isMinParam ? `param-${paramName}` : `param-${complementaryParamName}`}
                   className={`w-full rounded-md shadow-sm text-sm
                     ${isMinParam && hasError 
-                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                   value={isMinParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
                   onChange={(e) => {
                     const newMin = parseFloat(e.target.value);
-                    if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue - 1)) {
+                    if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
                       if (isMinParam) {
                         handleParamChange(paramName, e.target.value);
                       } else if (complementaryParamName) {
@@ -520,22 +718,23 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 />
               </div>
               
-              <div className="flex-1 px-4 text-xs text-gray-500 text-center">
-                {stats.field || 'Value Range'}
+              <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
+                {stats.field || baseParamName || 'Value Range'}
               </div>
               
-              <div className="w-20">
+              <div className="w-24">
+                <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
                 <input
                   type="text"
                   id={isMaxParam ? `param-${paramName}` : `param-${complementaryParamName}`}
                   className={`w-full rounded-md shadow-sm text-sm
                     ${isMaxParam && hasError 
-                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                   value={isMaxParam ? paramValues[paramName] || '' : (complementaryParamName ? paramValues[complementaryParamName] || '' : '')}
                   onChange={(e) => {
                     const newMax = parseFloat(e.target.value);
-                    if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue + 1)) {
+                    if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
                       if (isMaxParam) {
                         handleParamChange(paramName, e.target.value);
                       } else if (complementaryParamName) {
@@ -548,92 +747,86 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               </div>
             </div>
             
-            {/* Two-way slider implementation */}
-            <div className="px-1 py-4 relative">
-              {/* Slider track background */}
-              <div className="absolute w-full h-2 bg-gray-200 rounded top-1/2 -mt-1"></div>
-              
-              {/* Active range */}
+            {/* Improved two-way slider implementation */}
+            <div className="relative pt-5 pb-2">
+              {/* Slider track background - made clickable */}
               <div 
-                className="absolute h-2 bg-indigo-500 rounded top-1/2 -mt-1" 
+                className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
+                onClick={handleSliderTrackClick}
+              ></div>
+              
+              {/* Active range - brighter fill color */}
+              <div 
+                className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
                 style={{
                   left: `${minPercent}%`,
-                  width: `${maxPercent - minPercent}%`
+                  width: `${Math.max(0, maxPercent - minPercent)}%`
                 }}
               ></div>
               
-              {/* Min thumb */}
-              <div className="absolute top-0 left-0 w-full">
-                <input
-                  type="range"
-                  min={minPossible}
-                  max={maxPossible}
-                  step="1"
-                  value={currentMinValue}
-                  onChange={(e) => {
-                    const newMin = parseFloat(e.target.value);
-                    if (newMin <= currentMaxValue - 1) {
-                      if (isMinParam) {
-                        handleParamChange(paramName, newMin.toString());
-                      } else if (complementaryParamName) {
-                        handleParamChange(complementaryParamName, newMin.toString());
-                      }
-                    }
-                  }}
-                  className="absolute w-full h-10 appearance-none bg-transparent cursor-pointer"
-                  style={{ 
-                    WebkitAppearance: 'none',
-                    appearance: 'none',
-                    pointerEvents: isMinParam || complementaryParamName ? 'auto' : 'none',
-                    zIndex: 20
-                  }}
-                />
-                <div 
-                  className="absolute w-5 h-5 bg-white border-2 border-indigo-500 rounded-full -ml-2.5 top-1/2 -mt-2.5 pointer-events-none"
-                  style={{ left: `${minPercent}%` }}
-                ></div>
-              </div>
+              {/* Custom thumbs */}
+              <div 
+                className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+                style={{ left: `${minPercent}%` }}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  const startX = e.clientX;
+                  const startValue = currentMinValue;
+                  const range = maxPossible - minPossible;
+                  
+                  const handleMouseMove = (moveEvent) => {
+                    const dx = moveEvent.clientX - startX;
+                    const containerWidth = e.currentTarget.parentElement.clientWidth;
+                    const valueChange = (dx / containerWidth) * range;
+                    const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+                    handleParamChange('minEnergy', newValue.toString());
+                  };
+                  
+                  const handleMouseUp = () => {
+                    document.removeEventListener('mousemove', handleMouseMove);
+                    document.removeEventListener('mouseup', handleMouseUp);
+                  };
+                  
+                  document.addEventListener('mousemove', handleMouseMove);
+                  document.addEventListener('mouseup', handleMouseUp);
+                }}
+              ></div>
               
-              {/* Max thumb */}
-              <div className="absolute top-0 left-0 w-full">
-                <input
-                  type="range"
-                  min={minPossible}
-                  max={maxPossible}
-                  step="1"
-                  value={currentMaxValue}
-                  onChange={(e) => {
-                    const newMax = parseFloat(e.target.value);
-                    if (newMax >= currentMinValue + 1) {
-                      if (isMaxParam) {
-                        handleParamChange(paramName, newMax.toString());
-                      } else if (complementaryParamName) {
-                        handleParamChange(complementaryParamName, newMax.toString());
-                      }
-                    }
-                  }}
-                  className="absolute w-full h-10 appearance-none bg-transparent cursor-pointer"
-                  style={{ 
-                    WebkitAppearance: 'none',
-                    appearance: 'none',
-                    pointerEvents: isMaxParam || complementaryParamName ? 'auto' : 'none',
-                    zIndex: 30
-                  }}
-                />
-                <div 
-                  className="absolute w-5 h-5 bg-white border-2 border-indigo-500 rounded-full -ml-2.5 top-1/2 -mt-2.5 pointer-events-none"
-                  style={{ left: `${maxPercent}%` }}
-                ></div>
-              </div>
+              <div 
+                className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+                style={{ left: `${maxPercent}%` }}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  const startX = e.clientX;
+                  const startValue = currentMaxValue;
+                  const range = maxPossible - minPossible;
+                  
+                  const handleMouseMove = (moveEvent) => {
+                    const dx = moveEvent.clientX - startX;
+                    const containerWidth = e.currentTarget.parentElement.clientWidth;
+                    const valueChange = (dx / containerWidth) * range;
+                    const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+                    handleParamChange('maxEnergy', newValue.toString());
+                  };
+                  
+                  const handleMouseUp = () => {
+                    document.removeEventListener('mousemove', handleMouseMove);
+                    document.removeEventListener('mouseup', handleMouseUp);
+                  };
+                  
+                  document.addEventListener('mousemove', handleMouseMove);
+                  document.addEventListener('mouseup', handleMouseUp);
+                }}
+              ></div>
             </div>
             
-            <div className="flex justify-between text-xs text-gray-500 px-1">
+            <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
               <span>{minPossible}</span>
               <span>{maxPossible}</span>
             </div>
             
             {hasError && (
-              <div className="mt-1 text-sm text-red-600">
+              <div className="mt-1 text-sm text-red-600 dark:text-red-400">
                 <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
                 {paramErrors[paramName]}
               </div>
@@ -647,15 +840,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     if (isIntegerParam(paramName) && paramName !== 'page' && 
         !paramName.toLowerCase().includes('min') && !paramName.toLowerCase().includes('max')) {
       // Use x-statistics if available, otherwise use defaults
-      let sliderDefaults = SLIDER_DEFAULTS[paramName] || SLIDER_DEFAULTS.limit;
+      const stats = getParameterStatistics(param);
       
-      if (param['x-statistics']) {
-        sliderDefaults = {
-          min: param['x-statistics'].min || 0,
-          max: param['x-statistics'].max || 100,
-          default: param['x-statistics'].mean || 0
-        };
-      }
+      const sliderDefaults = {
+        min: stats.min || 0,
+        max: stats.max || 100,
+        default: stats.mean || stats.avg || 0
+      };
       
       const currentValue = paramValues[paramName] ? parseFloat(paramValues[paramName]) : sliderDefaults.default;
       
@@ -670,23 +861,23 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError 
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
               placeholder={param.example || `Enter ${paramName}`}
             />
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
               {sliderDefaults.min} - {sliderDefaults.max}
             </span>
           </div>
           
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-600">{sliderDefaults.min}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{sliderDefaults.min}</span>
             <div className="relative w-full">
-              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 rounded-lg"></div>
+              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
               <div 
-                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 rounded-lg" 
+                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 dark:bg-indigo-400 rounded-lg" 
                 style={{ width: `${fillPercentage}%` }}
               ></div>
               <input
@@ -702,11 +893,11 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 }}
               />
             </div>
-            <span className="text-xs text-gray-600">{sliderDefaults.max}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{sliderDefaults.max}</span>
           </div>
           
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
@@ -716,8 +907,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     }
     
     // Handle parameters with collectionFormat: "single" (fuzzy search with single selection)
-    if (isSingleSelectParam(param) && param['x-enum-values']) {
-      const suggestions = param['x-enum-values'];
+    if (isSingleSelectParam(param) && (param['x-enum-values'] || paramName === 'field')) {
+      const suggestions = param['x-enum-values'] || getEnumValuesForField(paramName);
       const searchTerm = searchQueries[paramName] || '';
       const filteredSuggestions = fuzzySearch(searchTerm, suggestions);
       
@@ -726,15 +917,15 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           <div className="flex">
             <div className="relative flex-grow">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <FontAwesomeIcon icon={faSearch} className="text-gray-400" />
+                <FontAwesomeIcon icon={faSearch} className="text-gray-400 dark:text-gray-500" />
               </div>
               <input
                 type="text" 
                 id={`param-${paramName}`}
                 className={`block w-full pl-10 pr-3 rounded-md shadow-sm sm:text-sm
                   ${hasError 
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
                   rounded-r-none`}
                 placeholder={`Search for ${paramName}`}
                 onFocus={() => setActiveSuggestionField(paramName)}
@@ -749,7 +940,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <button
               id={`param-btn-${paramName}`}
               type="button"
-              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
               onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
             >
               <FontAwesomeIcon icon={faChevronDown} />
@@ -757,7 +948,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
           
           {hasError && (
-            <div className="mt-1 text-sm text-red-600">
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
               <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
               {paramErrors[paramName]}
             </div>
@@ -771,21 +962,20 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.1 }}
-                className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
-                style={{ backgroundColor: 'white' }}
+                className="absolute z-[9999] mt-1 w-full bg-gray-50 dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
               >
                 {filteredSuggestions.length > 0 ? (
                   filteredSuggestions.map((suggestion, idx) => (
-                      <div
-                        key={idx}
-                      className="w-full text-left px-4 py-2 hover:bg-indigo-50 text-sm border-b border-gray-100 last:border-0 cursor-pointer"
+                    <div
+                      key={idx}
+                      className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 cursor-pointer bg-gray-50 dark:bg-gray-800 dark:text-gray-200"
                       onClick={() => handleSuggestionClick(paramName, suggestion)}
-                      >
-                        {suggestion}
-                      </div>
+                    >
+                      {suggestion}
+                    </div>
                   ))
                 ) : (
-                  <div className="p-3 text-sm text-gray-500">No matching options found</div>
+                  <div className="p-3 text-sm text-gray-500 dark:text-gray-400">No matching options found</div>
                 )}
               </motion.div>
             )}
@@ -794,100 +984,129 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       );
     }
     
-    // Handle multi-select parameters with collectionFormat: "multi"
-    if (isMultiSelectParam(param) && param['x-enum-values']) {
-      const selectedItems = selectedIngredients[paramName] || [];
-      const searchTerm = searchQueries[paramName] || '';
-      const filteredSuggestions = fuzzySearch(searchTerm, param['x-enum-values']);
+    // Handle parameters with collectionFormat: "multi" (multi-select with checkboxes)
+    if (isMultiSelectParam(param)) {
+      // Get the suggestions from x-enum-values
+      const suggestions = param['x-enum-values'] || [];
       
-      return (
-        <div className="relative">
-          {selectedItems.length > 0 && (
-          <div className="flex flex-wrap border rounded-md p-2 bg-white mb-2 min-h-[38px]">
-            {selectedItems.map((item, idx) => (
-              <div 
-                key={idx} 
-                className="bg-indigo-100 text-indigo-800 rounded-full px-2 py-1 text-xs m-1 flex items-center"
-              >
-                <span>{item}</span>
-                <button 
-                  onClick={() => removeIngredient(paramName, item)}
-                  className="ml-1 text-indigo-500 hover:text-indigo-700"
-                >
-                  <FontAwesomeIcon icon={faTimes} size="xs" />
-                </button>
+      // No suggestions available, fall back to regular input
+      if (suggestions.length === 0) {
+        return (
+          <div className="relative">
+            <input
+              type="text"
+              id={`param-${paramName}`}
+              className={`block w-full rounded-md shadow-sm text-sm
+                ${hasError 
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+              value={paramValues[paramName] || ''}
+              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              placeholder={`Enter ${paramName}`}
+            />
+            {hasError && (
+              <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+                <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+                {paramErrors[paramName]}
               </div>
-            ))}
+            )}
+            <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
+              <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
+              <span>Enter multiple values separated by commas</span>
+            </div>
           </div>
+        );
+      }
+      
+      // Use the selected ingredients from state
+      const selected = selectedIngredients[paramName] || [];
+      const searchTerm = searchQueries[paramName] || '';
+      const filteredSuggestions = fuzzySearch(searchTerm, suggestions);
+      
+      // Display the multi-select interface with tags
+      return (
+        <div className="space-y-3">
+          {/* Selected items display as tags */}
+          {selected.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-2">
+              {selected.map(item => (
+                <div 
+                  key={item} 
+                  className="bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 px-2 py-1 rounded-md text-xs flex items-center"
+                >
+                  {item}
+                  <button
+                    type="button"
+                    onClick={() => removeIngredient(paramName, item)}
+                    className="ml-1.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200"
+                  >
+                    <FontAwesomeIcon icon={faTimes} className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
           )}
           
-          <div className="flex">
-            <div className="relative flex-grow">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <FontAwesomeIcon icon={faSearch} className="text-gray-400" />
+          {/* Search and dropdown */}
+          <div className="relative">
+            <div className="flex">
+              <div className="relative flex-grow">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <FontAwesomeIcon icon={faSearch} className="text-gray-400 dark:text-gray-500" />
+                </div>
+                <input
+                  type="text"
+                  id={`param-${paramName}`}
+                  className={`block w-full pl-10 rounded-md shadow-sm text-sm
+                    ${hasError 
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                  value={searchTerm}
+                  onChange={(e) => handleSearchInputChange(paramName, e.target.value)}
+                  onClick={() => setActiveSuggestionField(paramName)}
+                  placeholder={`Search ${paramName}`}
+                />
               </div>
-            <input
-              type="text" 
-              id={`param-${paramName}`}
-                className={`block w-full pl-10 pr-3 rounded-md shadow-sm sm:text-sm
-                ${hasError 
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500'}
-                rounded-r-none`}
-                placeholder={`Search for ${paramName}`}
-              onFocus={() => setActiveSuggestionField(paramName)}
-                value={searchTerm}
-                onChange={(e) => handleSearchInputChange(paramName, e.target.value)}
-            />
             </div>
             
-            <button
-              id={`param-btn-${paramName}`}
-              type="button"
-              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100"
-              onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
-            >
-              <FontAwesomeIcon icon={faChevronDown} />
-            </button>
-          </div>
-          
-          {hasError && (
-            <div className="mt-1 text-sm text-red-600">
-              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
-              {paramErrors[paramName]}
-            </div>
-          )}
-          
-          <AnimatePresence>
-            {activeSuggestionField === paramName && filteredSuggestions && filteredSuggestions.length > 0 && (
-              <motion.div
+            {activeSuggestionField === paramName && filteredSuggestions.length > 0 && (
+              <div 
                 ref={suggestionRef}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.1 }}
-                className="absolute z-[9999] mt-1 w-full bg-white shadow-lg rounded-md border border-gray-200 max-h-60 overflow-y-auto"
-                style={{ backgroundColor: 'white' }}
+                className="absolute z-10 mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 py-1 max-h-48 overflow-y-auto"
               >
-                {filteredSuggestions.length > 0 ? (
-                  filteredSuggestions.map((suggestion, idx) => {
-                  const isSelected = selectedItems.includes(suggestion);
+                {filteredSuggestions.map(suggestion => {
+                  const isItemSelected = selected.includes(suggestion);
+                  
                   return (
-                    <div
-                      key={idx}
-                        className={`w-full text-left px-4 py-2 hover:bg-indigo-50 text-sm border-b border-gray-100 last:border-0 cursor-pointer ${isSelected ? 'bg-indigo-50' : 'bg-white'}`}
-                      onClick={() => handleMultiSelectChange(paramName, suggestion, !isSelected)}
+                    <div 
+                      key={suggestion}
+                      className={`px-3 py-2 text-sm cursor-pointer flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${
+                        isItemSelected ? 'bg-indigo-50 dark:bg-indigo-900' : ''
+                      }`}
+                      onClick={() => handleMultiSelectChange(paramName, suggestion, !isItemSelected)}
                     >
-                      {suggestion}
+                      <span>{suggestion}</span>
+                      {isItemSelected && (
+                        <FontAwesomeIcon icon={faCheckCircle} className="text-indigo-600 dark:text-indigo-400 ml-2" />
+                      )}
                     </div>
                   );
-                  })
-                ) : (
-                  <div className="p-3 text-sm text-gray-500">No matching options found</div>
-                )}
-              </motion.div>
+                })}
+              </div>
             )}
-          </AnimatePresence>
+            
+            {hasError && (
+              <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+                <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+                {paramErrors[paramName]}
+              </div>
+            )}
+            
+            <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
+              <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
+              <span>Select multiple items from the list</span>
+            </div>
+          </div>
         </div>
       );
     }
@@ -901,8 +1120,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             id={`param-${paramName}`}
             className={`block w-full rounded-md shadow-sm sm:text-sm
               ${hasError 
-                ? 'border-red-300 focus:ring-red-500 focus:border-red-500' 
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200'}
+                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
               ${hasSuggestions ? 'rounded-r-none' : ''}`}
             placeholder={param.example || `Enter ${paramName}`}
             value={paramValues[paramName] || ''}
@@ -937,12 +1156,12 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.1 }}
-              className="absolute z-[9999] mt-1 w-full bg-white dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
+              className="absolute z-[9999] mt-1 w-full bg-gray-50 dark:bg-gray-800 shadow-lg rounded-md border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto"
             >
               {suggestions.map((suggestion, idx) => (
                 <button
                   key={idx}
-                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-900 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 bg-white dark:bg-gray-800 dark:text-gray-200"
+                  className="w-full text-left px-4 py-2 hover:bg-indigo-50 dark:hover:bg-indigo-700 text-sm border-b border-gray-100 dark:border-gray-700 last:border-0 bg-gray-50 dark:bg-gray-800 dark:text-gray-200"
                   onClick={() => handleSuggestionClick(paramName, suggestion)}
                 >
                   {suggestion}
@@ -975,6 +1194,199 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   };
   
   const paramGroups = groupParametersByType();
+  
+  const renderCombinedMinMaxParameters = () => {
+    // Find min/max energy parameters
+    const minEnergyParam = parameters.find(p => p.name === 'minEnergy');
+    const maxEnergyParam = parameters.find(p => p.name === 'maxEnergy');
+    
+    if (!minEnergyParam || !maxEnergyParam) return null;
+    
+    // Get statistics from our helper function
+    const stats = getParameterStatistics(minEnergyParam);
+    const minPossible = stats.min !== undefined ? stats.min : 0;
+    const maxPossible = stats.max !== undefined ? stats.max : 3440456.64;
+    
+    // Get current values
+    const currentMinValue = paramValues['minEnergy'] ? parseFloat(paramValues['minEnergy']) : minPossible;
+    const currentMaxValue = paramValues['maxEnergy'] ? parseFloat(paramValues['maxEnergy']) : maxPossible;
+
+    // Calculate percentages for positioning
+    const minPercent = ((currentMinValue - minPossible) / (maxPossible - minPossible)) * 100;
+    const maxPercent = ((currentMaxValue - minPossible) / (maxPossible - minPossible)) * 100;
+    
+    const hasMinError = !!paramErrors['minEnergy'];
+    const hasMaxError = !!paramErrors['maxEnergy'];
+
+    // Handle direct click on slider track
+    const handleSliderTrackClick = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickPosition = e.clientX - rect.left;
+      const percentPosition = (clickPosition / rect.width) * 100;
+      const value = minPossible + (percentPosition / 100) * (maxPossible - minPossible);
+      
+      // Determine whether to move min or max slider based on which one is closer
+      const distanceToMin = Math.abs(percentPosition - minPercent);
+      const distanceToMax = Math.abs(percentPosition - maxPercent);
+      
+      if (distanceToMin <= distanceToMax) {
+        handleParamChange('minEnergy', value.toString());
+      } else {
+        handleParamChange('maxEnergy', value.toString());
+      }
+    };
+    
+    return (
+      <div key="energy-combined" className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
+        <div className="flex flex-wrap items-start justify-between">
+          <div className="mb-1">
+            <div className="flex items-center">
+              <span className="font-medium text-xs text-gray-900 dark:text-gray-200">Energy (kcal)</span>
+              {(minEnergyParam.required || maxEnergyParam.required) && (
+                <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
+              )}
+            </div>
+            <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              Energy range in kilocalories
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-2 relative space-y-2">
+          <div className="flex justify-between items-center">
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Min</label>
+              <input
+                type="text"
+                id="param-minEnergy"
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMinError 
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues['minEnergy'] || ''}
+                onChange={(e) => {
+                  const newMin = parseFloat(e.target.value);
+                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
+                    handleParamChange('minEnergy', e.target.value);
+                  }
+                }}
+                placeholder="Min"
+              />
+            </div>
+            
+            <div className="flex-1 px-4 text-xs text-gray-500 dark:text-gray-400 text-center">
+              Energy (kcal)
+            </div>
+            
+            <div className="w-24">
+              <label className="text-xs text-gray-500 dark:text-gray-400">Max</label>
+              <input
+                type="text"
+                id="param-maxEnergy"
+                className={`w-full rounded-md shadow-sm text-sm
+                  ${hasMaxError
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600' 
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                value={paramValues['maxEnergy'] || ''}
+                onChange={(e) => {
+                  const newMax = parseFloat(e.target.value);
+                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
+                    handleParamChange('maxEnergy', e.target.value);
+                  }
+                }}
+                placeholder="Max"
+              />
+            </div>
+          </div>
+          
+          {/* Improved two-way slider implementation */}
+          <div className="relative pt-5 pb-2">
+            {/* Slider track background - made clickable */}
+            <div 
+              className="absolute top-1/2 left-0 right-0 -mt-1 h-2.5 bg-gray-200 dark:bg-gray-700 rounded-lg cursor-pointer z-10"
+              onClick={handleSliderTrackClick}
+            ></div>
+            
+            {/* Active range - brighter fill color */}
+            <div 
+              className="absolute top-1/2 -mt-1 h-2.5 bg-blue-600 dark:bg-blue-500 rounded-lg pointer-events-none z-20"
+              style={{
+                left: `${minPercent}%`,
+                width: `${Math.max(0, maxPercent - minPercent)}%`
+              }}
+            ></div>
+            
+            {/* Custom thumbs */}
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${minPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMinValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.max(minPossible, Math.min(currentMaxValue, startValue + valueChange));
+                  handleParamChange('minEnergy', newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+            
+            <div 
+              className="absolute w-5 h-5 bg-white dark:bg-gray-200 border-2 border-blue-600 dark:border-blue-400 rounded-full -ml-2.5 top-1/2 -mt-2.5 cursor-grab active:cursor-grabbing z-30"
+              style={{ left: `${maxPercent}%` }}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                const startX = e.clientX;
+                const startValue = currentMaxValue;
+                const range = maxPossible - minPossible;
+                
+                const handleMouseMove = (moveEvent) => {
+                  const dx = moveEvent.clientX - startX;
+                  const containerWidth = e.currentTarget.parentElement.clientWidth;
+                  const valueChange = (dx / containerWidth) * range;
+                  const newValue = Math.min(maxPossible, Math.max(currentMinValue, startValue + valueChange));
+                  handleParamChange('maxEnergy', newValue.toString());
+                };
+                
+                const handleMouseUp = () => {
+                  document.removeEventListener('mousemove', handleMouseMove);
+                  document.removeEventListener('mouseup', handleMouseUp);
+                };
+                
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', handleMouseUp);
+              }}
+            ></div>
+          </div>
+          
+          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
+            <span>{minPossible}</span>
+            <span>{maxPossible}</span>
+          </div>
+          
+          {(hasMinError || hasMaxError) && (
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors['minEnergy'] || paramErrors['maxEnergy']}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
   
   return (
     <div className="w-full">
@@ -1070,7 +1482,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   <div className="relative">
                   <input
                     type="text"
-                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-200 text-xs"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-400 text-xs"
                       placeholder="Enter your API key"
                       value={apiKey}
                     onChange={handleApiKeyChange}
@@ -1089,10 +1501,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       
       {parameters.length > 0 && (
         <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
-        <div 
+          <div 
             className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-700 border-b dark:border-gray-600 cursor-pointer"
-          onClick={() => toggleSection('parameters')}
-        >
+            onClick={() => toggleSection('parameters')}
+          >
             <div className="flex items-center">
               <FontAwesomeIcon 
                 icon={faServer} 
@@ -1100,23 +1512,23 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               />
               <h4 className="text-xs font-medium text-gray-700 dark:text-gray-300">Parameters</h4>
             </div>
-          <FontAwesomeIcon 
-            icon={expandedSection.parameters ? faChevronUp : faChevronDown} 
+            <FontAwesomeIcon 
+              icon={expandedSection.parameters ? faChevronUp : faChevronDown} 
               className="text-gray-500 dark:text-gray-400 w-3 h-3" 
-          />
-        </div>
+            />
+          </div>
         
-        <AnimatePresence>
-          {expandedSection.parameters && (
-            <motion.div
+          <AnimatePresence>
+            {expandedSection.parameters && (
+              <motion.div
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.1 }}
               >
                 <div className="p-3">
-                  {Object.entries(paramGroups).map(([type, params]) => (
-                    params.length > 0 && (
+                  {Object.entries(paramGroups).map(([type, params]) => 
+                    params.length > 0 ? (
                       <div key={type} className="mb-4 last:mb-0">
                         <div className={`inline-block px-2 py-1 mb-2 text-xs font-medium rounded ${
                           type === 'query' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
@@ -1125,9 +1537,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                           'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
                         }`}>
                           {type.charAt(0).toUpperCase() + type.slice(1)} Parameters
-                            </div>
+                        </div>
                         <div className="space-y-3">
-                          {params.map(param => (
+                          {type === 'query' && renderCombinedMinMaxParameters()}
+                          {params.filter(param => !(type === 'query' && (param.name === 'minEnergy' || param.name === 'maxEnergy'))).map(param => (
                             <div key={param.name} className="border rounded-md p-2 bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                               <div className="flex flex-wrap items-start justify-between">
                                 <div className="mb-1">
@@ -1135,12 +1548,12 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                                     <span className="font-medium text-xs text-gray-900 dark:text-gray-200">{param.name}</span>
                                     {param.required && (
                                       <span className="ml-1 text-xs text-red-500 dark:text-red-400">*</span>
-                              )}
-                            </div>
+                                    )}
+                                  </div>
                                   <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                                {formatParameterType(param)}
-                      </div>
-                    </div>
+                                    {formatParameterType(param)}
+                                  </div>
+                                </div>
                                 
                                 {param.description && (
                                   <div className="text-xs text-gray-600 dark:text-gray-400 mb-2 w-full">
@@ -1151,13 +1564,13 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                               
                               <div className="mt-2">
                                 {renderParameterInput(param)}
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    )
-                  ))}
+                    ) : null
+                  )}
                   
                   <div className="flex justify-end mt-4">
                     <button 
@@ -1167,12 +1580,12 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                       <FontAwesomeIcon icon={faPlay} className="mr-2" />
                       Try It Out
                     </button>
+                  </div>
                 </div>
-                </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       )}
       
       <div className="mb-2 border rounded-md bg-white dark:bg-gray-800 dark:border-gray-700 overflow-hidden">
