@@ -164,6 +164,7 @@ const LoginPage = () => {
                 })}
               />
               <button
+                type="button"
                 className="absolute w-16 top-3 right-0 flex items-center justify-center px-4 text-gray-600"
                 onClick={() => setPasswordVisible(!passwordVisible)}
               >
