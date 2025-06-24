@@ -35,7 +35,7 @@
     "react-copy-to-clipboard": "^5.1.0",
     "react-datepicker": "^4.25.0",
     "react-dom": "^18.2.0",
-    "react-google-recaptcha": "^3.1.0",
+    "react-google-recaptcha": "^2.1.0",
     "react-hook-form": "^7.43.0",
     "react-icons": "^4.3.1",
     "react-modal": "^3.16.1",
