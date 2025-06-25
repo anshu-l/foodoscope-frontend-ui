@@ -3,7 +3,11 @@ import axios from './axios';
 // Helper function to get auth header with JWT token
 const getAuthHeader = () => {
   const token = localStorage.getItem("jwtToken");
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  if (!token) {
+    console.warn("No JWT token found in localStorage");
+    return {};
+  }
+  return { Authorization: `Bearer ${token}` };
 };
 
 /**
@@ -59,6 +63,27 @@ export const changeUserAccessLevel = async (email, newAccessLevel) => {
     return response.data;
   } catch (error) {
     console.error("Error changing user access level:", error);
+    throw error;
+  }
+};
+
+// Change user plan
+// Plans: 0 (Trial), 1 (Developer), 2 (Enterprise), 3 (Educational)
+export const changeUserPlan = async (email, newPlan) => {
+  try {
+    const response = await axios.patch('/admin/change-plan', {
+      email,
+      newPlan
+    }, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    
+    return response.data;
+  } catch (error) {
+    console.error("Error changing user plan:", error);
     throw error;
   }
 };

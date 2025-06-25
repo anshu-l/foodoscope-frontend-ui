@@ -18,6 +18,7 @@ import {
   HiX,
   HiCurrencyDollar
 } from "react-icons/hi";
+import { changeUserPlan } from "../api/adminService";
 
 const UserProfileDetailModal = ({ 
   isOpen, 
@@ -30,7 +31,10 @@ const UserProfileDetailModal = ({
   getUserDisplayName,
   getUserInitial,
   getUserPlan,
-  getUserTokens
+  getUserTokens,
+  setToastMessage,
+  setShowToast,
+  handleUpdates
 }) => {
   const [activeSection, setActiveSection] = useState("userInfo");
   const [isEditingTokens, setIsEditingTokens] = useState(false);
@@ -91,14 +95,11 @@ const UserProfileDetailModal = ({
 
   // Handle token edit save
   const handleTokenEditSave = () => {
-    // Here you would implement the logic to save the token value
-    console.log("Saving token value:", tokenValue);
-    
     // Update the local state for immediate UI feedback
     if (selectedUser && !isNaN(parseInt(tokenValue, 10))) {
       selectedUser.tokens = parseInt(tokenValue, 10);
       
-      // Show success notification instead of failure
+      // Show success notification
       const event = new CustomEvent('showNotification', {
         detail: {
           type: 'success',
@@ -142,23 +143,56 @@ const UserProfileDetailModal = ({
   // Handle save plan changes
   const handleSavePlanChanges = () => {
     if (selectedPlan) {
-      // Here you would implement the API call to update the subscription plan
-      console.log("Updating subscription plan to:", selectedPlan);
+      // Convert plan name to plan ID
+      let planId;
+      switch (selectedPlan) {
+        case "Trial":
+          planId = 0;
+          break;
+        case "Developer":
+          planId = 1;
+          break;
+        case "Enterprise":
+          planId = 2;
+          break;
+        case "Educational":
+          planId = 3;
+          break;
+        default:
+          planId = 0; // Default to Trial
+      }
       
-      // For now, just update the UI
-      // In the future, this would be replaced with an actual API call
-      
-      // Show success notification
-      const event = new CustomEvent('showNotification', {
-        detail: {
-          type: 'success',
-          message: `Subscription plan updated to ${selectedPlan}`
-        }
-      });
-      window.dispatchEvent(event);
-      
-      setIsPlanChanged(false);
-      setSelectedPlan(null);
+      // Call the API to update the plan
+      changeUserPlan(selectedUser.email, planId)
+        .then(response => {
+          // Update the local user state
+          selectedUser.planId = planId;
+          selectedUser.plan = planId; // Update both properties for consistency
+          
+          // Show toast notification
+          if (setToastMessage && setShowToast) {
+            setToastMessage(`User plan updated to ${selectedPlan} successfully`);
+            setShowToast(true);
+            setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+          }
+          
+          // Update the UI
+          if (handleUpdates) {
+            handleUpdates();
+          }
+          
+          // Reset state
+          setSelectedPlan(null);
+          setIsPlanChanged(false);
+        })
+        .catch(error => {
+          // Show error notification
+          if (setToastMessage && setShowToast) {
+            setToastMessage(`Failed to update plan: ${error.message}`);
+            setShowToast(true);
+            setTimeout(() => setShowToast(false), 3000);
+          }
+        });
     }
   };
   
@@ -883,21 +917,21 @@ const UserProfileDetailModal = ({
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {selectedPlan || getUserPlan(selectedUser)}
                         </span>
-                </div>
+                      </div>
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600 dark:text-gray-300">Token Limit</span>
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {(selectedPlan || getUserPlan(selectedUser)) === "Trial" ? "200" : "Custom"}
                         </span>
-                        </div>
+                      </div>
                       <div className="flex justify-between">
                         <span className="text-sm text-gray-600 dark:text-gray-300">API Rate Limit</span>
                         <span className="text-sm font-medium text-gray-800 dark:text-white">
                           {(selectedPlan || getUserPlan(selectedUser)) === "Enterprise" ? "-- req/min" : 
                            (selectedPlan || getUserPlan(selectedUser)) === "Developer" ? "-- req/min" :
                            (selectedPlan || getUserPlan(selectedUser)) === "Educational" ? "-- req/min" : "-- req/min"}
-                          </span>
-                        </div>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>

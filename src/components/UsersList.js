@@ -673,6 +673,9 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
           getUserInitial={getUserInitial}
           getUserPlan={getUserPlan}
           getUserTokens={getUserTokens}
+          setToastMessage={setToastMessage}
+          setShowToast={setShowToast}
+          handleUpdates={handleUpdates}
         />
       )}
 
