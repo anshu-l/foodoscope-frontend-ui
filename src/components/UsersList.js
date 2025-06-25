@@ -751,7 +751,11 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
         <div className="fixed bottom-5 right-5 z-[9999]">
           <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-lg p-4 flex items-center space-x-3 animate-fadeIn">
             <div className="flex-shrink-0">
-              <HiCheck className="h-5 w-5 text-green-500" />
+              {toastMessage.startsWith("Failed") || toastMessage.toLowerCase().includes("error") ? (
+                <HiOutlineExclamation className="h-5 w-5 text-red-500" />
+              ) : (
+                <HiCheck className="h-5 w-5 text-green-500" />
+              )}
             </div>
             <div className="flex-1 mr-5">
               <p className="text-sm text-gray-900 dark:text-white font-medium">{toastMessage}</p>
