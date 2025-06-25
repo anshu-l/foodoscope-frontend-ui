@@ -93,15 +93,15 @@ export default function AnalyticsDashboard() {
     };
   }, [PROFILE_UPDATE_EVENT, fetchProfile]);
 
-  // Check if user is on a paid plan: not 'trial' is considered paid
+  // Check if user is on a paid plan: 1 (dev) or 2 (enterprise) is considered paid
   const isPaidUser = useCallback(() => {
-    return userProfile && userProfile.plan && userProfile.plan !== 'trial';
+    return userProfile && userProfile.plan && (userProfile.plan === 1 || userProfile.plan === 2);
   }, [userProfile]);
   
   // Set date range based on subscription level
   useEffect(() => {
     const now = new Date();
-    if (userProfile?.plan === 'developer') {
+    if (userProfile?.plan === 1) {
       // Developer: Show last 14 days including today
       setStartDate(new Date(now.getTime() - 13 * 86400000)); // 13 days ago + today = 14 days
     } else {
@@ -113,7 +113,7 @@ export default function AnalyticsDashboard() {
 
   const loadData = useCallback(async () => {
     // For trial users, load dummy data for the blurred background effect
-    if (!isPaidUser()) {
+    if (userProfile?.plan === 0) {
       try {
         setLoading(true);
         // Create rich dummy data for trial users
@@ -212,7 +212,7 @@ export default function AnalyticsDashboard() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [startDate, endDate, includeAnomalies, timeRange, isPaidUser]);
+  }, [startDate, endDate, includeAnomalies, timeRange, userProfile]);
 
   useEffect(() => {
     loadData();
@@ -314,7 +314,7 @@ export default function AnalyticsDashboard() {
     const endDate = new Date();
     const startDate = new Date();
     // Set range based on subscription level
-    if (userProfile?.plan === 'developer') {
+    if (userProfile?.plan === 1) {
       startDate.setDate(startDate.getDate() - 13); // Last 14 days including today
     } else {
       startDate.setDate(startDate.getDate() - 29); // Last 30 days including today
@@ -613,7 +613,7 @@ export default function AnalyticsDashboard() {
             </MotionDiv>
             
             {/* Controls Section - Only show for paid users */}
-            {isPaidUser() && (
+            {(userProfile?.plan === 1 || userProfile?.plan === 2) && (
             <MotionDiv variants={itemVariants} className="mb-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Action Buttons */}
@@ -903,7 +903,7 @@ export default function AnalyticsDashboard() {
             )}
 
             {/* Chart Toggle Options - Only show for paid users */}
-            {isPaidUser() && (
+            {(userProfile?.plan === 1 || userProfile?.plan === 2) && (
             <MotionDiv variants={itemVariants} className="mb-6">
               <div className="flex flex-wrap gap-3">
                 <Button.Group>
@@ -946,7 +946,7 @@ export default function AnalyticsDashboard() {
             )}
 
             {/* Trial User Subscription Prompt with blur effect over real analytics */}
-            {!isPaidUser() ? (
+            {userProfile?.plan === 0 ? (
               <MotionDiv 
                 variants={itemVariants}
                 className="relative rounded-xl overflow-hidden"

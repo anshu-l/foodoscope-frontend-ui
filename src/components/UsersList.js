@@ -59,10 +59,10 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     // Plan filter
     const matchesPlan = 
       statusFilter === "all" || 
-      (statusFilter === "trial" && user.plan === "trial") ||
-      (statusFilter === "developer" && user.plan === "developer") ||
-      (statusFilter === "enterprise" && user.plan === "enterprise") ||
-      (statusFilter === "educational" && (user.educationalAccount || user.plan === "educational"));
+      (statusFilter === "trial" && user.plan === 0) ||
+      (statusFilter === "developer" && user.plan === 1) ||
+      (statusFilter === "enterprise" && user.plan === 2) ||
+      (statusFilter === "educational" && (user.educationalAccount || user.plan === 3));
     
     return matchesSearch && matchesRole && matchesPlan;
   });

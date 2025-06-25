@@ -223,7 +223,7 @@ const AdminDashboard = () => {
       // Calculate user statistics for dashboard
       const allUsers = result.data.users || [];
       const activeUsers = allUsers.filter(user => user.verified).length;
-      const paidUsers = allUsers.filter(user => user.plan && user.plan !== "trial" && user.plan !== "free").length;
+      const paidUsers = allUsers.filter(user => user.plan === 1 || user.plan === 2).length;
       
       // Update dashboard stats with real data
       setDashboardStats(prev => ({
