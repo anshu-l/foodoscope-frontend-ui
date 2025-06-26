@@ -89,6 +89,142 @@ export const changeUserPlan = async (email, newPlan) => {
 };
 
 /**
+ * Token Management
+ */
+
+// Update user tokens (set to specific value)
+export const updateUserTokens = async (email, tokens) => {
+  try {
+    const response = await axios.patch('/admin/update-tokens', {
+      email,
+      tokens
+    }, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    
+    return { success: true, data: response.data, updatedTokens: tokens };
+  } catch (error) {
+    console.error("Error updating user tokens:", error);
+    throw error;
+  }
+};
+
+// Add tokens to user balance
+export const addUserTokens = async (email, tokens) => {
+  try {
+    const response = await axios.patch('/admin/add-tokens', {
+      email,
+      tokens
+    }, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    
+    return { success: true, data: response.data, updatedTokens: response.data.updatedTokens };
+  } catch (error) {
+    console.error("Error adding user tokens:", error);
+    throw error;
+  }
+};
+
+// Subtract tokens from user balance
+export const subtractUserTokens = async (email, tokens) => {
+  try {
+    const response = await axios.patch('/admin/subtract-tokens', {
+      email,
+      tokens
+    }, {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      }
+    });
+    
+    return { success: true, data: response.data, updatedTokens: response.data.updatedTokens };
+  } catch (error) {
+    console.error("Error removing user tokens:", error);
+    throw error;
+  }
+};
+
+/**
+ * Email Management
+ */
+
+// Delete developer contact message
+export const deleteDeveloperContact = async (id) => {
+  try {
+    const response = await axios.delete('/admin/delete-developer-contact', {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      },
+      data: { id }
+    });
+    return { success: true, data: response.data };
+  } catch (error) {
+    console.error("Error deleting developer contact:", error);
+    throw error;
+  }
+};
+
+// Bulk delete developer contact messages
+export const bulkDeleteDeveloperContacts = async (ids) => {
+  try {
+    const response = await axios.delete('/admin/delete-developer-contact', {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      },
+      data: { ids }
+    });
+    return { success: true, data: response.data };
+  } catch (error) {
+    console.error("Error bulk deleting developer contacts:", error);
+    throw error;
+  }
+};
+
+// Delete inquiry contact message
+export const deleteContact = async (id) => {
+  try {
+    const response = await axios.delete('/admin/delete-contact', {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      },
+      data: { id }
+    });
+    return { success: true, data: response.data };
+  } catch (error) {
+    console.error("Error deleting contact:", error);
+    throw error;
+  }
+};
+
+// Bulk delete inquiry contact messages
+export const bulkDeleteContacts = async (ids) => {
+  try {
+    const response = await axios.delete('/admin/delete-contact', {
+      headers: {
+        ...getAuthHeader(),
+        "Content-Type": "application/json"
+      },
+      data: { ids }
+    });
+    return { success: true, data: response.data };
+  } catch (error) {
+    console.error("Error bulk deleting contacts:", error);
+    throw error;
+  }
+};
+
+/**
  * Contact Management
  */
 

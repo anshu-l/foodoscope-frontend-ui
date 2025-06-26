@@ -13,15 +13,21 @@ import {
   HiMail,
   HiPhone,
   HiOfficeBuilding,
-  HiOutlineDocumentText
+  HiOutlineDocumentText,
+  HiExclamationCircle
 } from 'react-icons/hi';
+import { Modal, Button } from 'flowbite-react';
+import { deleteContact, bulkDeleteContacts, deleteDeveloperContact, bulkDeleteDeveloperContacts } from '../../api/adminService';
 
-const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
+const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail, emailType }) => {
   const [selectedEmails, setSelectedEmails] = useState([]);
   const [activeEmail, setActiveEmail] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Handler for toggling email selection
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [emailsToDelete, setEmailsToDelete] = useState([]);
+  const [isDeleting, setIsDeleting] = useState(false);
+  
+  
   const toggleSelectEmail = (id) => {
     if (selectedEmails.includes(id)) {
       setSelectedEmails(selectedEmails.filter(emailId => emailId !== id));
@@ -30,7 +36,6 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
     }
   };
 
-  // Handler for selecting all emails
   const toggleSelectAll = () => {
     if (selectedEmails.length === filteredEmails.length) {
       setSelectedEmails([]);
@@ -39,19 +44,15 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
     }
   };
 
-  // Handler for marking emails as read
   const markAsRead = (ids) => {
     if (onUpdateEmail) {
-      // If onUpdateEmail is provided, use it to update the emails
       ids.forEach(id => {
         const email = emails.find(e => e.id === id);
         if (email && !email.read) {
-          // Use the original _id if it exists, otherwise use the id
           onUpdateEmail(email._id || email.id, { read: true });
         }
       });
     } else {
-      // Otherwise, just update the local state
       setEmails(emails.map(email => 
         ids.includes(email.id) ? { ...email, read: true } : email
       ));
@@ -59,19 +60,15 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
     setSelectedEmails([]);
   };
 
-  // Handler for marking emails as unread
   const markAsUnread = (ids) => {
     if (onUpdateEmail) {
-      // If onUpdateEmail is provided, use it to update the emails
       ids.forEach(id => {
         const email = emails.find(e => e.id === id);
         if (email && email.read) {
-          // Use the original _id if it exists, otherwise use the id
           onUpdateEmail(email._id || email.id, { read: false });
         }
       });
     } else {
-      // Otherwise, just update the local state
       setEmails(emails.map(email => 
         ids.includes(email.id) ? { ...email, read: false } : email
       ));
@@ -79,43 +76,151 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
     setSelectedEmails([]);
   };
 
-  // Handler for toggling importance
   const toggleImportance = (id) => {
     const email = emails.find(e => e.id === id);
     if (!email) return;
     
     if (onUpdateEmail) {
-      // If onUpdateEmail is provided, use it to update the email
       onUpdateEmail(email._id || email.id, { important: !email.important });
     } else {
-      // Otherwise, just update the local state
       setEmails(emails.map(email => 
         email.id === id ? { ...email, important: !email.important } : email
       ));
     }
   };
 
-  // Handler for deleting emails
-  const deleteEmails = (ids) => {
-    // For now, just update the local state
-    // In the future, implement API-based deletion if needed
-    setEmails(emails.filter(email => !ids.includes(email.id)));
-    setSelectedEmails([]);
-    if (activeEmail && ids.includes(activeEmail.id)) {
-      setActiveEmail(null);
+  const showDeleteConfirmation = (ids) => {
+    setEmailsToDelete(ids);
+    setShowDeleteModal(true);
+  };
+
+  const determineEmailType = () => {
+    if (emailType) {
+      return emailType;
+    }
+    
+    const titleLower = title?.toLowerCase() || '';
+    if (titleLower.includes('subscription') || titleLower.includes('developer')) {
+      return 'subscription';
+    } else if (titleLower.includes('inquiry') || titleLower.includes('contact')) {
+      return 'inquiry';
+    }
+    
+    console.warn('Email type not specified, defaulting to inquiry');
+    return 'inquiry';
+  };
+
+  const confirmDelete = async () => {
+    if (emailsToDelete.length === 0) return;
+    
+    const effectiveEmailType = determineEmailType();
+    
+    try {
+      setIsDeleting(true);
+      
+      if (emailsToDelete.length === 1) {
+        const emailId = emailsToDelete[0];
+        const email = emails.find(e => e.id === emailId);
+        if (!email) {
+          console.error('Email not found with id:', emailId);
+          return;
+        }
+        
+        const mongoId = String(email._id);
+        
+        if (!mongoId) {
+          console.error('Cannot delete email: Missing _id property', email);
+          return;
+        }
+        
+        let success = false;
+        
+        if (effectiveEmailType === 'subscription') {
+          try {
+            const response = await deleteDeveloperContact(mongoId);
+            success = response && response.success;
+          } catch (error) {
+            console.error('Error deleting developer contact:', error);
+            throw error;
+          }
+        } else {
+          try {
+            const response = await deleteContact(mongoId);
+            success = response && response.success;
+          } catch (error) {
+            console.error('Error deleting contact:', error);
+            throw error;
+          }
+        }
+        
+        if (!success) {
+          throw new Error('Failed to delete message');
+        }
+      } else {
+        const mongoIds = [];
+        
+        for (const localId of emailsToDelete) {
+          const email = emails.find(e => e.id === localId);
+          if (email && email._id) {
+            mongoIds.push(String(email._id));
+          }
+        }
+        
+        
+        if (mongoIds.length === 0) {
+          console.error('Cannot delete emails: No valid _id properties found');
+          return;
+        }
+        
+        let success = false;
+        
+        if (effectiveEmailType === 'subscription') {
+          try {
+            const response = await bulkDeleteDeveloperContacts(mongoIds);
+            success = response && response.success;
+          } catch (error) {
+            console.error('Error bulk deleting developer contacts:', error);
+            throw error;
+          }
+        } else {
+          try {
+            const response = await bulkDeleteContacts(mongoIds);
+            success = response && response.success;
+          } catch (error) {
+            console.error('Error bulk deleting contacts:', error);
+            throw error;
+          }
+        }
+        
+        if (!success) {
+          throw new Error('Failed to delete messages');
+        }
+      }
+      
+      setEmails(prevEmails => prevEmails.filter(email => !emailsToDelete.includes(email.id)));
+      
+      setSelectedEmails([]);
+      
+      if (activeEmail && emailsToDelete.includes(activeEmail.id)) {
+        setActiveEmail(null);
+      }
+      
+    } catch (error) {
+      console.error('Error deleting emails:', error);
+    } finally {
+      setIsDeleting(false);
+      setShowDeleteModal(false);
+      setEmailsToDelete([]);
     }
   };
 
-  // Filter emails based on search query
   const filteredEmails = emails.filter(email => 
     email.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
     email.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
     email.message.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // Handler for viewing an email
   const handleViewEmail = (email) => {
-    // Mark as read when viewed
     if (!email.read) {
       markAsRead([email.id]);
     }
@@ -124,6 +229,42 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
 
   return (
     <div className="flex flex-col bg-[#28292B] rounded-lg shadow-sm h-[calc(100vh-130px)] max-h-[800px] min-h-[600px]">
+      <Modal
+        show={showDeleteModal}
+        onClose={() => setShowDeleteModal(false)}
+        size="md"
+        popup
+        position="center"
+      >
+        <Modal.Header theme={{ base: "flex justify-between items-center pb-2" }} />
+        <Modal.Body>
+          <div className="text-center">
+            <HiExclamationCircle className="mx-auto mb-4 h-14 w-14 text-red-500" />
+            <h3 className="mb-5 text-lg font-normal text-gray-900 dark:text-gray-300">
+              {emailsToDelete.length > 1 
+                ? `Are you sure you want to delete ${emailsToDelete.length} messages?` 
+                : 'Are you sure you want to delete this message?'}
+            </h3>
+            <div className="flex justify-center gap-4">
+              <Button
+                color="failure"
+                onClick={confirmDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? 'Deleting...' : 'Yes, delete'}
+              </Button>
+              <Button
+                color="gray"
+                onClick={() => setShowDeleteModal(false)}
+                disabled={isDeleting}
+              >
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+
       <div className="border-b border-gray-700">
         <div className="flex justify-between items-center p-4">
           <h1 className="text-xl font-semibold text-white">{title}</h1>
@@ -155,7 +296,6 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
           </div>
         </div>
         
-        {/* Toolbar */}
         <div className="flex items-center justify-between px-4 py-2 bg-[#161616]">
           <div className="flex items-center space-x-2">
             <div className="flex items-center">
@@ -189,7 +329,7 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
                   <HiMail className="h-4 w-4" />
                 </button>
                 <button 
-                  onClick={() => deleteEmails(selectedEmails)}
+                  onClick={() => showDeleteConfirmation(selectedEmails)}
                   className="p-1.5 rounded-full text-gray-400 hover:bg-gray-700"
                   title="Delete"
                 >
@@ -201,9 +341,7 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
         </div>
       </div>
 
-      {/* Email List and Detail View Container */}
       <div className="flex flex-1 overflow-hidden">
-        {/* Email List */}
         <div className={`${activeEmail ? 'hidden md:block md:w-1/3' : 'w-full'} border-r border-gray-700 overflow-y-auto`}>
           {filteredEmails.length > 0 ? (
             <ul className="divide-y divide-gray-700">
@@ -273,7 +411,6 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
           )}
         </div>
 
-        {/* Email Detail View */}
         {activeEmail ? (
           <div className="w-full md:w-2/3 overflow-y-auto p-5 bg-[#28292B]">
             <div className="mb-5 flex justify-between items-start">
@@ -317,7 +454,7 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail }) => {
                   }
                 </button>
                 <button 
-                  onClick={() => deleteEmails([activeEmail.id])}
+                  onClick={() => showDeleteConfirmation([activeEmail.id])}
                   className="p-1.5 rounded-full text-gray-400 hover:bg-gray-800"
                 >
                   <HiTrash className="h-5 w-5" />

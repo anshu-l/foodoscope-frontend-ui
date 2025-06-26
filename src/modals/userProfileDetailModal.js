@@ -18,7 +18,12 @@ import {
   HiX,
   HiCurrencyDollar
 } from "react-icons/hi";
-import { changeUserPlan } from "../api/adminService";
+import { 
+  changeUserPlan, 
+  updateUserTokens,
+  addUserTokens,
+  subtractUserTokens
+} from "../api/adminService";
 
 const UserProfileDetailModal = ({ 
   isOpen, 
@@ -34,7 +39,8 @@ const UserProfileDetailModal = ({
   getUserTokens,
   setToastMessage,
   setShowToast,
-  handleUpdates
+  handleUpdates,
+  setSelectedUser
 }) => {
   const [activeSection, setActiveSection] = useState("userInfo");
   const [isEditingTokens, setIsEditingTokens] = useState(false);
@@ -44,6 +50,7 @@ const UserProfileDetailModal = ({
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [isPlanChanged, setIsPlanChanged] = useState(false);
   const [tokenActionType, setTokenActionType] = useState(null);
+  const [showResetConfirmation, setShowResetConfirmation] = useState(false);
   
   // Reset modal state when it closes or when selectedUser changes
   useEffect(() => {
@@ -57,6 +64,7 @@ const UserProfileDetailModal = ({
       setSelectedPlan(null);
       setIsPlanChanged(false);
       setTokenActionType(null);
+      setShowResetConfirmation(false);
     }
   }, [isOpen, selectedUser]);
   
@@ -94,26 +102,99 @@ const UserProfileDetailModal = ({
   };
 
   // Handle token edit save
-  const handleTokenEditSave = () => {
-    // Update the local state for immediate UI feedback
-    if (selectedUser && !isNaN(parseInt(tokenValue, 10))) {
-      selectedUser.tokens = parseInt(tokenValue, 10);
-      
-      // Show success notification
-      const event = new CustomEvent('showNotification', {
-        detail: {
-          type: 'success',
-          message: 'Tokens updated successfully'
+  const handleTokenEditSave = async () => {
+    if (!selectedUser || isNaN(parseInt(tokenValue, 10))) {
+      return;
+    }
+
+    try {
+      const email = selectedUser.email;
+      const tokens = parseInt(tokenValue, 10);
+      let response;
+
+      switch (tokenActionType) {
+        case "edit":
+          response = await updateUserTokens(email, tokens);
+          break;
+        case "add":
+          response = await addUserTokens(email, tokens);
+          break;
+        case "remove":
+          response = await subtractUserTokens(email, tokens);
+          break;
+        case "reset":
+          response = await updateUserTokens(email, 0);
+          break;
+        default:
+          console.error("Unknown token action type:", tokenActionType);
+          return;
+      }
+
+      // Update the local state for immediate UI feedback
+      if (response && response.success) {
+        // For edit and reset, we directly set the token value
+        if (tokenActionType === "edit" || tokenActionType === "reset") {
+          selectedUser.tokens = tokenActionType === "reset" ? 0 : tokens;
+        } 
+        // For add and remove, we update based on the response from the server
+        else if (response.updatedTokens !== undefined) {
+          selectedUser.tokens = response.updatedTokens;
+        } else if (tokenActionType === "add") {
+          selectedUser.tokens = (selectedUser.tokens || 0) + tokens;
+        } else if (tokenActionType === "remove") {
+          selectedUser.tokens = Math.max(0, (selectedUser.tokens || 0) - tokens);
         }
-      });
-      window.dispatchEvent(event);
+
+        // Show success notification
+        if (setToastMessage && setShowToast) {
+          const actionText = 
+            tokenActionType === "edit" ? "updated" :
+            tokenActionType === "add" ? "added to" :
+            tokenActionType === "remove" ? "removed from" : "reset to 0 for";
+          
+          setToastMessage(`Tokens ${actionText} ${getUserDisplayName(selectedUser)}'s account successfully`);
+          setShowToast(true);
+          setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+        }
+
+        // Update the UI if needed
+        if (handleUpdates) {
+          handleUpdates();
+        }
+      }
+      
+      // Force a re-render by creating a new selectedUser object
+      const updatedUser = { ...selectedUser };
+      // This is a hack to force the component to re-render with the updated token value
+      setTimeout(() => {
+        if (setSelectedUser) {
+          setSelectedUser(updatedUser);
+        }
+      }, 0);
+      
+    } catch (error) {
+      // Show error notification
+      if (setToastMessage && setShowToast) {
+        setToastMessage(`Failed to update tokens: ${error.message}`);
+        setShowToast(true);
+        setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
+      }
+      console.error("Token update error:", error);
     }
     
+    // Reset state
     setIsEditingTokens(false);
     setTokenActionType(null);
+    setShowResetConfirmation(false);
   };
 
   const handleTokenAction = (actionType) => {
+    if (actionType === "reset") {
+      setTokenActionType("reset");
+      setShowResetConfirmation(true);
+      return;
+    }
+    
     let initialValue = "";
     
     switch (actionType) {
@@ -122,7 +203,6 @@ const UserProfileDetailModal = ({
         break;
       case "add":
       case "remove":
-      case "reset":
         initialValue = "";
         break;
       default:
@@ -132,6 +212,11 @@ const UserProfileDetailModal = ({
     setTokenValue(initialValue);
     setTokenActionType(actionType);
     setIsEditingTokens(true);
+  };
+
+  const handleConfirmReset = () => {
+    setShowResetConfirmation(false);
+    handleTokenEditSave(); // This will call updateUserTokens with tokens=0
   };
   
   // Handle plan selection
@@ -190,7 +275,7 @@ const UserProfileDetailModal = ({
           if (setToastMessage && setShowToast) {
             setToastMessage(`Failed to update plan: ${error.message}`);
             setShowToast(true);
-            setTimeout(() => setShowToast(false), 3000);
+            setTimeout(() => setShowToast(false), 3000); // Auto-dismiss after 3 seconds
           }
         });
     }
@@ -705,6 +790,37 @@ const UserProfileDetailModal = ({
                                   </Button>
                                 </div>
                               </div>
+                            </div>
+                          </div>
+                        ) : showResetConfirmation ? (
+                          <div className="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                            <div className="flex items-center mb-3 text-yellow-700 dark:text-yellow-400">
+                              <HiExclamationCircle className="h-5 w-5 mr-2" />
+                              <h6 className="text-sm font-medium">Reset Token Confirmation</h6>
+                            </div>
+                            <p className="text-sm text-yellow-600 dark:text-yellow-300 mb-4">
+                              Are you sure you want to reset the token count to 0 for this user? This action cannot be undone.
+                            </p>
+                            <div className="flex justify-end space-x-3">
+                              <Button
+                                color="warning"
+                                size="sm"
+                                onClick={handleConfirmReset}
+                                className="bg-yellow-600 hover:bg-yellow-700 text-white border-none"
+                              >
+                                Reset to 0
+                              </Button>
+                              <Button
+                                color="light"
+                                size="sm"
+                                onClick={() => {
+                                  setShowResetConfirmation(false);
+                                  setTokenActionType(null);
+                                }}
+                                className="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 border-none"
+                              >
+                                Cancel
+                              </Button>
                             </div>
                           </div>
                         ) : (
