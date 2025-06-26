@@ -27,7 +27,7 @@
     "recipe2-api/recipe/recipesinfo": {
       "get": {
         "alias": "Recipe Info",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "description": "",
@@ -61,7 +61,7 @@
     "recipe2-api/recipe/recipeofday": {
       "get": {
         "alias": "Recipe of Day",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "description": "",
@@ -86,7 +86,7 @@
     "recipe2-api/recipe/recipe-day/with-ingredients-categories": {
       "get": {
         "alias": "Recipe With Ingredients Categories",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "description": "",
@@ -209,7 +209,7 @@
       "get": {
         "description": "",
         "alias": "Recipe Nutrition Info",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -243,7 +243,7 @@
       "get": {
         "description": "",
         "alias": "Recipe Micro Nutrition Info",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -276,7 +276,7 @@
     "recipe2-api/recipes/range": {
       "get": {
         "alias": "Recipe Range",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "description": "",
@@ -362,7 +362,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Cuisine",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -517,10 +517,7 @@
             "in": "query",
             "type": "string",
             "x-enum-values": [
-              "total_time",
-              "Energy (kcal)",
-              "Protein (g)",
-              "Carbohydrates (g)"
+              "total_time"
             ],
             "description": "Which numeric field to filter on"
           },
@@ -528,6 +525,7 @@
             "name": "page",
             "in": "query",
             "type": "integer",
+            "default": 1,
             "description": "Page number"
           },
           {
@@ -568,7 +566,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Title",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -636,7 +634,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Calories",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "x-statistics": {
@@ -708,7 +706,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Region Diet",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -791,7 +789,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Recipe Diet",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -840,7 +838,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Carbs",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "x-statistics": {
@@ -889,7 +887,7 @@
       "get": {
         "description": "",
         "alias": "Recipe Instructions",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -921,7 +919,7 @@
     "recipe2-api/mealplan/meal-plan": {
       "post": {
         "alias": "Recipe Meal Plan",
-        "tags":[
+        "tags": [
           "POST Method"
         ],
         "description": "",
@@ -1065,7 +1063,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Ingredients Flavor",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1105,6 +1103,18 @@
               "None"
             ],
             "description": "Flavor category"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string",
+            "default": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "string",
+            "default": 10
           }
         ],
         "responses": {
@@ -1129,7 +1139,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Utensils",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1173,6 +1183,12 @@
             "description": "Select one or more utensils"
           },
           {
+            "name": "page",
+            "in": "query",
+            "type": "string",
+            "default": 1
+          },
+          {
             "name": "limit",
             "in": "query",
             "type": "string",
@@ -1204,7 +1220,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Recipes Method",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1438,7 +1454,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Energy",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1500,7 +1516,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Ingredients Categories Title",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1772,7 +1788,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Category",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1891,7 +1907,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Id",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1927,7 +1943,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Protein Range",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1984,7 +2000,7 @@
       "get": {
         "description": "",
         "alias": "Recipe By Recipe Day Category",
-        "tags":[
+        "tags": [
           "GET Method"
         ],
         "parameters": [
@@ -1992,6 +2008,12 @@
             "name": "excludeDietrxCategories",
             "in": "query",
             "type": "string"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "type": "string",
+            "default": 1
           },
           {
             "name": "limit",
