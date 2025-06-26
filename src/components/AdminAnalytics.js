@@ -3,6 +3,7 @@ import { Spinner, Pagination, TextInput, Button, Modal } from "flowbite-react";
 import { HiSearch, HiEye, HiX } from "react-icons/hi";
 import axios from "../api/axios";
 import { useAuth } from "../../src/context/AuthContext";
+import ApiUsageModal from "../modals/ApiUsageModal";
 
 const PAGE_SIZE = 10;
 
@@ -117,41 +118,7 @@ const AdminAnalytics = () => {
     setSelectedUserApis(null);
   };
 
-  const renderEndpoints = (user) => {
-    if (!user.endpointCounts) return "-";
-
-    const endpoints = Object.entries(user.endpointCounts);
-    const displayEndpoints = endpoints.slice(0, 3);
-
-    return (
-      <div className="space-y-2">
-        {displayEndpoints.map(([ep, count]) => (
-          <div key={ep} className="flex items-center justify-between">
-            <span className="font-mono text-xs bg-gray-700 px-2 py-1 rounded truncate max-w-[120px]" title={ep}>
-              {ep}
-            </span>
-            <span className="text-xs text-gray-400 ml-2">({count})</span>
-          </div>
-        ))}
-        {endpoints.length > 3 && (
-          <p className="text-xs text-gray-500">
-            +{endpoints.length - 3} more...
-          </p>
-        )}
-        {endpoints.length > 0 && (
-          <Button
-            size="xs"
-            color="blue"
-            onClick={() => openApiModal(user)}
-            className="w-full mt-2"
-          >
-            <HiEye className="w-3 h-3 mr-1" />
-            View All ({endpoints.length})
-          </Button>
-        )}
-      </div>
-    );
-  };
+  
 
   const getStatusColor = (successRate) => {
     if (successRate >= 95) return "text-green-400";
@@ -471,91 +438,11 @@ const AdminAnalytics = () => {
       )}
 
       {/* API Details Modal */}
-      <Modal show={showApiModal} onClose={closeApiModal} size="2xl">
-        <Modal.Header className="bg-[#18191A] border-b border-gray-700">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-              <span className="text-white text-sm font-bold">
-                {selectedUserApis?.email?.charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-white">API Usage Details</h3>
-              <p className="text-sm text-gray-400">{selectedUserApis?.email}</p>
-            </div>
-          </div>
-        </Modal.Header>
-
-        <Modal.Body className="bg-[#18191A] p-0">
-          <div className="max-h-96 overflow-y-auto">
-            {selectedUserApis?.endpoints && Object.keys(selectedUserApis.endpoints).length > 0 ? (
-              <div className="divide-y divide-gray-700">
-                {Object.entries(selectedUserApis.endpoints)
-                  .sort(([, a], [, b]) => b - a) // Sort by usage count descending
-                  .map(([endpoint, count], index) => (
-                    <div key={endpoint} className="p-4 hover:bg-[#23272F] transition-colors">
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center space-x-3">
-                            <span className="flex-shrink-0 w-6 h-6 bg-blue-500 text-white text-xs rounded-full flex items-center justify-center font-bold">
-                              {index + 1}
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-sm font-mono text-white bg-gray-800 px-3 py-2 rounded-lg break-all">
-                                {endpoint}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex-shrink-0 ml-4">
-                          <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
-                            {count} calls
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Usage bar */}
-                      <div className="mt-3 ml-9">
-                        <div className="flex items-center space-x-2">
-                          <div className="flex-1 bg-gray-700 rounded-full h-2">
-                            <div
-                              className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-300"
-                              style={{
-                                width: `${(count / Math.max(...Object.values(selectedUserApis.endpoints))) * 100}%`
-                              }}
-                            ></div>
-                          </div>
-                          <span className="text-xs text-gray-400 min-w-fit">
-                            {((count / Object.values(selectedUserApis.endpoints).reduce((a, b) => a + b, 0)) * 100).toFixed(1)}%
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            ) : (
-              <div className="p-8 text-center">
-                <div className="w-16 h-16 bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <HiSearch className="w-8 h-8 text-gray-500" />
-                </div>
-                <p className="text-gray-400">No API endpoints found for this user</p>
-              </div>
-            )}
-          </div>
-        </Modal.Body>
-
-        <Modal.Footer className="bg-[#18191A] border-t border-gray-700">
-          <div className="flex justify-between items-center w-full">
-            <div className="text-sm text-gray-400">
-              Total APIs: {selectedUserApis?.endpoints ? Object.keys(selectedUserApis.endpoints).length : 0} |
-              Total Calls: {selectedUserApis?.endpoints ? Object.values(selectedUserApis.endpoints).reduce((a, b) => a + b, 0) : 0}
-            </div>
-            <Button color="gray" onClick={closeApiModal}>
-              Close
-            </Button>
-          </div>
-        </Modal.Footer>
-      </Modal>
+      <ApiUsageModal
+        show={showApiModal}
+        onClose={closeApiModal}
+        selectedUserApis={selectedUserApis}
+      />
     </div>
   );
 };
