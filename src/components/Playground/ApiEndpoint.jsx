@@ -106,6 +106,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   useEffect(() => {
     setParamValues({});
     setParamErrors({});
+    setSelectedIngredients({}); // Clear selected ingredients when switching endpoints
+    setSearchQueries({}); // Also clear search queries for clean state
   }, [path, method]);
 
   const toggleSection = (section) => {
@@ -156,8 +158,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
         newItems = currentItems.filter(item => item !== ingredient);
       }
 
-      // Update the param value with comma-separated string
-      const valueString = newItems.join(',');
+      // Update the param value with comma-separated string with spaces after commas
+      const valueString = newItems.join(', ');
       handleParamChange(paramName, valueString);
 
       return {
@@ -695,8 +697,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 id="param-minEnergy"
                 className={`w-full rounded-md shadow-sm text-sm
                   ${hasMinError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                 value={paramValues['minEnergy'] || ''}
                 onChange={(e) => {
                   const newMin = parseFloat(e.target.value);
@@ -719,8 +721,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 id="param-maxEnergy"
                 className={`w-full rounded-md shadow-sm text-sm
                   ${hasMaxError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                 value={paramValues['maxEnergy'] || ''}
                 onChange={(e) => {
                   const newMax = parseFloat(e.target.value);
@@ -916,8 +918,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 id={`param-${minParam.name}`}
                 className={`w-full rounded-md shadow-sm text-sm
                   ${hasMinError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                 value={paramValues[minParam.name] || ''}
                 onChange={(e) => {
                   const newMin = parseFloat(e.target.value);
@@ -940,8 +942,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 id={`param-${maxParam.name}`}
                 className={`w-full rounded-md shadow-sm text-sm
                   ${hasMaxError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                 value={paramValues[maxParam.name] || ''}
                 onChange={(e) => {
                   const newMax = parseFloat(e.target.value);
@@ -1068,8 +1070,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             rows={5}
             className={`block w-full rounded-md shadow-sm sm:text-sm font-mono 
               ${hasError
-                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:focus:ring-red-500 dark:focus:border-red-600'
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
             placeholder={defaultBodyValue}
             value={paramValues[paramName] || ''}
             onChange={(e) => handleParamChange(paramName, e.target.value)}
@@ -1097,14 +1099,14 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`block w-full rounded-md shadow-sm sm:text-sm appearance-none
                 ${hasError
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:focus:ring-red-500 dark:focus:border-red-600'
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
             >
               <option value="">Select a value</option>
               {param.enum.map(value => (
-                <option key={value} value={value} className="dark:bg-gray-700">
+                <option key={value} value={value} className="dark:bg-gray-900">
                   {value}
                 </option>
               ))}
@@ -1133,8 +1135,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
               placeholder="Enter page number"
@@ -1173,8 +1175,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => {
                 const value = e.target.value;
@@ -1234,9 +1236,78 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       const baseParamName = normalizeFieldName(paramName.replace(/(min|max)/i, ''));
       const pair = minMaxPairs[baseParamName];
       if (pair && pair.min && pair.max) {
-        // Return null for parameters that are part of min/max pairs
         return null;
       }
+    }
+
+    if (param['x-statistics'] && !isIntegerParam(paramName)) {
+      const stats = param['x-statistics'];
+      const min = stats.min !== undefined ? stats.min : 0;
+      const max = stats.max !== undefined ? stats.max : 100;
+      const defaultValue = stats.avg || stats.mean || min;
+      
+      const currentValue = paramValues[paramName] ? parseFloat(paramValues[paramName]) : defaultValue;
+      const fillPercentage = ((currentValue - min) / (max - min)) * 100;
+
+      return (
+        <div className="relative space-y-2">
+          <div className="flex items-center justify-between">
+            <input
+              type="text"
+              id={`param-${paramName}`}
+              className={`w-24 rounded-md shadow-sm text-sm
+                ${hasError
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+              value={paramValues[paramName] || ''}
+              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              placeholder={param.example || `Enter ${paramName}`}
+            />
+            {/* <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
+              {min.toFixed(2)} - {max.toFixed(2)}
+            </span> */}
+          </div>
+
+          <div className="flex items-center space-x-2">
+            <span className="text-xs text-gray-600 dark:text-gray-400">{min.toFixed(2)}</span>
+            <div className="relative w-full">
+              <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
+              <div
+                className="absolute top-1/2 left-0 -mt-1 h-2 bg-indigo-500 dark:bg-indigo-400 rounded-lg"
+                style={{ width: `${fillPercentage}%` }}
+              ></div>
+              <input
+                type="range"
+                min={min}
+                max={max}
+                step={(max - min) / 100}
+                value={currentValue}
+                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
+                style={{
+                  WebkitAppearance: 'none',
+                  appearance: 'none'
+                }}
+              />
+            </div>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{max.toFixed(2)}</span>
+          </div>
+
+          {hasError && (
+            <div className="mt-1 text-sm text-red-600 dark:text-red-400">
+              <FontAwesomeIcon icon={faExclamationTriangle} className="mr-1" />
+              {paramErrors[paramName]}
+            </div>
+          )}
+          
+          {param.description && (
+            <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
+              <FontAwesomeIcon icon={faLightbulb} className="mr-1 mt-0.5 text-amber-500" />
+              <span>{param.description}</span>
+            </div>
+          )}
+        </div>
+      );
     }
 
     // Handle integer parameters with sliders (other than page and min/max)
@@ -1264,8 +1335,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               id={`param-${paramName}`}
               className={`w-24 rounded-md shadow-sm text-sm
                 ${hasError
-                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                  ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                  : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
               onChange={(e) => handleParamChange(paramName, e.target.value)}
               placeholder={param.example || `Enter ${paramName}`}
@@ -1327,8 +1398,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 id={`param-${paramName}`}
                 className={`block w-full pl-10 pr-3 rounded-md shadow-sm sm:text-sm
                   ${hasError
-                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
+                    ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                    : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
                   rounded-r-none`}
                 placeholder={`Search for ${paramName}`}
                 onFocus={() => setActiveSuggestionField(paramName)}
@@ -1343,7 +1414,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <button
               id={`param-btn-${paramName}`}
               type="button"
-              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
               onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
             >
               <FontAwesomeIcon icon={faChevronDown} />
@@ -1462,8 +1533,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   id={`param-${paramName}`}
                   className={`block w-full pl-10 rounded-md shadow-sm text-sm
                     ${hasError
-                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
+                      ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                      : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
                   value={searchTerm}
                   onChange={(e) => handleSearchInputChange(paramName, e.target.value)}
                   onClick={() => setActiveSuggestionField(paramName)}
@@ -1522,8 +1593,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             id={`param-${paramName}`}
             className={`block w-full rounded-md shadow-sm sm:text-sm
               ${hasError
-                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
-                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
+                ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
+                : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}
               ${hasSuggestions ? 'rounded-r-none' : ''}`}
             placeholder={param.example || `Enter ${paramName}`}
             value={paramValues[paramName] || ''}
@@ -1535,7 +1606,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
             <button
               id={`param-btn-${paramName}`}
               type="button"
-              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+              className="inline-flex items-center px-2 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
               onClick={() => setActiveSuggestionField(activeSuggestionField === paramName ? null : paramName)}
             >
               <FontAwesomeIcon icon={faChevronDown} />
@@ -1691,7 +1762,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   <div className="relative">
                     <input
                       type="text"
-                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-700 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-400 text-xs"
+                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-900 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-400 text-xs"
                       placeholder="Enter your API key"
                       value={apiKey}
                       onChange={handleApiKeyChange}
@@ -1891,4 +1962,4 @@ const StatusCode = ({ code }) => {
   );
 };
 
-export default ApiEndpointEnhanced; 
+export default ApiEndpointEnhanced;

@@ -39,6 +39,11 @@ const ApiSidebar = ({ endpoints, activeEndpoint, onSelectEndpoint }) => {
       activeEndpoint.method === method;
   };
 
+  // Filter out the "other" category
+  const filteredEndpoints = Object.entries(endpoints).filter(([category]) => 
+    category.toLowerCase() !== 'other'
+  );
+
   if (Object.keys(endpoints).length === 0) {
     return (
       <div className="p-3 text-center">
@@ -54,7 +59,7 @@ const ApiSidebar = ({ endpoints, activeEndpoint, onSelectEndpoint }) => {
 
   return (
     <div className="py-1 overflow-y-auto max-h-screen">
-      {Object.entries(endpoints).map(([category, { description, endpoints: categoryEndpoints }]) => (
+      {filteredEndpoints.map(([category, { description, endpoints: categoryEndpoints }]) => (
         <motion.div 
           key={category} 
           initial={{ opacity: 0 }}
@@ -132,19 +137,17 @@ const ApiSidebar = ({ endpoints, activeEndpoint, onSelectEndpoint }) => {
                         <div className="flex flex-col flex-1 min-w-0">
                           <div className="flex items-center">
                             <span className={`truncate transition-colors text-xs ${isActive ? 'font-medium' : 'text-gray-700 dark:text-gray-300'}`}>
-                              {displayName.length > 25 
-                                ? `${displayName.substring(0, 25)}...` 
-                                : displayName}
+                              {displayName}
                             </span>
                           </div>
                           
-                          {endpoint.description && (
+                          {/* {endpoint.description && (
                             <span className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5 opacity-80">
                               {endpoint.description.length > 35 
                                 ? `${endpoint.description.substring(0, 35)}...` 
                                 : endpoint.description}
                             </span>
-                          )}
+                          )} */}
                         </div>
                         
                         {isActive && (
