@@ -9,6 +9,8 @@ import UsersList from "../components/UsersList";
 import EmailInbox from "../components/email/EmailInbox";
 import EmailCompose from "../components/email/EmailCompose";
 import APICatalog from "../components/APICatalog";
+import AdminAnalytics from "../components/AdminAnalytics";
+import AdminTransactions from "../components/AdminTransactions";
 import { 
   HiUsers, 
   HiCurrencyDollar, 
@@ -439,6 +441,19 @@ const AdminDashboard = () => {
     );
   }
 
+  const renderAdminAnalytics = () => {
+    return (
+      <AdminAnalytics/>
+    );
+  }
+
+  const renderAdminTransactions = () => {
+    return (
+      <AdminTransactions/>
+    );
+  }
+
+  
   return (
     <div className="flex flex-col h-screen bg-[#161616]">
       {/* Admin Navbar */}
@@ -488,9 +503,11 @@ const AdminDashboard = () => {
                 case 6:
                   return renderEmailCompose();
                 case 7:
-                  return <ComingSoonMessage featureName="Analytics" />;
+                  // return <ComingSoonMessage featureName="Analytics" />;
+                  return renderAdminAnalytics();
                 case 8:
-                  return <ComingSoonMessage featureName="Transactions" />;
+                  // return <ComingSoonMessage featureName="Transactions" />;
+                  return renderAdminTransactions();
                 case 9:
                   return <ComingSoonMessage featureName="Invoices" />;
                 default:
