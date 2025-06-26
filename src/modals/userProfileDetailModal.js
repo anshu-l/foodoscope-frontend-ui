@@ -357,8 +357,8 @@ const UserProfileDetailModal = ({
           <span className="text-xl font-semibold text-gray-900 dark:text-white">User Profile Details</span>
         </div>
       </Modal.Header>
-      <Modal.Body className="p-0 overflow-hidden flex">
-        <div className="flex h-full w-full">
+      <Modal.Body className="p-0 overflow-hidden">
+        <div className="flex h-full w-full px-6 pb-6">
           {/* Left sidebar */}
           <div className="w-72 bg-gray-100 dark:bg-[#1E1F21] overflow-y-auto border-r dark:border-gray-700">
             {/* Profile section */}
