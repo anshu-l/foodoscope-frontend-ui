@@ -427,6 +427,18 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
               </div>
             </CSSTransition>
           </div>
+          
+          <Link
+            to="/"
+            className="flex items-center p-2 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors group relative ml-2"
+            aria-label="Exit to website"
+          >
+            <HiOutlineLogout className="h-5 w-5 mr-1" />
+            <span className="text-sm font-medium">Exit</span>
+            <span className="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+              Exit to Website
+            </span>
+          </Link>
         </div>
       </div>
 

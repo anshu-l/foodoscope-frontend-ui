@@ -35,9 +35,11 @@ import {
 } from "react-icons/hi";
 import { useAuth } from "../context/AuthContext";
 
+// Reordered menu items - Dashboard commented out, Users first, Analytics second
 const MENU_ITEMS = [
-  { id: 3, name: "Dashboard", icon: <HiOutlineChartBar className="w-5 h-5" /> },
+  // { id: 3, name: "Dashboard", icon: <HiOutlineChartBar className="w-5 h-5" /> },
   { id: 1, name: "Users", icon: <HiUsers className="w-5 h-5" /> },
+  { id: 7, name: "Analytics", icon: <HiChartPie className="w-5 h-5" /> },
   { id: 2, name: "APIs", icon: <HiOutlineDatabase className="w-5 h-5" /> },
   { id: 4, name: "Subscription Inbox", icon: <HiInbox className="w-5 h-5" /> },
   { id: 5, name: "FAQ Inbox", icon: <HiInbox className="w-5 h-5" /> },
@@ -150,33 +152,7 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
 
         {/* Menu Items */}
         <nav className="mt-4 flex flex-col space-y-1 px-2 flex-grow overflow-y-auto">
-          {/* Dashboard */}
-          <button
-            onClick={() => handleShowType(3)}
-            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
-              activeMenu === 3
-                ? "bg-blue-900/20 text-blue-400"
-                : "text-gray-300 hover:bg-[#161616]"
-            }`}
-          >
-            <div className="mr-3"><HiOutlineChartBar className="w-5 h-5" /></div>
-            {isExpanded && <span className="text-sm font-medium">Dashboard</span>}
-          </button>
-
-          {/* Analytics */}
-          <button
-            onClick={() => handleShowType(7)}
-            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
-              activeMenu === 7
-                ? "bg-blue-900/20 text-blue-400"
-                : "text-gray-300 hover:bg-[#161616]"
-            }`}
-          >
-            <div className="mr-3"><HiChartPie className="w-5 h-5" /></div>
-            {isExpanded && <span className="text-sm font-medium">Analytics</span>}
-          </button>
-          
-          {/* Users */}
+          {/* Users - Now first item */}
           <button
             onClick={() => handleShowType(1)}
             className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
@@ -187,6 +163,19 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
           >
             <div className="mr-3"><HiUsers className="w-5 h-5" /></div>
             {isExpanded && <span className="text-sm font-medium">Users</span>}
+          </button>
+
+          {/* Analytics - Now second item */}
+          <button
+            onClick={() => handleShowType(7)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 7
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiChartPie className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">Analytics</span>}
           </button>
           
           {/* APIs */}
@@ -201,6 +190,19 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
             <div className="mr-3"><HiOutlineDatabase className="w-5 h-5" /></div>
             {isExpanded && <span className="text-sm font-medium">APIs</span>}
           </button>
+          
+          {/* Dashboard - commented out as per requirements */}
+          {/* <button
+            onClick={() => handleShowType(3)}
+            className={`flex items-center px-3 py-3 rounded-lg transition-colors ${
+              activeMenu === 3
+                ? "bg-blue-900/20 text-blue-400"
+                : "text-gray-300 hover:bg-[#161616]"
+            }`}
+          >
+            <div className="mr-3"><HiOutlineChartBar className="w-5 h-5" /></div>
+            {isExpanded && <span className="text-sm font-medium">Dashboard</span>}
+          </button> */}
           
           {/* Email Section */}
           <div>
@@ -293,12 +295,12 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
                       : "text-gray-300 hover:bg-[#161616]"
                   }`}
                 >
-                  <div className="mr-3"><HiOutlineDocumentText className="w-4 h-4" /></div>
+                  <div className="mr-3"><HiOutlineCash className="w-4 h-4" /></div>
                   <span className="text-sm">Transactions</span>
                 </button>
                 <button
                   onClick={() => handleShowType(9)}
-                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors ${
+                  className={`w-full flex items-center px-3 py-2 rounded-lg transition-colors group ${
                     activeMenu === 9
                       ? "bg-blue-900/20 text-blue-400"
                       : "text-gray-300 hover:bg-[#161616]"
@@ -306,6 +308,7 @@ const AdminSidebar = ({ handleShowType, activeMenu }) => {
                 >
                   <div className="mr-3"><HiOutlineReceiptTax className="w-4 h-4" /></div>
                   <span className="text-sm">Invoices</span>
+                  <HiOutlineExternalLink className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
               </div>
             )}

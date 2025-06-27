@@ -56,7 +56,7 @@ const AdminDashboard = () => {
   // 7 -> analytics
   // 8 -> transactions
   // 9 -> invoices
-  const [showType, setShowType] = useState(-1);
+  const [showType, setShowType] = useState(1);
 
   // STATE VARIABLES
   const [users, setUsers] = useState([]); // list of users
@@ -73,7 +73,7 @@ const AdminDashboard = () => {
   });
   const [dateRange, setDateRange] = useState("16 May 2025 - 23 May 2025");
   const [replyToEmail, setReplyToEmail] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   
 
   // Sample email data (will be replaced with API data)
@@ -335,7 +335,6 @@ const AdminDashboard = () => {
         await fetchSubscriptionEmails();
         await fetchInquiryEmails();
         await fetchMetricsStatus();
-        setShowType(1); // Set default to user list
       } catch (error) {
         // Handle errors silently
       } finally {
@@ -366,6 +365,13 @@ const AdminDashboard = () => {
     // sets the show type
     // show type has been defined at the start of the file
     if (val !== 6) setReplyToEmail(null); // Clear reply state unless going to compose
+    
+    // Handle invoice redirect
+    if (val === 9) {
+      window.open('https://dashboard.razorpay.com/app/dashboard', '_blank');
+      return; // Don't update showType for invoices, keep the current view
+    }
+    
     setShowType(val);
   };
 
@@ -471,49 +477,55 @@ const AdminDashboard = () => {
         {/* Main content */}
         <main className="flex-1 overflow-y-auto p-5 bg-[#161616]">
           <div className="max-w-7xl mx-auto">
-            {(() => {
-              switch (showType) {
-                case -1:
-                  return (
-                    <div className="flex items-center justify-center w-full h-full">
-                      <Spinner
-                        aria-label="Loading spinner"
-                        size="lg"
+            {isLoading ? (
+              <div className="flex items-center justify-center w-full h-full min-h-[calc(100vh-120px)]">
+                <Spinner
+                  aria-label="Loading spinner"
+                  size="lg"
+                />
+              </div>
+            ) : (
+              (() => {
+                switch (showType) {
+                  case 1:
+                    return (
+                      <UsersList
+                        usersList={users}
+                        currentPage={currentPage}
+                        setCurrentPage={setCurrentPage}
+                        handleUpdates={handleUpdates}
+                        highlightedUser={searchHighlightedUser}
                       />
-                    </div>
-                  );
-                case 1:
-                  return (
-                    <UsersList
-                      usersList={users}
-                      currentPage={currentPage}
-                      setCurrentPage={setCurrentPage}
-                      handleUpdates={handleUpdates}
-                      highlightedUser={searchHighlightedUser}
-                    />
-                  );
-                case 2:
-                  return renderApiCatalog();
-                case 3: 
-                  return <ComingSoonMessage featureName="Dashboard" />;
-                case 4:
-                  return renderSubscriptionInbox();
-                case 5:
-                  return renderInquiryInbox();
-                case 6:
-                  return renderEmailCompose();
-                case 7:
-                  // return <ComingSoonMessage featureName="Analytics" />;
-                  return renderAdminAnalytics();
-                case 8:
-                  // return <ComingSoonMessage featureName="Transactions" />;
-                  return renderAdminTransactions();
-                case 9:
-                  return <ComingSoonMessage featureName="Invoices" />;
-                default:
-                  return <ComingSoonMessage featureName="Dashboard" />;
-              }
-            })()}
+                    );
+                  case 2:
+                    return renderApiCatalog();
+                  case 3: 
+                    return <ComingSoonMessage featureName="Dashboard" />;
+                  case 4:
+                    return renderSubscriptionInbox();
+                  case 5:
+                    return renderInquiryInbox();
+                  case 6:
+                    return renderEmailCompose();
+                  case 7:
+                    return renderAdminAnalytics();
+                  case 8:
+                    return renderAdminTransactions();
+                  case 9:
+                    return <ComingSoonMessage featureName="Invoices" />;
+                  default:
+                    return (
+                      <UsersList
+                        usersList={users}
+                        currentPage={currentPage}
+                        setCurrentPage={setCurrentPage}
+                        handleUpdates={handleUpdates}
+                        highlightedUser={searchHighlightedUser}
+                      />
+                    );
+                }
+              })()
+            )}
           </div>
         </main>
       </div>
