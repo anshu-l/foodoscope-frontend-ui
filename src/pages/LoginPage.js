@@ -13,17 +13,17 @@ import {
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
 import logo_2 from "../assets/logo_2.png";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
-import { GoogleLogin } from "@react-oauth/google";
 
 const LoginPage = () => {
-  const { login, googleLogin, getProfile } = useAuth();
+  const { login, googleLogin, handleOAuthCallback, getProfile } = useAuth();
   const [success, setSuccess] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const recaptchaRef = useRef(null);
 
   const {
@@ -32,6 +32,36 @@ const LoginPage = () => {
     formState: { errors },
     reset,
   } = useForm();
+
+  // Check for token in URL (from OAuth callback)
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    const token = searchParams.get('token');
+    
+    if (token) {
+      const processToken = async () => {
+        try {
+          setLoading(true);
+          const success = await handleOAuthCallback(token);
+          if (success) {
+            navigateAccordingToRole();
+          } else {
+            setSubmitError("Failed to authenticate with Google");
+          }
+        } catch (error) {
+          console.error("Error processing OAuth callback:", error);
+          setSubmitError("Authentication error");
+        } finally {
+          setLoading(false);
+        }
+      };
+      
+      processToken();
+      
+      // Clean up URL
+      window.history.replaceState({}, document.title, location.pathname);
+    }
+  }, [location]);
 
   const navigateAccordingToRole = () => {
     const userInfo = getProfile();
@@ -90,32 +120,9 @@ const LoginPage = () => {
     }
   };
 
-  const handleGoogleSuccess = async (credentialResponse) => {
-    try {
-      setLoading(true);
-      const response = await googleLogin(credentialResponse.credential);
-      setLoading(false);
-
-      if (response.status === 200) {
-        setSuccess(true);
-        navigateAccordingToRole();
-      }
-    } catch (err) {
-      console.log(err);
-      if (!err?.response) {
-        setSubmitError("No response from server");
-      } else if (err.response?.status === 401) {
-        setSubmitError("Unauthorized access, please try again");
-      } else {
-        setSubmitError("Unable to login with Google, please try again");
-      }
-      setSuccess(false);
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleError = () => {
-    setSubmitError("Google login failed. Please try again.");
+  const handleGoogleLoginClick = (e) => {
+    e.preventDefault();
+    googleLogin();
   };
 
   const onError = async () => {
@@ -230,15 +237,35 @@ const LoginPage = () => {
           </div>
 
           <div className="flex justify-center">
-            <GoogleLogin
-              onSuccess={handleGoogleSuccess}
-              onError={handleGoogleError}
-              shape="rectangular"
-              size="large"
-              text="signin_with"
-              logo_alignment="center"
-              width="250px"
-            />
+            <button
+              onClick={handleGoogleLoginClick}
+              className="flex items-center justify-center w-72 py-3 px-5 rounded-md focus:outline-none"
+              style={{ 
+                backgroundColor: "#f2f2f2", 
+                border: "none",
+                boxShadow: "0px 1px 3px rgba(0,0,0,0.1)"
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" style={{ marginRight: "10px" }}>
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="#4285F4"
+                />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="#34A853"
+                />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                  fill="#FBBC05"
+                />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="#EA4335"
+                />
+              </svg>
+              <span className="text-sm font-medium text-gray-600">Sign in with Google</span>
+            </button>
           </div>
 
           <ReCAPTCHA

@@ -54,43 +54,28 @@ export function AuthProvider({ children }) {
     return response;
   }
 
-  async function googleLogin(credential) {
-    try {
-      const response = await axios.get("/login/google", JSON.stringify({ credential }), {
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
+  function googleLogin() {
+    // Redirect to the backend's Google OAuth login endpoint
+    window.location.href = "https://api.foodoscope.com/login/google";
+  }
 
-      storeToken(response.data.token);
+  function googleSignup() {
+    // Redirect to the backend's Google OAuth signup endpoint
+    window.location.href = "https://api.foodoscope.com/register/google";
+  }
+
+  async function handleOAuthCallback(token) {
+    if (token) {
+      storeToken(token);
       const userProfile = await fetchProfile();
       
       // If user is accessLevel 0 or 1, set a flag to redirect to admin panel
       if (userProfile && (userProfile.accessLevel === 0 || userProfile.accessLevel === 1)) {
         localStorage.setItem("redirectToAdmin", "true");
       }
-      
-      return response;
-    } catch (error) {
-      console.error("Google login error:", error);
-      throw error;
+      return true;
     }
-  }
-
-  async function googleSignup(credential) {
-    try {
-      const response = await axios.get("/register/google", JSON.stringify({ credential }), {
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "*",
-        },
-      });
-      return response;
-    } catch (error) {
-      console.error("Google signup error:", error);
-      throw error;
-    }
+    return false;
   }
 
   async function signup(data, captchaToken) {
@@ -371,7 +356,8 @@ export function AuthProvider({ children }) {
     TOKEN_UPDATE_EVENT,
     PROFILE_UPDATE_EVENT,
     googleLogin,
-    googleSignup
+    googleSignup,
+    handleOAuthCallback
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
