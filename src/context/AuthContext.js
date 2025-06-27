@@ -56,7 +56,7 @@ export function AuthProvider({ children }) {
 
   async function googleLogin(credential) {
     try {
-      const response = await axios.post("/login/google", JSON.stringify({ credential }), {
+      const response = await axios.get("/login/google", JSON.stringify({ credential }), {
         headers: {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": "*",
@@ -80,7 +80,7 @@ export function AuthProvider({ children }) {
 
   async function googleSignup(credential) {
     try {
-      const response = await axios.post("/register/google", JSON.stringify({ credential }), {
+      const response = await axios.get("/register/google", JSON.stringify({ credential }), {
         headers: {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": "*",
