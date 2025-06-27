@@ -19,7 +19,6 @@ import ShippingPolicyPage from "./pages/ShippingPolicyPage";
 // Auth & Core Pages
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
-import UserDashboard from "./pages/UserDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
@@ -38,9 +37,6 @@ import SustainableDb from "./pages/SustainableDb";
 import FlavorDb2 from "./pages/FlavorDb2.0";
 import DietRx from "./pages/DietRx";
 import ScrollToTop from "./components/ScrollToTop";
-
-// API Docs
-import ApiDocsPage from "./pages/RecipeTesting/ApiDocsPage";
 
 // Auth Route Protection
 import PrivateRoute from "./functions/PrivateRoute";
@@ -72,8 +68,6 @@ function App() {
               element={<TermsAndConditionsPage />}
             />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
-
-            <Route path="/testing" element={<ApiDocsPage />} />
 
             {/* 🔒 Authenticated Pages */}
             <Route element={<PrivateRoute />}>

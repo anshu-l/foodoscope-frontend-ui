@@ -14,7 +14,6 @@ import logo_2 from "../assets/logo_2.png";
 import { useAuth } from "../context/AuthContext";
 import { useNotifications } from "../context/NotificationsContext";
 import { Link as SmoothLink, animateScroll as scroll } from "react-scroll";
-import LoginModal from "../modals/LoginModal";
 import AnimatedTokenDisplay from "./AnimatedTokenDisplay";
 import {
   HiOutlineUserCircle,
