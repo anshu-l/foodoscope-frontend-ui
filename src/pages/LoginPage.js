@@ -15,9 +15,10 @@ import { useAuth } from "../context/AuthContext";
 import logo_2 from "../assets/logo_2.png";
 import { useNavigate, Link } from "react-router-dom";
 import AuthorizationPage from "./AuthorizationPage";
+import { GoogleLogin } from "@react-oauth/google";
 
 const LoginPage = () => {
-  const { login, getProfile } = useAuth();
+  const { login, googleLogin, getProfile } = useAuth();
   const [success, setSuccess] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -87,6 +88,34 @@ const LoginPage = () => {
       setSuccess(false);
       setLoading(false);
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    try {
+      setLoading(true);
+      const response = await googleLogin(credentialResponse.credential);
+      setLoading(false);
+
+      if (response.status === 200) {
+        setSuccess(true);
+        navigateAccordingToRole();
+      }
+    } catch (err) {
+      console.log(err);
+      if (!err?.response) {
+        setSubmitError("No response from server");
+      } else if (err.response?.status === 401) {
+        setSubmitError("Unauthorized access, please try again");
+      } else {
+        setSubmitError("Unable to login with Google, please try again");
+      }
+      setSuccess(false);
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleError = () => {
+    setSubmitError("Google login failed. Please try again.");
   };
 
   const onError = async () => {
@@ -193,6 +222,24 @@ const LoginPage = () => {
               "Submit"
             )}
           </Button>
+
+          <div className="flex items-center justify-center my-2">
+            <div className="border-t border-gray-300 dark:border-gray-600 flex-grow mr-3"></div>
+            <span className="text-gray-500 dark:text-gray-400 text-sm">or</span>
+            <div className="border-t border-gray-300 dark:border-gray-600 flex-grow ml-3"></div>
+          </div>
+
+          <div className="flex justify-center">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError}
+              shape="rectangular"
+              size="large"
+              text="signin_with"
+              logo_alignment="center"
+              width="250px"
+            />
+          </div>
 
           <ReCAPTCHA
             ref={recaptchaRef}

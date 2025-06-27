@@ -6,6 +6,7 @@ import reportWebVitals from "./reportWebVitals";
 import AuthContext from "./context/AuthContext";
 import { AuthProvider } from "./context/AuthContext";
 import { BrowserRouter } from "react-router-dom";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const initializeTheme = () => {
   const theme = localStorage.getItem('theme') || 
@@ -24,11 +25,13 @@ initializeTheme();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <BrowserRouter basename="/">
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </BrowserRouter>
+  <GoogleOAuthProvider clientId="804591572675-ajjucrt18uau6kkculefploj7i0l08l5.apps.googleusercontent.com">
+    <BrowserRouter basename="/">
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </GoogleOAuthProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

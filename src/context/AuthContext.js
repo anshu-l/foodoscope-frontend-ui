@@ -54,6 +54,45 @@ export function AuthProvider({ children }) {
     return response;
   }
 
+  async function googleLogin(credential) {
+    try {
+      const response = await axios.post("/login/google", JSON.stringify({ credential }), {
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+
+      storeToken(response.data.token);
+      const userProfile = await fetchProfile();
+      
+      // If user is accessLevel 0 or 1, set a flag to redirect to admin panel
+      if (userProfile && (userProfile.accessLevel === 0 || userProfile.accessLevel === 1)) {
+        localStorage.setItem("redirectToAdmin", "true");
+      }
+      
+      return response;
+    } catch (error) {
+      console.error("Google login error:", error);
+      throw error;
+    }
+  }
+
+  async function googleSignup(credential) {
+    try {
+      const response = await axios.post("/register/google", JSON.stringify({ credential }), {
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*",
+        },
+      });
+      return response;
+    } catch (error) {
+      console.error("Google signup error:", error);
+      throw error;
+    }
+  }
+
   async function signup(data, captchaToken) {
     data = { 
       ...data, 
@@ -330,7 +369,9 @@ export function AuthProvider({ children }) {
     verifyEmail,
     lastUpdated,
     TOKEN_UPDATE_EVENT,
-    PROFILE_UPDATE_EVENT
+    PROFILE_UPDATE_EVENT,
+    googleLogin,
+    googleSignup
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

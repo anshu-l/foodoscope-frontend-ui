@@ -12,10 +12,11 @@ import { AnimatePresence, motion } from "framer-motion";
 // Import eye icons - you can use react-icons or any icon library
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { GoogleLogin } from "@react-oauth/google";
 
 
 const SignupPage = () => {
-	const { signup } = useAuth();
+	const { signup, googleSignup } = useAuth();
 	const [showValidate, setShowValidate] = useState(false);
 	const [submitError, setSubmitError] = useState("");
 	const [email, setEmail] = useState("");
@@ -59,6 +60,31 @@ const SignupPage = () => {
 		}
 	};
 
+	const handleGoogleSuccess = async (credentialResponse) => {
+		try {
+			setLoading(true);
+			const response = await googleSignup(credentialResponse.credential);
+			setLoading(false);
+
+			if (response.status === 200) {
+				setShowValidate(true);
+				setSubmitError("");
+			}
+		} catch (error) {
+			console.log(error);
+			if (!error.response) {
+				setSubmitError("No response from server");
+			} else {
+				setSubmitError(error.response?.data?.error || "Error during Google signup");
+			}
+			setLoading(false);
+		}
+	};
+
+	const handleGoogleError = () => {
+		setSubmitError("Google signup failed. Please try again.");
+	};
+
 	const onError = async () => {
 		console.log("Error: While sending email for signing up");
 	};
@@ -90,6 +116,35 @@ const SignupPage = () => {
 								Create Your Account
 							</h1>
 							<div className="w-20 h-1 bg-blue-500 rounded mb-6"></div>
+
+							{/* Google Login Button */}
+							<div className="w-full mb-4">
+								<div className="flex justify-center">
+									<GoogleLogin
+										onSuccess={handleGoogleSuccess}
+										onError={handleGoogleError}
+										shape="rectangular"
+										size="large"
+										text="signup_with"
+										logo_alignment="center"
+										width="300px"
+									/>
+								</div>
+							</div>
+
+							{/* Divider */}
+							<div className="flex items-center justify-center w-full mb-4">
+								<div className="border-t border-gray-300 dark:border-gray-600 flex-grow mr-3"></div>
+								<span className="text-gray-500 dark:text-gray-400 text-sm">or sign up with email</span>
+								<div className="border-t border-gray-300 dark:border-gray-600 flex-grow ml-3"></div>
+							</div>
+
+							{/* Show error message if any */}
+							{submitError && (
+								<div className="w-full mb-4">
+									<Alert color="failure">{submitError}</Alert>
+								</div>
+							)}
 
 							<form
 								className="flex flex-col gap-4 w-full"
@@ -278,11 +333,6 @@ const SignupPage = () => {
 										"Create Account"
 									)}
 								</Button>
-
-								{/* Error handling */}
-								{submitError !== "" ? (
-									<Alert color="failure" className="mt-1 text-sm">{submitError}</Alert>
-								) : null}
 
 								<div className="text-center mt-2">
 									<Label className="text-sm">
