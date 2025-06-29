@@ -16,7 +16,9 @@ import {
   faLink,
   faAngleDown,
   faTimes,
-  faSearch
+  faSearch,
+  faEye,
+  faEyeSlash
 } from '@fortawesome/free-solid-svg-icons';
 import { formatParameterType, getMethodColor } from '../../utils/apiUtils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -38,6 +40,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
   const [searchQueries, setSearchQueries] = useState({});
   const [showTokenModal, setShowTokenModal] = useState(false);
   const [userProfile, setUserProfile] = useState(null);
+  const [showApiKey, setShowApiKey] = useState(false);
   const suggestionRef = useRef(null);
   const { getProfile, fetchProfile, TOKEN_UPDATE_EVENT, PROFILE_UPDATE_EVENT } = useAuth();
   const endpointSpec = spec.paths[path][method];
@@ -1760,13 +1763,25 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               >
                 <div className="p-3">
                   <div className="relative">
-                    <input
-                      type="text"
-                      className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-900 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-400 text-xs"
-                      placeholder="Enter your API key"
-                      value={apiKey}
-                      onChange={handleApiKeyChange}
-                    />
+                    <div className="relative flex w-full">
+                      <input
+                        type={showApiKey ? "text" : "password"}
+                        className="block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:bg-gray-900 dark:text-gray-200 dark:focus:border-indigo-400 dark:focus:ring-indigo-400 text-xs pr-10"
+                        placeholder="Enter your API key"
+                        value={apiKey}
+                        onChange={handleApiKeyChange}
+                      />
+                      <button
+                        type="button"
+                        className="absolute right-0 h-full px-3 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 focus:outline-none"
+                        onClick={() => setShowApiKey(!showApiKey)}
+                      >
+                        <FontAwesomeIcon 
+                          icon={showApiKey ? faEyeSlash : faEye} 
+                          className="h-4 w-4" 
+                        />
+                      </button>
+                    </div>
                     <div className="mt-1 text-xs text-gray-500 dark:text-gray-400 flex items-start">
                       <FontAwesomeIcon icon={faInfoCircle} className="mr-1 mt-0.5 text-gray-400 dark:text-gray-500" />
                       <span>Enter your API key without the "Bearer" prefix. This will be automatically added to the request header.</span>
