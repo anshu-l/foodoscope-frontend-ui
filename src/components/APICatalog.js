@@ -288,6 +288,18 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
     const getSortValue = (item, field) => {
         if (field === "name") return item.name?.toLowerCase() || "";
         if (field === "usage") return Number(item.usage || 0);
+        if (field === "avgResponseTime") {
+            // Handle both string and numeric response time formats
+            const responseTime = item.avgResponseTime;
+            if (!responseTime) return 0;
+            
+            if (typeof responseTime === 'string') {
+                // Extract numeric part from strings like "97.85ms"
+                const numericValue = parseFloat(responseTime);
+                return isNaN(numericValue) ? 0 : numericValue;
+            }
+            return Number(responseTime);
+        }
         return item[field];
     };
     
@@ -314,7 +326,7 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
                 if (valA === undefined || valA === null) valA = "";
                 if (valB === undefined || valB === null) valB = "";
 
-                if (sortField === "usage") {
+                if (sortField === "usage" || sortField === "avgResponseTime") {
                     return sortOrder === "asc" ? valA - valB : valB - valA;
                 }
                 if (typeof valA === "string" && typeof valB === "string") {
@@ -444,14 +456,15 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
                     >
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sort By</label>
-                            <select
-                                value={sortField}
-                                onChange={(e) => setSortField(e.target.value)}
-                                className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#161616] text-gray-800 dark:text-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                            >
-                                <option value="usage">Usage</option>
-                                <option value="name">Name</option>
-                            </select>
+                                                            <select
+                                    value={sortField}
+                                    onChange={(e) => setSortField(e.target.value)}
+                                    className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#161616] text-gray-800 dark:text-white py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                                >
+                                    <option value="usage">Usage</option>
+                                    <option value="name">Name</option>
+                                    <option value="avgResponseTime">Avg Response Time</option>
+                                </select>
                         </div>
                         
                         <div>
@@ -477,6 +490,7 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
                                     <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Endpoint</th>
                                     <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">URL</th>
                                     <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Usage</th>
+                                    <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Avg Response Time</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
@@ -514,11 +528,18 @@ const ApiCatalog = ({ apis, metricsStatus }) => {
                                                     {renderUsageBar(subapi.usage, colors.accent, maxUsage)}
                                                 </div>
                                             </td>
+                                            <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
+                                                {subapi.avgResponseTime ? 
+                                                    (typeof subapi.avgResponseTime === 'string' ? 
+                                                        subapi.avgResponseTime : 
+                                                        `${subapi.avgResponseTime.toFixed(2)} ms`) : 
+                                                    'N/A'}
+                                            </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan="3" className="px-4 py-8 text-center">
+                                        <td colSpan="4" className="px-4 py-8 text-center">
                                             <div className="flex flex-col items-center justify-center">
                                                 <HiOutlineExclamation className="w-10 h-10 text-gray-400 mb-2" />
                                                 <p className="text-gray-600 dark:text-gray-400 text-lg font-medium">No endpoints found</p>
