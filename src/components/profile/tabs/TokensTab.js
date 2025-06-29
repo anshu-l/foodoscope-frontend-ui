@@ -7,8 +7,8 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
   const [customTokenPrice, setCustomTokenPrice] = useState("");
   const [customTokenError, setCustomTokenError] = useState("");
 
-  // Calculate token percentage
-  const tokenPercentage = totalTokens > 0 ? Math.round((availableTokens / totalTokens) * 100) : 0;
+  // Always set token percentage to 100%
+  const tokenPercentage = 100;
 
   // Calculate custom token price (example pricing logic)
   const calculateCustomTokenPrice = (amount) => {
@@ -58,10 +58,6 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className={`flex flex-col items-center ${getTokenPercentageColor(tokenPercentage).text}`}>
                 <span className="text-5xl font-bold">{availableTokens}</span>
-                <div className="flex items-center mt-1">
-                  <span className="text-sm opacity-80 font-medium">of</span>
-                  <span className="text-lg ml-1 font-semibold opacity-90">{totalTokens}</span>
-                </div>
               </div>
               <span className="mt-2 text-sm text-gray-500 dark:text-gray-400 font-medium">
                 Tokens Available
@@ -257,7 +253,7 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
           </svg>
           <p className="text-sm text-blue-800 dark:text-blue-300">
             {/* Need more tokens? Contact our sales team at <span className="font-medium">sales@foodoscope.com</span> for enterprise plans with custom token allocations. */}
-            Need more tokens? Contact us at <span className="font-medium">ganesh.bagler+foodoscope@gmail.com</span> for enterprise plans with custom token allocations.
+            Need more tokens? Contact us at <span className="font-medium">contact@foodoscope.com</span> for enterprise plans with custom token allocations.
           </p>
         </div>
       </div>
