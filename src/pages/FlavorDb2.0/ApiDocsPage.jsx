@@ -274,7 +274,7 @@ const ApiDocsPage = () => {
       <div className="flex flex-col h-screen bg-gray-50 dark:bg-gray-900 pt-16">
         <div className="bg-white dark:bg-gray-800 shadow-sm py-4 px-6 flex flex-col">
           <div className="flex justify-between items-center">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">RecipeDB Playground</h1>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">FlavorDB Playground</h1>
             
             <div className="relative w-64">
               <div className="relative" onClick={handleToggleSearch}>
