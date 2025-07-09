@@ -23,7 +23,7 @@ export default function PricingSection({ content }) {
 
 
   const openSubscribeModal = () => {
-    setTokenCount(1000);
+    setTokenCount(20000);
     setSubscribeModalOpen(true);
     setIsAnimating(false);
   };
