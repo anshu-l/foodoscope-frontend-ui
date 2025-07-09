@@ -534,20 +534,20 @@ export default function PricingSection({ content }) {
                 <div className="relative mb-4">
                   <input
                     type="range"
-                    min="100"
-                    max="1000"
-                    step="100"
+                    min="20000"
+                    max="30000"
+                    step="1000"
                     value={tokenCount}
                     onChange={(e) => setTokenCount(parseInt(e.target.value))}
                     className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
                     style={{
-                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((tokenCount - 100) / 900) * 100}%, #e5e7eb ${((tokenCount - 100) / 900) * 100}%, #e5e7eb 100%)`
+                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb 100%)`
                     }}
                   />
                   <div className="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
-                    <span>100</span>
-                    <span>500</span>
-                    <span>1000</span>
+                    <span>20000</span>
+                    <span>25000</span>
+                    <span>30000</span>
                   </div>
                 </div>
 
@@ -562,7 +562,7 @@ export default function PricingSection({ content }) {
                   </div>
                   {/* Remove discount info */}
                   <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    ₹1.000 per token
+                    ₹0.05 per token
                   </div>
                 </div>
               </div>
