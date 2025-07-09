@@ -1,15 +1,104 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { submitDeveloperContact } from "../../api/profileService";
+import { submitDeveloperContact, createOrder } from "../../api/profileService";
 import PhoneNumberInput from "../profile/common/PhoneNumberInput";
 import { isPossiblePhoneNumber } from "react-phone-number-input";
+import { X, CreditCard, Zap, Shield, Star } from 'lucide-react';
 
 export default function PricingSection({ content }) {
   const navigate = useNavigate();
   const { getToken } = useAuth();
   const token = getToken();
   const isLoggedIn = !!token;
+
+
+
+  // Subscription state
+  const [subscribeModalOpen, setSubscribeModalOpen] = useState(false);
+  const [tokenCount, setTokenCount] = useState(1000);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+
+
+
+  const openSubscribeModal = () => {
+    setTokenCount(1000);
+    setSubscribeModalOpen(true);
+    setIsAnimating(false);
+  };
+
+  // Handler for closing subscribe modal with animation
+  const closeSubscribeModal = () => {
+    setIsAnimating(true);
+    setTimeout(() => {
+      setSubscribeModalOpen(false);
+      setIsAnimating(false);
+    }, 300);
+  };
+
+  // Handler for Pay Now (Razorpay integration placeholder)
+  // const handlePayNow = () => {
+  //   const finalPrice = tokenCount * 3;
+  //   // Integrate Razorpay here
+  //   alert(`Proceeding to pay $${finalPrice} for ${tokenCount} tokens`);
+  // };
+
+  const handlePayNow = async () => {
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+    try {
+      // Ensure Razorpay script is loaded
+      if (!window.Razorpay) {
+        alert("Razorpay SDK not loaded. Please check your internet connection.");
+        return;
+      }
+      const order = await createOrder(finalPrice);
+      const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+      const userEmail = userInfo?.email || "";
+      const options = {
+        key: order.keyId,
+        amount: order.amount, // in paise
+        currency: order.currency,
+        name: "Foodoscope",
+        description: "Developer Plus Plan",
+        order_id: order.orderId,
+        handler: function (response) {
+          // Optionally, poll backend for payment status here
+          // alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+          setPaymentSuccess(true);
+          try {
+            const userInfo = JSON.parse(localStorage.getItem("userInfo")) || {};
+            const prevTokens = parseInt(userInfo.tokens) || 0;
+            const newTokens = prevTokens + tokenCount;
+            userInfo.tokens = newTokens;
+            localStorage.setItem("userInfo", JSON.stringify(userInfo));
+            localStorage.setItem("current_tokens", newTokens);
+
+            // Dispatch token update event
+            const event = new CustomEvent("TOKEN_UPDATE_EVENT", {
+              detail: { tokens: newTokens }
+            });
+            window.dispatchEvent(event);
+          } catch (e) {
+            // Fallback: just dispatch event
+            const event = new CustomEvent("TOKEN_UPDATE_EVENT", {});
+            window.dispatchEvent(event);
+          }
+        },
+        prefill: {
+          email: userEmail,
+        },
+        theme: { color: "#3399cc" },
+      };
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      alert("Failed to initiate payment: " + (err?.response?.data?.error || err.message));
+    }
+  };
 
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
@@ -52,12 +141,6 @@ export default function PricingSection({ content }) {
 
     if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
 
-    // if (formData.contactNumber.trim() && !phoneRegex.test(formData.contactNumber.trim()))
-    //   newErrors.contactNumber = "Please enter a valid 10-digit phone number";
-
-    // if (formData.contactNumber && !isPossiblePhoneNumber(formData.contactNumber)) {
-    //   newErrors.contactNumber = "Please enter a valid phone number";
-    // }
     if (!formData.query.trim()) newErrors.query = "Query is required";
 
     return newErrors;
@@ -120,6 +203,20 @@ export default function PricingSection({ content }) {
     setModalOpen(false);
   };
 
+  // Subscribe modal features
+  const features = [
+    { icon: Zap, text: "Lightning-fast API responses" },
+    { icon: Shield, text: "Priority support & reliability" },
+    { icon: Star, text: "Advanced model access" }
+  ];
+
+  // Calculate pricing for subscribe modal
+  const basePrice = tokenCount * 0.05;
+  // const discount = getDiscountPercentage();
+  // const discountAmount = (basePrice * discount) / 100;
+  // const finalPrice = basePrice - discountAmount;
+  const finalPrice = basePrice;
+
   return (
     <section
       id="pricing"
@@ -167,7 +264,6 @@ export default function PricingSection({ content }) {
                       </p>
 
                       <div className="mt-4 text-gray-500 dark:text-gray-300">
-                        {/* <p className="mb-2">{plan.description}</p> */}
                         <ul className="list-disc pl-4 space-y-1">
                           {plan.features.map((feature, idx) => (
                             <li key={idx}>{feature}</li>
@@ -175,25 +271,7 @@ export default function PricingSection({ content }) {
                         </ul>
                       </div>
 
-                      {/* Pricing Display */}
-                      {/* {plan.price && (
-                        <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
-                          ${plan.price.toFixed(2)}{" "}
-                          <span className="text-sm font-medium">per token</span>
-                        </h3>
-                      )} */}
-                      {/* {plan.price_monthly && plan.price_annual && (
-                        <h3 className="mt-4 text-xl font-bold text-gray-700 sm:text-2xl dark:text-gray-300">
-                          ${plan.price_annual}{" "}
-                          <span className="text-sm font-medium">per year</span>
-                          <div className="text-sm font-medium opacity-50">
-                            or ${plan.price_monthly} per month
-                          </div>
-                        </h3>
-                      )} */}
-
                       {/* CTA */}
-
                       <div className="mt-auto">
                         {plan.title === "Starter Plan" ? (
                           isLoggedIn ? (
@@ -206,6 +284,13 @@ export default function PricingSection({ content }) {
                               Start Free Trial
                             </button>
                           )
+                        ) : plan.title === "Developer Plus" ? (
+                          <button
+                            onClick={openSubscribeModal}
+                            className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+                          >
+                            Subscribe
+                          </button>
                         ) : (
                           isLoggedIn ? (
                             <button
@@ -233,6 +318,7 @@ export default function PricingSection({ content }) {
         </div>
       </div>
 
+      {/* Contact Us Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 w-full max-w-md p-4 relative shadow-lg shadow-gray-300/50 dark:shadow-black/50">
@@ -391,7 +477,195 @@ export default function PricingSection({ content }) {
         </div>
       )}
 
+      {/* Improved Subscribe Modal */}
+      {subscribeModalOpen && (
+        
+        <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black transition-all duration-300 ${isAnimating ? 'bg-opacity-0' : 'bg-opacity-60'
+          }`}>
+          <div className={`bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-600 w-full max-w-lg mx-4 relative overflow-hidden transition-all duration-300 transform ${isAnimating ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
+            }`}>
 
+            {/* Gradient Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white relative">
+              <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
+              </div>
+              <button
+                onClick={closeSubscribeModal}
+                className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10"
+                aria-label="Close modal"
+              >
+                <X size={20} />
+              </button>
+
+              <h2 className="text-2xl font-bold mb-2">
+                Developer Plus
+              </h2>
+              <p className="text-blue-100 text-sm">
+                Supercharge your development workflow
+              </p>
+            </div>
+
+            <div className="p-6">
+              {/* Features */}
+              <div className="mb-6">
+                <div className="grid gap-3">
+                  {features.map((feature, index) => (
+                    <div key={index} className="flex items-center gap-3 text-sm">
+                      <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                        <feature.icon size={16} className="text-blue-600 dark:text-blue-400" />
+                      </div>
+                      <span className="text-gray-700 dark:text-gray-300">{feature.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Token Selection */}
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-3">
+                  <label className="text-gray-700 dark:text-gray-300 font-medium">
+                    Select Tokens
+                  </label>
+                  {/* Remove discount badge */}
+                </div>
+
+                {/* Custom Slider */}
+                <div className="relative mb-4">
+                  <input
+                    type="range"
+                    min="100"
+                    max="1000"
+                    step="100"
+                    value={tokenCount}
+                    onChange={(e) => setTokenCount(parseInt(e.target.value))}
+                    className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
+                    style={{
+                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((tokenCount - 100) / 900) * 100}%, #e5e7eb ${((tokenCount - 100) / 900) * 100}%, #e5e7eb 100%)`
+                    }}
+                  />
+                  <div className="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    <span>100</span>
+                    <span>500</span>
+                    <span>1000</span>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-gray-800 dark:text-white mb-1">
+                    {tokenCount.toLocaleString()} tokens
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-2xl font-bold text-green-600">
+                      ₹{finalPrice}
+                    </span>
+                  </div>
+                  {/* Remove discount info */}
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    ₹1.000 per token
+                  </div>
+                </div>
+              </div>
+
+              {/* Payment Button */}
+              <button
+                onClick={handlePayNow}
+                className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-lg transition-all duration-200 font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <CreditCard size={18} />
+                Pay Now
+              </button>
+
+              {/* Trust Indicators */}
+              <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+                <div className="flex items-center gap-1">
+                  <Shield size={12} />
+                  <span>Secure Payment</span>
+                </div>
+                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <span>Cancel Anytime</span>
+                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <span>Dedicated Support</span>
+              </div>
+            </div>
+          </div>
+
+          <style jsx>{`
+            .slider::-webkit-slider-thumb {
+              appearance: none;
+              height: 20px;
+              width: 20px;
+              border-radius: 50%;
+              background: #3b82f6;
+              cursor: pointer;
+              box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+              transition: all 0.2s ease;
+            }
+            
+            .slider::-webkit-slider-thumb:hover {
+              transform: scale(1.1);
+              box-shadow: 0 4px 12px rgba(59, 130, 246, 0.6);
+            }
+            
+            .slider::-moz-range-thumb {
+              height: 20px;
+              width: 20px;
+              border-radius: 50%;
+              background: #3b82f6;
+              cursor: pointer;
+              border: none;
+              box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+            }
+          `}</style>
+        </div>
+      )}
+
+      {paymentSuccess && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 w-full max-w-md p-4 relative shadow-lg shadow-gray-300/50 dark:shadow-black/50">
+            <button
+              onClick={() => setPaymentSuccess(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-sm"
+              aria-label="Close modal"
+            >
+              &#x2715;
+            </button>
+            <div className="py-8 text-center">
+              <div className="bg-green-100 dark:bg-green-900/20 p-3 rounded-full mb-4 inline-block">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-8 w-8 text-green-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                Payment of ₹{finalPrice} has been Successful!
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-2">
+                {tokenCount} tokens has been credited to your account.
+              </p>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                Thank you for your purchase. You can now use your tokens.
+              </p>
+              <button
+                onClick={() => setPaymentSuccess(false)}
+                className="py-2 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

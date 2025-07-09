@@ -165,3 +165,13 @@ export const removeProfileImage = async () => {
     throw error;
   }
 }; 
+
+export const createOrder = async (amount) => {
+  const token = localStorage.getItem("jwtToken");
+  const response = await axios.post(
+    "/payments/create-order",
+    { amount },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  return response.data.data;
+}; 
