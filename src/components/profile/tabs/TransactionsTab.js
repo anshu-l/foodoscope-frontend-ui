@@ -63,19 +63,24 @@ const TransactionsTab = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-white">
                       {transaction.amount}
                     </td>
-                   <td className="px-6 py-4 whitespace-nowrap">
-  <span
-    className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full
-      ${
-        transaction.status === "Created"
-          ? "bg-yellow-100 dark:bg-yellow-800 text-yellow-800 dark:text-yellow-200"
-          : "bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-200"
-      }
-    `}
-  >
-    {transaction.status}
-  </span>
-</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span
+  className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+    ${
+      transaction.status === "Created"
+        ? "bg-yellow-100 dark:bg-yellow-800 text-yellow-800 dark:text-yellow-200"
+        : transaction.status === "Paid"
+        ? "bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-200"
+        : transaction.status === "Failed"
+        ? "bg-red-100 dark:bg-red-800 text-red-800 dark:text-red-200"
+        : ""
+    }
+  `}
+>
+  {transaction.status}
+</span>
+
+                    </td>
                   </tr>
                 ))
               ) : (
@@ -88,7 +93,7 @@ const TransactionsTab = () => {
             </tbody>
           </table>
         </div>
-        
+
         <div className="px-6 py-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="text-sm text-gray-700 dark:text-gray-300">
