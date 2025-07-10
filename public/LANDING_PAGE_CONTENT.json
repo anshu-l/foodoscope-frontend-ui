@@ -34,9 +34,9 @@
         "titleGradientColors": [
           "bg-blue-500"
         ],
-        "description": "Explore the capabilities of the APIs with 1,000 complimentary tokens worth $___. It's the ideal plan to kickstart your journey and discover the potential.",
         "features": [
           "200 complimentary tokens",
+          "Rate Limiting : 25 req/min",
           "Limited usage per month",
           "Basic support",
           "Not intended for commercial use"
@@ -50,11 +50,12 @@
           "via-purple-600",
           "to-red-600"
         ],
-        "description": "Tailor your usage with the flexible pay-per-token plan. No commitments, just pay for what you use.",
         "price": 0.05,
         "features": [
           "Pay-as-you-go tokens",
           "Limited usage per month",
+          "Rate Limiting : 50 req/min",
+          "Analytics and usage insights upto 2 weeks",
           "Dedicated support via email and phone",
           "Not permitted for commercial redistribution or production use"
         ]
@@ -67,11 +68,10 @@
           "to-yellow-600"
         ],
         "subtext": "For Businesses and Enterprises",
-        "description": "Get unlimited access to the APIs. Choose the annual subscription to enjoy the full power of the APIs for an entire year.",
-        "price_monthly": "1,000",
-        "price_annual": "10,000",
         "features": [
           "Pay-as-you-go tokens with custom high volume plans",
+          "No Rate Limiting",
+          "Analytics and usage insights upto 4 weeks",
           "Custom usage limits based on requirements",
           "Dedicated support via email, phone and video conference", 
           "Custom feature development and onboarding assistance"
