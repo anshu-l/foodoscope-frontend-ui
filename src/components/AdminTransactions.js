@@ -20,6 +20,7 @@ const AdminTransactions = () => {
   const [total, setTotal] = useState(0);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
+  const [stats, setStats] = useState({ paid: 0, failed: 0, created: 0 });
 
   const { getToken } = useAuth();
 
@@ -42,9 +43,37 @@ const AdminTransactions = () => {
     setLoading(false);
   };
 
+  const fetchTransactionStats = async () => {
+    try {
+      const token = await getToken();
+      // Fetch all transactions to calculate accurate stats
+      const res = await axios.get(
+        `https://api.foodoscope.com/admin/transactions?page=1&pageSize=1000`, // Adjust size as needed
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      
+      const allTransactions = res.data.data || [];
+      const statsData = {
+        paid: allTransactions.filter(t => t.status === "Paid").length,
+        failed: allTransactions.filter(t => t.status === "Failed").length,
+        created: allTransactions.filter(t => t.status === "Created").length,
+      };
+      setStats(statsData);
+    } catch (err) {
+      console.error("Failed to fetch transaction stats:", err);
+    }
+  };
+
   useEffect(() => {
     fetchTransactions(page);
   }, [page]);
+
+  useEffect(() => {
+    // Fetch stats only once when component mounts
+    fetchTransactionStats();
+  }, []);
 
   useEffect(() => {
     if (!search.trim()) {
@@ -93,7 +122,7 @@ const AdminTransactions = () => {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div className="bg-[#23272F] rounded-lg p-4 border border-gray-700">
           <div className="flex items-center">
             <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
@@ -113,7 +142,7 @@ const AdminTransactions = () => {
             <div>
               <p className="text-gray-400 text-xs uppercase tracking-wide">Paid</p>
               <p className="text-white text-xl font-bold">
-                {transactions.filter((t) => t.status === "Paid").length}
+                {stats.paid}
               </p>
             </div>
           </div>
@@ -126,7 +155,20 @@ const AdminTransactions = () => {
             <div>
               <p className="text-gray-400 text-xs uppercase tracking-wide">Failed</p>
               <p className="text-white text-xl font-bold">
-                {transactions.filter((t) => t.status === "Failed").length}
+                {stats.failed}
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-[#23272F] rounded-lg p-4 border border-gray-700">
+          <div className="flex items-center">
+            <div className="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center mr-3">
+              <span className="text-white text-sm font-bold">C</span>
+            </div>
+            <div>
+              <p className="text-gray-400 text-xs uppercase tracking-wide">Created</p>
+              <p className="text-white text-xl font-bold">
+                {stats.created}
               </p>
             </div>
           </div>
