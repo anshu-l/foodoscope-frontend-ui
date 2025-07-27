@@ -29,36 +29,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "fruity",
-              "green",
-              "sweet",
-              "waxy",
-              "woody",
-              "10 ppm",
-              "floral",
-              "creamy",
-              "20 ppm",
-              "fatty",
-              "spicy",
-              "citrus",
-              "tropical",
-              "30 ppm",
-              "berry",
-              "5 ppm",
-              "fresh",
-              "herbal",
-              "nutty",
-              "vegetative",
-              "apple",
-              "brown",
-              "slight",
-              "musty",
-              "sweet fruity",
-              "50 ppm",
-              "cooling",
-              "pineapple",
-              "25 ppm",
-              "oily"
+                            "fruity", "green", "sweet", "waxy", "woody", "10 ppm", "floral", "creamy", "20 ppm", "fatty", "spicy", "citrus", "tropical", "30 ppm", "berry", "5 ppm", "fresh", "herbal", "nutty", "vegetative", "apple", "brown", "slight", "musty", "sweet fruity", "50 ppm", "cooling", "pineapple", "25 ppm", "oily"
             ],
             "description": "Select one or more taste threshold values."
           }
@@ -67,10 +38,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -96,36 +64,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "acid",
-              "alcohol",
-              "esterification",
-              "sodium",
-              "methyl",
-              "ethyl",
-              "chloride",
-              "oxidation",
-              "acetic",
-              "heating",
-              "distillation",
-              "corresponding",
-              "condensation",
-              "reduction",
-              "hydrogenation",
-              "oil",
-              "acetate",
-              "direct",
-              "h2so4",
-              "butyl",
-              "catalyst",
-              "hcl",
-              "anhydride",
-              "acetic acid",
-              "concentrated",
-              "direct esterification",
-              "reacting",
-              "benzene",
-              "methanol",
-              "ester"
+                            "acid", "alcohol", "esterification", "sodium", "methyl", "ethyl", "chloride", "oxidation", "acetic", "heating", "distillation", "corresponding", "condensation", "reduction", "hydrogenation", "oil", "acetate", "direct", "h2so4", "butyl", "catalyst", "hcl", "anhydride", "acetic acid", "concentrated", "direct esterification", "reacting", "benzene", "methanol", "ester"
             ],
             "description": "Select one or more synthesis keywords."
           }
@@ -134,10 +73,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -163,36 +99,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "0.390 mg",
-              "4.338 mg",
-              "0.051 mg",
-              "0.001 mg",
-              "0.209 mg",
-              "0.003 mg",
-              "0.033 mg",
-              "0.008 mg",
-              "0.293 mg",
-              "0.021 mg",
-              "1.471 mg",
-              "0.005 mg",
-              "0.014 mg",
-              "0.017 mg",
-              "0.046730 mg",
-              "0.221 mg",
-              "0.155 mg",
-              "0.932 mg",
-              "0.052 mg",
-              "0.013 mg",
-              "0.004 mg",
-              "1.494 mg",
-              "0.330 mg",
-              "1.457 mg",
-              "4.709 mg",
-              "3.785 mg",
-              "0.002 mg",
-              "1.841 mg",
-              "1.514 mg",
-              "0.252 mg"
+                            "0.390 mg", "4.338 mg", "0.051 mg", "0.001 mg", "0.209 mg", "0.003 mg", "0.033 mg", "0.008 mg", "0.293 mg", "0.021 mg", "1.471 mg", "0.005 mg", "0.014 mg", "0.017 mg", "0.046730 mg", "0.221 mg", "0.155 mg", "0.932 mg", "0.052 mg", "0.013 mg", "0.004 mg", "1.494 mg", "0.330 mg", "1.457 mg", "4.709 mg", "3.785 mg", "0.002 mg", "1.841 mg", "1.514 mg", "0.252 mg"
             ],
             "description": "Select one or more trade association guideline values."
           }
@@ -201,10 +108,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -230,36 +134,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "Dandelion",
-              "Fagus species",
-              "Found in Siam benzoin",
-              "Natural",
-              "Not found in nature",
-              "Prepared from wood",
-              "Reported found as a constituent in coffee",
-              "Reported found in Bantu beer",
-              "Reportedly present in sherry",
-              "Reportedly present in popcorn",
-              "Reportedly present in onion",
-              "Reportedly present in coriander",
-              "Reportedly present in cider",
-              "Reported present in peanut (roasted)",
-              "Reported present in beer",
-              "Reported not found in nature",
-              "Reported in Ceylon citronella oil",
-              "Reported found in yeast extract",
-              "Reported found in white truffle",
-              "Reported found in violet leaves",
-              "Reported found in tomato",
-              "Reported found in strawberry",
-              "Reported found in skim milk",
-              "Reported found in rum",
-              "Reported found in rose oil",
-              "Reported found in raw and roasted peanut",
-              "Reported found in purple passion fruit",
-              "Reported found in pork liver",
-              "Reported found in pepper",
-              "Reported found in peppermint oil"
+                            "Dandelion", "Fagus species", "Found in Siam benzoin", "Natural", "Not found in nature", "Prepared from wood", "Reported found as a constituent in coffee", "Reported found in Bantu beer", "Reportedly present in sherry", "Reportedly present in popcorn", "Reportedly present in onion", "Reportedly present in coriander", "Reportedly present in cider", "Reported present in peanut (roasted)", "Reported present in beer", "Reported not found in nature", "Reported in Ceylon citronella oil", "Reported found in yeast extract", "Reported found in white truffle", "Reported found in violet leaves", "Reported found in tomato", "Reported found in strawberry", "Reported found in skim milk", "Reported found in rum", "Reported found in rose oil", "Reported found in raw and roasted peanut", "Reported found in purple passion fruit", "Reported found in pork liver", "Reported found in pepper", "Reported found in peppermint oil"
             ],
             "description": "Select one or more natural occurrences."
           }
@@ -268,10 +143,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -282,7 +154,7 @@
         ]
       }
     },
-    "api/properties/by-nas": {
+        "api/properties/by-nas-range": {
       "get": {
         "tags": [
           "Property Controller"
@@ -291,28 +163,30 @@
         "description": "Get Flavor Compound by National Academy of Sciences Number",
         "parameters": [
           {
-            "name": "nas_no",
+                        "name": "min",
             "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "NAS number.",
-            "x-statistics": {
-              "min": 21.0,
-              "max": 8811.0,
-              "avg": 3196.939,
-              "stdDev": 1178.4427,
-              "field": "NAS_No"
-            }
-          }
-        ],
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Minimum NAS number."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum NAS number."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 21,
+                    "max": 8811,
+                    "field": "NAS_No"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -323,7 +197,7 @@
         ]
       }
     },
-    "api/properties/by-jecfa": {
+        "api/properties/by-jecfa-range": {
       "get": {
         "tags": [
           "Property Controller"
@@ -332,28 +206,30 @@
         "description": "Get Flavor Compound by JECFA Number",
         "parameters": [
           {
-            "name": "jecfa_no",
+                        "name": "min",
             "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "JECFA number.",
-            "x-statistics": {
-              "min": 1.0,
-              "max": 1897.0,
-              "avg": 934.8906,
-              "stdDev": 543.9137,
-              "field": "JECFA_No"
-            }
-          }
-        ],
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Minimum JECFA number."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum JECFA number."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 1,
+                    "max": 1897,
+                    "field": "JECFA_No"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -379,17 +255,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "Artificial",
-              "Artificial, Natural Identical",
-              "Artificial, Nature Identical",
-              "Artificial/Nature Identical",
-              "Natural",
-              "Natural Identical",
-              "Natural:",
-              "NaturalNatural",
-              "Nature Identical",
-              "Nature identical",
-              "Not Nature Identical"
+                            "Artificial", "Artificial, Natural Identical", "Artificial, Nature Identical", "Artificial/Nature Identical", "Natural", "Natural Identical", "Natural:", "NaturalNatural", "Nature Identical", "Nature identical", "Not Nature Identical"
             ],
             "description": "Select one or more IOFI categories."
           }
@@ -398,10 +264,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -412,37 +275,39 @@
         ]
       }
     },
-    "api/properties/by-flNo": {
+        "api/properties/by-flNo-range": {
       "get": {
         "tags": [
           "Property Controller"
         ],
-        "alias": "Fn Properties By Fl No",
+                "alias": "Properties By Fl No",
         "description": "Get Flavor Compound by FLAVIS Number",
         "parameters": [
           {
-            "name": "fl_no",
+                        "name": "min",
             "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "FL number.",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Minimum FL number."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum FL number."
+                    }
+                ],
             "x-statistics": {
               "min": 1.001,
               "max": 56.0,
-              "avg": 9.034,
-              "stdDev": 3.8516,
               "field": "FL_No"
-            }
-          }
-        ],
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -453,7 +318,7 @@
         ]
       }
     },
-    "api/properties/by-fema": {
+        "api/properties/by-fema-range": {
       "get": {
         "tags": [
           "Property Controller"
@@ -462,29 +327,30 @@
         "description": "Get Flavor Compound by FEMA Number",
         "parameters": [
           {
-            "name": "fema_no",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "FEMA number.",
+                        "description": "Minimum FEMA number."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum FEMA number."
+                    }
+                ],
             "x-statistics": {
               "min": 2001,
-              "max": 30643065,
-              "avg": 15976.7308,
-              "stdDev": 625433.8087,
+                    "max": 4905,
               "field": "FEMA_No"
-            }
-          }
-        ],
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -510,36 +376,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "acid",
-              "alcohol",
-              "esterification",
-              "sodium",
-              "methyl",
-              "ethyl",
-              "chloride",
-              "oxidation",
-              "acetic",
-              "heating",
-              "distillation",
-              "corresponding",
-              "condensation",
-              "reduction",
-              "hydrogenation",
-              "oil",
-              "acetate",
-              "direct",
-              "h2so4",
-              "butyl",
-              "catalyst",
-              "hcl",
-              "anhydride",
-              "acetic acid",
-              "concentrated",
-              "direct esterification",
-              "reacting",
-              "benzene",
-              "methanol",
-              "ester"
+                            "acid", "alcohol", "esterification", "sodium", "methyl", "ethyl", "chloride", "oxidation", "acetic", "heating", "distillation", "corresponding", "condensation", "reduction", "hydrogenation", "oil", "acetate", "direct", "h2so4", "butyl", "catalyst", "hcl", "anhydride", "acetic acid", "concentrated", "direct esterification", "reacting", "benzene", "methanol", "ester"
             ],
             "description": "Select one or more EINECS numbers or related keywords."
           }
@@ -548,10 +385,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -577,36 +411,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "sweet",
-              "aroma",
-              "fruity",
-              "flavor",
-              "leaves",
-              "liquid",
-              "plant",
-              "flowers",
-              "green",
-              "colorless",
-              "reminiscent",
-              "bitter",
-              "herbaceous",
-              "distillation",
-              "floral",
-              "slightly",
-              "pungent",
-              "steam",
-              "grows",
-              "dried",
-              "yellow",
-              "fresh",
-              "aromatic",
-              "spicy",
-              "tree",
-              "strong",
-              "fatty",
-              "white",
-              "seeds",
-              "cultivated"
+                            "sweet", "aroma", "fruity", "flavor", "leaves", "liquid", "plant", "flowers", "green", "colorless", "reminiscent", "bitter", "herbaceous", "distillation", "floral", "slightly", "pungent", "steam", "grows", "dried", "yellow", "fresh", "aromatic", "spicy", "tree", "strong", "fatty", "white", "seeds", "cultivated"
             ],
             "description": "Select one or more description keywords."
           }
@@ -615,10 +420,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -629,7 +431,7 @@
         ]
       }
     },
-    "api/properties/by-coe": {
+        "api/properties/by-coe-range": {
       "get": {
         "tags": [
           "Property Controller"
@@ -638,28 +440,30 @@
         "description": "Get Flavor Compound by Council of Europe Number",
         "parameters": [
           {
-            "name": "coe_no",
+                        "name": "min",
             "in": "query",
-            "required": true,
-            "type": "string",
-            "description": "CoE number.",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Minimum CoE number."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum CoE number."
+                    }
+                ],
             "x-statistics": {
               "min": 2,
-              "max": 713714,
-              "avg": 4862.688,
-              "stdDev": 19371.4858,
+                    "max": 2100,
               "field": "CoE_No"
-            }
-          }
-        ],
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -685,36 +489,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "beverages",
-              "5 ppm",
-              "10 ppm",
-              "candy",
-              "1 ppm",
-              "baked",
-              "baked goods",
-              "goods",
-              "20 ppm",
-              "soft",
-              "soft candy",
-              "Approved",
-              "dairy",
-              "frozen",
-              "frozen dairy",
-              "gelatins",
-              "puddings",
-              "gelatins puddings",
-              "category",
-              "2 ppm",
-              "products",
-              "30 ppm",
-              "use",
-              "3 ppm",
-              "meat",
-              "meat products",
-              "15 ppm",
-              "10",
-              "50 ppm",
-              "40 ppm"
+                            "beverages", "5 ppm", "10 ppm", "candy", "1 ppm", "baked", "baked goods", "goods", "20 ppm", "soft", "soft candy", "Approved", "dairy", "frozen", "frozen dairy", "gelatins", "puddings", "gelatins puddings", "category", "2 ppm", "products", "30 ppm", "use", "3 ppm", "meat", "meat products", "15 ppm", "10", "50 ppm", "40 ppm"
             ],
             "description": "Select one or more CoE approval keywords."
           }
@@ -723,10 +498,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -752,36 +524,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "100 ppb",
-              "400 ppb",
-              "1 ppm",
-              "25 ppb",
-              "10 ppm",
-              "50 ppb",
-              "140 ppb",
-              "500 ppb",
-              "5 ppb",
-              "3 ppb",
-              "7 ppb",
-              "0.2 ppb",
-              "2 ppm",
-              "10 ppb",
-              "4 ppb",
-              "19 ppb",
-              "1.2 ppm",
-              "80 ppb",
-              "300 ppb",
-              "800 ppb",
-              "4 ppm",
-              "60 ppb",
-              "30 ppb",
-              "150 ppb",
-              "200 ppb",
-              "20 ppb",
-              "1 ppb",
-              "250 ppb",
-              "90 ppb",
-              "0.01 ppb"
+                            "100 ppb", "400 ppb", "1 ppm", "25 ppb", "10 ppm", "50 ppb", "140 ppb", "500 ppb", "5 ppb", "3 ppb", "7 ppb", "0.2 ppb", "2 ppm", "10 ppb", "4 ppb", "19 ppb", "1.2 ppm", "80 ppb", "300 ppb", "800 ppb", "4 ppm", "60 ppb", "30 ppb", "150 ppb", "200 ppb", "20 ppb", "1 ppb", "250 ppb", "90 ppb", "0.01 ppb"
             ],
             "description": "Select one or more aroma threshold values."
           }
@@ -790,10 +533,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/FnProperty"
-              }
+                            "$ref": "#/definitions/FnProperty"
             }
           }
         },
@@ -804,38 +544,39 @@
         ]
       }
     },
-    "api/more_properties/by-surfaceArea": {
+        "api/more_properties/by-surfaceArea-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
         "alias": "Properties By Surface Area",
         "description": "Find Flavor Compounds by Surface Area",
         "parameters": [
           {
-            "name": "surface_area",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "Surface area value.",
+                        "description": "Minimum surface area value."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum surface area value."
+                    }
+                ],
             "x-statistics": {
               "min": 24.63,
-              "max": 5606.84,
-              "avg": 393.72,
-              "stdDev": 217.15,
+                    "max": 1000,
               "field": "surface_area"
-            }
-          }
-        ],
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -846,38 +587,39 @@
         ]
       }
     },
-    "api/more_properties/by-rotatableBonds": {
+        "api/more_properties/by-rotatableBonds-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
-        "alias": "Properties By Num Rotatable Bonds",
+                "alias": "Properties By Rotatable Bonds",
         "description": "Find Flavor Compounds by Rotatable Bond Count",
         "parameters": [
           {
-            "name": "rotatable_bonds",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Number of rotatable bonds.",
+                        "description": "Minimum number of rotatable bonds."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of rotatable bonds."
+                    }
+                ],
             "x-statistics": {
               "min": 0,
               "max": 40,
-              "avg": 8.3562,
-              "stdDev": 5.2506,
-              "field": "rotatable_bonds"
-            }
-          }
-        ],
+                    "field": "numRotatableBonds"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -888,38 +630,39 @@
         ]
       }
     },
-    "api/more_properties/by-numberOfAtoms": {
+        "api/more_properties/by-numberOfAtoms-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
         "alias": "Properties By Number Of Atoms",
         "description": "Find Flavor Compounds by Atom Count",
         "parameters": [
           {
-            "name": "number_of_atoms",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Number of atoms.",
-            "x-statistics": {
-              "min": 1,
-              "max": 419,
-              "avg": 27.0169,
-              "stdDev": 15.5669,
-              "field": "number_of_atoms"
-            }
-          }
-        ],
+                        "description": "Minimum number of atoms."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of atoms."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 1,
+                    "max": 150,
+                    "field": "numberOfAtoms"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -930,38 +673,39 @@
         ]
       }
     },
-    "api/more_properties/by-numRings": {
+        "api/more_properties/by-numRings-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
         "alias": "Properties By Num Rings",
         "description": "Find Flavor Compounds by Ring Count",
         "parameters": [
           {
-            "name": "num_rings",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Number of rings.",
-            "x-statistics": {
-              "min": 0,
-              "max": 38,
-              "avg": 2.7681,
-              "stdDev": 2.5029,
-              "field": "num_rings"
-            }
-          }
-        ],
+                        "description": "Minimum number of rings."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of rings."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 0,
+                    "max": 10,
+                    "field": "numRings"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -972,38 +716,39 @@
         ]
       }
     },
-    "api/more_properties/by-energy": {
+        "api/more_properties/by-energy-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
         "alias": "Properties By Energy",
         "description": "Find Flavor Compounds by Energy",
         "parameters": [
           {
-            "name": "energy",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "Energy value.",
-            "x-statistics": {
-              "min": -11.71,
-              "max": 27943400000000,
-              "avg": 1091752376.6642,
-              "stdDev": 174663307796.0848,
-              "field": "energy"
-            }
-          }
-        ],
+                        "description": "Minimum energy value."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum energy value."
+                    }
+                ],
+                "x-statistics": {
+                    "min": -20,
+                    "max": 200,
+                    "field": "energy"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -1014,38 +759,39 @@
         ]
       }
     },
-    "api/more_properties/by-aromaticRings": {
+        "api/more_properties/by-aromaticRings-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
-        "alias": "Properties By Number Of Aromatic Rings",
+                "alias": "Properties By Aromatic Rings",
         "description": "Find Flavor Compounds by Aromatic Ring Count",
         "parameters": [
           {
-            "name": "aromatic_rings",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Number of aromatic rings.",
+                        "description": "Minimum number of aromatic rings."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of aromatic rings."
+                    }
+                ],
             "x-statistics": {
               "min": 0,
               "max": 10,
-              "avg": 0.7171,
-              "stdDev": 0.8877,
-              "field": "aromatic_rings"
-            }
-          }
-        ],
+                    "field": "numberOfAromaticRings"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -1056,38 +802,39 @@
         ]
       }
     },
-    "api/more_properties/by-aromaticBonds": {
+        "api/more_properties/by-aromaticBonds-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
-        "alias": "Properties By Number Of Aromatic Bonds",
+                "alias": "Properties By Aromatic Bonds",
         "description": "Find Flavor Compounds by Aromatic Bond Count",
         "parameters": [
           {
-            "name": "aromatic_bonds",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Number of aromatic bonds.",
+                        "description": "Minimum number of aromatic bonds."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum number of aromatic bonds."
+                    }
+                ],
             "x-statistics": {
               "min": 0,
               "max": 60,
-              "avg": 4.0209,
-              "stdDev": 4.8812,
-              "field": "aromatic_bonds"
-            }
-          }
-        ],
+                    "field": "numberOfAromaticBonds"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -1098,38 +845,39 @@
         ]
       }
     },
-    "api/more_properties/by-alogp": {
+        "api/more_properties/by-alogp-range": {
       "get": {
         "tags": [
-          "Property Controller"
+                    "More Property Controller"
         ],
         "alias": "Properties By Alogp",
         "description": "Find Flavor Compounds by Fat-Solubility",
         "parameters": [
           {
-            "name": "alogp",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "AlogP value.",
-            "x-statistics": {
-              "min": -69.007,
-              "max": 26.241,
-              "avg": -1.2243,
-              "stdDev": 2.7703,
-              "field": "alogp"
-            }
-          }
-        ],
+                        "description": "Minimum AlogP value."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum AlogP value."
+                    }
+                ],
+                "x-statistics": {
+                    "min": -10,
+                    "max": 10,
+                    "field": "alogp"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/MoreProperty"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -1140,53 +888,39 @@
         ]
       }
     },
-    "api/molecules_data/filter-by-weight-range": {
+        "api/more_properties/by-pubchemId-range": {
       "get": {
         "tags": [
-          "Molecule Controller"
+                    "More Property Controller"
         ],
-        "alias": "Molecules By Weight Range",
-        "description": "Filter Flavor Compounds by Weight Range",
+                "alias": "Properties By PubChem ID",
+                "description": "Find Flavor Compounds by PubChem ID",
         "parameters": [
           {
-            "name": "from",
+                        "name": "min",
             "in": "query",
-            "required": true,
-            "type": "number",
-            "format": "double",
-            "description": "Minimum molecular weight value.",
-            "x-statistics": {
-              "min": 4.003,
-              "max": 6179.373,
-              "avg": 399.063,
-              "stdDev": 225.8685,
-              "field": "molecular_weight"
-            }
-          },
-          {
-            "name": "to",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Minimum PubChem ID."
+                    },
+                    {
+                        "name": "max",
             "in": "query",
-            "required": true,
-            "type": "number",
-            "format": "double",
-            "description": "Maximum molecular weight value.",
-            "x-statistics": {
-              "min": 4.003,
-              "max": 6179.373,
-              "avg": 399.063,
-              "stdDev": 225.8685,
-              "field": "molecular_weight"
-            }
-          }
-        ],
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum PubChem ID."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 1,
+                    "max": 100000000,
+                    "field": "pubchemId"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/MoreProperty"
             }
           }
         },
@@ -1197,38 +931,39 @@
         ]
       }
     },
-    "api/molecules_data/filter-by-weight-from": {
+        "api/molecules_data/filter-by-weight-range": {
       "get": {
         "tags": [
           "Molecule Controller"
         ],
-        "alias": "Molecules By Weight From",
-        "description": "Filter Flavor Compounds by Minimum Weight",
+                "alias": "Molecules By Weight Range",
+                "description": "Filter Flavor Compounds by Weight Range",
         "parameters": [
           {
-            "name": "from",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "Minimum molecular weight value.",
-            "x-statistics": {
-              "min": 4.003,
-              "max": 6179.373,
-              "avg": 399.063,
-              "stdDev": 225.8685,
-              "field": "molecular_weight"
-            }
-          }
-        ],
+                        "description": "Minimum molecular weight value."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum molecular weight value."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 4,
+                    "max": 1000,
+                    "field": "molecularWeight"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1264,10 +999,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1278,38 +1010,39 @@
         ]
       }
     },
-    "api/molecules_data/filter-by-hbd-count": {
+        "api/molecules_data/filter-by-hbd-count-range": {
       "get": {
         "tags": [
           "Molecule Controller"
         ],
-        "alias": "filter By Hbd Count",
+                "alias": "Molecules by Hbd Count",
         "description": "Filter Flavor Compounds by H-Bond Donor Count",
         "parameters": [
           {
-            "name": "hbdCount",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Hydrogen Bond Donor count.",
-            "x-statistics": {
-              "min": 0,
-              "max": 116,
-              "avg": 5.3796,
-              "stdDev": 3.3566,
-              "field": "hbd_count"
-            }
-          }
-        ],
+                        "description": "Minimum Hydrogen Bond Donor count."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum Hydrogen Bond Donor count."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 0,
+                    "max": 20,
+                    "field": "hbdCount"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1320,38 +1053,39 @@
         ]
       }
     },
-    "api/molecules_data/filter-by-hba-count": {
+        "api/molecules_data/filter-by-hba-count-range": {
       "get": {
         "tags": [
           "Molecule Controller"
         ],
-        "alias": "filter By Hba Count",
+                "alias": "Molecules by Hba Count",
         "description": "Filter Flavor Compounds by H-Bond Acceptor Count",
         "parameters": [
           {
-            "name": "hbaCount",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Hydrogen Bond Acceptor count.",
-            "x-statistics": {
-              "min": 0,
-              "max": 191,
-              "avg": 9.5655,
-              "stdDev": 5.4563,
-              "field": "hba_count"
-            }
-          }
-        ],
+                        "description": "Minimum Hydrogen Bond Acceptor count."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum Hydrogen Bond Acceptor count."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 0,
+                    "max": 20,
+                    "field": "hbaCount"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1362,38 +1096,39 @@
         ]
       }
     },
-    "api/molecules_data/by-topologicalPolarSurfaceArea": {
+        "api/molecules_data/by-topologicalPolarSurfaceArea-range": {
       "get": {
         "tags": [
           "Molecule Controller"
         ],
-        "alias": "Molecules By Topological Polar Surface Area",
+                "alias": "Molecules By Polar Surface Area",
         "description": "Find Flavor Compounds by Polar Surface Area",
         "parameters": [
           {
-            "name": "topological_polar_surface_area",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "Topological Polar Surface Area.",
-            "x-statistics": {
-              "min": 0,
-              "max": 3040,
-              "avg": 162.9644,
-              "stdDev": 88.971,
-              "field": "topological_polar_surface_area"
-            }
-          }
-        ],
+                        "description": "Minimum Topological Polar Surface Area."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum Topological Polar Surface Area."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 0,
+                    "max": 500,
+                    "field": "topologicalPolarSurfaceArea"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1404,7 +1139,7 @@
         ]
       }
     },
-    "api/molecules_data/by-pubchemId": {
+        "api/molecules_data/by-pubchemId-range": {
       "get": {
         "tags": [
           "Molecule Controller"
@@ -1413,29 +1148,30 @@
         "description": "Find Flavor Compound by PubChem ID",
         "parameters": [
           {
-            "name": "pubchem_id",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "PubChem ID.",
-            "x-statistics": {
-              "min": 4,
-              "max": 121486552,
-              "avg": 40180237.3991,
-              "stdDev": 36407914.9839,
-              "field": "pubchem_id"
-            }
-          }
-        ],
+                        "description": "Minimum PubChem ID."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum PubChem ID."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 4,
+                    "max": 100000000,
+                    "field": "pubchemId"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1446,7 +1182,7 @@
         ]
       }
     },
-    "api/molecules_data/by-monoisotopicMass": {
+        "api/molecules_data/by-monoisotopicMass-range": {
       "get": {
         "tags": [
           "Molecule Controller"
@@ -1455,29 +1191,30 @@
         "description": "Find Flavor Compounds by Monoisotopic Mass",
         "parameters": [
           {
-            "name": "monoisotopic_mass",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "number",
             "format": "double",
-            "description": "Monoisotopic Mass.",
-            "x-statistics": {
-              "min": 4.003,
-              "max": 6176.018,
-              "avg": 398.8033,
-              "stdDev": 225.7365,
-              "field": "monoisotopic_mass"
-            }
-          }
-        ],
+                        "description": "Minimum Monoisotopic Mass."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "number",
+                        "format": "double",
+                        "description": "Maximum Monoisotopic Mass."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 4,
+                    "max": 1000,
+                    "field": "monoisotopicMass"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1488,7 +1225,7 @@
         ]
       }
     },
-    "api/molecules_data/by-heavyAtomCount": {
+        "api/molecules_data/by-heavyAtomCount-range": {
       "get": {
         "tags": [
           "Molecule Controller"
@@ -1497,29 +1234,30 @@
         "description": "Find Flavor Compounds by Heavy Atom Count",
         "parameters": [
           {
-            "name": "heavy_atom_count",
+                        "name": "min",
             "in": "query",
-            "required": true,
             "type": "integer",
             "format": "int32",
-            "description": "Heavy Atom Count.",
-            "x-statistics": {
-              "min": 1,
-              "max": 419,
-              "avg": 27.0169,
-              "stdDev": 15.5669,
-              "field": "heavy_atom_count"
-            }
-          }
-        ],
+                        "description": "Minimum Heavy Atom Count."
+                    },
+                    {
+                        "name": "max",
+                        "in": "query",
+                        "type": "integer",
+                        "format": "int32",
+                        "description": "Maximum Heavy Atom Count."
+                    }
+                ],
+                "x-statistics": {
+                    "min": 1,
+                    "max": 100,
+                    "field": "heavyAtomCount"
+                },
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1545,30 +1283,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "alkene",
-              "aromatic compound",
-              "acetal",
-              "isothiocyanate",
-              "thioether",
-              "heterocyclic compound",
-              "enol ether",
-              "carbonitrile",
-              "hydroperoxide",
-              "sulfone",
-              "nitrite",
-              "alkyne",
-              "thioacetal",
-              "thiourea",
-              "co2 derivative (general)",
-              "sulfoxide",
-              "nitroso compound",
-              "n-oxide",
-              "guanidine",
-              "enol",
-              "imine",
-              "oxime",
-              "azo compound",
-              "anion"
+                            "alkene", "aromatic compound", "acetal", "isothiocyanate", "thioether", "heterocyclic compound", "enol ether", "carbonitrile", "hydroperoxide", "sulfone", "nitrite", "alkyne", "thioacetal", "thiourea", "co2 derivative (general)", "sulfoxide", "nitroso compound", "n-oxide", "guanidine", "enol", "imine", "oxime", "azo compound", "anion"
             ],
             "description": "Select one or more functional groups."
           }
@@ -1577,10 +1292,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1606,36 +1318,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "sweet-like",
-              "sweet",
-              "bitter",
-              "odorless",
-              "fruity",
-              "bland",
-              "alkane",
-              "minty",
-              "sulfurous",
-              "musky",
-              "green",
-              "meaty",
-              "pungent",
-              "sulfury",
-              "fruit",
-              "nutty",
-              "woody",
-              "roasted",
-              "fatty",
-              "herbal",
-              "ammoniacal",
-              "fishy",
-              "camphor",
-              "caramellic",
-              "earthy",
-              "sweetbitter",
-              "floral",
-              "blackcurrant",
-              "dill",
-              "spicy"
+                            "sweet-like", "sweet", "bitter", "odorless", "fruity", "bland", "alkane", "minty", "sulfurous", "musky", "green", "meaty", "pungent", "sulfury", "fruit", "nutty", "woody", "roasted", "fatty", "herbal", "ammoniacal", "fishy", "camphor", "caramellic", "earthy", "sweetbitter", "floral", "blackcurrant", "dill", "spicy"
             ],
             "description": "Select one or more flavor profiles."
           }
@@ -1644,10 +1327,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1673,37 +1353,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "fruit",
-              "savory",
-              "floral",
-              "green",
-              "spice",
-              "dairy",
-              "mint, cool",
-              "nuts",
-              "heat",
-              "savory, umami",
-              "mouthfeel",
-              "herb",
-              "balsamic",
-              "honey",
-              "grapefruit",
-              "flower",
-              "peach",
-              "lemon",
-              "fruity",
-              "sulfur",
-              "garlic",
-              "phenol",
-              "oil",
-              "fruit, rose",
-              "onion",
-              "cucumber",
-              "fat",
-              "pineapple",
-              "fish",
-              "cocoa",
-              "imparts a cooling sensation"
+                            "fruit", "savory", "floral", "green", "spice", "dairy", "mint, cool", "nuts", "heat", "savory, umami", "mouthfeel", "herb", "balsamic", "honey", "grapefruit", "flower", "peach", "lemon", "fruity", "sulfur", "garlic", "phenol", "oil", "fruit, rose", "onion", "cucumber", "fat", "pineapple", "fish", "cocoa", "imparts a cooling sensation"
             ],
             "description": "Select one or more FEMA flavor profiles."
           }
@@ -1712,10 +1362,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1731,7 +1378,7 @@
         "tags": [
           "Molecule Controller"
         ],
-        "alias": "Molecules",
+                "alias": "Molecules By Common Name",
         "description": "Find Flavour Comound by its Common Name",
         "parameters": [
           {
@@ -1741,36 +1388,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "stevioside",
-              "hesperidin",
-              "neohesperidin",
-              "galactinol",
-              "eriocitrin",
-              "neoeriocitrin",
-              "rubusoside",
-              "cellobiose",
-              "maltotriose",
-              "maltose",
-              "glycyrrhizin",
-              "lactulose",
-              "glycyrrhizic acid",
-              "neodiosmin",
-              "melibiose",
-              "isomaltose",
-              "pectolinarin",
-              "diammonium glycyrrhizinate",
-              "osladin",
-              "37063-35-7",
-              "2''-o-beta-l-galactopyranosylorientin",
-              "neokestose",
-              "phytol",
-              "mannobiose",
-              "68445-41-0",
-              "dehydrosoyasaponin i",
-              "2'-monophosphoadenosine-5'-diphosphate",
-              "xylosucrose",
-              "betavulgaroside iv",
-              "2'-adenylic acid"
+                            "stevioside", "hesperidin", "neohesperidin", "galactinol", "eriocitrin", "neoeriocitrin", "rubusoside", "cellobiose", "maltotriose", "maltose", "glycyrrhizin", "lactulose", "glycyrrhizic acid", "neodiosmin", "melibiose", "isomaltose", "pectolinarin", "diammonium glycyrrhizinate", "osladin", "37063-35-7", "2''-o-beta-l-galactopyranosylorientin", "neokestose", "phytol", "mannobiose", "68445-41-0", "dehydrosoyasaponin i", "2'-monophosphoadenosine-5'-diphosphate", "xylosucrose", "betavulgaroside iv", "2'-adenylic acid"
             ],
             "description": "Select one or more common names."
           }
@@ -1779,10 +1397,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Molecule"
-              }
+                            "$ref": "#/definitions/Molecule"
             }
           }
         },
@@ -1808,36 +1423,7 @@
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "cattle",
-              "poacceae",
-              "citrus",
-              "grape",
-              "prunus",
-              "maize",
-              "vaccinium",
-              "ribes",
-              "solanum",
-              "theobroma",
-              "crustacean",
-              "rubus",
-              "wheat",
-              "sheep",
-              "mollusca",
-              "fish",
-              "allium",
-              "glycine",
-              "brassica oleracea",
-              "vigna",
-              "oncorhynchus",
-              "vitis vinifera",
-              "salvia",
-              "apple",
-              "corn",
-              "camellia sinensis",
-              "flatfish",
-              "vitis",
-              "cinnamomum",
-              "cucurbitaceae"
+                            "cattle", "poacceae", "citrus", "grape", "prunus", "maize", "vaccinium", "ribes", "solanum", "theobroma", "crustacean", "rubus", "wheat", "sheep", "mollusca", "fish", "allium", "glycine", "brassica oleracea", "vigna", "oncorhynchus", "vitis vinifera", "salvia", "apple", "corn", "camellia sinensis", "flatfish", "vitis", "cinnamomum", "cucurbitaceae"
             ],
             "description": "Select one or more natural source names."
           }
@@ -1846,10 +1432,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Entity"
-              }
+                            "$ref": "#/definitions/Entity"
             }
           }
         },
@@ -1875,70 +1458,12 @@
             "type": "string",
             "collectionFormat": "multi",
             "enum": [
-              "grass",
-              "beer",
-              "orange",
-              "papaya",
-              "beans",
-              "egg",
-              "bakery",
-              "bread",
-              "bread-rye",
-              "bread-wheaten",
-              "bread-white",
-              "bread-wholewheat",
-              "wort",
-              "arrack",
-              "brandy",
-              "brandy-anise",
-              "brandy-apple",
-              "brandy-armagnac",
-              "brandy-blackberry",
-              "brandy-cherry",
-              "brandy-cognac",
-              "brandy-papaya",
-              "brandy-pear",
-              "brandy-plum",
-              "brandy-raspberry",
-              "brandy-weinbrand",
-              "gin",
-              "rum",
-              "whisky",
-              "whisky-bourbon"
+                            "grass", "beer", "orange", "papaya", "beans", "egg", "bakery", "bread", "bread-rye", "bread-wheaten", "bread-white", "bread-wholewheat", "wort", "arrack", "brandy", "brandy-anise", "brandy-apple", "brandy-armagnac", "brandy-blackberry", "brandy-cherry", "brandy-cognac", "brandy-papaya", "brandy-pear", "brandy-plum", "brandy-raspberry", "brandy-weinbrand", "gin", "rum", "whisky", "whisky-bourbon"
             ],
             "x-enum-values": [
-              "essentialoil",
-              "beverage-alcoholic",
-              "fruit",
-              "fruit",
-              "nutseed-legume",
-              "animalproduct",
-              "bakery",
-              "bakery",
-              "bakery",
-              "bakery",
-              "bakery",
-              "bakery",
-              "beverage",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic",
-              "beverage-alcoholic"
-            ],
-            "description": "Select an entity alias.\n\n### Valid `entity_alias` and `category` pairs:\n\n| entity_alias         | category           |\n|----------------------|--------------------|\n| grass                | essentialoil       |\n| beer                 | beverage-alcoholic |\n| orange               | fruit              |\n| papaya               | fruit              |\n| beans                | nutseed-legume     |\n| egg                  | animalproduct      |\n| bakery               | bakery             |\n| bread                | bakery             |\n| bread-rye            | bakery             |\n| bread-wheaten        | bakery             |\n| bread-white          | bakery             |\n| bread-wholewheat     | bakery             |\n| wort                 | beverage           |\n| arrack               | beverage-alcoholic |\n| brandy               | beverage-alcoholic |\n| brandy-anise         | beverage-alcoholic |\n| brandy-apple         | beverage-alcoholic |\n| brandy-armagnac      | beverage-alcoholic |\n| brandy-blackberry    | beverage-alcoholic |\n| brandy-cherry        | beverage-alcoholic |\n| brandy-cognac        | beverage-alcoholic |\n| brandy-papaya        | beverage-alcoholic |\n| brandy-pear          | beverage-alcoholic |\n| brandy-plum          | beverage-alcoholic |\n| brandy-raspberry     | beverage-alcoholic |\n| brandy-weinbrand     | beverage-alcoholic |\n| gin                  | beverage-alcoholic |\n| rum                  | beverage-alcoholic |\n| whisky               | beverage-alcoholic |\n| whisky-bourbon       | beverage-alcoholic |"
+                            "essentialoil", "beverage-alcoholic", "fruit", "fruit", "nutseed-legume", "animalproduct", "bakery", "bakery", "bakery", "bakery", "bakery", "bakery", "beverage", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic", "beverage-alcoholic"
+                        ],
+                        "description": "Select an entity alias."
           },
           {
             "name": "category",
@@ -1954,17 +1479,14 @@
               "bakery",
               "beverage"
             ],
-            "description": "Category of the ingredient. Must correspond correctly with the selected entity_alias (see above)."
+                        "description": "Category of the ingredient."
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Entity"
-              }
+                            "$ref": "#/definitions/Entity"
             }
           }
         },
@@ -1980,46 +1502,17 @@
         "tags": [
           "Entity Controller"
         ],
-        "alias": "Entities By Entity Alias Readable",
+                "alias": "Entities By Readable Name",
+                "description": "Get Ingredient by Readable Name",
         "parameters": [
           {
-            "alias": "Get  Ingredient by  Readable  Name",
             "name": "entity_alias_readable",
             "in": "query",
             "required": true,
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "grass",
-              "orange",
-              "beer",
-              "lemon",
-              "lime",
-              "papaya",
-              "beans",
-              "peanut",
-              "mustard",
-              "egg",
-              "bakery",
-              "bread",
-              "bread-rye",
-              "bread-wheaten",
-              "bread-white",
-              "bread-wholewheat",
-              "wort",
-              "arrack",
-              "brandy",
-              "brandy-anise",
-              "brandy-apple",
-              "brandy-armagnac",
-              "brandy-blackberry",
-              "brandy-cherry",
-              "brandy-cognac",
-              "brandy-papaya",
-              "brandy-pear",
-              "brandy-plum",
-              "brandy-raspberry",
-              "brandy-weinbrand"
+                            "grass", "orange", "beer", "lemon", "lime", "papaya", "beans", "peanut", "mustard", "egg", "bakery", "bread", "bread-rye", "bread-wheaten", "bread-white", "bread-wholewheat", "wort", "arrack", "brandy", "brandy-anise", "brandy-apple", "brandy-armagnac", "brandy-blackberry", "brandy-cherry", "brandy-cognac", "brandy-papaya", "brandy-pear", "brandy-plum", "brandy-raspberry", "brandy-weinbrand"
             ],
             "description": "Select one or more readable entity aliases."
           }
@@ -2028,10 +1521,7 @@
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Entity"
-              }
+                            "$ref": "#/definitions/Entity"
             }
           }
         },
@@ -2045,60 +1535,28 @@
     "api/food/by-alias": {
       "get": {
         "tags": [
-          "Entity Controller"
+                    "Food Pairing Controller"
         ],
-        "alias": "Entities By Entity Alias Readable",
+                "alias": "Flavor Pairings by Ingredient",
+                "description": "Get Flavor Pairings by Ingredient Name",
         "parameters": [
           {
-            "alias": "Get  Flavor  Pairings by  Ingredient  Name",
             "name": "food_pair",
             "in": "query",
             "required": true,
             "type": "string",
             "collectionFormat": "multi",
             "x-enum-values": [
-              "Mango",
-              "Orange",
-              "bakery products",
-              "bread",
-              "beer",
-              "brandy",
-              "apple brandy",
-              "blackberry brandy",
-              "japenese whisky",
-              "cherry brandy",
-              "raspberry brandy",
-              "gin",
-              "wholewheat bread",
-              "apple",
-              "Arabica coffee",
-              "green tea",
-              "sweetcorn",
-              "cider",
-              "roibos tea",
-              "Oats",
-              "Rice",
-              "Corn",
-              "Oats",
-              "Popcorn",
-              "barley",
-              "Malt",
-              "Sake",
-              "Coffee",
-              "Wort",
-              "wine"
-            ],
-            "description": "Select ingridient to get top 10 ingridients that have share most molecules with this ingridient"
+                            "Mango", "Orange", "bakery products", "bread", "beer", "brandy", "apple brandy", "blackberry brandy", "japenese whisky", "cherry brandy", "raspberry brandy", "gin", "wholewheat bread", "apple", "Arabica coffee", "green tea", "sweetcorn", "cider", "roibos tea", "Oats", "Rice", "Corn", "Oats", "Popcorn", "barley", "Malt", "Sake", "Coffee", "Wort", "wine"
+                        ],
+                        "description": "Select ingredient to get top 10 ingredients that share the most molecules."
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/components/schemas/Entity"
-              }
+                            "$ref": "#/definitions/Entity"
             }
           }
         },
@@ -2110,438 +1568,144 @@
       }
     }
   },
-  "components": {
-    "schemas": {
+    "definitions": {
       "FnProperty": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "botanicalName": {
-            "type": "string"
-          },
-          "botanicalFamily": {
-            "type": "string"
-          },
-          "synonyms": {
-            "type": "string"
-          },
-          "casNo": {
-            "type": "string"
-          },
-          "flNo": {
-            "type": "string"
-          },
-          "femaNo": {
-            "type": "number",
-            "format": "double"
-          },
-          "nasNo": {
-            "type": "string"
-          },
-          "coeNo": {
-            "type": "string"
-          },
-          "coeApproval": {
-            "type": "string"
-          },
-          "einecsNo": {
-            "type": "string"
-          },
-          "fda": {
-            "type": "string"
-          },
-          "femaGras": {
-            "type": "string"
-          },
-          "jecfaNo": {
-            "type": "string"
-          },
-          "jecfaStatus": {
-            "type": "string"
-          },
-          "additives": {
-            "type": "string"
-          },
-          "ifraCategory": {
-            "type": "string"
-          },
-          "reachNo": {
-            "type": "string"
-          },
-          "scentRefLibrary": {
-            "type": "string"
-          },
-          "fct": {
-            "type": "string"
-          },
-          "notes": {
-            "type": "string"
-          },
-          "derivatives": {
-            "type": "string"
-          },
-          "derivativeNames": {
-            "type": "string"
-          },
-          "note": {
-            "type": "string"
-          },
-          "foreignNames": {
-            "type": "string"
-          },
-          "essentialOilComposition": {
-            "type": "string"
-          },
-          "genusSpecies": {
-            "type": "string"
-          },
-          "composition": {
-            "type": "string"
-          },
-          "insNo": {
-            "type": "string"
-          },
-          "animalFamily": {
-            "type": "string"
-          },
-          "physicalChemicalCharacteristics": {
-            "type": "string"
-          },
-          "naturalOccurrence": {
-            "type": "string"
-          },
-          "tradeAssociationGuidelines": {
-            "type": "string"
-          },
-          "aromaThresholdValues": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "iofiCategorisation": {
-            "type": "string"
-          }
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "botanicalName": { "type": "string" },
+                "botanicalFamily": { "type": "string" },
+                "synonyms": { "type": "string" },
+                "casNo": { "type": "string" },
+                "flNo": { "type": "string" },
+                "femaNo": { "type": "number", "format": "double" },
+                "nasNo": { "type": "string" },
+                "coeNo": { "type": "string" },
+                "coeApproval": { "type": "string" },
+                "einecsNo": { "type": "string" },
+                "fda": { "type": "string" },
+                "femaGras": { "type": "string" },
+                "jecfaNo": { "type": "string" },
+                "jecfaStatus": { "type": "string" },
+                "additives": { "type": "string" },
+                "ifraCategory": { "type": "string" },
+                "reachNo": { "type": "string" },
+                "scentRefLibrary": { "type": "string" },
+                "fct": { "type": "string" },
+                "notes": { "type": "string" },
+                "derivatives": { "type": "string" },
+                "derivativeNames": { "type": "string" },
+                "note": { "type": "string" },
+                "foreignNames": { "type": "string" },
+                "essentialOilComposition": { "type": "string" },
+                "genusSpecies": { "type": "string" },
+                "composition": { "type": "string" },
+                "insNo": { "type": "string" },
+                "animalFamily": { "type": "string" },
+                "physicalChemicalCharacteristics": { "type": "string" },
+                "naturalOccurrence": { "type": "string" },
+                "tradeAssociationGuidelines": { "type": "string" },
+                "aromaThresholdValues": { "type": "string" },
+                "description": { "type": "string" },
+                "iofiCategorisation": { "type": "string" }
         }
       },
       "MoreProperty": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "pubchemId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfAtoms": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "molecularFormula": {
-            "type": "string"
-          },
-          "molecularComposition": {
-            "type": "string"
-          },
-          "molecularWeight": {
-            "type": "number",
-            "format": "double"
-          },
-          "molecularMass": {
-            "type": "number",
-            "format": "double"
-          },
-          "energy": {
-            "type": "number",
-            "format": "double"
-          },
-          "alogp": {
-            "type": "number",
-            "format": "double"
-          },
-          "logd": {
-            "type": "number",
-            "format": "double"
-          },
-          "molecularSolubility": {
-            "type": "number",
-            "format": "double"
-          },
-          "pka": {
-            "type": "string"
-          },
-          "numberOfAromaticBonds": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfAromaticRings": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "hbaCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "hbdCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfHAcceptor": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfHAcceptorLipinski": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfHDonor": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfHDonorLipinski": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numberOfHBonds": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numRings": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numRotatableBonds": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "surfaceArea": {
-            "type": "number",
-            "format": "double"
-          },
-          "molecularSasa": {
-            "type": "number",
-            "format": "double"
-          },
-          "radiusOfGyration": {
-            "type": "number",
-            "format": "double"
-          },
-          "molecular3dSasa": {
-            "type": "number",
-            "format": "double"
-          }
+                "id": { "type": "string" },
+                "pubchemId": { "type": "integer", "format": "int32" },
+                "numberOfAtoms": { "type": "integer", "format": "int32" },
+                "molecularFormula": { "type": "string" },
+                "molecularComposition": { "type": "string" },
+                "molecularWeight": { "type": "number", "format": "double" },
+                "molecularMass": { "type": "number", "format": "double" },
+                "energy": { "type": "number", "format": "double" },
+                "alogp": { "type": "number", "format": "double" },
+                "logd": { "type": "number", "format": "double" },
+                "molecularSolubility": { "type": "number", "format": "double" },
+                "pka": { "type": "string" },
+                "numberOfAromaticBonds": { "type": "integer", "format": "int32" },
+                "numberOfAromaticRings": { "type": "integer", "format": "int32" },
+                "hbaCount": { "type": "integer", "format": "int32" },
+                "hbdCount": { "type": "integer", "format": "int32" },
+                "numberOfHAcceptor": { "type": "integer", "format": "int32" },
+                "numberOfHAcceptorLipinski": { "type": "integer", "format": "int32" },
+                "numberOfHDonor": { "type": "integer", "format": "int32" },
+                "numberOfHDonorLipinski": { "type": "integer", "format": "int32" },
+                "numberOfHBonds": { "type": "integer", "format": "int32" },
+                "numRings": { "type": "integer", "format": "int32" },
+                "numRotatableBonds": { "type": "integer", "format": "int32" },
+                "surfaceArea": { "type": "number", "format": "double" },
+                "molecularSasa": { "type": "number", "format": "double" },
+                "radiusOfGyration": { "type": "number", "format": "double" },
+                "molecular3dSasa": { "type": "number", "format": "double" }
         }
       },
       "Molecule": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "pubchemId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "iupacName": {
-            "type": "string"
-          },
-          "commonName": {
-            "type": "string"
-          },
-          "smile": {
-            "type": "string"
-          },
-          "molecularWeight": {
-            "type": "number",
-            "format": "double"
-          },
-          "hbdCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "hbaCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "numRotatableBonds": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "complexity": {
-            "type": "number",
-            "format": "double"
-          },
-          "topologicalPolarSurfaceArea": {
-            "type": "number",
-            "format": "double"
-          },
-          "monoisotopicMass": {
-            "type": "number",
-            "format": "double"
-          },
-          "exactMass": {
-            "type": "number",
-            "format": "double"
-          },
-          "xlogp": {
-            "type": "number",
-            "format": "double"
-          },
-          "charge": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "heavyAtomCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "atomStereoCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "definedAtomStereoCenterCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "undefinedAtomStereoCenterCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "bondStereoCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "definedBondStereoCenterCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "undefinedBondStereoCenterCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "isotopeAtomCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "covalentlyBondedUnitCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "casId": {
-            "type": "string"
-          },
-          "femaNumber": {
-            "type": "string"
-          },
-          "femaFlavorProfile": {
-            "type": "string"
-          },
-          "odor": {
-            "type": "string"
-          },
-          "taste": {
-            "type": "string"
-          },
-          "functionalGroups": {
-            "type": "string"
-          },
-          "inchi": {
-            "type": "string"
-          },
-          "volume3d": {
-            "type": "number",
-            "format": "double"
-          },
-          "foodDbFlavorProfile": {
-            "type": "string"
-          },
-          "superSweet": {
-            "type": "string"
-          },
-          "bitter": {
-            "type": "number",
-            "format": "double"
-          },
-          "superSweetDbId": {
-            "type": "number",
-            "format": "double"
-          },
-          "bitterDbId": {
-            "type": "number",
-            "format": "double"
-          },
-          "foodDbId": {
-            "type": "string"
-          },
-          "flavorNetId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "fenoroliAndOs": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "natural": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "unknownNatural": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "synthetic": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "flavorProfile": {
-            "type": "string"
-          }
+                "id": { "type": "string" },
+                "pubchemId": { "type": "integer", "format": "int32" },
+                "iupacName": { "type": "string" },
+                "commonName": { "type": "string" },
+                "smile": { "type": "string" },
+                "molecularWeight": { "type": "number", "format": "double" },
+                "hbdCount": { "type": "integer", "format": "int32" },
+                "hbaCount": { "type": "integer", "format": "int32" },
+                "numRotatableBonds": { "type": "integer", "format": "int32" },
+                "complexity": { "type": "number", "format": "double" },
+                "topologicalPolarSurfaceArea": { "type": "number", "format": "double" },
+                "monoisotopicMass": { "type": "number", "format": "double" },
+                "exactMass": { "type": "number", "format": "double" },
+                "xlogp": { "type": "number", "format": "double" },
+                "charge": { "type": "integer", "format": "int32" },
+                "heavyAtomCount": { "type": "integer", "format": "int32" },
+                "atomStereoCount": { "type": "integer", "format": "int32" },
+                "definedAtomStereoCenterCount": { "type": "integer", "format": "int32" },
+                "undefinedAtomStereoCenterCount": { "type": "integer", "format": "int32" },
+                "bondStereoCount": { "type": "integer", "format": "int32" },
+                "definedBondStereoCenterCount": { "type": "integer", "format": "int32" },
+                "undefinedBondStereoCenterCount": { "type": "integer", "format": "int32" },
+                "isotopeAtomCount": { "type": "integer", "format": "int32" },
+                "covalentlyBondedUnitCount": { "type": "integer", "format": "int32" },
+                "casId": { "type": "string" },
+                "femaNumber": { "type": "string" },
+                "femaFlavorProfile": { "type": "string" },
+                "odor": { "type": "string" },
+                "taste": { "type": "string" },
+                "functionalGroups": { "type": "string" },
+                "inchi": { "type": "string" },
+                "volume3d": { "type": "number", "format": "double" },
+                "foodDbFlavorProfile": { "type": "string" },
+                "superSweet": { "type": "string" },
+                "bitter": { "type": "number", "format": "double" },
+                "superSweetDbId": { "type": "number", "format": "double" },
+                "bitterDbId": { "type": "number", "format": "double" },
+                "foodDbId": { "type": "string" },
+                "flavorNetId": { "type": "integer", "format": "int32" },
+                "fenoroliAndOs": { "type": "integer", "format": "int32" },
+                "natural": { "type": "integer", "format": "int32" },
+                "unknownNatural": { "type": "integer", "format": "int32" },
+                "synthetic": { "type": "integer", "format": "int32" },
+                "flavorProfile": { "type": "string" }
         }
       },
       "Entity": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "entityId": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "category": {
-            "type": "string"
-          },
-          "categoryReadable": {
-            "type": "string"
-          },
-          "entityAlias": {
-            "type": "string"
-          },
-          "entityAliasBasket": {
-            "type": "string"
-          },
-          "entityAliasReadable": {
-            "type": "string"
-          },
-          "entityAliasSynonyms": {
-            "type": "string"
-          },
-          "entityAliasUrl": {
-            "type": "string"
-          },
-          "naturalSourceName": {
-            "type": "string"
-          },
-          "naturalSourceUrl": {
-            "type": "string"
-          }
-        }
+                "id": { "type": "string" },
+                "entityId": { "type": "integer", "format": "int32" },
+                "category": { "type": "string" },
+                "categoryReadable": { "type": "string" },
+                "entityAlias": { "type": "string" },
+                "entityAliasBasket": { "type": "string" },
+                "entityAliasReadable": { "type": "string" },
+                "entityAliasSynonyms": { "type": "string" },
+                "entityAliasUrl": { "type": "string" },
+                "naturalSourceName": { "type": "string" },
+                "naturalSourceUrl": { "type": "string" }
       }
     }
   },

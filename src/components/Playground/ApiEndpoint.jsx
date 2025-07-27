@@ -430,6 +430,32 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
     };
   };
 
+  // Determine the appropriate decimal precision based on min/max values
+  const getDecimalPrecision = (min, max) => {
+    // Convert to strings to check decimal places
+    const minStr = min.toString();
+    const maxStr = max.toString();
+    
+    // Check if either has a decimal point
+    const minDecimals = minStr.includes('.') ? minStr.split('.')[1].length : 0;
+    const maxDecimals = maxStr.includes('.') ? maxStr.split('.')[1].length : 0;
+    
+    // Use the maximum precision from either value, up to 4 decimal places
+    return Math.min(Math.max(minDecimals, maxDecimals), 4);
+  };
+
+  // Format a number with the appropriate decimal precision
+  const formatWithPrecision = (value, min, max) => {
+    if (value === '' || value === null || value === undefined) return '';
+    
+    // Ensure value is a number
+    const numValue = typeof value === 'string' ? parseFloat(value) : value;
+    if (isNaN(numValue)) return '';
+    
+    const precision = getDecimalPrecision(min, max);
+    return precision > 0 ? numValue.toFixed(precision) : Math.round(numValue).toString();
+  };
+
   // Handle field parameter which has different enum values based on the endpoint
   const getEnumValuesForField = (paramName) => {
     // First check if the parameter has x-enum-values
@@ -597,9 +623,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       const distanceToMax = Math.abs(percentPosition - maxPercent);
 
       if (distanceToMin <= distanceToMax) {
-        handleParamChange('minEnergy', value.toString());
+        handleParamChange('minEnergy', formatWithPrecision(value, minPossible, maxPossible));
       } else {
-        handleParamChange('maxEnergy', value.toString());
+        handleParamChange('maxEnergy', formatWithPrecision(value, minPossible, maxPossible));
       }
     };
 
@@ -625,7 +651,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
 
           // Only update if value has changed significantly to avoid unnecessary renders
           if (Math.abs(newValue - currentMinValue) > (range / 1000)) {
-            handleParamChange('minEnergy', newValue.toString());
+            handleParamChange('minEnergy', formatWithPrecision(newValue, minPossible, maxPossible));
           }
         });
       };
@@ -661,7 +687,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
 
           // Only update if value has changed significantly to avoid unnecessary renders
           if (Math.abs(newValue - currentMaxValue) > (range / 1000)) {
-            handleParamChange('maxEnergy', newValue.toString());
+            handleParamChange('maxEnergy', formatWithPrecision(newValue, minPossible, maxPossible));
           }
         });
       };
@@ -705,8 +731,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 value={paramValues['minEnergy'] || ''}
                 onChange={(e) => {
                   const newMin = parseFloat(e.target.value);
-                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
-                    handleParamChange('minEnergy', e.target.value);
+                  if (e.target.value === '') {
+                    handleParamChange('minEnergy', '');
+                  } else if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
+                    handleParamChange('minEnergy', formatWithPrecision(newMin, minPossible, maxPossible));
                   }
                 }}
                 placeholder="Min"
@@ -729,8 +757,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 value={paramValues['maxEnergy'] || ''}
                 onChange={(e) => {
                   const newMax = parseFloat(e.target.value);
-                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
-                    handleParamChange('maxEnergy', e.target.value);
+                  if (e.target.value === '') {
+                    handleParamChange('maxEnergy', '');
+                  } else if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
+                    handleParamChange('maxEnergy', formatWithPrecision(newMax, minPossible, maxPossible));
                   }
                 }}
                 placeholder="Max"
@@ -770,8 +800,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
 
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
-            <span>{minPossible}</span>
-            <span>{maxPossible}</span>
+            <span>{formatWithPrecision(minPossible, minPossible, maxPossible)}</span>
+            <span>{formatWithPrecision(maxPossible, minPossible, maxPossible)}</span>
           </div>
 
           {(hasMinError || hasMaxError) && (
@@ -818,9 +848,9 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
       const distanceToMax = Math.abs(percentPosition - maxPercent);
 
       if (distanceToMin <= distanceToMax) {
-        handleParamChange(minParam.name, value.toString());
+        handleParamChange(minParam.name, formatWithPrecision(value, minPossible, maxPossible));
       } else {
-        handleParamChange(maxParam.name, value.toString());
+        handleParamChange(maxParam.name, formatWithPrecision(value, minPossible, maxPossible));
       }
     };
 
@@ -846,7 +876,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
 
           // Only update if value has changed significantly to avoid unnecessary renders
           if (Math.abs(newValue - currentMinValue) > (range / 1000)) {
-            handleParamChange(minParam.name, newValue.toString());
+            handleParamChange(minParam.name, formatWithPrecision(newValue, minPossible, maxPossible));
           }
         });
       };
@@ -882,7 +912,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
 
           // Only update if value has changed significantly to avoid unnecessary renders
           if (Math.abs(newValue - currentMaxValue) > (range / 1000)) {
-            handleParamChange(maxParam.name, newValue.toString());
+            handleParamChange(maxParam.name, formatWithPrecision(newValue, minPossible, maxPossible));
           }
         });
       };
@@ -926,8 +956,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 value={paramValues[minParam.name] || ''}
                 onChange={(e) => {
                   const newMin = parseFloat(e.target.value);
-                  if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
-                    handleParamChange(minParam.name, e.target.value);
+                  if (e.target.value === '') {
+                    handleParamChange(minParam.name, '');
+                  } else if (!isNaN(newMin) && (isNaN(currentMaxValue) || newMin <= currentMaxValue)) {
+                    handleParamChange(minParam.name, formatWithPrecision(newMin, minPossible, maxPossible));
                   }
                 }}
                 placeholder="Min"
@@ -950,8 +982,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 value={paramValues[maxParam.name] || ''}
                 onChange={(e) => {
                   const newMax = parseFloat(e.target.value);
-                  if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
-                    handleParamChange(maxParam.name, e.target.value);
+                  if (e.target.value === '') {
+                    handleParamChange(maxParam.name, '');
+                  } else if (!isNaN(newMax) && (isNaN(currentMinValue) || newMax >= currentMinValue)) {
+                    handleParamChange(maxParam.name, formatWithPrecision(newMax, minPossible, maxPossible));
                   }
                 }}
                 placeholder="Max"
@@ -991,8 +1025,8 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
 
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-1">
-            <span>{minPossible}</span>
-            <span>{maxPossible}</span>
+            <span>{formatWithPrecision(minPossible, minPossible, maxPossible)}</span>
+            <span>{formatWithPrecision(maxPossible, minPossible, maxPossible)}</span>
           </div>
 
           {(hasMinError || hasMaxError) && (
@@ -1184,8 +1218,10 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
               onChange={(e) => {
                 const value = e.target.value;
                 const numValue = parseInt(value, 10);
-                if (value === '' || (numValue >= minLimit && numValue <= maxLimit)) {
-                  handleParamChange(paramName, value);
+                if (value === '') {
+                  handleParamChange(paramName, '');
+                } else if (numValue >= minLimit && numValue <= maxLimit) {
+                  handleParamChange(paramName, formatWithPrecision(numValue, minLimit, maxLimit));
                 }
               }}
               placeholder="Enter limit"
@@ -1196,7 +1232,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-600 dark:text-gray-400">{minLimit}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(minLimit, minLimit, maxLimit)}</span>
             <div className="relative w-full">
               <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
               <div
@@ -1208,7 +1244,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 min={minLimit}
                 max={maxLimit}
                 value={currentValue}
-                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                onChange={(e) => handleParamChange(paramName, formatWithPrecision(e.target.value, minLimit, maxLimit))}
                 className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
                 style={{
                   WebkitAppearance: 'none',
@@ -1216,7 +1252,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 }}
               />
             </div>
-            <span className="text-xs text-gray-600 dark:text-gray-400">{maxLimit}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(maxLimit, minLimit, maxLimit)}</span>
           </div>
 
           {hasError && (
@@ -1263,7 +1299,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
                   : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
-              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              onChange={(e) => handleParamChange(paramName, formatWithPrecision(e.target.value, min, max))}
               placeholder={param.example || `Enter ${paramName}`}
             />
             {/* <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
@@ -1272,7 +1308,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-600 dark:text-gray-400">{min.toFixed(2)}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(min, min, max)}</span>
             <div className="relative w-full">
               <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
               <div
@@ -1285,7 +1321,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 max={max}
                 step={(max - min) / 100}
                 value={currentValue}
-                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                onChange={(e) => handleParamChange(paramName, formatWithPrecision(e.target.value, min, max))}
                 className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
                 style={{
                   WebkitAppearance: 'none',
@@ -1293,7 +1329,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 }}
               />
             </div>
-            <span className="text-xs text-gray-600 dark:text-gray-400">{max.toFixed(2)}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(max, min, max)}</span>
           </div>
 
           {hasError && (
@@ -1341,16 +1377,16 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                   ? 'border-red-300 focus:ring-red-500 focus:border-red-500 dark:border-red-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-red-500 dark:focus:border-red-600'
                   : 'border-gray-300 focus:ring-indigo-500 focus:border-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:focus:ring-indigo-400 dark:focus:border-indigo-400'}`}
               value={paramValues[paramName] || ''}
-              onChange={(e) => handleParamChange(paramName, e.target.value)}
+              onChange={(e) => handleParamChange(paramName, formatWithPrecision(e.target.value, sliderDefaults.min, sliderDefaults.max))}
               placeholder={param.example || `Enter ${paramName}`}
             />
             <span className="text-xs text-gray-500 dark:text-gray-400 ml-2">
-              {sliderDefaults.min} - {sliderDefaults.max}
+              {formatWithPrecision(sliderDefaults.min, sliderDefaults.min, sliderDefaults.max)} - {formatWithPrecision(sliderDefaults.max, sliderDefaults.min, sliderDefaults.max)}
             </span>
           </div>
 
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-600 dark:text-gray-400">{sliderDefaults.min}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(sliderDefaults.min, sliderDefaults.min, sliderDefaults.max)}</span>
             <div className="relative w-full">
               <div className="absolute top-1/2 left-0 right-0 -mt-1 h-2 bg-gray-200 dark:bg-gray-600 rounded-lg"></div>
               <div
@@ -1362,7 +1398,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 min={sliderDefaults.min}
                 max={sliderDefaults.max}
                 value={currentValue}
-                onChange={(e) => handleParamChange(paramName, e.target.value)}
+                onChange={(e) => handleParamChange(paramName, formatWithPrecision(e.target.value, sliderDefaults.min, sliderDefaults.max))}
                 className="relative w-full h-2 bg-transparent appearance-none cursor-pointer z-10"
                 style={{
                   WebkitAppearance: 'none',
@@ -1370,7 +1406,7 @@ const ApiEndpointEnhanced = ({ path, method, spec, apiKey, onApiKeyChange, onTry
                 }}
               />
             </div>
-            <span className="text-xs text-gray-600 dark:text-gray-400">{sliderDefaults.max}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{formatWithPrecision(sliderDefaults.max, sliderDefaults.min, sliderDefaults.max)}</span>
           </div>
 
           {hasError && (

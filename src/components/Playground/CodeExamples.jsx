@@ -481,18 +481,14 @@ const CodeExamples = ({ path, method, parameters, requiresAuth, apiKey, spec, is
                 )}
               </h3>
 
-              {/* Hardcoded Status Codes */}
-              <div className="flex items-center gap-1 text-xs">
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-green-600 text-green-100">
+              <div className="flex items-center gap-2 text-xs">
+                <span className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-green-500 text-white">
                   200 OK
                 </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-yellow-600 text-yellow-100">
-                  400 Bad Request
-                </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-yellow-600 text-yellow-100">
+                <span className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-amber-500 text-white">
                   404 Not Found
                 </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium bg-red-600 text-red-100">
+                <span className="inline-flex items-center px-2 py-0.5 rounded font-medium bg-red-500 text-white">
                   500 Server Error
                 </span>
               </div>
