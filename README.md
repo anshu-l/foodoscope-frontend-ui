@@ -541,10 +541,10 @@ npm install
 ## 👨‍💻 Team
 
 ### Development Team
-- **Kanishka Saraswat** - Lead Developer
+- **Kanishka Saraswat** - Lead Frontend Developer
 - **Harish Hatmode** - Frontend Developer
-- **Nakul Panwar** - UI/UX Designer
-- **Ravi Gupta** - Backend Integration
+- **Nakul Panwar** - Frontend Developer
+- **Ravi Gupta** - Full Stack Developer
 
 
 ---
