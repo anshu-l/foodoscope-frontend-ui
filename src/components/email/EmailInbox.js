@@ -19,7 +19,22 @@ import {
 import { Modal, Button } from 'flowbite-react';
 import { deleteContact, bulkDeleteContacts, deleteDeveloperContact, bulkDeleteDeveloperContacts } from '../../api/adminService';
 
-const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail, emailType }) => {
+const EmailInbox = ({ 
+  title, 
+  emails, 
+  setEmails, 
+  onReply, 
+  onUpdateEmail, 
+  emailType,
+  // Pagination props
+  currentPage = 1,
+  setCurrentPage,
+  pageSize = 20,
+  setPageSize,
+  totalEmails = 0,
+  totalPages = 0,
+  isServerSidePagination = false
+}) => {
   const [selectedEmails, setSelectedEmails] = useState([]);
   const [activeEmail, setActiveEmail] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -409,6 +424,7 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail, emailTyp
               <p className="mt-2 text-gray-400 text-sm">No emails found</p>
             </div>
           )}
+          
         </div>
 
         {activeEmail ? (
@@ -500,6 +516,141 @@ const EmailInbox = ({ title, emails, setEmails, onReply, onUpdateEmail, emailTyp
           </div>
         )}
       </div>
+
+      {/* Pagination - Fixed at bottom of entire component */}
+      {isServerSidePagination && totalEmails > 0 && (
+        <div className="border-t border-gray-700 p-4 bg-[#28292B] mt-auto">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-4">
+              <span className="text-sm text-gray-400">
+                Showing {(currentPage - 1) * pageSize + 1} to {Math.min(currentPage * pageSize, totalEmails)} of {totalEmails} emails
+              </span>
+              {setPageSize && (
+                <div className="flex items-center space-x-2">
+                  <label className="text-sm text-gray-400">Show:</label>
+                  <select
+                    value={pageSize}
+                    onChange={(e) => {
+                      setPageSize(Number(e.target.value));
+                      setCurrentPage(1); // Reset to first page when changing page size
+                    }}
+                    className="px-2 py-1 rounded border border-gray-600 bg-[#1E1F21] text-gray-300 text-sm"
+                  >
+                    <option value={10}>10</option>
+                    <option value={20}>20</option>
+                    <option value={50}>50</option>
+                    <option value={100}>100</option>
+                  </select>
+                  <span className="text-sm text-gray-400">per page</span>
+                </div>
+              )}
+            </div>
+            <div className="flex space-x-1">
+              <button
+                onClick={() => {
+                  setCurrentPage(Math.max(1, currentPage - 1));
+                }}
+                disabled={currentPage === 1}
+                className="px-3 py-1.5 rounded-lg bg-[#1E1F21] border border-gray-600 text-gray-300 hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              >
+                Previous
+              </button>
+              
+              {(() => {
+                const getPageNumbers = () => {
+                  const pages = [];
+                  const totalPageCount = totalPages;
+                  
+                  if (totalPageCount <= 7) {
+                    // Show all pages if total is 7 or less
+                    for (let i = 1; i <= totalPageCount; i++) {
+                      pages.push(i);
+                    }
+                  } else {
+                    // Always show first page
+                    pages.push(1);
+                    
+                    if (currentPage <= 4) {
+                      // Show pages 2, 3, 4, 5, ..., last
+                      for (let i = 2; i <= 5; i++) {
+                        pages.push(i);
+                      }
+                      if (totalPageCount > 6) {
+                        pages.push('...');
+                      }
+                    } else if (currentPage >= totalPageCount - 3) {
+                      // Show 1, ..., last-4, last-3, last-2, last-1, last
+                      if (totalPageCount > 6) {
+                        pages.push('...');
+                      }
+                      for (let i = totalPageCount - 4; i <= totalPageCount - 1; i++) {
+                        if (i > 1) pages.push(i);
+                      }
+                    } else {
+                      // Show 1, ..., current-1, current, current+1, ..., last
+                      if (currentPage > 3) {
+                        pages.push('...');
+                      }
+                      for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+                        if (i > 1 && i < totalPageCount) pages.push(i);
+                      }
+                      if (currentPage < totalPageCount - 2) {
+                        pages.push('...');
+                      }
+                    }
+                    
+                    // Always show last page
+                    if (totalPageCount > 1) {
+                      pages.push(totalPageCount);
+                    }
+                  }
+                  
+                  return pages;
+                };
+
+                return getPageNumbers().map((pageNum, idx) => {
+                  if (pageNum === '...') {
+                    return (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        className="px-3 py-1.5 text-gray-400"
+                      >
+                        ...
+                      </span>
+                    );
+                  }
+                  
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => {
+                        setCurrentPage(pageNum);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg transition-colors ${
+                        pageNum === currentPage
+                          ? "bg-blue-600 text-white"
+                          : "bg-[#1E1F21] border border-gray-600 text-gray-300 hover:bg-gray-700"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                });
+              })()}
+              
+              <button
+                onClick={() => {
+                  setCurrentPage(Math.min(totalPages, currentPage + 1));
+                }}
+                disabled={currentPage === totalPages}
+                className="px-3 py-1.5 rounded-lg bg-[#1E1F21] border border-gray-600 text-gray-300 hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

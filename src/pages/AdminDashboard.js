@@ -62,18 +62,34 @@ const AdminDashboard = () => {
   const [users, setUsers] = useState([]); // list of users
   const [apisList, setApisList] = useState([]); // list of apis
   const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20); // users per page
+  const [totalUsers, setTotalUsers] = useState(0); // total users count from API
+  const [totalPages, setTotalPages] = useState(0); // total pages from API
+  
+  // Email pagination states
+  const [subscriptionCurrentPage, setSubscriptionCurrentPage] = useState(1);
+  const [subscriptionPageSize, setSubscriptionPageSize] = useState(20);
+  const [subscriptionTotalEmails, setSubscriptionTotalEmails] = useState(0);
+  const [subscriptionTotalPages, setSubscriptionTotalPages] = useState(0);
+  
+  const [inquiryCurrentPage, setInquiryCurrentPage] = useState(1);
+  const [inquiryPageSize, setInquiryPageSize] = useState(20);
+  const [inquiryTotalEmails, setInquiryTotalEmails] = useState(0);
+  const [inquiryTotalPages, setInquiryTotalPages] = useState(0);
+  
   const [metricsStatus, setMetricsStatus] = useState(null); 
   const [dashboardStats, setDashboardStats] = useState({
-    totalUsers: 1958,
+    totalUsers: 0,
     totalUsersChange: 12,
-    paidUsers: 302,
+    paidUsers: 0,
     paidUsersChange: 8,
-    activeUsers: 1652,
+    activeUsers: 0,
     activeUsersChange: 15
   });
   const [dateRange, setDateRange] = useState("16 May 2025 - 23 May 2025");
   const [replyToEmail, setReplyToEmail] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isPageLoading, setIsPageLoading] = useState(false);
   
 
   // Sample email data (will be replaced with API data)
@@ -118,10 +134,10 @@ const AdminDashboard = () => {
     }
   };
 
-  const fetchSubscriptionEmails = async () => {
+  const fetchSubscriptionEmails = async (page = 1, pageSize = 20) => {
     try {
-      // Use the new admin service endpoint for developers
-      const response = await adminService.getAllDevelopers(1, 50); // Get more items at once
+      // Use the new admin service endpoint for developers with pagination
+      const response = await adminService.getAllDevelopers(page, pageSize);
       
       // Transform the data into the format our EmailInbox component expects
       const formattedEmails = Array.isArray(response.data) ? response.data.map((contact) => ({
@@ -138,11 +154,19 @@ const AdminDashboard = () => {
         _id: contact._id // Keep the original ID
       })) : [];
       
+      // Set pagination metadata
+      const totalCount = response.totalCount || response.total || formattedEmails.length;
+      const calculatedTotalPages = Math.ceil(totalCount / pageSize);
+      
       setSubscriptionEmails(formattedEmails);
+      setSubscriptionTotalEmails(totalCount);
+      setSubscriptionTotalPages(calculatedTotalPages);
+      
+      return { emails: formattedEmails, totalCount, totalPages: calculatedTotalPages };
     } catch (error) {
       console.error("Error fetching developer contacts:", error);
       // Fall back to sample data if API fails
-      setSubscriptionEmails([
+      const sampleEmails = [
         {
           id: "sample1",
           from: "John Smith",
@@ -155,14 +179,18 @@ const AdminDashboard = () => {
           contactNumber: "+1234567890",
           organisationName: "Tech Solutions Inc."
         }
-      ]);
+      ];
+      setSubscriptionEmails(sampleEmails);
+      setSubscriptionTotalEmails(1);
+      setSubscriptionTotalPages(1);
+      return { emails: sampleEmails, totalCount: 1, totalPages: 1 };
     }
   };
 
-  const fetchInquiryEmails = async () => {
+  const fetchInquiryEmails = async (page = 1, pageSize = 20) => {
     try {
-      // Use the new admin service endpoint for contacts
-      const response = await adminService.getAllContacts(1, 50); // Get more items at once
+      // Use the new admin service endpoint for contacts with pagination
+      const response = await adminService.getAllContacts(page, pageSize);
       
       // Transform the data into the format our EmailInbox component expects
       const formattedEmails = Array.isArray(response.data) ? response.data.map((inquiry) => ({
@@ -177,11 +205,19 @@ const AdminDashboard = () => {
         _id: inquiry._id // Keep the original ID
       })) : [];
       
+      // Set pagination metadata
+      const totalCount = response.totalCount || response.total || formattedEmails.length;
+      const calculatedTotalPages = Math.ceil(totalCount / pageSize);
+      
       setInquiryEmails(formattedEmails);
+      setInquiryTotalEmails(totalCount);
+      setInquiryTotalPages(calculatedTotalPages);
+      
+      return { emails: formattedEmails, totalCount, totalPages: calculatedTotalPages };
     } catch (error) {
       console.error("Error fetching contact inquiries:", error);
       // Fall back to sample data if API fails
-      setInquiryEmails([
+      const sampleEmails = [
         {
           id: "sample1",
           from: "Test User",
@@ -192,21 +228,33 @@ const AdminDashboard = () => {
           read: false,
           important: false
         }
-      ]);
+      ];
+      setInquiryEmails(sampleEmails);
+      setInquiryTotalEmails(1);
+      setInquiryTotalPages(1);
+      return { emails: sampleEmails, totalCount: 1, totalPages: 1 };
     }
   };
 
-  const fetchUsers = async () => {
-    // fetches the list of users that have registered on the platform
+  const fetchUsers = async (page = 1, pageSize = 20, isPageChange = false) => {
+    // fetches the list of users that have registered on the platform with server-side pagination
     try {
-      setIsLoading(true);
+      if (isPageChange) {
+        setIsPageLoading(true);
+      } else {
+        setIsLoading(true);
+      }
       const token = await getToken();
       
       // Skip the API call if there's no valid token
       if (!token || token === 0) {
         console.log("No valid token available");
-        setIsLoading(false);
-        return;
+        if (isPageChange) {
+          setIsPageLoading(false);
+        } else {
+          setIsLoading(false);
+        }
+        return { users: [], totalCount: 0, totalPages: 0 };
       }
       
       const result = await axios.get("/users", {
@@ -214,26 +262,44 @@ const AdminDashboard = () => {
           Authorization: `Bearer ${token}`,
         },
         params: {
-          pageSize: 50, // Get more users at once to handle pagination better
-          page: 1,      // Always get the first page to load all users
+          pageSize: pageSize,
+          page: page,
         },
       });
 
       // Don't filter out admin users as we want to show all users
-      setUsers(result.data.users || []);
+      const fetchedUsers = result.data.users || [];
+      const totalCount = result.data.totalCount || result.data.total || fetchedUsers.length;
+      const calculatedTotalPages = Math.ceil(totalCount / pageSize);
       
-      // Calculate user statistics for dashboard
-      const allUsers = result.data.users || [];
-      const activeUsers = allUsers.filter(user => user.verified).length;
-      const paidUsers = allUsers.filter(user => user.plan === 1 || user.plan === 2).length;
+      setUsers(fetchedUsers);
+      setTotalUsers(totalCount);
+      setTotalPages(calculatedTotalPages);
       
-      // Update dashboard stats with real data
-      setDashboardStats(prev => ({
-        ...prev,
-        totalUsers: allUsers.length,
-        activeUsers: activeUsers,
-        paidUsers: paidUsers
-      }));
+      // For dashboard stats, we need to get overall statistics
+      // We'll make a separate call for stats or use the provided totals
+      if (result.data.stats) {
+        setDashboardStats(prev => ({
+          ...prev,
+          totalUsers: result.data.stats.totalUsers || totalCount,
+          activeUsers: result.data.stats.activeUsers || 0,
+          paidUsers: result.data.stats.paidUsers || 0
+        }));
+      } else {
+        // If no stats provided, calculate from current page data (partial data)
+        const activeUsers = fetchedUsers.filter(user => user.verified).length;
+        const paidUsers = fetchedUsers.filter(user => user.plan === 1 || user.plan === 2).length;
+        
+        setDashboardStats(prev => ({
+          ...prev,
+          totalUsers: totalCount,
+          // Note: These will be inaccurate as they're based on current page only
+          activeUsers: page === 1 ? activeUsers : prev.activeUsers,
+          paidUsers: page === 1 ? paidUsers : prev.paidUsers
+        }));
+      }
+      
+      return { users: fetchedUsers, totalCount, totalPages: calculatedTotalPages };
     } catch (error) {
       console.error("Error fetching users:", error);
       if (error.response?.status === 401) {
@@ -241,8 +307,13 @@ const AdminDashboard = () => {
       }
       // Set empty users array to prevent undefined errors
       setUsers([]);
+      return { users: [], totalCount: 0, totalPages: 0 };
     } finally {
-      setIsLoading(false);
+      if (isPageChange) {
+        setIsPageLoading(false);
+      } else {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -276,7 +347,7 @@ const AdminDashboard = () => {
   };
 
   // Handle updates for all data
-  const handleUpdates = async () => {
+  const handleUpdates = async (resetToFirstPage = false) => {
     try {
       setIsLoading(true);
       // Only fetch data if user is authenticated
@@ -286,13 +357,16 @@ const AdminDashboard = () => {
         return;
       }
       
-      await fetchUsers();
+      const pageToFetch = resetToFirstPage ? 1 : currentPage;
+      if (resetToFirstPage) {
+        setCurrentPage(1);
+      }
+      
+      await fetchUsers(pageToFetch, pageSize);
       await fetchApiList();
-      await fetchSubscriptionEmails();
-      await fetchInquiryEmails();
+      await fetchSubscriptionEmails(subscriptionCurrentPage, subscriptionPageSize);
+      await fetchInquiryEmails(inquiryCurrentPage, inquiryPageSize);
       await fetchMetricsStatus();
-      // Reset to first page after refresh
-      setCurrentPage(1);
     } catch (error) {
       console.error("Error updating data:", error);
     } finally {
@@ -330,10 +404,10 @@ const AdminDashboard = () => {
         }
         
         setIsLoading(true);
-        await fetchUsers();
+        await fetchUsers(1, pageSize); // Start with page 1
         await fetchApiList();
-        await fetchSubscriptionEmails();
-        await fetchInquiryEmails();
+        await fetchSubscriptionEmails(1, subscriptionPageSize); // Start with page 1
+        await fetchInquiryEmails(1, inquiryPageSize); // Start with page 1
         await fetchMetricsStatus();
       } catch (error) {
         // Handle errors silently
@@ -351,7 +425,7 @@ const AdminDashboard = () => {
       try {
         // Only fetch if we have a valid page and the component is mounted
         if (currentPage > 0) {
-          await fetchUsers();
+          await fetchUsers(currentPage, pageSize, true); // isPageChange = true
         }
       } catch (error) {
         console.error("Error loading users for page:", error);
@@ -359,7 +433,37 @@ const AdminDashboard = () => {
     };
     
     loadUsers();
-  }, [currentPage]);
+  }, [currentPage, pageSize]);
+
+  // fetch subscription emails on page change
+  useEffect(() => {
+    const loadSubscriptionEmails = async () => {
+      try {
+        if (subscriptionCurrentPage > 0) {
+          await fetchSubscriptionEmails(subscriptionCurrentPage, subscriptionPageSize);
+        }
+      } catch (error) {
+        console.error("Error loading subscription emails for page:", error);
+      }
+    };
+    
+    loadSubscriptionEmails();
+  }, [subscriptionCurrentPage, subscriptionPageSize]);
+
+  // fetch inquiry emails on page change
+  useEffect(() => {
+    const loadInquiryEmails = async () => {
+      try {
+        if (inquiryCurrentPage > 0) {
+          await fetchInquiryEmails(inquiryCurrentPage, inquiryPageSize);
+        }
+      } catch (error) {
+        console.error("Error loading inquiry emails for page:", error);
+      }
+    };
+    
+    loadInquiryEmails();
+  }, [inquiryCurrentPage, inquiryPageSize]);
 
   const handleShowType = (val) => {
     // sets the show type
@@ -395,11 +499,19 @@ const AdminDashboard = () => {
               star: updates.important
             });
             // Refresh the list after update
-            fetchSubscriptionEmails();
+            fetchSubscriptionEmails(subscriptionCurrentPage, subscriptionPageSize);
           } catch (error) {
             console.error("Error updating developer contact:", error);
           }
         }}
+        // Pagination props
+        currentPage={subscriptionCurrentPage}
+        setCurrentPage={setSubscriptionCurrentPage}
+        pageSize={subscriptionPageSize}
+        setPageSize={setSubscriptionPageSize}
+        totalEmails={subscriptionTotalEmails}
+        totalPages={subscriptionTotalPages}
+        isServerSidePagination={true}
       />
     );
   };
@@ -419,11 +531,19 @@ const AdminDashboard = () => {
               star: updates.important
             });
             // Refresh the list after update
-            fetchInquiryEmails();
+            fetchInquiryEmails(inquiryCurrentPage, inquiryPageSize);
           } catch (error) {
             console.error("Error updating contact:", error);
           }
         }}
+        // Pagination props
+        currentPage={inquiryCurrentPage}
+        setCurrentPage={setInquiryCurrentPage}
+        pageSize={inquiryPageSize}
+        setPageSize={setInquiryPageSize}
+        totalEmails={inquiryTotalEmails}
+        totalPages={inquiryTotalPages}
+        isServerSidePagination={true}
       />
     );
   };
@@ -493,8 +613,14 @@ const AdminDashboard = () => {
                         usersList={users}
                         currentPage={currentPage}
                         setCurrentPage={setCurrentPage}
+                        pageSize={pageSize}
+                        setPageSize={setPageSize}
+                        totalUsers={totalUsers}
+                        totalPages={totalPages}
                         handleUpdates={handleUpdates}
                         highlightedUser={searchHighlightedUser}
+                        isServerSidePagination={true}
+                        isPageLoading={isPageLoading}
                       />
                     );
                   case 2:
@@ -519,8 +645,14 @@ const AdminDashboard = () => {
                         usersList={users}
                         currentPage={currentPage}
                         setCurrentPage={setCurrentPage}
+                        pageSize={pageSize}
+                        setPageSize={setPageSize}
+                        totalUsers={totalUsers}
+                        totalPages={totalPages}
                         handleUpdates={handleUpdates}
                         highlightedUser={searchHighlightedUser}
+                        isServerSidePagination={true}
+                        isPageLoading={isPageLoading}
                       />
                     );
                 }

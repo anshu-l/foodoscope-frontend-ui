@@ -24,7 +24,19 @@ import {
   HiShieldCheck
 } from "react-icons/hi";
 
-const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, highlightedUser }) => {
+const UsersList = ({ 
+  usersList, 
+  currentPage, 
+  setCurrentPage, 
+  pageSize = 20, 
+  setPageSize, 
+  totalUsers = 0, 
+  totalPages = 0, 
+  handleUpdates, 
+  highlightedUser, 
+  isServerSidePagination = false,
+  isPageLoading = false 
+}) => {
   const { getToken } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [sortField, setSortField] = useState("joiningDate");
@@ -39,8 +51,8 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   
-  // Filter and sort users
-  const filteredUsers = usersList.filter((user) => {
+  // Filter and sort users (client-side for non-server-side pagination, or just filter for display)
+  const filteredUsers = isServerSidePagination ? usersList : usersList.filter((user) => {
     // Search filter
     const matchesSearch = 
       !searchTerm ||
@@ -67,7 +79,7 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
     return matchesSearch && matchesRole && matchesPlan;
   });
 
-  const sortedUsers = [...filteredUsers].sort((a, b) => {
+  const sortedUsers = isServerSidePagination ? filteredUsers : [...filteredUsers].sort((a, b) => {
     let valA, valB;
 
     // Handle name sorting specifically
@@ -128,17 +140,18 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
   };
 
   // Pagination
-  const itemsPerPage = 10; // Increased from 8 to 10 for the table view
-  const totalPages = Math.ceil(filteredUsers.length / itemsPerPage);
+  const itemsPerPage = isServerSidePagination ? pageSize : 10; // Use server pageSize or default to 10
+  const calculatedTotalPages = isServerSidePagination ? totalPages : Math.ceil(filteredUsers.length / itemsPerPage);
+  const userCount = isServerSidePagination ? totalUsers : filteredUsers.length;
   
   // If current page is greater than total pages, reset to page 1 or last page
   useEffect(() => {
-    if (filteredUsers.length > 0 && currentPage > Math.max(1, totalPages)) {
-      setCurrentPage(Math.max(1, totalPages));
+    if (!isServerSidePagination && filteredUsers.length > 0 && currentPage > Math.max(1, calculatedTotalPages)) {
+      setCurrentPage(Math.max(1, calculatedTotalPages));
     }
-  }, [filteredUsers.length, totalPages, currentPage, setCurrentPage]);
+  }, [filteredUsers.length, calculatedTotalPages, currentPage, setCurrentPage, isServerSidePagination]);
   
-  const paginatedUsers = sortedUsers.slice(
+  const paginatedUsers = isServerSidePagination ? sortedUsers : sortedUsers.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
@@ -164,6 +177,8 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
       }
     }
   }, [highlightedUser, paginatedUsers, sortedUsers, itemsPerPage, setCurrentPage]);
+
+
 
   // Open user detail modal
   const openUserModal = (user) => {
@@ -380,7 +395,7 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex flex-col h-full space-y-5">
       {/* Header section */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-bold text-gray-800 dark:text-white">Users Management</h1>
@@ -393,7 +408,11 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
               setSortField("joiningDate");
               setSortDirection("desc");
               setCurrentPage(1);
+              if (isServerSidePagination) {
+                handleUpdates(true); // Reset to first page
+              } else {
               handleUpdates();
+              }
             }}
             className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#161616] dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-all cursor-pointer"
             title="Refresh user list"
@@ -433,7 +452,15 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
 
       {/* Filters */}
       {showFilters && (
-        <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-sm p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-sm p-4">
+          {isServerSidePagination && (
+            <div className="mb-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+              <p className="text-sm text-blue-700 dark:text-blue-300">
+                <strong>Note:</strong> Filters and sorting work on the current page data only. For full filtering across all users, API-level support would be needed.
+              </p>
+            </div>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label>
             <select
@@ -491,14 +518,24 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
               <option value="desc">Descending</option>
             </select>
           </div>
+          </div>
         </div>
       )}
 
       {/* Users Table */}
-      <div className="bg-white dark:bg-[#28292B] rounded-lg shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
+      <div className="flex-1 flex flex-col bg-white dark:bg-[#28292B] rounded-lg shadow-sm overflow-hidden relative">
+        {/* Loading Overlay */}
+        {isPageLoading && (
+          <div className="absolute inset-0 bg-white/80 dark:bg-[#28292B]/80 backdrop-blur-sm z-10 flex items-center justify-center">
+            <div className="flex flex-col items-center space-y-3">
+              <Spinner size="lg" />
+              <p className="text-sm text-gray-600 dark:text-gray-400">Loading users...</p>
+            </div>
+          </div>
+        )}
+        <div className="flex-1 overflow-x-auto">
+          <table className="w-full h-full">
+            <thead className="sticky top-0">
               <tr className="bg-gray-50 dark:bg-[#1E1F21] border-b border-gray-200 dark:border-gray-700 text-left">
                 <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
                 <th className="px-4 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Type</th>
@@ -605,37 +642,114 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
           </table>
         </div>
 
-        {/* Pagination */}
-        {filteredUsers.length > 0 && (
-          <div className="flex justify-between items-center bg-white dark:bg-[#28292B] border-t border-gray-200 dark:border-gray-700 p-4">
+        {/* Pagination - Fixed at bottom */}
+        {userCount > 0 && (
+          <div className="mt-auto flex justify-between items-center bg-white dark:bg-[#28292B] border-t border-gray-200 dark:border-gray-700 p-4">
+            <div className="flex items-center space-x-4">
             <span className="text-sm text-gray-500 dark:text-gray-400">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, filteredUsers.length)} of {filteredUsers.length} users
+                Showing {(currentPage - 1) * itemsPerPage + 1} to {Math.min(currentPage * itemsPerPage, userCount)} of {userCount} users
             </span>
+              {isServerSidePagination && setPageSize && (
+                <div className="flex items-center space-x-2">
+                  <label className="text-sm text-gray-500 dark:text-gray-400">Show:</label>
+                  <select
+                    value={pageSize}
+                    onChange={(e) => {
+                      setPageSize(Number(e.target.value));
+                      setCurrentPage(1); // Reset to first page when changing page size
+                    }}
+                    className="px-2 py-1 rounded border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#161616] text-gray-700 dark:text-gray-300 text-sm"
+                  >
+                    <option value={10}>10</option>
+                    <option value={20}>20</option>
+                    <option value={50}>50</option>
+                    <option value={100}>100</option>
+                  </select>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">per page</span>
+                </div>
+              )}
+            </div>
             <div className="flex space-x-1">
               <button
-                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                onClick={() => {
+                  setCurrentPage(Math.max(1, currentPage - 1));
+                }}
                 disabled={currentPage === 1}
                 className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#212224] disabled:opacity-50 transition-colors"
               >
                 Previous
               </button>
               
-              {Array.from({ length: Math.min(5, totalPages) }).map((_, idx) => {
-                let pageNum;
-                if (totalPages <= 5) {
-                  pageNum = idx + 1;
-                } else if (currentPage <= 3) {
-                  pageNum = idx + 1;
-                } else if (currentPage >= totalPages - 2) {
-                  pageNum = totalPages - 4 + idx;
+{(() => {
+                const getPageNumbers = () => {
+                  const pages = [];
+                  const totalPageCount = calculatedTotalPages;
+                  
+                  if (totalPageCount <= 7) {
+                    // Show all pages if total is 7 or less
+                    for (let i = 1; i <= totalPageCount; i++) {
+                      pages.push(i);
+                    }
+                  } else {
+                    // Always show first page
+                    pages.push(1);
+                    
+                    if (currentPage <= 4) {
+                      // Show pages 2, 3, 4, 5, ..., last
+                      for (let i = 2; i <= 5; i++) {
+                        pages.push(i);
+                      }
+                      if (totalPageCount > 6) {
+                        pages.push('...');
+                      }
+                    } else if (currentPage >= totalPageCount - 3) {
+                      // Show 1, ..., last-4, last-3, last-2, last-1, last
+                      if (totalPageCount > 6) {
+                        pages.push('...');
+                      }
+                      for (let i = totalPageCount - 4; i <= totalPageCount - 1; i++) {
+                        if (i > 1) pages.push(i);
+                      }
                 } else {
-                  pageNum = currentPage - 2 + idx;
+                      // Show 1, ..., current-1, current, current+1, ..., last
+                      if (currentPage > 3) {
+                        pages.push('...');
+                      }
+                      for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+                        if (i > 1 && i < totalPageCount) pages.push(i);
+                      }
+                      if (currentPage < totalPageCount - 2) {
+                        pages.push('...');
+                      }
+                    }
+                    
+                    // Always show last page
+                    if (totalPageCount > 1) {
+                      pages.push(totalPageCount);
+                    }
+                  }
+                  
+                  return pages;
+                };
+
+                return getPageNumbers().map((pageNum, idx) => {
+                  if (pageNum === '...') {
+                    return (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        className="px-3 py-1.5 text-gray-500 dark:text-gray-400"
+                      >
+                        ...
+                      </span>
+                    );
                 }
                 
                 return (
                   <button
                     key={pageNum}
-                    onClick={() => setCurrentPage(pageNum)}
+                      onClick={() => {
+                        setCurrentPage(pageNum);
+                      }}
                     className={`px-3 py-1.5 rounded-lg transition-colors ${
                       pageNum === currentPage
                         ? "bg-blue-600 text-white"
@@ -645,11 +759,14 @@ const UsersList = ({ usersList, currentPage, setCurrentPage, handleUpdates, high
                     {pageNum}
                   </button>
                 );
-              })}
+                });
+              })()}
               
               <button
-                onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                disabled={currentPage === totalPages}
+                onClick={() => {
+                  setCurrentPage(Math.min(calculatedTotalPages, currentPage + 1));
+                }}
+                disabled={currentPage === calculatedTotalPages}
                 className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#212224] disabled:opacity-50 transition-colors"
               >
                 Next
