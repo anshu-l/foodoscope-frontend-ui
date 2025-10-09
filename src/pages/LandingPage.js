@@ -13,6 +13,12 @@ import FAQSection from "../components/LandingPageComponents/FAQSection";
 import HeroSection from "../components/LandingPageComponents/HeroSection";
 import FooterSection from "../components/LandingPageComponents/FooterSection";
 import InfoBar from "../components/LandingPageComponents/InfoBar";
+<<<<<<< HEAD
+=======
+import DataStandsApartSection from "../components/LandingPageComponents/DataStandsApartSection";
+import UseCasesSection from "../components/LandingPageComponents/UseCasesSection";
+
+>>>>>>> ee72715 (commit on anshl branch)
 
 export default function LandingPage() {
   // REACT HOOKS
@@ -104,6 +110,18 @@ export default function LandingPage() {
             <ExploreSection content={content} apisList={apisList} />
           </Element>
 
+<<<<<<< HEAD
+=======
+          <Element name="datastandsapart">
+            <DataStandsApartSection content={content} />
+          </Element>
+
+          <Element name="usecases">
+            <UseCasesSection />
+          </Element>
+
+
+>>>>>>> ee72715 (commit on anshl branch)
           <Element name="pricing">
             <PricingSection content={content} />
           </Element>

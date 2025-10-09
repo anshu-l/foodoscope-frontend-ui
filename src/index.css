@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
+=======
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
+
+
+>>>>>>> ee72715 (commit on anshl branch)
 /* Custom utilities */
 @layer utilities {
   .hide-scrollbar {

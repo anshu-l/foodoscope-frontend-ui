@@ -1,7 +1,10 @@
 // ExploreSection
 
 import { Spinner, useThemeMode } from "flowbite-react";
+<<<<<<< HEAD
 import ApiInfoModal from "../../modals/ApiInfoModal";
+=======
+>>>>>>> ee72715 (commit on anshl branch)
 import recipeDB_logo from "../../assets/recipeDB_logo.png";
 import flavorDB_logo from "../../assets/flavorDB_logo.png";
 import sustainableDB_logo from "../../assets/sustainableDB_logo.png";
@@ -10,12 +13,17 @@ import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import { ArrowLeftCircle, ArrowRightCircle } from "lucide-react";
 import { useAuth } from "../../context/AuthContext"; // Update this import path
+=======
+import { ArrowRight } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+>>>>>>> ee72715 (commit on anshl branch)
 import { useNavigate } from "react-router-dom";
 
 //add apisList parameter when fetching data from backend
@@ -147,6 +155,7 @@ export default function ExploreSection({ content }) {
     });
   }, []);
 
+<<<<<<< HEAD
   const temp_api_data = {
     RecipeDB: {
       short_description: "118,000+ recipes from across the globe.",
@@ -185,6 +194,65 @@ export default function ExploreSection({ content }) {
 
     },
   };
+=======
+  const apiCardsData = [
+    {
+      id: "recipedb",
+      name: "RecipeDB",
+      description: "118,000+ recipes from across the globe",
+      image: recipeDB_logo,
+      bgColor: "bg-white",
+      textColor: "text-black",
+      accentColor: "bg-green-100",
+      comingSoon: false,
+      link: ""
+    },
+    {
+      id: "flavordb", 
+      name: "FlavorDB",
+      description: "Flavors of 24,000+ natural ingredients",
+      image: flavorDB_logo,
+      // bgColor: "bg-gradient-to-br from-green-400 to-green-500",
+      // textColor: "text-white",
+      // accentColor: "bg-green-600",
+      bgColor: "bg-[#BDE958]",   // 👈 solid custom background
+      textColor: "text-black",   // 👈 black text for contrast
+      accentColor: "bg-black",   // 👈 adjust accent if you want
+
+    
+      comingSoon: false,
+      link: ""
+    },
+    
+    {
+      
+      id: "sustainablefooddb",
+      name: "SustainableFoodDB",
+      description: "Environmental impact of 500+ foods", 
+      image: dietRx_logo,
+      // bgColor: "bg-gradient-to-br from-gray-800 to-gray-900",
+      // // bgColor: "bg-black",
+      // textColor: "text-white",
+      // accentColor: "bg-gray-700",
+      bgColor: "bg-[#BDE958]",   // 👈 solid custom background
+      textColor: "text-black",   // 👈 black text for contrast
+      accentColor: "bg-black",   // 👈 adjust accent if you want
+      comingSoon: true,
+      link: "#"
+    },
+    {
+      id: "dietrxdb",
+      name: "DietRxDB",
+      description: "Food recommendations for 100+ diseases",
+      image: sustainableDB_logo,
+      bgColor: "bg-gradient-to-br from-gray-800 to-gray-900",   // 👈 solid custom background
+      textColor: "text-white",   // 👈 black text for contrast
+      accentColor: "bg-black",   // 👈 adjust accent if you want
+      comingSoon: true,
+      link: "#"
+    }
+  ];
+>>>>>>> ee72715 (commit on anshl branch)
 
   // Handle the "Try it now" button click
   const handleTryItNowClick = (e) => {
@@ -208,6 +276,7 @@ export default function ExploreSection({ content }) {
   };
 
   return (
+<<<<<<< HEAD
     <section id="about" className="bg-white dark:bg-gray-900 pl-0 xl:pl-10">
       <div className="container px-6 py-12 mx-auto">
         <div data-aos="fade-up">
@@ -319,6 +388,128 @@ export default function ExploreSection({ content }) {
               Please log in to access the playground
             </motion.span>
           )}
+=======
+    <section id="about" className="bg-white pl-0 xl:pl-10">
+      <div className="container px-5 py-12 mx-auto max-w-6xl">
+        <div data-aos="fade-up">
+          {/* Header Section */}
+          <div className="flex items-center justify-center gap-6 mt-16 mb-24">
+
+  {/* Left side: Heading */}
+  <h1 className="font-somemono text-5xl font-extrabold">Explore APIs</h1>
+
+  {/* Divider Slash */}
+  <span className="text-black text-3xl">/</span>
+
+  {/* Right side: Description */}
+  <p className="text-black text-base max-w-2xl leading-relaxed">
+    Extensive APIs for traditional recipes, nutrition profiles, flavor molecules 
+    of natural ingredients, health associations, and carbon footprints.
+  </p>
+</div>
+
+
+          {/* API Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            {apiCardsData.map((card, index) => (
+              <motion.div
+                key={card.id}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+                className={`${card.bgColor} rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 relative overflow-hidden group cursor-pointer`}
+                whileHover={{ y: -5, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {/* Background Pattern */}
+                <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                  <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
+                </div>
+
+                {/* Content Container */}
+                <div className="relative z-10 flex flex-col h-full">
+                  {/* Header with Logo */}
+                  <div className="flex items-start justify-between mb-6">
+                    {/* <div className={`${card.accentColor} rounded-2xl p-3 inline-block`}>
+                      <span className={`${card.textColor} font-bold text-lg`}>
+                        {card.name}
+                      </span>
+                    </div> */}
+                    <span className={`${card.textColor} font-bold text-2xl`}>
+                    {card.name}
+                    </span>
+
+
+                    {/* <div className="bg-white rounded-2xl p-6 shadow-md"> */}
+                    <img 
+                      src={card.image} 
+                      alt={`${card.name} logo`}
+                      className="w-auto h-36 object-cover rounded-2xl"
+                    />
+                  {/* </div> */}
+
+                  </div>
+
+                  {/* Description */}
+                  <p className={`${card.textColor} text-lg font-medium mb-8 flex-grow`}>
+                    {card.description}
+                  </p>
+
+                  {/* Action Button */}
+                  <div className="flex items-center justify-between">
+                  {card.comingSoon ? (
+    // show Coming Soon
+    <span className={`${card.textColor} opacity-80 font-medium`}>
+      Coming Soon
+    </span>
+  ) : (
+    // show Learn more button
+    <motion.button
+      className="group inline-flex items-center gap-2"
+      whileHover={{ x: 2, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      onClick={() => {
+        if (card.link && card.link !== "#") window.open(card.link, "_blank");
+      }}
+    >
+      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
+        <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+      <span className="text-lg font-medium text-black">Learn more</span>
+    </motion.button>
+  )}
+
+
+
+                  </div>
+                </div>
+              </motion.div>
+            ))
+            }
+          </div>
+
+          {/* Try It Now Button */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+            <motion.button
+              onClick={handleTryItNowClick}
+              className="inline-flex items-center gap-2 px-8 py-3 text-lg font-medium text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full shadow-lg hover:shadow-blue-500/40 transition duration-300"
+              whileHover={{ x: 6, scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Try it now
+              <ArrowRight size={20} />
+            </motion.button>
+            
+            {showLoginMessage && (
+              <motion.span
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-sm text-red-500 dark:text-red-400"
+              >
+                Please log in to access the playground
+              </motion.span>
+            )}
+          </div>
+>>>>>>> ee72715 (commit on anshl branch)
         </div>
       </div>
     </section>

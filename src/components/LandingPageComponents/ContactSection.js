@@ -96,6 +96,7 @@ export default function ContactSection({ content }) {
 	};
 
 	return (
+<<<<<<< HEAD
 		<section id="contact" className="bg-white dark:bg-gray-900 px-6">
 			<div className="container py-12 mx-auto">
 				<div className="lg:flex lg:items-center lg:justify-between lg:-mx-6">
@@ -142,16 +143,50 @@ export default function ContactSection({ content }) {
 							
 							{isSuccess && (
 								<Alert color="success" icon={HiInformationCircle} className="mt-4">
+=======
+		<section id="contact" className="bg-white px-6 py-16">
+			<div className="container mx-auto max-w-7xl">
+				{/* Header Section */}
+				<div className="text-center mb-16">
+					<div className="flex items-center justify-center gap-6 mb-4">
+						<h1 className="text-4xl md:text-5xl font-bold text-gray-800">
+							Contact Us
+						</h1>
+						<div className="hidden md:block w-16 h-0.5 bg-gray-400"></div>
+						<div className="hidden md:block text-left">
+							<p className="text-sm text-gray-600">Connect with us;</p>
+							<p className="text-sm text-gray-600">Let's discuss what you need</p>
+						</div>
+					</div>
+				</div>
+
+				{/* Main Content */}
+				<div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+					{/* Left Side - Contact Form */}
+					<div className="order-2 lg:order-1">
+						<div className="rounded-2xl p-8 shadow-xl" style={{ backgroundColor: '#1D1D1D' }}>
+							<h2 className="text-white text-lg font-normal mb-8">
+								We are here for you! How can we help?
+							</h2>
+							
+							{isSuccess && (
+								<Alert color="success" icon={HiInformationCircle} className="mb-6">
+>>>>>>> ee72715 (commit on anshl branch)
 									<span>Your message was sent successfully!</span>
 								</Alert>
 							)}
 							
 							{apiError && (
+<<<<<<< HEAD
 								<Alert color="failure" icon={HiInformationCircle} className="mt-4">
+=======
+								<Alert color="failure" icon={HiInformationCircle} className="mb-6">
+>>>>>>> ee72715 (commit on anshl branch)
 									<span>{apiError}</span>
 								</Alert>
 							)}
 							
+<<<<<<< HEAD
 							<form className="mt-6" onSubmit={handleSubmit}>
 								<div className="flex-1">
 									<label
@@ -159,6 +194,12 @@ export default function ContactSection({ content }) {
 										className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
 									>
 										Full Name <span className="text-red-500">*</span>
+=======
+							<form onSubmit={handleSubmit} className="space-y-6">
+								<div>
+									<label htmlFor="fullname" className="block text-white text-sm font-normal mb-3">
+										Name*
+>>>>>>> ee72715 (commit on anshl branch)
 									</label>
 									<input
 										id="fullname"
@@ -166,6 +207,7 @@ export default function ContactSection({ content }) {
 										name="fullname"
 										value={formData.fullname}
 										onChange={handleInputChange}
+<<<<<<< HEAD
 										placeholder="Your Name"
 										className={`block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.fullname ? 'border-red-500' : 'border-gray-200'} rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
 									/>
@@ -180,6 +222,20 @@ export default function ContactSection({ content }) {
 										className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
 									>
 										Email address <span className="text-red-500">*</span>
+=======
+										placeholder="Name"
+										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.fullname ? '1px solid #ef4444' : '1px solid transparent' }}
+										className={`w-full px-4 py-3 rounded-lg placeholder-gray-800 focus:outline-none focus:ring-0 focus:border-transparent transition-all duration-200`}
+									/>
+									{errors.fullname && (
+										<p className="mt-2 text-xs text-red-400">{errors.fullname}</p>
+									)}
+								</div>
+								
+								<div>
+									<label htmlFor="email" className="block text-white text-sm font-normal mb-3">
+										Email*
+>>>>>>> ee72715 (commit on anshl branch)
 									</label>
 									<input
 										id="email"
@@ -187,6 +243,7 @@ export default function ContactSection({ content }) {
 										name="email"
 										value={formData.email}
 										onChange={handleInputChange}
+<<<<<<< HEAD
 										placeholder="example@mail.com"
 										className={`block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.email ? 'border-red-500' : 'border-gray-200'} rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
 									/>
@@ -205,26 +262,118 @@ export default function ContactSection({ content }) {
 									<textarea
 										className={`block w-full h-32 px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.message ? 'border-red-500' : 'border-gray-200'} rounded-md md:h-48 dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
 										placeholder="Write your message here"
+=======
+										placeholder="Email"
+										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.email ? '1px solid #ef4444' : '1px solid transparent' }}
+										className={`w-full px-4 py-3 rounded-lg placeholder-gray-800 focus:outline-none focus:ring-0 focus:border-transparent transition-all duration-200`}
+									/>
+									{errors.email && (
+										<p className="mt-2 text-xs text-red-400">{errors.email}</p>
+									)}
+								</div>
+								
+								<div>
+									<label htmlFor="message" className="block text-white text-sm font-normal mb-3">
+										Message*
+									</label>
+									<textarea
+>>>>>>> ee72715 (commit on anshl branch)
 										id="message"
 										name="message"
 										value={formData.message}
 										onChange={handleInputChange}
+<<<<<<< HEAD
 									/>
 									{errors.message && (
 										<p className="mt-2 text-xs text-red-500">{errors.message}</p>
+=======
+										placeholder="Message"
+										rows="4"
+										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.message ? '1px solid #ef4444' : '1px solid transparent' }}
+										className={`w-full px-4 py-3 rounded-lg placeholder-gray-800 focus:outline-none focus:ring-0 focus:border-transparent transition-all duration-200 resize-none`}
+									/>
+									{errors.message && (
+										<p className="mt-2 text-xs text-red-400">{errors.message}</p>
+>>>>>>> ee72715 (commit on anshl branch)
 									)}
 								</div>
 								
 								<button
 									type="submit"
 									disabled={isSubmitting}
+<<<<<<< HEAD
 									className={`z-1 w-full px-6 py-3 mt-6 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-md hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
 								>
 									{isSubmitting ? 'Sending...' : content.contact.form.button}
+=======
+									className={`w-full py-3 px-6 text-black font-medium rounded-lg transition-colors duration-200 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:opacity-90'}`}
+									style={{ backgroundColor: '#9ACD32' }}
+								>
+									{isSubmitting ? 'Sending...' : 'Send Message'}
+>>>>>>> ee72715 (commit on anshl branch)
 								</button>
 							</form>
 						</div>
 					</div>
+<<<<<<< HEAD
+=======
+
+					{/* Right Side - Illustration and Contact Info */}
+					<div className="order-1 lg:order-2 flex flex-col items-center lg:items-start">
+						{/* Illustration */}
+						<div className="mb-12 flex justify-center lg:justify-start w-full">
+							<img 
+								src="/contact.svg" 
+								alt="Contact illustration" 
+								className="w-full max-w-md h-auto"
+							/>
+						</div>
+
+						{/* Contact Information */}
+						<div className="space-y-8 w-full max-w-md">
+							{/* Address */}
+							<div className="flex items-start gap-4">
+								<div className="flex-shrink-0 w-6 h-6 mt-0.5">
+									<svg className="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+										<path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+									</svg>
+								</div>
+								<div className="flex-1">
+									<p className="text-gray-700 text-base leading-relaxed">
+										1A,2,3,6,7A, 2nd Floor, Indira House,<br />
+										Savitri Cinema Complex, Greater Kailash 2,<br />
+										New Delhi - 110048
+									</p>
+								</div>
+							</div>
+
+							{/* Phone */}
+							<div className="flex items-center gap-4">
+								<div className="flex-shrink-0 w-6 h-6">
+									<svg className="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+										<path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+									</svg>
+								</div>
+								<p className="text-gray-700 text-base">
+									+91-7793820447
+								</p>
+							</div>
+
+							{/* Email */}
+							<div className="flex items-center gap-4">
+								<div className="flex-shrink-0 w-6 h-6">
+									<svg className="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+										<path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+										<path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+									</svg>
+								</div>
+								<p className="text-gray-700 text-base">
+									contact@foodoscope.com
+								</p>
+							</div>
+						</div>
+					</div>
+>>>>>>> ee72715 (commit on anshl branch)
 				</div>
 			</div>
 		</section>
