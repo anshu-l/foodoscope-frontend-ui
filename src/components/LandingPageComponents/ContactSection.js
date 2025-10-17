@@ -96,54 +96,6 @@ export default function ContactSection({ content }) {
 	};
 
 	return (
-<<<<<<< HEAD
-		<section id="contact" className="bg-white dark:bg-gray-900 px-6">
-			<div className="container py-12 mx-auto">
-				<div className="lg:flex lg:items-center lg:justify-between lg:-mx-6">
-					<div className="lg:w-1/3 lg:mx-6 pl-0 xl:pl-10">
-						<h1 className="text-2xl text-center md:text-start font-semibold text-gray-800 capitalize lg:text-3xl dark:text-white">
-							{content.contact.heading}
-						</h1>
-						<p className="mt-4 text-gray-500 xl:mt-6 dark:text-gray-300 text-center md:text-start">
-							{content.contact.subheading}
-						</p>
-						<div className="mt-6 flex flex-col items-center md:items-start text-center md:text-left space-y-8 md:mt-8">
-							<p className="flex flex-col md:flex-row items-center md:items-start -mx-2 gap-2 md:gap-0">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									className="w-8 h-8 mx-2 text-orange-500 dark:text-orange-400"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-									strokeWidth="2"
-								>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-									/>
-									<path
-										strokeLinecap="round"
-										strokeLinejoin="round"
-										d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-									/>
-								</svg>
-								<span className="mx-2 text-gray-700 dark:text-gray-400">
-									{content.contact.address}
-								</span>
-							</p>
-						</div>
-					</div>
-
-					<div className="mt-8 lg:w-1/2 lg:mx-6">
-						<div className="transition ease-in-out duration-300 hover:shadow-lg w-full px-6 py-10 mx-auto overflow-hidden bg-white rounded-lg border dark:border-gray-700 dark:bg-gray-900 lg:max-w-xl shadow-gray-300/50 dark:shadow-black/50">
-							<h1 className="text-lg font-medium text-gray-700 dark:text-gray-200">
-								{content.contact.form.heading}
-							</h1>
-							
-							{isSuccess && (
-								<Alert color="success" icon={HiInformationCircle} className="mt-4">
-=======
 		<section id="contact" className="bg-white px-6 py-16">
 			<div className="container mx-auto max-w-7xl">
 				{/* Header Section */}
@@ -171,35 +123,20 @@ export default function ContactSection({ content }) {
 							
 							{isSuccess && (
 								<Alert color="success" icon={HiInformationCircle} className="mb-6">
->>>>>>> ee72715 (commit on anshl branch)
 									<span>Your message was sent successfully!</span>
 								</Alert>
 							)}
 							
 							{apiError && (
-<<<<<<< HEAD
-								<Alert color="failure" icon={HiInformationCircle} className="mt-4">
-=======
 								<Alert color="failure" icon={HiInformationCircle} className="mb-6">
->>>>>>> ee72715 (commit on anshl branch)
 									<span>{apiError}</span>
 								</Alert>
 							)}
 							
-<<<<<<< HEAD
-							<form className="mt-6" onSubmit={handleSubmit}>
-								<div className="flex-1">
-									<label
-										htmlFor="fullname"
-										className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
-									>
-										Full Name <span className="text-red-500">*</span>
-=======
 							<form onSubmit={handleSubmit} className="space-y-6">
 								<div>
 									<label htmlFor="fullname" className="block text-white text-sm font-normal mb-3">
 										Name*
->>>>>>> ee72715 (commit on anshl branch)
 									</label>
 									<input
 										id="fullname"
@@ -207,22 +144,6 @@ export default function ContactSection({ content }) {
 										name="fullname"
 										value={formData.fullname}
 										onChange={handleInputChange}
-<<<<<<< HEAD
-										placeholder="Your Name"
-										className={`block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.fullname ? 'border-red-500' : 'border-gray-200'} rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
-									/>
-									{errors.fullname && (
-										<p className="mt-2 text-xs text-red-500">{errors.fullname}</p>
-									)}
-								</div>
-								
-								<div className="flex-1 mt-6">
-									<label
-										htmlFor="email"
-										className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
-									>
-										Email address <span className="text-red-500">*</span>
-=======
 										placeholder="Name"
 										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.fullname ? '1px solid #ef4444' : '1px solid transparent' }}
 										className={`w-full px-4 py-3 rounded-lg placeholder-gray-800 focus:outline-none focus:ring-0 focus:border-transparent transition-all duration-200`}
@@ -235,7 +156,6 @@ export default function ContactSection({ content }) {
 								<div>
 									<label htmlFor="email" className="block text-white text-sm font-normal mb-3">
 										Email*
->>>>>>> ee72715 (commit on anshl branch)
 									</label>
 									<input
 										id="email"
@@ -243,26 +163,6 @@ export default function ContactSection({ content }) {
 										name="email"
 										value={formData.email}
 										onChange={handleInputChange}
-<<<<<<< HEAD
-										placeholder="example@mail.com"
-										className={`block w-full px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.email ? 'border-red-500' : 'border-gray-200'} rounded-md dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
-									/>
-									{errors.email && (
-										<p className="mt-2 text-xs text-red-500">{errors.email}</p>
-									)}
-								</div>
-								
-								<div className="w-full mt-6">
-									<label
-										htmlFor="message"
-										className="block mb-2 text-sm text-gray-600 dark:text-gray-200"
-									>
-										Message <span className="text-red-500">*</span>
-									</label>
-									<textarea
-										className={`block w-full h-32 px-5 py-3 mt-2 text-gray-700 placeholder-gray-400 bg-white border ${errors.message ? 'border-red-500' : 'border-gray-200'} rounded-md md:h-48 dark:placeholder-gray-600 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 focus:border-blue-400 dark:focus:border-blue-400 focus:ring-blue-400 focus:outline-none focus:ring focus:ring-opacity-40`}
-										placeholder="Write your message here"
-=======
 										placeholder="Email"
 										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.email ? '1px solid #ef4444' : '1px solid transparent' }}
 										className={`w-full px-4 py-3 rounded-lg placeholder-gray-800 focus:outline-none focus:ring-0 focus:border-transparent transition-all duration-200`}
@@ -277,16 +177,10 @@ export default function ContactSection({ content }) {
 										Message*
 									</label>
 									<textarea
->>>>>>> ee72715 (commit on anshl branch)
 										id="message"
 										name="message"
 										value={formData.message}
 										onChange={handleInputChange}
-<<<<<<< HEAD
-									/>
-									{errors.message && (
-										<p className="mt-2 text-xs text-red-500">{errors.message}</p>
-=======
 										placeholder="Message"
 										rows="4"
 										style={{ backgroundColor: '#FFFFFF !important', color: '#000000', border: errors.message ? '1px solid #ef4444' : '1px solid transparent' }}
@@ -294,29 +188,20 @@ export default function ContactSection({ content }) {
 									/>
 									{errors.message && (
 										<p className="mt-2 text-xs text-red-400">{errors.message}</p>
->>>>>>> ee72715 (commit on anshl branch)
 									)}
 								</div>
 								
 								<button
 									type="submit"
 									disabled={isSubmitting}
-<<<<<<< HEAD
-									className={`z-1 w-full px-6 py-3 mt-6 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-blue-500 rounded-md hover:bg-blue-400 focus:outline-none focus:ring focus:ring-blue-300 focus:ring-opacity-50 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-								>
-									{isSubmitting ? 'Sending...' : content.contact.form.button}
-=======
 									className={`w-full py-3 px-6 text-black font-medium rounded-lg transition-colors duration-200 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:opacity-90'}`}
 									style={{ backgroundColor: '#9ACD32' }}
 								>
 									{isSubmitting ? 'Sending...' : 'Send Message'}
->>>>>>> ee72715 (commit on anshl branch)
 								</button>
 							</form>
 						</div>
 					</div>
-<<<<<<< HEAD
-=======
 
 					{/* Right Side - Illustration and Contact Info */}
 					<div className="order-1 lg:order-2 flex flex-col items-center lg:items-start">
@@ -373,7 +258,6 @@ export default function ContactSection({ content }) {
 							</div>
 						</div>
 					</div>
->>>>>>> ee72715 (commit on anshl branch)
 				</div>
 			</div>
 		</section>
