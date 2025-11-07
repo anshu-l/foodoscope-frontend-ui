@@ -19,6 +19,113 @@ export default function ExploreSection({ content }) {
   const navigate = useNavigate();
   const [showLoginMessage, setShowLoginMessage] = useState(false);
   const [showDietRxModal, setShowDietRxModal] = useState(false);
+  const [showRecipeDBModal, setShowRecipeDBModal] = useState(false);
+  const [showSustainableFoodDBModal, setShowSustainableFoodDBModal] = useState(false);
+  const [showFlavorDBModal, setShowFlavorDBModal] = useState(false);
+
+  // RecipeDB API data for the modal
+  const recipeDBData = {
+    name: "RecipeDB",
+    short_description: "118,000+ recipes from across the globe",
+    long_description: "Ingredient composition, quantities, nutrition profiles, cuisines, and other attributes of over 118,000 recipes from 26 world regions.",
+    imageUrl: recipeDB_logo,
+    link: "#",
+    subapis: [
+      { name: "recipesinfo" },
+      { name: "recipeofday" },
+      { name: "recipe-day/with-ingredients-categories" },
+      { name: "nutritioninfo" },
+      { name: "micronutritioninfo" },
+      { name: "recipes/range" },
+      { name: "recipes_cuisine/cuisine/{region}" },
+      { name: "recipeByTitle" },
+      { name: "calories" },
+      { name: "region-diet" },
+      { name: "recipe-diet" },
+      { name: "recipes-by-carbs" },
+      { name: "instructions/{recipe_id}" },
+      { name: "meal-plan" },
+      { name: "ingredients/flavor/{flavor}" },
+      { name: "byutensils/utensils" },
+      { name: "recipes-method/{method}" },
+      { name: "byenergy/energy" },
+      { name: "by-ingredients-categories-title" },
+      { name: "category" },
+      { name: "search-recipe/{id}" },
+      { name: "protein-range" },
+      { name: "recipe-Day-category" }
+    ],
+    comingSoon: false
+  };
+
+  // FlavorDB API data for the modal
+  const flavorDBData = {
+    name: "FlavorDB",
+    short_description: "Flavors of 24,000+ natural ingredients",
+    long_description: "Flavor molecule constitution, taste/odor profiles, nomenclatures, and chemical descriptors of 934 natural ingredients across 36 categories.",
+    imageUrl: flavorDB_logo,
+    link: "#",
+    subapis: [
+      { name: "taste-threshold" },
+      { name: "synthesis" },
+      { name: "by-tradeAssociationGuidelines" },
+      { name: "by-naturalOccurrence" },
+      { name: "by-nas" },
+      { name: "by-jecfa" },
+      { name: "by-iofi-categorisation" },
+      { name: "by-flNo" },
+      { name: "by-fema" },
+      { name: "by-einecs" },
+      { name: "by-description" },
+      { name: "by-coe" },
+      { name: "by-coe-approval" },
+      { name: "by-aromaThresholdValues" },
+      { name: "by-surfaceArea" },
+      { name: "by-rotatableBonds" },
+      { name: "by-numberOfAtoms" },
+      { name: "by-numRings" },
+      { name: "by-energy" },
+      { name: "by-aromaticRings" },
+      { name: "by-aromaticBonds" },
+      { name: "by-alogp" },
+      { name: "filter-by-weight-range" },
+      { name: "filter-by-weight-from" },
+      { name: "filter-by-type" },
+      { name: "filter-by-hbd-count" },
+      { name: "filter-by-hba-count" },
+      { name: "by-topologicalPolarSurfaceArea" },
+      { name: "by-pubchemId" },
+      { name: "by-monoisotopicMass" },
+      { name: "by-heavyAtomCount" },
+      { name: "by-functionalGroups" },
+      { name: "by-flavorProfile" },
+      { name: "by-femaFlavorProfile" },
+      { name: "by-commonName" },
+      { name: "by-natural-source" },
+      { name: "by-name-and-category" },
+      { name: "by-entity-alias-readable" }
+    ],
+    comingSoon: false
+  };
+
+  // SustainableFoodDB API data for the modal
+  const sustainableFoodDBData = {
+    name: "SustainableFoodDB",
+    short_description: "Environmental impact of 500+ foods",
+    long_description: "Detailed data on carbon footprint, water usage, and sustainability indexes for hundreds of food products to promote eco-conscious choices.",
+    imageUrl: sustainableDB_logo,
+    link: "#",
+    subapis: [
+      { name: "search" },
+      { name: "by-ingredient" },
+      { name: "recipe/{id}" },
+      { name: "ingredient-cf" },
+      { name: "carbon-footprint-sum" },
+      { name: "carbon-footprint" },
+      { name: "{name}/carbon-footprint-name" }
+    ],
+    comingSoon: true
+  };
 
   // DietRx API data for the modal
   const dietRxData = {
@@ -333,6 +440,51 @@ export default function ExploreSection({ content }) {
                         </span>
                         <span className="text-lg font-medium text-white">Learn more</span>
                       </motion.button>
+                    ) : card.id === "recipedb" ? (
+                      // RecipeDB card - show Learn More button
+                      <motion.button
+                        className="group inline-flex items-center gap-2"
+                        whileHover={{ x: 2, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          setShowRecipeDBModal(true);
+                        }}
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
+                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <span className="text-lg font-medium text-black">Learn more</span>
+                      </motion.button>
+                    ) : card.id === "flavordb" ? (
+                      // FlavorDB card - show Learn More button
+                      <motion.button
+                        className="group inline-flex items-center gap-2"
+                        whileHover={{ x: 2, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          setShowFlavorDBModal(true);
+                        }}
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
+                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <span className="text-lg font-medium text-black">Learn more</span>
+                      </motion.button>
+                    ) : card.id === "sustainablefooddb" ? (
+                      // SustainableFoodDB card - show Learn More button
+                      <motion.button
+                        className="group inline-flex items-center gap-2"
+                        whileHover={{ x: 2, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          setShowSustainableFoodDBModal(true);
+                        }}
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
+                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <span className="text-lg font-medium text-black">Learn more</span>
+                      </motion.button>
                     ) : card.comingSoon ? (
                       // Other cards with coming soon
                       <span className={`${card.textColor} opacity-80 font-medium`}>
@@ -443,6 +595,140 @@ export default function ExploreSection({ content }) {
                 </p>
               </div>
             )}
+          </div>
+        </Modal.Body>
+      </Modal>
+
+      {/* RecipeDB Modal */}
+      <Modal
+        show={showRecipeDBModal}
+        onClose={() => setShowRecipeDBModal(false)}
+        size="lg"
+        className="backdrop-blur-md"
+      >
+        <Modal.Header>
+          <div className="flex items-center gap-3">
+            <img src={recipeDB_logo} alt="RecipeDB" className="w-10 h-10 rounded-lg" />
+            <span>{recipeDBData.name}</span>
+          </div>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
+              <p className="text-gray-700 dark:text-gray-300">
+                {recipeDBData.long_description}
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
+              <div className="flex flex-wrap gap-2">
+                {recipeDBData.subapis.map((api, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
+                  >
+                    {api.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Modal.Body>
+      </Modal>
+
+      {/* SustainableFoodDB Modal */}
+      <Modal
+        show={showSustainableFoodDBModal}
+        onClose={() => setShowSustainableFoodDBModal(false)}
+        size="lg"
+        className="backdrop-blur-md"
+      >
+        <Modal.Header>
+          <div className="flex items-center gap-3">
+            <img src={sustainableDB_logo} alt="SustainableFoodDB" className="w-10 h-10 rounded-lg" />
+            <span>{sustainableFoodDBData.name}</span>
+          </div>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
+              <p className="text-gray-700 dark:text-gray-300">
+                {sustainableFoodDBData.long_description}
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
+              <div className="flex flex-wrap gap-2">
+                {sustainableFoodDBData.subapis.map((api, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
+                  >
+                    {api.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            {sustainableFoodDBData.comingSoon && (
+              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                  </span>
+                  <p className="text-sm font-medium text-yellow-800 dark:text-yellow-300">
+                    Coming Soon
+                  </p>
+                </div>
+                <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
+                  This API is currently in development. Stay tuned for updates!
+                </p>
+              </div>
+            )}
+          </div>
+        </Modal.Body>
+      </Modal>
+
+      {/* FlavorDB Modal */}
+      <Modal
+        show={showFlavorDBModal}
+        onClose={() => setShowFlavorDBModal(false)}
+        size="lg"
+        className="backdrop-blur-md"
+      >
+        <Modal.Header>
+          <div className="flex items-center gap-3">
+            <img src={flavorDB_logo} alt="FlavorDB" className="w-10 h-10 rounded-lg" />
+            <span>{flavorDBData.name}</span>
+          </div>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
+              <p className="text-gray-700 dark:text-gray-300">
+                {flavorDBData.long_description}
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
+              <div className="flex flex-wrap gap-2">
+                {flavorDBData.subapis.map((api, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
+                  >
+                    {api.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </Modal.Body>
       </Modal>

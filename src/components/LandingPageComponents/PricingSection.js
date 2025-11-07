@@ -264,41 +264,45 @@ export default function PricingSection({ content }) {
               >
                 Starter Plan
               </h3>
-              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹0</div>
-              <p className="text-[#0f2b20]/70">per month</p>
+              <p className="text-sm text-[#0f2b20]/70 mb-4">Trial For Everyone</p>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">$0</div>
+            </div>
+
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Trial For Everyone</span>
+              </p>
             </div>
 
             <ul className="space-y-3 mb-8 text-[#0f2b20]">
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
+                <span className="text-green-500 mr-2">✓</span>
                 200 complimentary tokens
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
+                <span className="text-green-500 mr-2">✓</span>
+                Rate Limiting : 25 req/min
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
                 Limited usage per month
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
-                Basic Support
+                <span className="text-green-500 mr-2">✓</span>
+                Basic support
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
+                <span className="text-green-500 mr-2">✓</span>
                 Not intended for commercial use
               </li>
             </ul>
 
-            <div className="text-left text-xs text-[#0f2b20] mb-6">
-              <div className="border-t pt-4 border-[#0f2b20]/30">
-                <p><strong>Best For:</strong> Those who want to explore the platform's basic functionalities</p>
-              </div>
-            </div>
-
             <button
               onClick={() => isLoggedIn ? null : navigate("/login")}
-              className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow hover:opacity-95 transition duration-200"
+              className="mx-auto block px-8 py-3 bg-green-500 text-white rounded-lg font-semibold shadow hover:bg-green-600 transition duration-200"
               style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
             >
-              {isLoggedIn ? 'Current Plan' : 'Subscribe Now'}
+              {isLoggedIn ? 'Current Plan' : 'Start Free Trial'}
             </button>
           </div>
 
@@ -314,39 +318,48 @@ export default function PricingSection({ content }) {
               >
                 Developer Plus
               </h3>
+              <p className="text-sm text-[#0f2b20]/70 mb-4">For Researchers and Developers</p>
               <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
               <p className="text-[#0f2b20]/80">per month</p>
             </div>
 
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Developers and researchers who wants to use the API for personal use</span>
+              </p>
+            </div>
+
             <ul className="space-y-4 mb-8 text-[#0f2b20] text-sm">
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-3">•</span>
+                <span className="text-green-500 mr-3">✓</span>
                 Pay-as-you-go tokens
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-3">•</span>
+                <span className="text-green-500 mr-3">✓</span>
                 Limited usage per month
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-3">•</span>
-                Dedicated support via E-Mail and phone
+                <span className="text-green-500 mr-3">✓</span>
+                Rate Limiting : 50 req/min
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-3">•</span>
+                <span className="text-green-500 mr-3">✓</span>
+                Analytics and usage insights upto 2 weeks
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Dedicated support via email and phone
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
                 Not permitted for commercial redistribution or production use
               </li>
             </ul>
 
-            <div className="text-left text-xs text-[#0f2b20] mb-6">
-              <div className="border-t border-[#0f2b20]/40 pt-4">
-                <p><strong>Best For:</strong> Developers and researchers who wants to use the API for personal use</p>
-              </div>
-            </div>
-
             <div className="mt-4">
               <button 
                 onClick={openSubscribeModal}
-                className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow-inner hover:opacity-95 transition duration-150"
+                className="mx-auto block px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-white rounded-lg font-semibold transition duration-150"
                 style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '180px' }}
               >
                 Subscribe Now
@@ -364,38 +377,47 @@ export default function PricingSection({ content }) {
               >
                 Enterprise Suite
               </h3>
+              <p className="text-sm text-[#0f2b20]/70 mb-4">For Businesses and Enterprises</p>
               <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
               <p className="text-[#0f2b20]/70">per month</p>
             </div>
 
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Large business and enterprises</span>
+              </p>
+            </div>
+
             <ul className="space-y-3 mb-8 text-[#0f2b20]">
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
+                <span className="text-green-500 mr-2">✓</span>
                 Pay-as-you-go tokens with custom high volume plans
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
-                Custom usage limit based on requirements
+                <span className="text-green-500 mr-2">✓</span>
+                No Rate Limiting
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
-                Dedicated support via E-Mail, phone and video conference
+                <span className="text-green-500 mr-2">✓</span>
+                Analytics and usage insights upto 4 weeks
               </li>
               <li className="flex items-start">
-                <span className="text-[#0f2b20] mr-2">•</span>
+                <span className="text-green-500 mr-2">✓</span>
+                Custom usage limits based on requirements
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Dedicated support via email, phone and video conference
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
                 Custom feature development and onboarding assistance
               </li>
             </ul>
 
-            <div className="text-left text-xs text-[#0f2b20] mb-6">
-              <div className="border-t pt-4 border-[#0f2b20]/30">
-                <p><strong>Best For:</strong> Large business and enterprises</p>
-              </div>
-            </div>
-
             <button
               onClick={isLoggedIn ? openContactModal : () => navigate("/login")}
-              className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow hover:opacity-95 transition duration-200"
+              className="mx-auto block px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-white rounded-lg font-semibold transition duration-200"
               style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
             >
               Subscribe Now

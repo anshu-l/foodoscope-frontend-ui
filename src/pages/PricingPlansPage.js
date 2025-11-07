@@ -10,45 +10,49 @@ import { motion } from "framer-motion";
 const plans = [
   {
     title: "Starter Plan",
-    subtitle: "Trial for Everyone",
+    subtitle: "Trial For Everyone",
     price: "$0",
     features: [
-      "Includes 200 complimentary API tokens",
-      "Rate limit: up to 25 requests per minute",
-      "Basic usage quota per month",
-      "Community-level support",
-      "Not intended for commercial applications",
+      "200 complimentary tokens",
+      "Rate Limiting : 25 req/min",
+      "Limited usage per month",
+      "Basic support",
+      "Not intended for commercial use",
     ],
     buttonText: "Start Free Trial",
     highlight: true,
   },
   {
     title: "Developer Plus",
-    subtitle: "For Independent Developers & Researchers",
-    price: "Contact us",
+    subtitle: "For Researchers and Developers",
+    price: "₹XXXX",
+    priceSubtext: "per month",
     features: [
-      "Flexible pay-as-you-go token model",
-      "Monthly usage limits tailored for active development",
-      "Rate limit: up to 50 requests per minute",
-      "Access to API analytics and usage insights (up to 2 weeks)",
-      "Priority support via email and phone",
-      "Not licensed for commercial redistribution or production deployment",
+      "Pay-as-you-go tokens",
+      "Limited usage per month",
+      "Rate Limiting : 50 req/min",
+      "Analytics and usage insights upto 2 weeks",
+      "Dedicated support via email and phone",
+      "Not permitted for commercial redistribution or production use",
     ],
-    buttonText: "Subscribe",
+    bestFor: "Developers and researchers who wants to use the API for personal use",
+    buttonText: "Subscribe Now",
   },
   {
-    title: "Enterprise Suite",
-    subtitle: "For Businesses & Organizations",
-    price: "Contact us",
+    title: "Enterprise Suite", 
+    subtitle: "For Businesses and Enterprises",
+    price: "₹XXXX",
+    priceSubtext: "per month",
     features: [
-      "Custom token plans for high-volume enterprise needs",
-      "No rate limiting (unrestricted access)",
-      "Extended analytics and usage insights (up to 4 weeks)",
-      "Configurable usage limits based on business requirements",
-      "Dedicated enterprise-grade support (email, phone, and video)",
-      "Custom feature integrations and guided onboarding available",
+      "Pay-as-you-go tokens with custom high volume plans",
+      "No Rate Limiting",
+      "Analytics and usage insights upto 4 weeks",
+      "Custom usage limits based on requirements",
+      "Dedicated support via email, phone and video conference",
+      "Custom feature development and onboarding assistance",
     ],
-    buttonText: "Contact Us",
+    bestFor: "Large business and enterprises",
+    buttonText: "Subscribe Now",
   },
 ];
 
@@ -207,9 +211,21 @@ const PricingPlansPage = () => {
             <p className="text-sm text-center text-gray-500 mb-4">
               {plan.subtitle}
             </p>
-            <div className="text-center text-4xl font-extrabold text-green-500 group-hover:scale-110 transition-transform duration-150 mb-6">
-              {plan.price}
+            <div className="text-center mb-6">
+              <div className="text-4xl font-extrabold text-green-500 group-hover:scale-110 transition-transform duration-150">
+                {plan.price}
+              </div>
+              {plan.priceSubtext && (
+                <p className="text-sm text-gray-500 mt-1">{plan.priceSubtext}</p>
+              )}
             </div>
+            {plan.bestFor && (
+              <div className="text-center mb-4">
+                <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">
+                  Best For: <span className="text-green-500">{plan.bestFor}</span>
+                </p>
+              </div>
+            )}
             <ul className="space-y-3 text-gray-700 dark:text-gray-300 mb-8">
               {plan.features.map((feature, i) => (
                 <li key={i} className="flex items-start gap-2">
