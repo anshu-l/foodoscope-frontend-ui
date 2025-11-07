@@ -80,45 +80,77 @@ export default function ApiInfoModal({
 
     {/* Modal */}
     {isModalOpen && (
-      <ModalUI
-        dismissible={true}
-        show={isModalOpen}
-        className="backdrop-blur-md"
-        onClose={() => handleModalToggle(false)}
-        size="3xl"
-      >
-        <ModalUI.Header>{name}</ModalUI.Header>
+      <div className="fixed inset-0 z-50 overflow-y-auto">
+        {/* Backdrop */}
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm"
+          onClick={() => handleModalToggle(false)}
+        ></div>
+        
+        {/* Modal Content */}
+        <div className="flex min-h-full items-center justify-center p-4">
+          <div 
+            className="relative bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button - Top Right Corner - More Prominent */}
+            <button
+              onClick={() => handleModalToggle(false)}
+              className="absolute -top-2 -right-2 z-50 text-white bg-red-500 hover:bg-red-600 rounded-full p-3 transition-colors duration-200 shadow-xl border-2 border-white"
+              aria-label="Close modal"
+              style={{ 
+                fontSize: '20px',
+                lineHeight: '1',
+                width: '40px',
+                height: '40px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
+              ×
+            </button>
 
-        <ModalUI.Body>
-          <div className="flex flex-col gap-6 text-md">
-            {Object.keys(infoVarMap).map((info) => (
-              <div key={info} className="flex flex-col gap-1">
-                <p className="font-medium dark:text-white">{info}</p>
-                <p className="text-slate-700 dark:text-slate-100">
-                  {infoVarMap[info] || "Not Found"}
-                </p>
-              </div>
-            ))}
+            {/* Modal Header */}
+            <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                {name}
+              </h2>
+            </div>
 
-            <div className="flex flex-col gap-1">
-              <p className="font-medium dark:text-white">API Endpoints</p>
-              <div className="flex flex-row flex-wrap gap-2">
-                {subapis.length > 0 ? (
-                  subapis.map((subapi, i) => (
-                    <Badge key={i} color="info" size="sm">
-                      {subapi.name}
-                    </Badge>
-                  ))
-                ) : (
-                  <span className="text-slate-700 dark:text-slate-100">
-                    Not Found
-                  </span>
-                )}
+            {/* Modal Body */}
+            <div className="px-6 py-4">
+              <div className="flex flex-col gap-6 text-md">
+                {Object.keys(infoVarMap).map((info) => (
+                  <div key={info} className="flex flex-col gap-1">
+                    <p className="font-medium dark:text-white">{info}</p>
+                    <p className="text-slate-700 dark:text-slate-100">
+                      {infoVarMap[info] || "Not Found"}
+                    </p>
+                  </div>
+                ))}
+
+                <div className="flex flex-col gap-1">
+                  <p className="font-medium dark:text-white">API Endpoints</p>
+                  <div className="flex flex-row flex-wrap gap-2">
+                    {subapis.length > 0 ? (
+                      subapis.map((subapi, i) => (
+                        <Badge key={i} color="info" size="sm">
+                          {subapi.name}
+                        </Badge>
+                      ))
+                    ) : (
+                      <span className="text-slate-700 dark:text-slate-100">
+                        Not Found
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </ModalUI.Body>
-      </ModalUI>
+        </div>
+      </div>
     )}
   </>
   );

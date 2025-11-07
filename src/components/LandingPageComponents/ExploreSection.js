@@ -547,54 +547,108 @@ export default function ExploreSection({ content }) {
       <Modal
         show={showDietRxModal}
         onClose={() => setShowDietRxModal(false)}
-        size="lg"
+        size="7xl"
+        dismissible
         className="backdrop-blur-md"
       >
-        <Modal.Header>
-          <div className="flex items-center gap-3">
-            <img src={dietRx_logo} alt="DietRx" className="w-10 h-10 rounded-lg" />
-            <span>{dietRxData.name}</span>
-          </div>
-        </Modal.Header>
-        <Modal.Body>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {dietRxData.long_description}
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
-              <div className="flex flex-wrap gap-2">
-                {dietRxData.subapis.map((api, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
-                  >
-                    {api.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-            
-            {dietRxData.comingSoon && (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
-                  </span>
-                  <p className="text-sm font-medium text-yellow-800 dark:text-yellow-300">
-                    Coming Soon
+        <Modal.Body className="p-0 bg-black rounded-lg">
+          {/* Close button */}
+          <button
+            onClick={() => setShowDietRxModal(false)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
+            style={{ fontSize: '40px', lineHeight: '1' }}
+          >
+            ×
+          </button>
+
+          <div className="p-8">
+            {/* Title - Center Aligned */}
+            <h2 
+              className="text-4xl font-bold text-[#BDE958] mb-8 text-center"
+              style={{ fontFamily: 'Sometype Mono, monospace' }}
+            >
+              DietRx
+            </h2>
+
+            {/* Two-column layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              {/* Left Column - Header Card with Logo & Demo */}
+              <div className="lg:col-span-2 space-y-4">
+                {/* Header Card with Logo and Title */}
+                <div className="rounded-3xl p-6 flex items-center gap-4" style={{ backgroundColor: '#BDE958' }}>
+                  <img src={dietRx_logo} alt="DietRx" className="w-16 h-16 rounded-xl bg-white p-2" />
+                  <span className="text-2xl font-bold text-gray-800">DietRx API</span>
+                </div>
+
+                {/* Demo Card */}
+                <div className="bg-white rounded-lg p-6">
+                  <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#5a5a5a' }}>
+                    Try the demo of DietRx API
+                  </h3>
+                  <div className="flex justify-center">
+                    <button 
+                      className="px-6 py-2 rounded-full font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
+                      style={{ backgroundColor: '#BDE958', color: '#2d2d2d' }}
+                    >
+                      Playground →
+                    </button>
+                  </div>
+                </div>
+
+                {/* Description Card */}
+                <div className="bg-white rounded-lg p-5">
+                  <p className="text-sm leading-relaxed" style={{ color: '#5a5a5a' }}>
+                    {dietRxData.long_description}
                   </p>
                 </div>
-                <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
-                  This API is currently in development. Stay tuned for updates!
-                </p>
+
+                {/* Coming Soon Badge (if applicable) */}
+                {dietRxData.comingSoon && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                      </span>
+                      <p className="text-sm font-medium text-yellow-800">
+                        Coming Soon
+                      </p>
+                    </div>
+                    <p className="text-sm text-yellow-700 mt-1">
+                      This API is currently in development. Stay tuned for updates!
+                    </p>
+                  </div>
+                )}
               </div>
-            )}
+
+              {/* Right Column - API Endpoints */}
+              <div className="lg:col-span-3">
+                <div className="rounded-lg p-6" style={{ backgroundColor: '#f5f5f5' }}>
+                  <h3 className="text-lg font-semibold mb-4" style={{ color: '#5a5a5a' }}>
+                    API Endpoints
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    {dietRxData.subapis.map((api, index) => (
+                      <button
+                        key={index}
+                        className="text-left px-3 py-2 rounded-lg border transition-colors hover:shadow-sm"
+                        style={{
+                          backgroundColor: '#ffffff',
+                          borderColor: '#d0d0d0',
+                          color: '#3a3a3a',
+                          fontSize: '10px',
+                          minHeight: '38px',
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word'
+                        }}
+                      >
+                        {api.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </Modal.Body>
       </Modal>
@@ -603,93 +657,225 @@ export default function ExploreSection({ content }) {
       <Modal
         show={showRecipeDBModal}
         onClose={() => setShowRecipeDBModal(false)}
-        size="lg"
-        className="backdrop-blur-md"
+        size="6xl"
+        dismissible
       >
-        <Modal.Header>
-          <div className="flex items-center gap-3">
-            <img src={recipeDB_logo} alt="RecipeDB" className="w-10 h-10 rounded-lg" />
-            <span>{recipeDBData.name}</span>
+        <div className="bg-black rounded-lg overflow-hidden min-h-[600px] relative">
+          {/* Close Button - Top Right Corner - White X without background circle */}
+          <button
+            onClick={() => setShowRecipeDBModal(false)}
+            className="absolute top-4 right-4 z-50 text-white hover:text-gray-300 transition-all duration-200"
+            aria-label="Close modal"
+            style={{ 
+              fontSize: '40px',
+              lineHeight: '1',
+              fontWeight: 'bold',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer'
+            }}
+          >
+            ×
+          </button>
+
+          {/* Header with RecipeDB title on black background */}
+          <div className="bg-black px-8 py-8 text-center">
+            <h1 
+              className="text-5xl font-bold mb-8"
+              style={{ 
+                color: '#BDE958',
+                fontFamily: "'Sometype Mono', monospace"
+              }}
+            >
+              RecipeDB
+            </h1>
           </div>
-        </Modal.Header>
-        <Modal.Body>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {recipeDBData.long_description}
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
-              <div className="flex flex-wrap gap-2">
-                {recipeDBData.subapis.map((api, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
+
+          {/* Main content area - side by side layout */}
+          <div className="bg-black px-8 pb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 h-full">
+              
+              {/* Left side - Green section with rounded corners (2/5 width) */}
+              <div className="lg:col-span-2 space-y-4">
+                {/* Logo and title section */}
+                <div 
+                  className="flex items-center gap-3 p-4 rounded-3xl"
+                  style={{ backgroundColor: '#BDE958' }}
+                >
+                  <div className="bg-white p-2 rounded-full">
+                    <img src={recipeDB_logo} alt="RecipeDB" className="w-8 h-8" />
+                  </div>
+                  <span 
+                    className="text-base font-semibold"
+                    style={{ 
+                      color: '#2d3748',
+                      fontFamily: "system-ui, -apple-system, sans-serif"
+                    }}
                   >
-                    {api.name}
+                    RecipeDB API
                   </span>
-                ))}
+                </div>
+
+                {/* Try demo section */}
+                <div className="bg-white rounded-3xl p-5">
+                  <h3 className="text-base font-semibold text-gray-800 mb-3">
+                    Try the demo of RecipeDB API
+                  </h3>
+                  <button 
+                    className="px-5 py-2 rounded-full font-semibold transition-all duration-200 text-sm"
+                    style={{ 
+                      backgroundColor: '#BDE958',
+                      color: '#2d3748'
+                    }}
+                  >
+                    Playground →
+                  </button>
+                </div>
+
+                {/* Description section */}
+                <div className="bg-white rounded-3xl p-5">
+                  <p className="text-gray-700 leading-relaxed text-xs">
+                    Ingredient composition, quantities, nutrition profiles, cuisines, and other attributes of over 118,000 recipes from 26 world regions.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right side - API Endpoints section (3/5 width) */}
+              <div className="lg:col-span-3 bg-white rounded-3xl p-6" style={{ backgroundColor: '#f5f5f5' }}>
+                <h3 className="text-base font-semibold mb-5 text-center" style={{ color: '#5a5a5a' }}>
+                  API Endpoints
+                </h3>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {recipeDBData.subapis.map((api, index) => (
+                    <button
+                      key={index}
+                      className="px-2 py-2 text-xs border rounded-lg hover:border-gray-400 transition-colors duration-200 text-center"
+                      style={{ 
+                        minHeight: '38px',
+                        fontSize: '10px',
+                        lineHeight: '1.3',
+                        backgroundColor: '#ffffff',
+                        borderColor: '#d0d0d0',
+                        color: '#3a3a3a'
+                      }}
+                      title={api.name}
+                    >
+                      <span className="break-words">{api.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </Modal.Body>
+        </div>
       </Modal>
 
       {/* SustainableFoodDB Modal */}
       <Modal
         show={showSustainableFoodDBModal}
         onClose={() => setShowSustainableFoodDBModal(false)}
-        size="lg"
+        size="7xl"
+        dismissible
         className="backdrop-blur-md"
       >
-        <Modal.Header>
-          <div className="flex items-center gap-3">
-            <img src={sustainableDB_logo} alt="SustainableFoodDB" className="w-10 h-10 rounded-lg" />
-            <span>{sustainableFoodDBData.name}</span>
-          </div>
-        </Modal.Header>
-        <Modal.Body>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {sustainableFoodDBData.long_description}
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
-              <div className="flex flex-wrap gap-2">
-                {sustainableFoodDBData.subapis.map((api, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
-                  >
-                    {api.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-            
-            {sustainableFoodDBData.comingSoon && (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
-                  </span>
-                  <p className="text-sm font-medium text-yellow-800 dark:text-yellow-300">
-                    Coming Soon
+        <Modal.Body className="p-0 bg-black rounded-lg">
+          {/* Close button */}
+          <button
+            onClick={() => setShowSustainableFoodDBModal(false)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
+            style={{ fontSize: '40px', lineHeight: '1' }}
+          >
+            ×
+          </button>
+
+          <div className="p-8">
+            {/* Title - Center Aligned */}
+            <h2 
+              className="text-4xl font-bold text-[#BDE958] mb-8 text-center"
+              style={{ fontFamily: 'Sometype Mono, monospace' }}
+            >
+              SustainableFoodDB
+            </h2>
+
+            {/* Two-column layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              {/* Left Column - Header Card with Logo & Demo */}
+              <div className="lg:col-span-2 space-y-4">
+                {/* Header Card with Logo and Title */}
+                <div className="rounded-3xl p-6 flex items-center gap-4" style={{ backgroundColor: '#BDE958' }}>
+                  <img src={sustainableDB_logo} alt="SustainableFoodDB" className="w-16 h-16 rounded-xl bg-white p-2" />
+                  <span className="text-2xl font-bold text-gray-800">SustainableFoodDB API</span>
+                </div>
+
+                {/* Demo Card */}
+                <div className="bg-white rounded-lg p-6">
+                  <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#5a5a5a' }}>
+                    Try the demo of SustainableFoodDB API
+                  </h3>
+                  <div className="flex justify-center">
+                    <button 
+                      className="px-6 py-2 rounded-full font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
+                      style={{ backgroundColor: '#BDE958', color: '#2d2d2d' }}
+                    >
+                      Playground →
+                    </button>
+                  </div>
+                </div>
+
+                {/* Description Card */}
+                <div className="bg-white rounded-lg p-5">
+                  <p className="text-sm leading-relaxed" style={{ color: '#5a5a5a' }}>
+                    {sustainableFoodDBData.long_description}
                   </p>
                 </div>
-                <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
-                  This API is currently in development. Stay tuned for updates!
-                </p>
+
+                {/* Coming Soon Badge (if applicable) */}
+                {sustainableFoodDBData.comingSoon && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                      </span>
+                      <p className="text-sm font-medium text-yellow-800">
+                        Coming Soon
+                      </p>
+                    </div>
+                    <p className="text-sm text-yellow-700 mt-1">
+                      This API is currently in development. Stay tuned for updates!
+                    </p>
+                  </div>
+                )}
               </div>
-            )}
+
+              {/* Right Column - API Endpoints */}
+              <div className="lg:col-span-3">
+                <div className="rounded-lg p-6" style={{ backgroundColor: '#f5f5f5' }}>
+                  <h3 className="text-lg font-semibold mb-4" style={{ color: '#5a5a5a' }}>
+                    API Endpoints
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    {sustainableFoodDBData.subapis.map((api, index) => (
+                      <button
+                        key={index}
+                        className="text-left px-3 py-2 rounded-lg border transition-colors hover:shadow-sm"
+                        style={{
+                          backgroundColor: '#ffffff',
+                          borderColor: '#d0d0d0',
+                          color: '#3a3a3a',
+                          fontSize: '10px',
+                          minHeight: '38px',
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word'
+                        }}
+                      >
+                        {api.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </Modal.Body>
       </Modal>
@@ -698,35 +884,88 @@ export default function ExploreSection({ content }) {
       <Modal
         show={showFlavorDBModal}
         onClose={() => setShowFlavorDBModal(false)}
-        size="lg"
+        size="7xl"
+        dismissible
         className="backdrop-blur-md"
       >
-        <Modal.Header>
-          <div className="flex items-center gap-3">
-            <img src={flavorDB_logo} alt="FlavorDB" className="w-10 h-10 rounded-lg" />
-            <span>{flavorDBData.name}</span>
-          </div>
-        </Modal.Header>
-        <Modal.Body>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {flavorDBData.long_description}
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
-              <div className="flex flex-wrap gap-2">
-                {flavorDBData.subapis.map((api, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
-                  >
-                    {api.name}
-                  </span>
-                ))}
+        <Modal.Body className="p-0 bg-black rounded-lg">
+          {/* Close button */}
+          <button
+            onClick={() => setShowFlavorDBModal(false)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
+            style={{ fontSize: '40px', lineHeight: '1' }}
+          >
+            ×
+          </button>
+
+          <div className="p-8">
+            {/* Title - Center Aligned */}
+            <h2 
+              className="text-4xl font-bold text-[#BDE958] mb-8 text-center"
+              style={{ fontFamily: 'Sometype Mono, monospace' }}
+            >
+              FlavorDB
+            </h2>
+
+            {/* Two-column layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+              {/* Left Column - Header Card with Logo & Demo */}
+              <div className="lg:col-span-2 space-y-4">
+                {/* Header Card with Logo and Title */}
+                <div className="rounded-3xl p-6 flex items-center gap-4" style={{ backgroundColor: '#BDE958' }}>
+                  <img src={flavorDB_logo} alt="FlavorDB" className="w-16 h-16 rounded-xl bg-white p-2" />
+                  <span className="text-2xl font-bold text-gray-800">FlavorDB API</span>
+                </div>
+
+                {/* Demo Card */}
+                <div className="bg-white rounded-lg p-6">
+                  <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#5a5a5a' }}>
+                    Try the demo of FlavorDB API
+                  </h3>
+                  <div className="flex justify-center">
+                    <button 
+                      className="px-6 py-2 rounded-full font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
+                      style={{ backgroundColor: '#BDE958', color: '#2d2d2d' }}
+                    >
+                      Playground →
+                    </button>
+                  </div>
+                </div>
+
+                {/* Description Card */}
+                <div className="bg-white rounded-lg p-5">
+                  <p className="text-sm leading-relaxed" style={{ color: '#5a5a5a' }}>
+                    {flavorDBData.long_description}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Column - API Endpoints */}
+              <div className="lg:col-span-3">
+                <div className="rounded-lg p-6" style={{ backgroundColor: '#f5f5f5' }}>
+                  <h3 className="text-lg font-semibold mb-4" style={{ color: '#5a5a5a' }}>
+                    API Endpoints
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    {flavorDBData.subapis.map((api, index) => (
+                      <button
+                        key={index}
+                        className="text-left px-3 py-2 rounded-lg border transition-colors hover:shadow-sm"
+                        style={{
+                          backgroundColor: '#ffffff',
+                          borderColor: '#d0d0d0',
+                          color: '#3a3a3a',
+                          fontSize: '10px',
+                          minHeight: '38px',
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word'
+                        }}
+                      >
+                        {api.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
