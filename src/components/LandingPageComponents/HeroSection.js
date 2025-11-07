@@ -11,7 +11,7 @@ const fontMono = "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'";
 
 export default function HeroSection() {
   return (
-    <section className="w-full h-[calc(100vh-64px)] bg-[#1D1D1D] flex items-center justify-center px-2 sm:px-4 py-6 sm:py-40">
+    <section className="w-full h-screen bg-[#1D1D1D] flex items-center justify-center px-2 sm:px-4 pt-20 pb-6">
       <div className="max-w-5xl w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0 mx-auto relative">
         {/* Left: Text and blocks */}
         <div className="flex-1 flex flex-col items-start md:items-start justify-center max-w-xl w-full z-10 mb-8 md:mb-0">

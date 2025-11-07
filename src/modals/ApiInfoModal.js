@@ -12,11 +12,18 @@ export default function ApiInfoModal({
   imageUrl = "",
   link,
   subapis,
-    comingSoon = false,
-
+  comingSoon = false,
+  showModal = false,
+  setShowModal = () => {},
+  triggerElement = null
 }) {
   // STATE VARIABLES
-  const [showModal, setShowModal] = useState(false);
+  const [internalShowModal, setInternalShowModal] = useState(false);
+  
+  // Use external control if provided, otherwise use internal state
+  const isModalOpen = showModal !== undefined ? showModal : internalShowModal;
+  const handleModalToggle = setShowModal !== undefined ? setShowModal : setInternalShowModal;
+  
   const infoVarMap = {
     Description: long_description,
     // Documentation: link,
@@ -28,49 +35,56 @@ export default function ApiInfoModal({
 
   return (
   <>
-    <div
-onClick={() => setShowModal(true)}
-      className="relative transition ease-in-out duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-lg bg-white dark:bg-slate-700 dark:shadow-black/50 p-6 border rounded-xl dark:border-gray-700 hover:cursor-pointer"
-    >
-      {/* Single "Coming Soon" badge in top-right corner */}
-      {comingSoon && (
-        <div className="absolute top-2 right-2 z-10 px-2 py-0.5 text-[10px] font-semibold bg-yellow-400 text-yellow-900 rounded-full shadow-sm">
-  Coming Soon
-</div>
-
-      )}
-
-      {/* Card Content */}
-      <div className="md:flex md:items-start md:-mx-4 relative z-0">
-        {imageUrl ? (
-          <img
-            className="inline-block rounded-xl md:mx-4 w-14 h-14 object-cover"
-            src={imageUrl}
-            alt={`${name} logo`}
-          />
-        ) : (
-          <span className="inline-block p-3 text-orange-500 bg-orange-100 rounded-xl md:mx-4 dark:text-white">
-            <FontAwesomeIcon icon={faCircleNodes} className="text-orange-500" size="2xl" />
-          </span>
+    {triggerElement && (
+      <div onClick={() => handleModalToggle(true)}>
+        {triggerElement}
+      </div>
+    )}
+    
+    {!triggerElement && (
+      <div
+        onClick={() => handleModalToggle(true)}
+        className="relative transition ease-in-out duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-lg bg-white dark:bg-slate-700 dark:shadow-black/50 p-6 border rounded-xl dark:border-gray-700 hover:cursor-pointer"
+      >
+        {/* Single "Coming Soon" badge in top-right corner */}
+        {comingSoon && (
+          <div className="absolute top-2 right-2 z-10 px-2 py-0.5 text-[10px] font-semibold bg-yellow-400 text-yellow-900 rounded-full shadow-sm">
+            Coming Soon
+          </div>
         )}
-        <div className="mt-4 md:mx-4 md:mt-0 md:w-4/5">
-          <h1 className="text-xl truncate font-medium text-gray-700 dark:text-white">
-            {name}
-          </h1>
-          <p className="mt-1 text-gray-500 dark:text-gray-300">
-            {short_description}
-          </p>
+
+        {/* Card Content */}
+        <div className="md:flex md:items-start md:-mx-4 relative z-0">
+          {imageUrl ? (
+            <img
+              className="inline-block rounded-xl md:mx-4 w-14 h-14 object-cover"
+              src={imageUrl}
+              alt={`${name} logo`}
+            />
+          ) : (
+            <span className="inline-block p-3 text-orange-500 bg-orange-100 rounded-xl md:mx-4 dark:text-white">
+              <FontAwesomeIcon icon={faCircleNodes} className="text-orange-500" size="2xl" />
+            </span>
+          )}
+          <div className="mt-4 md:mx-4 md:mt-0 md:w-4/5">
+            <h1 className="text-xl truncate font-medium text-gray-700 dark:text-white">
+              {name}
+            </h1>
+            <p className="mt-1 text-gray-500 dark:text-gray-300">
+              {short_description}
+            </p>
+          </div>
         </div>
       </div>
-    </div>
+    )}
 
     {/* Modal */}
-    {showModal && (
+    {isModalOpen && (
       <ModalUI
         dismissible={true}
-        show={showModal}
+        show={isModalOpen}
         className="backdrop-blur-md"
-        onClose={() => setShowModal(false)}
+        onClose={() => handleModalToggle(false)}
         size="3xl"
       >
         <ModalUI.Header>{name}</ModalUI.Header>
@@ -107,6 +121,5 @@ onClick={() => setShowModal(true)}
       </ModalUI>
     )}
   </>
-);
-
+  );
 }

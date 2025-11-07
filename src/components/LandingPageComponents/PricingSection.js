@@ -1,3 +1,4 @@
+// 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -5,6 +6,7 @@ import { submitDeveloperContact, createOrder } from "../../api/profileService";
 import PhoneNumberInput from "../profile/common/PhoneNumberInput";
 import { isPossiblePhoneNumber } from "react-phone-number-input";
 import { X, CreditCard, Zap, Shield, Star } from 'lucide-react';
+import plansBackground from '../../assets/Plans (1).png';
 
 export default function PricingSection({ content }) {
   const navigate = useNavigate();
@@ -220,100 +222,184 @@ export default function PricingSection({ content }) {
   return (
     <section
       id="pricing"
-      className="py-8 bg-gradient-to-l from-white via-orange-50 to-orange-200 dark:bg-gradient-to-l dark:from-gray-900 dark:via-gray-900 dark:to-blue-900 pl-0 xl:pl-10"
+      className="py-20 px-4 relative min-h-screen"
+      style={{
+        backgroundImage: `url("${plansBackground}")`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#111112',
+        // overlay using backgroundBlendMode via inline style requires layering; we'll add a subtle overlay div inside for reliability
+      }}
     >
-      <div className="container px-6 pt-8 py-16 mx-auto">
-        <div className="xl:items-center xl:-mx-8 xl:flex">
-          {/* Heading Section */}
-          <div className="flex flex-col items-center xl:w-1/5 xl:items-start xl:mx-8">
-            <h1 className="text-3xl font-semibold text-gray-800 capitalize dark:text-white text-center lg:text-4xl">
-              {content.pricing.heading}
-            </h1>
-            <div className="mt-6 text-gray-500 dark:text-gray-300 text-center md:text-start">
-              {content.pricing.subheadings.map((subheading) => (
-                <p key={subheading} className="mt-2">
-                  {subheading}
-                </p>
-              ))}
+  {/* overlay removed to allow background image to show through */}
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center mb-6">
+            <h2 
+              className="text-5xl md:text-6xl font-bold"
+              style={{ fontFamily: 'Sometype Mono, monospace', color: '#BDE958' }}
+            >
+              Plans
+            </h2>
+          </div>
+          <p 
+            className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto"
+            style={{ fontFamily: 'DM Sans, sans-serif' }}
+          >
+            Find your perfect plan;<br />tailored for every need
+          </p>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Starter Plan */}
+          <div className="bg-white rounded-3xl p-8 shadow-lg transform transition-all duration-300 hover:scale-105"
+               style={{ border: '1px solid #0f2b20' }}>
+            <div className="text-center mb-6">
+              <h3
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                Starter Plan
+              </h3>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹0</div>
+              <p className="text-[#0f2b20]/70">per month</p>
+            </div>
+
+            <ul className="space-y-3 mb-8 text-[#0f2b20]">
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                200 complimentary tokens
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Limited usage per month
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Basic Support
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Not intended for commercial use
+              </li>
+            </ul>
+
+            <div className="text-left text-xs text-[#0f2b20] mb-6">
+              <div className="border-t pt-4 border-[#0f2b20]/30">
+                <p><strong>Best For:</strong> Those who want to explore the platform's basic functionalities</p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => isLoggedIn ? null : navigate("/login")}
+              className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow hover:opacity-95 transition duration-200"
+              style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
+            >
+              {isLoggedIn ? 'Current Plan' : 'Subscribe Now'}
+            </button>
+          </div>
+
+          {/* Developer Plus - Highlighted */}
+          <div 
+            className="rounded-3xl p-8 shadow-2xl transform transition-all duration-300 hover:scale-105 relative flex flex-col justify-between"
+            style={{ backgroundColor: '#BDE958', border: '2px solid #0f2b20' }}
+          >
+            <div className="text-center mb-6">
+              <h3 
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                Developer Plus
+              </h3>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
+              <p className="text-[#0f2b20]/80">per month</p>
+            </div>
+
+            <ul className="space-y-4 mb-8 text-[#0f2b20] text-sm">
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-3">•</span>
+                Pay-as-you-go tokens
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-3">•</span>
+                Limited usage per month
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-3">•</span>
+                Dedicated support via E-Mail and phone
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-3">•</span>
+                Not permitted for commercial redistribution or production use
+              </li>
+            </ul>
+
+            <div className="text-left text-xs text-[#0f2b20] mb-6">
+              <div className="border-t border-[#0f2b20]/40 pt-4">
+                <p><strong>Best For:</strong> Developers and researchers who wants to use the API for personal use</p>
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <button 
+                onClick={openSubscribeModal}
+                className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow-inner hover:opacity-95 transition duration-150"
+                style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '180px' }}
+              >
+                Subscribe Now
+              </button>
             </div>
           </div>
 
-          {/* Pricing Cards */}
-          <div className="flex-1 xl:mx-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {content.pricing.plans.map((plan) => {
-                const titleClass = `text-lg lg:text-xl font-bold text-transparent bg-clip-text ${plan.titleGradientColors.length === 1
-                  ? plan.titleGradientColors[0]
-                  : `bg-gradient-to-r ${plan.titleGradientColors.join(" ")}`
-                  }`;
-
-                return (
-                  <div
-                    key={plan.title}
-                    className="transition ease-in-out duration-300 transform hover:scale-105 hover:shadow-lg bg-white dark:bg-gray-900 dark:shadow-black/50 mx-auto border rounded-lg p-4 relative"
-                  >
-                    {plan.title === "Starter Plan" && isLoggedIn && (
-                      <div className="absolute -top-3 -right-3 bg-green-500 text-white text-xs font-bold py-1 px-2 rounded-full">
-                        Subscribed
-                      </div>
-                    )}
-                    <div className="flex flex-col h-full">
-                      <h2 className={titleClass}>{plan.title}</h2>
-                      <p className="mt-1 text-orange-700 dark:text-blue-300 opacity-75">
-                        {plan.subtext}
-                      </p>
-
-                      <div className="mt-4 text-gray-500 dark:text-gray-300">
-                        <ul className="list-disc pl-4 space-y-1">
-                          {plan.features.map((feature, idx) => (
-                            <li key={idx}>{feature}</li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* CTA */}
-                      <div className="mt-auto">
-                        {plan.title === "Starter Plan" ? (
-                          isLoggedIn ? (
-                            <></>
-                          ) : (
-                            <button
-                              onClick={() => navigate("/login")}
-                              className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
-                            >
-                              Start Free Trial
-                            </button>
-                          )
-                        ) : plan.title === "Developer Plus" ? (
-                          <button
-                            onClick={openSubscribeModal}
-                            className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
-                          >
-                            Subscribe
-                          </button>
-                        ) : (
-                          isLoggedIn ? (
-                            <button
-                              onClick={openContactModal}
-                              className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
-                            >
-                              Contact Us
-                            </button>
-                          ) : (
-                            <button
-                              onClick={() => navigate("/login")}
-                              className="mt-3 w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
-                            >
-                              Contact Us
-                            </button>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+          {/* Enterprise Suite */}
+          <div className="bg-white rounded-3xl p-8 shadow-lg transform transition-all duration-300 hover:scale-105"
+               style={{ border: '1px solid #0f2b20' }}>
+            <div className="text-center mb-6">
+              <h3
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                Enterprise Suite
+              </h3>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
+              <p className="text-[#0f2b20]/70">per month</p>
             </div>
+
+            <ul className="space-y-3 mb-8 text-[#0f2b20]">
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Pay-as-you-go tokens with custom high volume plans
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Custom usage limit based on requirements
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Dedicated support via E-Mail, phone and video conference
+              </li>
+              <li className="flex items-start">
+                <span className="text-[#0f2b20] mr-2">•</span>
+                Custom feature development and onboarding assistance
+              </li>
+            </ul>
+
+            <div className="text-left text-xs text-[#0f2b20] mb-6">
+              <div className="border-t pt-4 border-[#0f2b20]/30">
+                <p><strong>Best For:</strong> Large business and enterprises</p>
+              </div>
+            </div>
+
+            <button
+              onClick={isLoggedIn ? openContactModal : () => navigate("/login")}
+              className="mx-auto block px-8 py-3 bg-[#0f2b20] text-[#e6ffea] rounded-full font-semibold shadow hover:opacity-95 transition duration-200"
+              style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
+            >
+              Subscribe Now
+            </button>
           </div>
         </div>
       </div>

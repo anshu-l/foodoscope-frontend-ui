@@ -22,13 +22,12 @@ export default function FAQSection({ content }) {
               Frequently Asked Questions
             </h2>
             <div className="flex items-center gap-2 text-gray-600">
-              <svg className="w-6 h-6 transform rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3l1.664 1.664M21 21l-1.5-1.5m-5.485-1.242L17 17m-4-4l4-4m-6 10l6-6m-4-4l4-4" />
-              </svg>
-              <div className="text-sm">
-                <div className="font-medium text-gray-800">Using APIs made easy:</div>
-                <div className="text-gray-600">your questions, answered</div>
-              </div>
+              <div className="hidden md:block w-16 h-0.5 bg-gray-400"></div>
+						<div className="hidden md:block text-left">
+							<p className="text-sm text-gray-600">Using APIs made easy:</p>
+							<p className="text-sm text-gray-600">your questions answered</p>
+						</div>
+              
             </div>
           </div>
         </div>

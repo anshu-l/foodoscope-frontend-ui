@@ -1,6 +1,6 @@
 // ExploreSection
 
-import { Spinner, useThemeMode } from "flowbite-react";
+import { Spinner, useThemeMode, Modal } from "flowbite-react";
 import recipeDB_logo from "../../assets/recipeDB_logo.png";
 import flavorDB_logo from "../../assets/flavorDB_logo.png";
 import sustainableDB_logo from "../../assets/sustainableDB_logo.png";
@@ -18,6 +18,32 @@ export default function ExploreSection({ content }) {
   const { getToken } = useAuth();
   const navigate = useNavigate();
   const [showLoginMessage, setShowLoginMessage] = useState(false);
+  const [showDietRxModal, setShowDietRxModal] = useState(false);
+
+  // DietRx API data for the modal
+  const dietRxData = {
+    name: "DietRx",
+    short_description: "Personalized food recommendations for 100+ diseases and health conditions",
+    long_description: "A curated database connecting dietary ingredients and food items with clinical evidence for therapeutic use across various health conditions.",
+    imageUrl: dietRx_logo,
+    link: "#",
+    subapis: [
+      { name: "gene-source/{foodName}" },
+      { name: "all-details" },
+      { name: "all-details/{association}" },
+      { name: "disease-chemicals/{foodName}" },
+      { name: "food/{foodName}" },
+      { name: "publication/{foodName}" },
+      { name: "food-interactions/{foodName}" },
+      { name: "chemical-details/{foodName}" },
+      { name: "chemical-lexicon/{foodName}" },
+      { name: "disease/ctd_disease/{foodName}" },
+      { name: "disease/diseaselexicon/{foodName}" },
+      { name: "disease/publicationsDisease/{diseaseName}" },
+      { name: "disease/{diseaseName}" }
+    ],
+    comingSoon: true
+  };
 
   const apisList = [
   {
@@ -176,11 +202,7 @@ export default function ExploreSection({ content }) {
       id: "sustainablefooddb",
       name: "SustainableFoodDB",
       description: "Environmental impact of 500+ foods", 
-      image: dietRx_logo,
-      // bgColor: "bg-gradient-to-br from-gray-800 to-gray-900",
-      // // bgColor: "bg-black",
-      // textColor: "text-white",
-      // accentColor: "bg-gray-700",
+      image: sustainableDB_logo,
       bgColor: "bg-[#BDE958]",   // 👈 solid custom background
       textColor: "text-black",   // 👈 black text for contrast
       accentColor: "bg-black",   // 👈 adjust accent if you want
@@ -189,12 +211,12 @@ export default function ExploreSection({ content }) {
     },
     {
       id: "dietrxdb",
-      name: "DietRxDB",
+      name: "DietRx",
       description: "Food recommendations for 100+ diseases",
-      image: sustainableDB_logo,
-      bgColor: "bg-gradient-to-br from-gray-800 to-gray-900",   // 👈 solid custom background
-      textColor: "text-white",   // 👈 black text for contrast
-      accentColor: "bg-black",   // 👈 adjust accent if you want
+      image: dietRx_logo,
+      bgColor: "bg-gradient-to-br from-purple-500 to-pink-500",
+      textColor: "text-white",
+      accentColor: "bg-purple-600",
       comingSoon: true,
       link: "#"
     }
@@ -253,6 +275,13 @@ export default function ExploreSection({ content }) {
                 whileHover={{ y: -5, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
+                {/* Coming Soon Badge for DietRx */}
+                {card.id === "dietrxdb" && card.comingSoon && (
+                  <div className="absolute top-4 right-4 z-20 px-3 py-1 text-xs font-semibold bg-yellow-400 text-yellow-900 rounded-full shadow-sm">
+                    Coming Soon
+                  </div>
+                )}
+
                 {/* Background Pattern */}
                 <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
                   <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
@@ -289,27 +318,44 @@ export default function ExploreSection({ content }) {
 
                   {/* Action Button */}
                   <div className="flex items-center justify-between">
-                  {card.comingSoon ? (
-    // show Coming Soon
-    <span className={`${card.textColor} opacity-80 font-medium`}>
-      Coming Soon
-    </span>
-  ) : (
-    // show Learn more button
-    <motion.button
-      className="group inline-flex items-center gap-2"
-      whileHover={{ x: 2, scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      onClick={() => {
-        if (card.link && card.link !== "#") window.open(card.link, "_blank");
-      }}
-    >
-      <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
-        <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
-      <span className="text-lg font-medium text-black">Learn more</span>
-    </motion.button>
-  )}
+                    {card.id === "dietrxdb" ? (
+                      // DietRx card - always show Learn More button
+                      <motion.button
+                        className="group inline-flex items-center gap-2"
+                        whileHover={{ x: 2, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          setShowDietRxModal(true);
+                        }}
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white shadow-md">
+                          <ArrowRight className="w-4 h-4 -rotate-45 text-purple-600 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <span className="text-lg font-medium text-white">Learn more</span>
+                      </motion.button>
+                    ) : card.comingSoon ? (
+                      // Other cards with coming soon
+                      <span className={`${card.textColor} opacity-80 font-medium`}>
+                        Coming Soon
+                      </span>
+                    ) : (
+                      // Other cards with Learn More
+                      <motion.button
+                        className="group inline-flex items-center gap-2"
+                        whileHover={{ x: 2, scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          if (card.link && card.link !== "#") {
+                            window.open(card.link, "_blank");
+                          }
+                        }}
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
+                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                        <span className={`text-lg font-medium ${card.textColor === 'text-white' ? 'text-white' : 'text-black'}`}>Learn more</span>
+                      </motion.button>
+                    )}
 
 
 
@@ -344,6 +390,62 @@ export default function ExploreSection({ content }) {
           </div>
         </div>
       </div>
+
+      {/* DietRx Modal */}
+      <Modal
+        show={showDietRxModal}
+        onClose={() => setShowDietRxModal(false)}
+        size="lg"
+        className="backdrop-blur-md"
+      >
+        <Modal.Header>
+          <div className="flex items-center gap-3">
+            <img src={dietRx_logo} alt="DietRx" className="w-10 h-10 rounded-lg" />
+            <span>{dietRxData.name}</span>
+          </div>
+        </Modal.Header>
+        <Modal.Body>
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Description</h4>
+              <p className="text-gray-700 dark:text-gray-300">
+                {dietRxData.long_description}
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-2">API Endpoints</h4>
+              <div className="flex flex-wrap gap-2">
+                {dietRxData.subapis.map((api, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full"
+                  >
+                    {api.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            {dietRxData.comingSoon && (
+              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-yellow-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                  </span>
+                  <p className="text-sm font-medium text-yellow-800 dark:text-yellow-300">
+                    Coming Soon
+                  </p>
+                </div>
+                <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
+                  This API is currently in development. Stay tuned for updates!
+                </p>
+              </div>
+            )}
+          </div>
+        </Modal.Body>
+      </Modal>
     </section>
   );
 }
