@@ -420,7 +420,7 @@ export default function PricingSection({ content }) {
               className="mx-auto block px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-white rounded-lg font-semibold transition duration-200"
               style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
             >
-              Subscribe Now
+              Contact Us
             </button>
           </div>
         </div>

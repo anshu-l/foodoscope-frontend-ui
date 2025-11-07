@@ -52,7 +52,7 @@ const plans = [
       "Custom feature development and onboarding assistance",
     ],
     bestFor: "Large business and enterprises",
-    buttonText: "Subscribe Now",
+    buttonText: "Contact Us",
   },
 ];
 
@@ -159,110 +159,155 @@ const PricingPlansPage = () => {
 	};
 
 	return (
-    <main className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100">
+    <main className="min-h-screen flex flex-col bg-gray-900 text-white relative overflow-hidden">
+      {/* Background decorative plus signs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 text-green-400 text-2xl opacity-30">+</div>
+        <div className="absolute top-40 right-20 text-green-400 text-2xl opacity-30">+</div>
+        <div className="absolute bottom-40 left-20 text-green-400 text-2xl opacity-30">+</div>
+        <div className="absolute bottom-20 right-10 text-green-400 text-2xl opacity-30">+</div>
+        <div className="absolute top-60 left-1/3 text-green-400 text-2xl opacity-20">+</div>
+        <div className="absolute bottom-60 right-1/3 text-green-400 text-2xl opacity-20">+</div>
+      </div>
+
       <Navigation stay={true} />
 
-      {/* Hero Section with updated content */}
-      <section className="w-full pt-28 pb-12 text-center">
+      {/* Hero Section with image-matching theme */}
+      <section className="w-full pt-28 pb-12 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="max-w-5xl mx-auto px-6"
         >
-          <h1 className="text-5xl font-extrabold tracking-tight mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-500">
+          <h1 
+            className="text-5xl font-extrabold tracking-tight mb-4"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            <span style={{ color: '#BDE958' }}>
               Subscription Plans
             </span>
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Discover the perfect plan for your API needs. Whether it's for
-            exploration, flexibility, or unlimited access, the available plans
-            cover it all.
+          <p 
+            className="text-lg max-w-3xl mx-auto opacity-90"
+            style={{ 
+              fontFamily: "'DM Sans', sans-serif",
+              color: '#fff'
+            }}
+          >
+            Discover the perfect plan for your API needs. Whether it's for exploration, flexibility, or unlimited access, the available plans cover it all.
           </p>
         </motion.div>
       </section>
 
-      {/* Pricing Cards (unchanged) */}
-      <section className="px-6 py-12 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* Pricing Cards matching image design */}
+      <section className="px-6 py-12 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
         {plans.map((plan, index) => (
           <motion.div
             key={index}
-            whileHover={{ scale: 1.03, rotate: 0.5 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: index * 0.1 }}
-            className={`group flex flex-col rounded-2xl p-8 shadow-lg border bg-white dark:bg-gray-900 relative ${
-              plan.highlight
-                ? "border-green-500"
-                : "border-gray-200 dark:border-gray-700"
-            } hover:shadow-xl hover:border-teal-500`}
-            style={{ transition: "transform 0s ease-out" }}
+            className="group flex flex-col rounded-3xl p-8 shadow-lg transform transition-all duration-300 relative"
+            style={{ 
+              backgroundColor: plan.title === "Developer Plus" ? '#BDE958' : '#ffffff',
+              color: plan.title === "Developer Plus" ? '#0f2b20' : '#0f2b20',
+              border: plan.title === "Developer Plus" ? '2px solid #0f2b20' : '1px solid #0f2b20'
+            }}
           >
-            {plan.title === "Starter Plan" && isLoggedIn && (
-              <div className="absolute -top-3 -right-3 bg-green-500 text-white text-xs font-bold py-1 px-2 rounded-full">
-                Subscribed
-              </div>
-            )}
-            <h2 className="text-2xl font-bold mb-1 text-center group-hover:text-teal-500 transition-colors duration-200">
-              {plan.title}
-            </h2>
-            <p className="text-sm text-center text-gray-500 mb-4">
-              {plan.subtitle}
-            </p>
             <div className="text-center mb-6">
-              <div className="text-4xl font-extrabold text-green-500 group-hover:scale-110 transition-transform duration-150">
+              <h3
+                className="text-2xl font-semibold mb-2"
+                style={{ 
+                  fontFamily: "'DM Sans', sans-serif",
+                  color: '#0f2b20'
+                }}
+              >
+                {plan.title}
+              </h3>
+              <p 
+                className="text-sm mb-4"
+                style={{ 
+                  color: '#0f2b20',
+                  opacity: 0.7
+                }}
+              >
+                {plan.subtitle}
+              </p>
+
+              {/* Best For section moved to front and made more prominent */}
+              {plan.bestFor && (
+                <div className="mb-4 p-3 rounded-lg" >
+                  <p className="text-base font-semibold" style={{ color: '#0f2b20' }}>
+                    <strong>Best For:</strong> <span style={{ color: '#006B54', fontWeight: 'bold', fontSize: '16px' }}>{plan.bestFor}</span>
+                  </p>
+                </div>
+              )}
+
+              <div 
+                className="text-4xl font-bold mb-1"
+                style={{ color: '#0f2b20' }}
+              >
                 {plan.price}
               </div>
               {plan.priceSubtext && (
-                <p className="text-sm text-gray-500 mt-1">{plan.priceSubtext}</p>
+                <p 
+                  className="text-sm"
+                  style={{ 
+                    color: '#0f2b20',
+                    opacity: 0.7
+                  }}
+                >
+                  {plan.priceSubtext}
+                </p>
               )}
             </div>
-            {plan.bestFor && (
-              <div className="text-center mb-4">
-                <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">
-                  Best For: <span className="text-green-500">{plan.bestFor}</span>
-                </p>
-              </div>
-            )}
-            <ul className="space-y-3 text-gray-700 dark:text-gray-300 mb-8">
+            <ul className="space-y-3 mb-8 text-[#0f2b20]">
               {plan.features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="text-green-500 text-lg">✔</span>
+                <li key={i} className="flex items-start">
+                  <span className="text-[#00C389] mr-2">✓</span>
                   <span>{feature}</span>
                 </li>
               ))}
             </ul>
+
             {!(plan.title === "Starter Plan" && isLoggedIn) && (
-              <motion.button
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 onClick={() => handleButtonClick(plan)}
-                className={`mt-auto py-2 px-4 rounded-xl text-lg font-semibold transition-all duration-150 ${
-                  plan.highlight
-                    ? "bg-green-500 text-white hover:bg-green-600"
-                    : "border border-green-500 text-green-500 hover:bg-green-500 hover:text-white"
-                }`}
+                className="mx-auto block px-8 py-3 rounded-lg font-semibold shadow hover:opacity-95 transition duration-200"
+                style={{ 
+                  fontFamily: "'DM Sans', sans-serif", 
+                  minWidth: '160px',
+                  backgroundColor: plan.title === "Starter Plan" ? '#00C389' : 'transparent',
+                  color: plan.title === "Starter Plan" ? '#fff' : '#00C389',
+                  border: plan.title === "Starter Plan" ? 'none' : '2px solid #00C389'
+                }}
               >
                 {plan.buttonText}
-              </motion.button>
+              </button>
             )}
           </motion.div>
         ))}
       </section>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-gray-900 rounded-2xl border border-green-500 shadow-xl w-full max-w-md p-6 relative"
+            className="rounded-2xl shadow-xl w-full max-w-md p-6 relative"
+            style={{ 
+              backgroundColor: '#232323', 
+              border: '2px solid #00C389',
+              color: '#fff'
+            }}
           >
             <button
               onClick={closeModal}
-              className="absolute top-3 right-3 text-gray-400 hover:text-green-500 text-lg"
+              className="absolute top-3 right-3 text-white hover:text-[#D9FF5B] text-lg"
               aria-label="Close modal"
             >
               &#x2715;
@@ -270,7 +315,13 @@ const PricingPlansPage = () => {
 
             {!submitted ? (
               <>
-                <h1 className="text-2xl font-bold mb-4 text-center text-green-500">
+                <h1 
+                  className="text-2xl font-bold mb-4 text-center"
+                  style={{ 
+                    color: '#D9FF5B',
+                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                  }}
+                >
                   Contact Us
                 </h1>
 
@@ -289,7 +340,11 @@ const PricingPlansPage = () => {
                   <div>
                     <label
                       htmlFor="name"
-                      className="block mb-1 font-medium text-gray-700 dark:text-gray-200"
+                      className="block mb-1 font-medium"
+                      style={{ 
+                        color: '#fff',
+                        fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                      }}
                     >
                       Name <span className="text-red-500">*</span>
                     </label>
@@ -300,9 +355,13 @@ const PricingPlansPage = () => {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className={`w-full rounded-xl border ${
-                        errors.name ? "border-red-500" : "border-green-400"
-                      } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-400 px-3 py-2`}
+                      className="w-full rounded-xl px-3 py-2 focus:outline-none focus:ring-2"
+                      style={{
+                        border: errors.name ? "2px solid #ef4444" : "2px solid #00C389",
+                        backgroundColor: '#1D1D1D',
+                        color: '#fff',
+                        fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                      }}
                     />
                     {errors.name && (
                       <p className="text-red-500 text-xs mt-1">{errors.name}</p>
@@ -423,9 +482,16 @@ const PricingPlansPage = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-2 px-4 text-center rounded-xl text-lg font-semibold transition-all duration-150 bg-green-500 text-white hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400 ${
+                    className={`w-full py-3 px-4 text-center rounded-full text-lg font-semibold transition-all duration-150 focus:outline-none focus:ring-2 ${
                       isSubmitting ? "opacity-70 cursor-not-allowed" : ""
                     }`}
+                    style={{
+                      backgroundColor: '#00C389',
+                      color: '#232323',
+                      fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                    }}
+                    onMouseEnter={(e) => !isSubmitting && (e.target.style.backgroundColor = '#02a06e')}
+                    onMouseLeave={(e) => !isSubmitting && (e.target.style.backgroundColor = '#00C389')}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
@@ -449,16 +515,36 @@ const PricingPlansPage = () => {
                     />
                   </svg>
                 </div>
-                <h3 className="text-lg font-medium text-green-600 dark:text-green-400 mb-2">
+                <h3 
+                  className="text-lg font-medium mb-2"
+                  style={{ 
+                    color: '#D9FF5B',
+                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                  }}
+                >
                   Thank You!
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 mb-6">
+                <p 
+                  className="mb-6"
+                  style={{ 
+                    color: '#fff',
+                    opacity: 0.8,
+                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                  }}
+                >
                   Your query has been submitted successfully. Our team will
                   contact you shortly.
                 </p>
                 <button
                   onClick={closeModal}
-                  className="py-2 px-4 bg-green-500 text-white font-semibold rounded-xl hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className="py-3 px-6 font-semibold rounded-full focus:outline-none focus:ring-2 transition-all duration-150"
+                  style={{
+                    backgroundColor: '#00C389',
+                    color: '#232323',
+                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
+                  }}
+                  onMouseEnter={(e) => (e.target.style.backgroundColor = '#02a06e')}
+                  onMouseLeave={(e) => (e.target.style.backgroundColor = '#00C389')}
                 >
                   Close
                 </button>
