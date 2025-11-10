@@ -351,194 +351,218 @@ export default function ExploreSection({ content }) {
   };
 
   return (
-    <section id="about" className="bg-white pl-0 xl:pl-10">
-      <div className="container px-5 py-12 mx-auto max-w-6xl">
+    <section id="about" className="bg-white py-20">
+      <div className="container px-5 mx-auto" style={{ maxWidth: '1440px' }}>
         <div data-aos="fade-up">
-          {/* Header Section */}
-          <div className="flex items-center justify-center gap-6 mt-16 mb-24">
+          {/* Header Section - Pixel Perfect Match */}
+          <div className="flex items-center justify-center gap-7 mb-20">
+            {/* Left side: Heading */}
+            <h1 
+              className="font-bold text-[#213d34] whitespace-nowrap"
+              style={{ 
+                fontFamily: "'Sometype Mono', monospace",
+                fontSize: '55px',
+                lineHeight: 'normal',
+                letterSpacing: 'normal'
+              }}
+            >
+              Explore APIs
+            </h1>
 
-  {/* Left side: Heading */}
-  <h1 className="font-somemono text-5xl font-extrabold">Explore APIs</h1>
+            {/* Divider Line - Rotated */}
+            <div className="relative" style={{ width: '100px', height: '50px' }}>
+              <div 
+                className="absolute bg-[#213d34]" 
+                style={{ 
+                  width: '100px', 
+                  height: '2px',
+                  top: '50%',
+                  left: '0',
+                  transform: 'rotate(-60deg)',
+                  transformOrigin: 'left center'
+                }}
+              />
+            </div>
 
-  {/* Divider Slash */}
-  <span className="text-black text-3xl">/</span>
-
-  {/* Right side: Description */}
-  <p className="text-black text-base max-w-2xl leading-relaxed">
-    Extensive APIs for traditional recipes, nutrition profiles, flavor molecules 
-    of natural ingredients, health associations, and carbon footprints.
-  </p>
-</div>
-
-
-          {/* API Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            {apiCardsData.map((card, index) => (
-              <motion.div
-                key={card.id}
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-                className={`${card.bgColor} rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 relative overflow-hidden group cursor-pointer`}
-                whileHover={{ y: -5, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {/* Coming Soon Badge for DietRx */}
-                {card.id === "dietrxdb" && card.comingSoon && (
-                  <div className="absolute top-4 right-4 z-20 px-3 py-1 text-xs font-semibold bg-yellow-400 text-yellow-900 rounded-full shadow-sm">
-                    Coming Soon
-                  </div>
-                )}
-
-                {/* Background Pattern */}
-                <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
-                  <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
-                </div>
-
-                {/* Content Container */}
-                <div className="relative z-10 flex flex-col h-full">
-                  {/* Header with Logo */}
-                  <div className="flex items-start justify-between mb-6">
-                    {/* <div className={`${card.accentColor} rounded-2xl p-3 inline-block`}>
-                      <span className={`${card.textColor} font-bold text-lg`}>
-                        {card.name}
-                      </span>
-                    </div> */}
-                    <span className={`${card.textColor} font-bold text-2xl`}>
-                    {card.name}
-                    </span>
-
-
-                    {/* <div className="bg-white rounded-2xl p-6 shadow-md"> */}
-                    <img 
-                      src={card.image} 
-                      alt={`${card.name} logo`}
-                      className="w-auto h-36 object-cover rounded-2xl"
-                    />
-                  {/* </div> */}
-
-                  </div>
-
-                  {/* Description */}
-                  <p className={`${card.textColor} text-lg font-medium mb-8 flex-grow`}>
-                    {card.description}
-                  </p>
-
-                  {/* Action Button */}
-                  <div className="flex items-center justify-between">
-                    {card.id === "dietrxdb" ? (
-                      // DietRx card - always show Learn More button
-                      <motion.button
-                        className="group inline-flex items-center gap-2"
-                        whileHover={{ x: 2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          setShowDietRxModal(true);
-                        }}
-                      >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white shadow-md">
-                          <ArrowRight className="w-4 h-4 -rotate-45 text-purple-600 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                        <span className="text-lg font-medium text-white">Learn more</span>
-                      </motion.button>
-                    ) : card.id === "recipedb" ? (
-                      // RecipeDB card - show Learn More button
-                      <motion.button
-                        className="group inline-flex items-center gap-2"
-                        whileHover={{ x: 2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          setShowRecipeDBModal(true);
-                        }}
-                      >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
-                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                        <span className="text-lg font-medium text-black">Learn more</span>
-                      </motion.button>
-                    ) : card.id === "flavordb" ? (
-                      // FlavorDB card - show Learn More button
-                      <motion.button
-                        className="group inline-flex items-center gap-2"
-                        whileHover={{ x: 2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          setShowFlavorDBModal(true);
-                        }}
-                      >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
-                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                        <span className="text-lg font-medium text-black">Learn more</span>
-                      </motion.button>
-                    ) : card.id === "sustainablefooddb" ? (
-                      // SustainableFoodDB card - show Learn More button
-                      <motion.button
-                        className="group inline-flex items-center gap-2"
-                        whileHover={{ x: 2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          setShowSustainableFoodDBModal(true);
-                        }}
-                      >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
-                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                        <span className="text-lg font-medium text-black">Learn more</span>
-                      </motion.button>
-                    ) : card.comingSoon ? (
-                      // Other cards with coming soon
-                      <span className={`${card.textColor} opacity-80 font-medium`}>
-                        Coming Soon
-                      </span>
-                    ) : (
-                      // Other cards with Learn More
-                      <motion.button
-                        className="group inline-flex items-center gap-2"
-                        whileHover={{ x: 2, scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => {
-                          if (card.link && card.link !== "#") {
-                            window.open(card.link, "_blank");
-                          }
-                        }}
-                      >
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111217] shadow-md">
-                          <ArrowRight className="w-4 h-4 -rotate-45 text-[#BDE958] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                        <span className={`text-lg font-medium ${card.textColor === 'text-white' ? 'text-white' : 'text-black'}`}>Learn more</span>
-                      </motion.button>
-                    )}
-
-
-
-                  </div>
-                </div>
-              </motion.div>
-            ))
-            }
+            {/* Right side: Description */}
+            <p 
+              className="text-[#213d34] max-w-[529px]"
+              style={{ 
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: '22px',
+                lineHeight: 'normal',
+                fontWeight: '400'
+              }}
+            >
+              Extensive APIs for traditional recipes, nutrition profiles, flavor molecules of natural ingredients, health associations, and carbon footprints.
+            </p>
           </div>
 
-          {/* Try It Now Button */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-            <motion.button
-              onClick={handleTryItNowClick}
-              className="inline-flex items-center gap-2 px-8 py-3 text-lg font-medium text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full shadow-lg hover:shadow-blue-500/40 transition duration-300"
-              whileHover={{ x: 6, scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Try it now
-              <ArrowRight size={20} />
-            </motion.button>
-            
-            {showLoginMessage && (
-              <motion.span
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-sm text-red-500 dark:text-red-400"
+
+          {/* API Cards Grid - Pixel Perfect Match to Figma */}
+          <div className="flex flex-col gap-10 items-center">
+            {/* First Row - RecipeDB and FlavorDB */}
+            <div className="flex gap-10 w-full justify-center">
+              {/* RecipeDB Card - White Background */}
+              <motion.div
+                data-aos="fade-up"
+                className="bg-white border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
+                style={{ width: '600px' }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setShowRecipeDBModal(true)}
               >
-                Please log in to access the playground
-              </motion.span>
-            )}
+                {/* Left Content */}
+                <div className="flex flex-col gap-[93px]">
+                  {/* Heading */}
+                  <div className="flex flex-col gap-0">
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[30px] text-black" style={{ fontFamily: "'Jost', sans-serif" }}>
+                        RecipeDB
+                      </p>
+                    </div>
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[18px] text-black leading-normal" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                        118,000+ recipes from<br/>across the globe
+                      </p>
+                    </div>
+                  </div>
+                  {/* Learn More Link */}
+                  <div className="flex items-center gap-[15px]">
+                    <div className="w-[41px] h-[41px] rounded-full bg-[#191a23] flex items-center justify-center">
+                      <ArrowRight className="w-5 h-5 text-[#BDE958] -rotate-45" />
+                    </div>
+                    <p className="font-normal text-[20px] text-black leading-[28px]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                      Learn more
+                    </p>
+                  </div>
+                </div>
+                {/* Right Image */}
+                <div className="w-[210px] h-[170px] flex items-center justify-center">
+                  <img src={recipeDB_logo} alt="RecipeDB" className="w-[210px] h-auto object-contain" />
+                </div>
+              </motion.div>
+
+              {/* FlavorDB Card - Green Background */}
+              <motion.div
+                data-aos="fade-up"
+                data-aos-delay="100"
+                className="bg-[#BDE958] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
+                style={{ width: '600px' }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setShowFlavorDBModal(true)}
+              >
+                {/* Left Content */}
+                <div className="flex flex-col gap-[93px]">
+                  {/* Heading */}
+                  <div className="flex flex-col gap-0">
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[30px] text-black" style={{ fontFamily: "'Jost', sans-serif" }}>
+                        FlavorDB
+                      </p>
+                    </div>
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[18px] text-black leading-normal" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                        Flavors of 24,000+<br/>natural ingredients
+                      </p>
+                    </div>
+                  </div>
+                  {/* Learn More Link */}
+                  <div className="flex items-center gap-[15px]">
+                    <div className="w-[41px] h-[41px] rounded-full bg-[#191a23] flex items-center justify-center">
+                      <ArrowRight className="w-5 h-5 text-[#BDE958] -rotate-45" />
+                    </div>
+                    <p className="font-normal text-[20px] text-black leading-[28px]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                      Learn more
+                    </p>
+                  </div>
+                </div>
+                {/* Right Image */}
+                <div className="w-[210px] h-[210px] rounded-[30px] overflow-hidden bg-white flex items-center justify-center">
+                  <img src={flavorDB_logo} alt="FlavorDB" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Second Row - SustainableFoodDB and DietRxDB */}
+            <div className="flex gap-10 w-full justify-center">
+              {/* SustainableFoodDB Card - Green Background */}
+              <motion.div
+                data-aos="fade-up"
+                data-aos-delay="200"
+                className="bg-[#BDE958] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
+                style={{ width: '600px' }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setShowSustainableFoodDBModal(true)}
+              >
+                {/* Left Content */}
+                <div className="flex flex-col gap-[93px]">
+                  {/* Heading */}
+                  <div className="flex flex-col gap-0">
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[30px] text-black" style={{ fontFamily: "'Jost', sans-serif" }}>
+                        SustainableFoodDB
+                      </p>
+                    </div>
+                    <div className="bg-white px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[18px] text-black leading-normal" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                        Environmental impact<br/>of 500+ foods
+                      </p>
+                    </div>
+                  </div>
+                  {/* Coming Soon */}
+                  <div className="flex items-center gap-[15px]">
+                    <p className="font-normal text-[20px] text-black leading-[28px]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                      Coming Soon
+                    </p>
+                  </div>
+                </div>
+                {/* Right Image */}
+                <div className="w-[210px] h-[210px] rounded-[30px] overflow-hidden bg-white flex items-center justify-center">
+                  <img src={sustainableDB_logo} alt="SustainableFoodDB" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+
+              {/* DietRxDB Card - Dark Background */}
+              <motion.div
+                data-aos="fade-up"
+                data-aos-delay="300"
+                className="bg-[#191a23] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
+                style={{ width: '600px' }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setShowDietRxModal(true)}
+              >
+                {/* Left Content */}
+                <div className="flex flex-col gap-[93px]">
+                  {/* Heading */}
+                  <div className="flex flex-col gap-0">
+                    <div className="bg-[#fefdfd] px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[30px] text-black" style={{ fontFamily: "'Jost', sans-serif" }}>
+                        DietRxDB
+                      </p>
+                    </div>
+                    <div className="bg-[#fefdfd] px-[7px] rounded-[7px]">
+                      <p className="font-medium text-[18px] text-black leading-normal" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                        Food recommendations<br/>for 100+ diseases
+                      </p>
+                    </div>
+                  </div>
+                  {/* Coming Soon */}
+                  <div className="flex items-center gap-[15px]">
+                    <p className="font-normal text-[20px] text-white leading-[28px]" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                      Coming Soon
+                    </p>
+                  </div>
+                </div>
+                {/* Right Image */}
+                <div className="w-[170px] h-[170px] rounded-[30px] overflow-hidden flex items-center justify-center">
+                  <img src={dietRx_logo} alt="DietRxDB" className="w-full h-full object-cover" />
+                </div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>

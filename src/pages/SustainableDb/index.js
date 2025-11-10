@@ -6,7 +6,6 @@ import './swagger_style.css';
 import Navigation from "../../components/Navigation";
 import { FiSearch } from "react-icons/fi";
 import { useAuth } from "../../context/AuthContext";
-import { Flowbite } from "flowbite-react";
 
 export default function SustainableDbPlayground() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -91,11 +90,10 @@ export default function SustainableDbPlayground() {
   };
 
   return (
-    <Flowbite theme={{ dark: isDarkMode }}>
-      <div className="relative">
-        <Navigation stay={true} />
-        
-        <div className={`swagger-container ${isDarkMode ? 'dark-mode' : ''}`}>
+    <div className="relative">
+      <Navigation stay={true} />
+      
+      <div className={`swagger-container ${isDarkMode ? 'dark-mode' : ''}`}>
           <div className="search-container">
             <div className="search-wrapper">
               <FiSearch className="search-icon" size={20} />
@@ -123,6 +121,5 @@ export default function SustainableDbPlayground() {
           </div>
         </div>
       </div>
-    </Flowbite>
   );
 }

@@ -2,7 +2,6 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import { createBrowserHistory } from "history";
-import { Flowbite } from "flowbite-react";
 import { NotificationsProvider } from "./context/NotificationsContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -47,7 +46,7 @@ export const history = createBrowserHistory({
 
 function App() {
   return (
-    <Flowbite>
+    <>
       <ScrollToTop />
       <NotificationsProvider>
         <div>
@@ -119,7 +118,7 @@ function App() {
           />
         </div>
       </NotificationsProvider>
-    </Flowbite>
+    </>
   );
 }
 

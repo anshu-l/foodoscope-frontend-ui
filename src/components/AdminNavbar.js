@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Avatar, DarkThemeToggle, Flowbite } from "flowbite-react";
+import { Avatar, DarkThemeToggle } from "flowbite-react";
 import { useAuth } from "../context/AuthContext";
 import { CSSTransition } from 'react-transition-group';
 import logo from '../assets/logo_2.png';
@@ -323,9 +323,7 @@ const AdminNavbar = ({ userInfo, users = [], handleGlobalSearch = () => {} }) =>
             </CSSTransition>
           </div>
 
-          <Flowbite>
-            <DarkThemeToggle />
-          </Flowbite>
+          <DarkThemeToggle />
 
           <div className="relative" ref={dropdownRef}>
             <button

@@ -1,313 +1,439 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { submitDeveloperContact } from "../api/profileService";
+import { submitDeveloperContact, createOrder } from "../api/profileService";
 import PhoneNumberInput from "../components/profile/common/PhoneNumberInput";
 import Navigation from "../components/Navigation";
 import FooterSection from "../components/LandingPageComponents/FooterSection";
-import { motion } from "framer-motion";
+import { X, CreditCard, Zap, Shield, Star } from 'lucide-react';
+import plansBackground from '../assets/Plans (1).png';
 
-const plans = [
-  {
-    title: "Starter Plan",
-    subtitle: "Trial For Everyone",
-    price: "$0",
-    features: [
-      "200 complimentary tokens",
-      "Rate Limiting : 25 req/min",
-      "Limited usage per month",
-      "Basic support",
-      "Not intended for commercial use",
-    ],
-    buttonText: "Start Free Trial",
-    highlight: true,
-  },
-  {
-    title: "Developer Plus",
-    subtitle: "For Researchers and Developers",
-    price: "₹XXXX",
-    priceSubtext: "per month",
-    features: [
-      "Pay-as-you-go tokens",
-      "Limited usage per month",
-      "Rate Limiting : 50 req/min",
-      "Analytics and usage insights upto 2 weeks",
-      "Dedicated support via email and phone",
-      "Not permitted for commercial redistribution or production use",
-    ],
-    bestFor: "Developers and researchers who wants to use the API for personal use",
-    buttonText: "Subscribe Now",
-  },
-  {
-    title: "Enterprise Suite", 
-    subtitle: "For Businesses and Enterprises",
-    price: "₹XXXX",
-    priceSubtext: "per month",
-    features: [
-      "Pay-as-you-go tokens with custom high volume plans",
-      "No Rate Limiting",
-      "Analytics and usage insights upto 4 weeks",
-      "Custom usage limits based on requirements",
-      "Dedicated support via email, phone and video conference",
-      "Custom feature development and onboarding assistance",
-    ],
-    bestFor: "Large business and enterprises",
-    buttonText: "Contact Us",
-  },
-];
+export default function PricingPlansPage() {
+  const navigate = useNavigate();
+  const { getToken } = useAuth();
+  const token = getToken();
+  const isLoggedIn = !!token;
 
-const PricingPlansPage = () => {
-	const navigate = useNavigate();
-	const { getToken } = useAuth();
-	const token = getToken();
-	const isLoggedIn = !!token;
 
-	const [modalOpen, setModalOpen] = useState(false);
-	const [formData, setFormData] = useState({
-		name: "",
-		email: "",
-		organizationName: "",
-		contactNumber: "",
-		query: "",
-	});
-	const [errors, setErrors] = useState({});
-	const [submitted, setSubmitted] = useState(false);
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [apiError, setApiError] = useState("");
 
-	const handleChange = (e) => {
-		setFormData((prev) => ({
-			...prev,
-			[e.target.name]: e.target.value,
-		}));
-	};
+  // Subscription state
+  const [subscribeModalOpen, setSubscribeModalOpen] = useState(false);
+  const [tokenCount, setTokenCount] = useState(1000);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
 
-	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-	const validate = () => {
-		const newErrors = {};
-		if (!formData.name.trim()) newErrors.name = "Name is required";
-		if (!formData.email.trim()) newErrors.email = "Email is required";
-		else if (!emailRegex.test(formData.email)) newErrors.email = "Email is invalid";
-		if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
-		if (!formData.query.trim()) newErrors.query = "Query is required";
-		return newErrors;
-	};
 
-	const handleSubmit = async (e) => {
-		e.preventDefault();
-		const validationErrors = validate();
-		if (Object.keys(validationErrors).length > 0) {
-			setErrors(validationErrors);
-			return;
-		}
+  const openSubscribeModal = () => {
+    setTokenCount(20000);
+    setSubscribeModalOpen(true);
+    setIsAnimating(false);
+  };
 
-		setErrors({});
-		setApiError("");
-		setIsSubmitting(true);
+  // Handler for closing subscribe modal with animation
+  const closeSubscribeModal = () => {
+    setIsAnimating(true);
+    setTimeout(() => {
+      setSubscribeModalOpen(false);
+      setIsAnimating(false);
+    }, 300);
+  };
 
-		try {
-			await submitDeveloperContact(
-				formData.name,
-				formData.email,
-				formData.organizationName,
-				formData.contactNumber,
-				formData.query
-			);
-			setSubmitted(true);
-			setIsSubmitting(false);
-		} catch (error) {
-			setIsSubmitting(false);
-			if (error.response && error.response.data && error.response.data.message) {
-				setApiError(error.response.data.message);
-			} else {
-				setApiError("Failed to submit your query. Please try again later.");
-			}
-		}
-	};
+  // Handler for Pay Now (Razorpay integration placeholder)
+  // const handlePayNow = () => {
+  //   const finalPrice = tokenCount * 3;
+  //   // Integrate Razorpay here
+  //   alert(`Proceeding to pay $${finalPrice} for ${tokenCount} tokens`);
+  // };
 
-	const openContactModal = () => {
-		setFormData({
-			name: "",
-			email: "",
-			organizationName: "",
-			contactNumber: "",
-			query: "",
-		});
-		setErrors({});
-		setSubmitted(false);
-		setApiError("");
-		setModalOpen(true);
-	};
+  const handlePayNow = async () => {
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+    try {
+      // Ensure Razorpay script is loaded
+      if (!window.Razorpay) {
+        alert("Razorpay SDK not loaded. Please check your internet connection.");
+        return;
+      }
+      const order = await createOrder(finalPrice);
+      const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+      const userEmail = userInfo?.email || "";
+      const options = {
+        key: order.keyId,
+        amount: order.amount, // in paise
+        currency: order.currency,
+        name: "Foodoscope",
+        description: "Developer Plus Plan",
+        order_id: order.orderId,
+        handler: function (response) {
+          // Optionally, poll backend for payment status here
+          // alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+          setPaymentSuccess(true);
+          try {
+            const userInfo = JSON.parse(localStorage.getItem("userInfo")) || {};
+            const prevTokens = parseInt(userInfo.tokens) || 0;
+            const newTokens = prevTokens + tokenCount;
+            userInfo.tokens = newTokens;
+            localStorage.setItem("userInfo", JSON.stringify(userInfo));
+            localStorage.setItem("current_tokens", newTokens);
 
-	const closeModal = () => {
-		setModalOpen(false);
-	};
+            // Dispatch token update event
+            const event = new CustomEvent("TOKEN_UPDATE_EVENT", {
+              detail: { tokens: newTokens }
+            });
+            window.dispatchEvent(event);
+          } catch (e) {
+            // Fallback: just dispatch event
+            const event = new CustomEvent("TOKEN_UPDATE_EVENT", {});
+            window.dispatchEvent(event);
+          }
+        },
+        prefill: {
+          email: userEmail,
+        },
+        theme: { color: "#3399cc" },
+      };
+      const rzp = new window.Razorpay(options);
+      rzp.open();
+    } catch (err) {
+      alert("Failed to initiate payment: " + (err?.response?.data?.error || err.message));
+    }
+  };
 
-	const handleButtonClick = (plan) => {
-		if (plan.title === "Starter Plan") {
-			if (!isLoggedIn) {
-				navigate("/login");
-			}
-		} else {
-			if (isLoggedIn) {
-				openContactModal();
-			} else {
-				navigate("/login");
-			}
-		}
-	};
+  // Modal state
+  const [modalOpen, setModalOpen] = useState(false);
 
-	return (
-    <main className="min-h-screen flex flex-col bg-gray-900 text-white relative overflow-hidden">
-      {/* Background decorative plus signs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 text-green-400 text-2xl opacity-30">+</div>
-        <div className="absolute top-40 right-20 text-green-400 text-2xl opacity-30">+</div>
-        <div className="absolute bottom-40 left-20 text-green-400 text-2xl opacity-30">+</div>
-        <div className="absolute bottom-20 right-10 text-green-400 text-2xl opacity-30">+</div>
-        <div className="absolute top-60 left-1/3 text-green-400 text-2xl opacity-20">+</div>
-        <div className="absolute bottom-60 right-1/3 text-green-400 text-2xl opacity-20">+</div>
-      </div>
+  // Form state
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    organizationName: "",
+    contactNumber: "",
+    query: "",
+  });
 
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [apiError, setApiError] = useState("");
+
+  // Handle input changes
+  const handleChange = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  // Basic email regex for validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Phone number validation
+  const phoneRegex = /^\d{10}$/;
+
+  // Validate required fields
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.name.trim()) newErrors.name = "Name is required";
+
+    if (!formData.email.trim()) newErrors.email = "Email is required";
+    else if (!emailRegex.test(formData.email)) newErrors.email = "Email is invalid";
+
+    if (!formData.organizationName.trim()) newErrors.organizationName = "Organisation Name is required";
+
+    if (!formData.query.trim()) newErrors.query = "Query is required";
+
+    return newErrors;
+  };
+
+  // Handle form submit
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    setErrors({});
+    setApiError("");
+    setIsSubmitting(true);
+
+    try {
+      // Call the API
+      await submitDeveloperContact(
+        formData.name,
+        formData.email,
+        formData.organizationName,
+        formData.contactNumber,
+        formData.query
+      );
+
+      // Show success message
+      setSubmitted(true);
+      setIsSubmitting(false);
+    } catch (error) {
+      // Handle API error
+      setIsSubmitting(false);
+      if (error.response && error.response.data && error.response.data.message) {
+        setApiError(error.response.data.message);
+      } else {
+        setApiError("Failed to submit your query. Please try again later.");
+      }
+    }
+  };
+
+  // Open modal handler for Contact Us button
+  const openContactModal = () => {
+    setFormData({
+      name: "",
+      email: "",
+      organizationName: "",
+      contactNumber: "",
+      query: "",
+    });
+    setErrors({});
+    setSubmitted(false);
+    setApiError("");
+    setModalOpen(true);
+  };
+
+  // Close modal handler
+  const closeModal = () => {
+    setModalOpen(false);
+  };
+
+  // Subscribe modal features
+  const features = [
+    { icon: Zap, text: "Lightning-fast API responses" },
+    { icon: Shield, text: "Priority support & reliability" },
+    { icon: Star, text: "Advanced model access" }
+  ];
+
+  // Calculate pricing for subscribe modal
+  const basePrice = tokenCount * 0.05;
+  // const discount = getDiscountPercentage();
+  // const discountAmount = (basePrice * discount) / 100;
+  // const finalPrice = basePrice - discountAmount;
+  const finalPrice = basePrice;
+
+  return (
+    <>
       <Navigation stay={true} />
-
-      {/* Hero Section with image-matching theme */}
-      <section className="w-full pt-28 pb-12 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-5xl mx-auto px-6"
-        >
-          <h1 
-            className="text-5xl font-extrabold tracking-tight mb-4"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
-          >
-            <span style={{ color: '#BDE958' }}>
-              Subscription Plans
-            </span>
-          </h1>
+      <section
+        id="pricing"
+        className="py-20 px-4 relative min-h-screen"
+        style={{
+          backgroundImage: `url("${plansBackground}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          backgroundColor: '#111112',
+        }}
+      >
+  {/* overlay removed to allow background image to show through */}
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center mb-6">
+            <h2 
+              className="text-5xl md:text-6xl font-bold"
+              style={{ fontFamily: 'Sometype Mono, monospace', color: '#BDE958' }}
+            >
+              Plans
+            </h2>
+          </div>
           <p 
-            className="text-lg max-w-3xl mx-auto opacity-90"
-            style={{ 
-              fontFamily: "'DM Sans', sans-serif",
-              color: '#fff'
-            }}
+            className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto"
+            style={{ fontFamily: 'DM Sans, sans-serif' }}
           >
-            Discover the perfect plan for your API needs. Whether it's for exploration, flexibility, or unlimited access, the available plans cover it all.
+            Find your perfect plan;<br />tailored for every need
           </p>
-        </motion.div>
-      </section>
+        </div>
 
-      {/* Pricing Cards matching image design */}
-      <section className="px-6 py-12 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-        {plans.map((plan, index) => (
-          <motion.div
-            key={index}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-            className="group flex flex-col rounded-3xl p-8 shadow-lg transform transition-all duration-300 relative"
-            style={{ 
-              backgroundColor: plan.title === "Developer Plus" ? '#BDE958' : '#ffffff',
-              color: plan.title === "Developer Plus" ? '#0f2b20' : '#0f2b20',
-              border: plan.title === "Developer Plus" ? '2px solid #0f2b20' : '1px solid #0f2b20'
-            }}
-          >
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* Starter Plan */}
+          <div className="bg-white rounded-3xl p-8 shadow-lg transform transition-all duration-300 hover:scale-105"
+               style={{ border: '1px solid #0f2b20' }}>
             <div className="text-center mb-6">
               <h3
-                className="text-2xl font-semibold mb-2"
-                style={{ 
-                  fontFamily: "'DM Sans', sans-serif",
-                  color: '#0f2b20'
-                }}
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
               >
-                {plan.title}
+                Starter Plan
               </h3>
-              <p 
-                className="text-sm mb-4"
-                style={{ 
-                  color: '#0f2b20',
-                  opacity: 0.7
-                }}
-              >
-                {plan.subtitle}
-              </p>
-
-              {/* Best For section moved to front and made more prominent */}
-              {plan.bestFor && (
-                <div className="mb-4 p-3 rounded-lg" >
-                  <p className="text-base font-semibold" style={{ color: '#0f2b20' }}>
-                    <strong>Best For:</strong> <span style={{ color: '#006B54', fontWeight: 'bold', fontSize: '16px' }}>{plan.bestFor}</span>
-                  </p>
-                </div>
-              )}
-
-              <div 
-                className="text-4xl font-bold mb-1"
-                style={{ color: '#0f2b20' }}
-              >
-                {plan.price}
-              </div>
-              {plan.priceSubtext && (
-                <p 
-                  className="text-sm"
-                  style={{ 
-                    color: '#0f2b20',
-                    opacity: 0.7
-                  }}
-                >
-                  {plan.priceSubtext}
-                </p>
-              )}
+              <p className="text-sm text-[#0f2b20]/70 mb-4">Trial For Everyone</p>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">$0</div>
             </div>
+
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Trial For Everyone</span>
+              </p>
+            </div>
+
             <ul className="space-y-3 mb-8 text-[#0f2b20]">
-              {plan.features.map((feature, i) => (
-                <li key={i} className="flex items-start">
-                  <span className="text-[#00C389] mr-2">✓</span>
-                  <span>{feature}</span>
-                </li>
-              ))}
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                200 complimentary tokens
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Rate Limiting : 25 req/min
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Limited usage per month
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Basic support
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Not intended for commercial use
+              </li>
             </ul>
 
-            {!(plan.title === "Starter Plan" && isLoggedIn) && (
-              <button
-                onClick={() => handleButtonClick(plan)}
-                className="mx-auto block px-8 py-3 rounded-lg font-semibold shadow hover:opacity-95 transition duration-200"
-                style={{ 
-                  fontFamily: "'DM Sans', sans-serif", 
-                  minWidth: '160px',
-                  backgroundColor: plan.title === "Starter Plan" ? '#00C389' : 'transparent',
-                  color: plan.title === "Starter Plan" ? '#fff' : '#00C389',
-                  border: plan.title === "Starter Plan" ? 'none' : '2px solid #00C389'
-                }}
-              >
-                {plan.buttonText}
-              </button>
-            )}
-          </motion.div>
-        ))}
-      </section>
+            <button
+              onClick={() => isLoggedIn ? null : navigate("/login")}
+              className="mx-auto block px-8 py-3 bg-green-500 text-white rounded-lg font-semibold shadow hover:bg-green-600 transition duration-200"
+              style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
+            >
+              {isLoggedIn ? 'Current Plan' : 'Start Free Trial'}
+            </button>
+          </div>
 
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2 }}
-            className="rounded-2xl shadow-xl w-full max-w-md p-6 relative"
-            style={{ 
-              backgroundColor: '#232323', 
-              border: '2px solid #00C389',
-              color: '#fff'
-            }}
+          {/* Developer Plus - Highlighted */}
+          <div 
+            className="rounded-3xl p-8 shadow-2xl transform transition-all duration-300 hover:scale-105 relative flex flex-col justify-between"
+            style={{ backgroundColor: '#BDE958', border: '2px solid #0f2b20' }}
           >
+            <div className="text-center mb-6">
+              <h3 
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                Developer Plus
+              </h3>
+              <p className="text-sm text-[#0f2b20]/70 mb-4">For Researchers and Developers</p>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
+              <p className="text-[#0f2b20]/80">per month</p>
+            </div>
+
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Developers and researchers who wants to use the API for personal use</span>
+              </p>
+            </div>
+
+            <ul className="space-y-4 mb-8 text-[#0f2b20] text-sm">
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Pay-as-you-go tokens
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Limited usage per month
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Rate Limiting : 50 req/min
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Analytics and usage insights upto 2 weeks
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Dedicated support via email and phone
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-3">✓</span>
+                Not permitted for commercial redistribution or production use
+              </li>
+            </ul>
+
+            <div className="mt-4">
+              <button 
+                onClick={openSubscribeModal}
+                className="mx-auto block px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-white rounded-lg font-semibold transition duration-150"
+                style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '180px' }}
+              >
+                Subscribe Now
+              </button>
+            </div>
+          </div>
+
+          {/* Enterprise Suite */}
+          <div className="bg-white rounded-3xl p-8 shadow-lg transform transition-all duration-300 hover:scale-105"
+               style={{ border: '1px solid #0f2b20' }}>
+            <div className="text-center mb-6">
+              <h3
+                className="text-2xl font-semibold text-[#0f2b20] mb-2"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
+                Enterprise Suite₹
+              </h3>
+              <p className="text-sm text-[#0f2b20]/70 mb-4">For Businesses and Enterprises</p>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
+              <p className="text-[#0f2b20]/70">per month</p>
+            </div>
+
+            <div className="text-center mb-4">
+              <p className="text-sm font-semibold text-[#0f2b20]/70">
+                Best For: <span className="text-green-500">Large business and enterprises</span>
+              </p>
+            </div>
+
+            <ul className="space-y-3 mb-8 text-[#0f2b20]">
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Pay-as-you-go tokens with custom high volume plans
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                No Rate Limiting
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Analytics and usage insights upto 4 weeks
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Custom usage limits based on requirements
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Dedicated support via email, phone and video conference
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-500 mr-2">✓</span>
+                Custom feature development and onboarding assistance
+              </li>
+            </ul>
+
+            <button
+              onClick={isLoggedIn ? openContactModal : () => navigate("/login")}
+              className="mx-auto block px-8 py-3 border border-green-500 text-green-500 hover:bg-green-500 hover:text-white rounded-lg font-semibold transition duration-200"
+              style={{ fontFamily: 'DM Sans, sans-serif', minWidth: '160px' }}
+            >
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Contact Us Modal */}
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 w-full max-w-md p-4 relative shadow-lg shadow-gray-300/50 dark:shadow-black/50">
             <button
               onClick={closeModal}
-              className="absolute top-3 right-3 text-white hover:text-[#D9FF5B] text-lg"
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-sm"
               aria-label="Close modal"
             >
               &#x2715;
@@ -315,13 +441,7 @@ const PricingPlansPage = () => {
 
             {!submitted ? (
               <>
-                <h1 
-                  className="text-2xl font-bold mb-4 text-center"
-                  style={{ 
-                    color: '#D9FF5B',
-                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                  }}
-                >
+                <h1 className="text-xl font-bold mb-4 text-center text-gray-800 dark:text-white">
                   Contact Us
                 </h1>
 
@@ -331,21 +451,10 @@ const PricingPlansPage = () => {
                   </div>
                 )}
 
-                <form
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-4 text-base"
-                >
+                <form onSubmit={handleSubmit} noValidate className="space-y-4 text-sm">
                   {/* Name */}
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="block mb-1 font-medium"
-                      style={{ 
-                        color: '#fff',
-                        fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                      }}
-                    >
+                    <label htmlFor="name" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -355,25 +464,14 @@ const PricingPlansPage = () => {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full rounded-xl px-3 py-2 focus:outline-none focus:ring-2"
-                      style={{
-                        border: errors.name ? "2px solid #ef4444" : "2px solid #00C389",
-                        backgroundColor: '#1D1D1D',
-                        color: '#fff',
-                        fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                      }}
+                      className={`w-full rounded-lg border ${errors.name ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.name ? "" : ""}`}
                     />
-                    {errors.name && (
-                      <p className="text-red-500 text-xs mt-1">{errors.name}</p>
-                    )}
+                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="block mb-1 font-medium text-gray-700 dark:text-gray-200"
-                    >
+                    <label htmlFor="email" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Email ID <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -383,23 +481,14 @@ const PricingPlansPage = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      className={`w-full rounded-xl border ${
-                        errors.email ? "border-red-500" : "border-green-400"
-                      } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-400 px-3 py-2`}
+                      className={`w-full rounded-lg border ${errors.email ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.email ? "" : ""}`}
                     />
-                    {errors.email && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.email}
-                      </p>
-                    )}
+                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                   </div>
 
                   {/* Organisation */}
                   <div>
-                    <label
-                      htmlFor="organizationName"
-                      className="block mb-1 font-medium text-gray-700 dark:text-gray-200"
-                    >
+                    <label htmlFor="organizationName" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Organisation Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -409,25 +498,14 @@ const PricingPlansPage = () => {
                       name="organizationName"
                       value={formData.organizationName}
                       onChange={handleChange}
-                      className={`w-full rounded-xl border ${
-                        errors.organizationName
-                          ? "border-red-500"
-                          : "border-green-400"
-                      } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-400 px-3 py-2`}
+                      className={`w-full rounded-lg border ${errors.organizationName ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.organizationName ? "" : ""}`}
                     />
-                    {errors.organizationName && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.organizationName}
-                      </p>
-                    )}
+                    {errors.organizationName && <p className="text-red-500 text-xs mt-1">{errors.organizationName}</p>}
                   </div>
 
                   {/* Contact Number */}
                   <div>
-                    <label
-                      htmlFor="contactNumber"
-                      className="block mb-1 font-medium text-gray-700 dark:text-gray-200"
-                    >
+                    <label htmlFor="contactNumber" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Contact Number
                     </label>
                     <PhoneNumberInput
@@ -440,25 +518,14 @@ const PricingPlansPage = () => {
                       }
                       defaultCountry="IN"
                       placeholder="Your mobile number"
-                      className={`w-full rounded-xl border ${
-                        errors.contactNumber
-                          ? "border-red-500"
-                          : "border-green-400"
-                      } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-400 px-3 py-2`}
+                      className={errors.contactNumber ? "border-red-500" : ""}
                     />
-                    {errors.contactNumber && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.contactNumber}
-                      </p>
-                    )}
+                    {errors.contactNumber && <p className="text-red-500 text-xs mt-1">{errors.contactNumber}</p>}
                   </div>
 
                   {/* Query */}
                   <div>
-                    <label
-                      htmlFor="query"
-                      className="block mb-1 font-medium text-gray-700 dark:text-gray-200"
-                    >
+                    <label htmlFor="query" className="block mb-1 text-gray-700 dark:text-gray-300">
                       Your Query <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -468,30 +535,16 @@ const PricingPlansPage = () => {
                       rows="3"
                       value={formData.query}
                       onChange={handleChange}
-                      className={`w-full rounded-xl border ${
-                        errors.query ? "border-red-500" : "border-green-400"
-                      } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-400 px-3 py-2`}
+                      className={`w-full rounded-lg border ${errors.query ? "border-red-500" : "border-gray-300 dark:border-gray-700"} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors.query ? "" : ""}`}
                     ></textarea>
-                    {errors.query && (
-                      <p className="text-red-500 text-xs mt-1">
-                        {errors.query}
-                      </p>
-                    )}
+                    {errors.query && <p className="text-red-500 text-xs mt-1">{errors.query}</p>}
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full py-3 px-4 text-center rounded-full text-lg font-semibold transition-all duration-150 focus:outline-none focus:ring-2 ${
-                      isSubmitting ? "opacity-70 cursor-not-allowed" : ""
-                    }`}
-                    style={{
-                      backgroundColor: '#00C389',
-                      color: '#232323',
-                      fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                    }}
-                    onMouseEnter={(e) => !isSubmitting && (e.target.style.backgroundColor = '#02a06e')}
-                    onMouseLeave={(e) => !isSubmitting && (e.target.style.backgroundColor = '#00C389')}
+                    className={`w-full py-2 px-4 text-center bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+                      }`}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </button>
@@ -515,48 +568,215 @@ const PricingPlansPage = () => {
                     />
                   </svg>
                 </div>
-                <h3 
-                  className="text-lg font-medium mb-2"
-                  style={{ 
-                    color: '#D9FF5B',
-                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                  }}
-                >
+                <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
                   Thank You!
                 </h3>
-                <p 
-                  className="mb-6"
-                  style={{ 
-                    color: '#fff',
-                    opacity: 0.8,
-                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                  }}
-                >
-                  Your query has been submitted successfully. Our team will
-                  contact you shortly.
+                <p className="text-gray-600 dark:text-gray-400 mb-6">
+                  Your query has been submitted successfully. Our team will contact you shortly.
                 </p>
                 <button
                   onClick={closeModal}
-                  className="py-3 px-6 font-semibold rounded-full focus:outline-none focus:ring-2 transition-all duration-150"
-                  style={{
-                    backgroundColor: '#00C389',
-                    color: '#232323',
-                    fontFamily: "'JetBrains Mono', 'Fira Mono', 'Menlo', 'monospace'"
-                  }}
-                  onMouseEnter={(e) => (e.target.style.backgroundColor = '#02a06e')}
-                  onMouseLeave={(e) => (e.target.style.backgroundColor = '#00C389')}
+                  className="py-2 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                 >
                   Close
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       )}
 
-      <FooterSection />
-    </main>
-  );
-};
+      {/* Improved Subscribe Modal */}
+      {subscribeModalOpen && (
+        
+        <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black transition-all duration-300 ${isAnimating ? 'bg-opacity-0' : 'bg-opacity-60'
+          }`}>
+          <div className={`bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-600 w-full max-w-lg mx-4 relative overflow-hidden transition-all duration-300 transform ${isAnimating ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
+            }`}>
 
-export default PricingPlansPage;
+            {/* Gradient Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white relative">
+              <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
+                <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
+              </div>
+              <button
+                onClick={closeSubscribeModal}
+                className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10"
+                aria-label="Close modal"
+              >
+                <X size={20} />
+              </button>
+
+              <h2 className="text-2xl font-bold mb-2">
+                Developer Plus
+              </h2>
+              <p className="text-blue-100 text-sm">
+                Supercharge your development workflow
+              </p>
+            </div>
+
+            <div className="p-6">
+              {/* Features */}
+              <div className="mb-6">
+                <div className="grid gap-3">
+                  {features.map((feature, index) => (
+                    <div key={index} className="flex items-center gap-3 text-sm">
+                      <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                        <feature.icon size={16} className="text-blue-600 dark:text-blue-400" />
+                      </div>
+                      <span className="text-gray-700 dark:text-gray-300">{feature.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Token Selection */}
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-3">
+                  <label className="text-gray-700 dark:text-gray-300 font-medium">
+                    Select Tokens
+                  </label>
+                  {/* Remove discount badge */}
+                </div>
+
+                {/* Custom Slider */}
+                <div className="relative mb-4">
+                  <input
+                    type="range"
+                    min="20000"
+                    max="30000"
+                    step="1000"
+                    value={tokenCount}
+                    onChange={(e) => setTokenCount(parseInt(e.target.value))}
+                    className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
+                    style={{
+                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb 100%)`
+                    }}
+                  />
+                  <div className="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    <span>20000</span>
+                    <span>25000</span>
+                    <span>30000</span>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 text-center">
+                  <div className="text-3xl font-bold text-gray-800 dark:text-white mb-1">
+                    {tokenCount.toLocaleString()} tokens
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-2xl font-bold text-green-600">
+                      ₹{finalPrice}
+                    </span>
+                  </div>
+                  {/* Remove discount info */}
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    ₹0.05 per token
+                  </div>
+                </div>
+              </div>
+
+              {/* Payment Button */}
+              <button
+                onClick={handlePayNow}
+                className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-lg transition-all duration-200 font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <CreditCard size={18} />
+                Pay Now
+              </button>
+
+              {/* Trust Indicators */}
+              <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+                <div className="flex items-center gap-1">
+                  <Shield size={12} />
+                  <span>Secure Payment</span>
+                </div>
+                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <span>Cancel Anytime</span>
+                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <span>Dedicated Support</span>
+              </div>
+            </div>
+          </div>
+
+          <style jsx>{`
+            .slider::-webkit-slider-thumb {
+              appearance: none;
+              height: 20px;
+              width: 20px;
+              border-radius: 50%;
+              background: #3b82f6;
+              cursor: pointer;
+              box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+              transition: all 0.2s ease;
+            }
+            
+            .slider::-webkit-slider-thumb:hover {
+              transform: scale(1.1);
+              box-shadow: 0 4px 12px rgba(59, 130, 246, 0.6);
+            }
+            
+            .slider::-moz-range-thumb {
+              height: 20px;
+              width: 20px;
+              border-radius: 50%;
+              background: #3b82f6;
+              cursor: pointer;
+              border: none;
+              box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+            }
+          `}</style>
+        </div>
+      )}
+
+      {paymentSuccess && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 w-full max-w-md p-4 relative shadow-lg shadow-gray-300/50 dark:shadow-black/50">
+            <button
+              onClick={() => setPaymentSuccess(false)}
+              className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-sm"
+              aria-label="Close modal"
+            >
+              &#x2715;
+            </button>
+            <div className="py-8 text-center">
+              <div className="bg-green-100 dark:bg-green-900/20 p-3 rounded-full mb-4 inline-block">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-8 w-8 text-green-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+                Payment of ₹{finalPrice} has been Successful!
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-2">
+                {tokenCount} tokens has been credited to your account.
+              </p>
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
+                Thank you for your purchase. You can now use your tokens.
+              </p>
+              <button
+                onClick={() => setPaymentSuccess(false)}
+                className="py-2 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      </section>
+      <FooterSection />
+    </>
+  );
+}
