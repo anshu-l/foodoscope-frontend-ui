@@ -590,13 +590,16 @@ export default function PricingSection({ content }) {
         
         <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black transition-all duration-300 ${isAnimating ? 'bg-opacity-0' : 'bg-opacity-60'
           }`}>
-          <div className={`bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-600 w-full max-w-lg mx-4 relative overflow-hidden transition-all duration-300 transform ${isAnimating ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
-            }`}>
+          <div 
+            className={`rounded-2xl w-full max-w-lg mx-4 relative overflow-hidden transition-all duration-300 transform ${isAnimating ? 'scale-95 opacity-0' : 'scale-100 opacity-100'
+            }`}
+            style={{ backgroundColor: '#2d2d2d' }}
+          >
 
             {/* Gradient Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white relative">
+            <div className="p-6 text-white relative" style={{ background: 'linear-gradient(135deg, #1D1D1D 0%, #3a3a3a 100%)' }}>
               <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
-                <div className="w-full h-full rounded-full bg-white transform translate-x-8 -translate-y-8"></div>
+                <div className="w-full h-full rounded-full transform translate-x-8 -translate-y-8" style={{ backgroundColor: '#BDE958' }}></div>
               </div>
               <button
                 onClick={closeSubscribeModal}
@@ -606,10 +609,16 @@ export default function PricingSection({ content }) {
                 <X size={20} />
               </button>
 
-              <h2 className="text-2xl font-bold mb-2">
+              <h2 
+                className="text-2xl font-bold mb-2"
+                style={{ fontFamily: 'Sometype Mono, monospace', color: '#BDE958' }}
+              >
                 Developer Plus
               </h2>
-              <p className="text-blue-100 text-sm">
+              <p 
+                className="text-gray-300 text-sm"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
                 Supercharge your development workflow
               </p>
             </div>
@@ -620,10 +629,18 @@ export default function PricingSection({ content }) {
                 <div className="grid gap-3">
                   {features.map((feature, index) => (
                     <div key={index} className="flex items-center gap-3 text-sm">
-                      <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
-                        <feature.icon size={16} className="text-blue-600 dark:text-blue-400" />
+                      <div 
+                        className="w-8 h-8 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: '#BDE958' }}
+                      >
+                        <feature.icon size={16} style={{ color: '#1D1D1D' }} />
                       </div>
-                      <span className="text-gray-700 dark:text-gray-300">{feature.text}</span>
+                      <span 
+                        className="text-gray-300"
+                        style={{ fontFamily: 'DM Sans, sans-serif' }}
+                      >
+                        {feature.text}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -632,7 +649,10 @@ export default function PricingSection({ content }) {
               {/* Token Selection */}
               <div className="mb-6">
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-gray-700 dark:text-gray-300 font-medium">
+                  <label 
+                    className="text-gray-300 font-medium"
+                    style={{ fontFamily: 'DM Sans, sans-serif' }}
+                  >
                     Select Tokens
                   </label>
                   {/* Remove discount badge */}
@@ -647,29 +667,41 @@ export default function PricingSection({ content }) {
                     step="1000"
                     value={tokenCount}
                     onChange={(e) => setTokenCount(parseInt(e.target.value))}
-                    className="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider"
+                    className="w-full h-2 rounded-lg appearance-none cursor-pointer slider"
                     style={{
-                      background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb ${((tokenCount - 20000) / 10000) * 100}%, #e5e7eb 100%)`
+                      background: `linear-gradient(to right, #BDE958 0%, #BDE958 ${((tokenCount - 20000) / 10000) * 100}%, #4a4a4a ${((tokenCount - 20000) / 10000) * 100}%, #4a4a4a 100%)`
                     }}
                   />
-                  <div className="flex justify-between mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  <div className="flex justify-between mt-2 text-xs text-gray-400">
                     <span>20000</span>
                     <span>25000</span>
                     <span>30000</span>
                   </div>
                 </div>
 
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 text-center">
-                  <div className="text-3xl font-bold text-gray-800 dark:text-white mb-1">
+                <div 
+                  className="rounded-lg p-4 text-center"
+                  style={{ backgroundColor: '#3a3a3a' }}
+                >
+                  <div 
+                    className="text-3xl font-bold text-white mb-1"
+                    style={{ fontFamily: 'DM Sans, sans-serif' }}
+                  >
                     {tokenCount.toLocaleString()} tokens
                   </div>
                   <div className="flex items-center justify-center gap-2">
-                    <span className="text-2xl font-bold text-green-600">
+                    <span 
+                      className="text-2xl font-bold"
+                      style={{ color: '#BDE958', fontFamily: 'DM Sans, sans-serif' }}
+                    >
                       ₹{finalPrice}
                     </span>
                   </div>
                   {/* Remove discount info */}
-                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  <div 
+                    className="text-xs text-gray-400 mt-1"
+                    style={{ fontFamily: 'DM Sans, sans-serif' }}
+                  >
                     ₹0.05 per token
                   </div>
                 </div>
@@ -678,21 +710,28 @@ export default function PricingSection({ content }) {
               {/* Payment Button */}
               <button
                 onClick={handlePayNow}
-                className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-lg transition-all duration-200 font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full py-3 text-black rounded-lg transition-all duration-200 font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+                style={{ 
+                  backgroundColor: '#BDE958',
+                  fontFamily: 'DM Sans, sans-serif'
+                }}
               >
                 <CreditCard size={18} />
                 Pay Now
               </button>
 
               {/* Trust Indicators */}
-              <div className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+              <div 
+                className="mt-4 flex items-center justify-center gap-4 text-xs text-gray-400"
+                style={{ fontFamily: 'DM Sans, sans-serif' }}
+              >
                 <div className="flex items-center gap-1">
                   <Shield size={12} />
                   <span>Secure Payment</span>
                 </div>
-                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
                 <span>Cancel Anytime</span>
-                <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                <div className="w-1 h-1 bg-gray-500 rounded-full"></div>
                 <span>Dedicated Support</span>
               </div>
             </div>
