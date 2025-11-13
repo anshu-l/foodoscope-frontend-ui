@@ -408,8 +408,6 @@ export default function ExploreSection({ content }) {
                 data-aos="fade-up"
                 className="bg-white border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
                 style={{ width: '600px' }}
-                whileHover={{ y: -5 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setShowRecipeDBModal(true)}
               >
                 {/* Left Content */}
@@ -449,8 +447,6 @@ export default function ExploreSection({ content }) {
                 data-aos-delay="100"
                 className="bg-[#BDE958] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
                 style={{ width: '600px' }}
-                whileHover={{ y: -5 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setShowFlavorDBModal(true)}
               >
                 {/* Left Content */}
@@ -493,8 +489,6 @@ export default function ExploreSection({ content }) {
                 data-aos-delay="200"
                 className="bg-[#BDE958] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
                 style={{ width: '600px' }}
-                whileHover={{ y: -5 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setShowSustainableFoodDBModal(true)}
               >
                 {/* Left Content */}
@@ -531,8 +525,6 @@ export default function ExploreSection({ content }) {
                 data-aos-delay="300"
                 className="bg-[#191a23] border-[3px] border-[#191a23] rounded-[45px] p-[50px] flex items-center justify-between overflow-hidden cursor-pointer"
                 style={{ width: '600px' }}
-                whileHover={{ y: -5 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setShowDietRxModal(true)}
               >
                 {/* Left Content */}
