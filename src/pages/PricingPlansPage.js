@@ -320,7 +320,7 @@ export default function PricingPlansPage() {
                 Developer Plus
               </h3>
               <p className="text-sm text-[#0f2b20]/70 mb-4">For Researchers and Developers</p>
-              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
+              <div className="text-3xl font-bold text-[#0f2b20] mb-1">₹1000 per 20000 token</div>
               <p className="text-[#0f2b20]/80">per month</p>
             </div>
 
@@ -379,8 +379,7 @@ export default function PricingPlansPage() {
                 Enterprise Suite
               </h3>
               <p className="text-sm text-[#0f2b20]/70 mb-4">For Businesses and Enterprises</p>
-              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
-              <p className="text-[#0f2b20]/70">per month</p>
+              
             </div>
 
             <div className="text-center mb-4">

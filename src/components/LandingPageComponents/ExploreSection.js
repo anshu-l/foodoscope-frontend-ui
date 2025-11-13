@@ -369,20 +369,7 @@ export default function ExploreSection({ content }) {
               Explore APIs
             </h1>
 
-            {/* Divider Line - Rotated */}
-            <div className="relative" style={{ width: '100px', height: '50px' }}>
-              <div 
-                className="absolute bg-[#213d34]" 
-                style={{ 
-                  width: '100px', 
-                  height: '2px',
-                  top: '50%',
-                  left: '0',
-                  transform: 'rotate(-60deg)',
-                  transformOrigin: 'left center'
-                }}
-              />
-            </div>
+          
 
             {/* Right side: Description */}
             <p 
