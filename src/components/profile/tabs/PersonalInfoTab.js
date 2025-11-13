@@ -140,16 +140,35 @@ const PersonalInfoTab = ({ userInfo }) => {
 
   return (
     <div className="animate-fadeIn">
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-6">Personal Information</h2>
+      <h2 
+        className="text-xl font-semibold text-white mb-6"
+        style={{ fontFamily: 'Sometype Mono, monospace' }}
+      >
+        Personal Information
+      </h2>
       
       {submitSuccess && (
-        <div className="bg-green-600 border border-green-700 text-white px-4 py-3 rounded relative mb-4 dark:bg-green-700 dark:text-white dark:border-green-900">
+        <div 
+          className="border px-4 py-3 rounded relative mb-4"
+          style={{ 
+            backgroundColor: 'rgba(189, 233, 88, 0.2)', 
+            borderColor: '#BDE958',
+            color: '#BDE958'
+          }}
+        >
           <span className="block sm:inline">Profile updated successfully!</span>
         </div>
       )}
       
       {formErrors.submit && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 dark:bg-red-900 dark:text-red-100 dark:border-red-800">
+        <div 
+          className="border px-4 py-3 rounded relative mb-4"
+          style={{ 
+            backgroundColor: 'rgba(255, 68, 68, 0.2)', 
+            borderColor: '#ff4444',
+            color: '#ff4444'
+          }}
+        >
           <span className="block sm:inline">{formErrors.submit}</span>
         </div>
       )}
@@ -157,38 +176,87 @@ const PersonalInfoTab = ({ userInfo }) => {
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
+            <label 
+              className="block text-sm font-medium text-gray-300 mb-1"
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              First Name
+            </label>
             <input
               type="text"
               name="firstName"
-              className={`w-full px-4 py-3 rounded-lg border ${formErrors.firstName ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500`}
+              className={`w-full px-4 py-3 rounded-lg border text-white focus:outline-none focus:ring-2`}
+              style={{
+                borderColor: formErrors.firstName ? '#ff4444' : '#3a3a3a',
+                backgroundColor: '#3a3a3a',
+                fontFamily: 'DM Sans, sans-serif'
+              }}
               placeholder="Your first name"
               value={formData.firstName}
               onChange={handleNameInputChange}
             />
-            {formErrors.firstName && <p className="text-red-500 text-xs mt-1">{formErrors.firstName}</p>}
+            {formErrors.firstName && (
+              <p 
+                className="text-xs mt-1"
+                style={{ color: '#ff4444', fontFamily: 'DM Sans, sans-serif' }}
+              >
+                {formErrors.firstName}
+              </p>
+            )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+            <label 
+              className="block text-sm font-medium text-gray-300 mb-1"
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              Last Name
+            </label>
             <input
               type="text"
               name="lastName"
-              className={`w-full px-4 py-3 rounded-lg border ${formErrors.lastName ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500`}
+              className={`w-full px-4 py-3 rounded-lg border text-white focus:outline-none focus:ring-2`}
+              style={{
+                borderColor: formErrors.lastName ? '#ff4444' : '#3a3a3a',
+                backgroundColor: '#3a3a3a',
+                fontFamily: 'DM Sans, sans-serif'
+              }}
               placeholder="Your last name"
               value={formData.lastName}
               onChange={handleNameInputChange}
             />
-            {formErrors.lastName && <p className="text-red-500 text-xs mt-1">{formErrors.lastName}</p>}
+            {formErrors.lastName && (
+              <p 
+                className="text-xs mt-1"
+                style={{ color: '#ff4444', fontFamily: 'DM Sans, sans-serif' }}
+              >
+                {formErrors.lastName}
+              </p>
+            )}
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+            <label 
+              className="block text-sm font-medium text-gray-300 mb-1"
+              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            >
+              Email Address
+            </label>
             <input
               type="email"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white"
+              className="w-full px-4 py-3 rounded-lg border text-gray-500"
+              style={{
+                borderColor: '#3a3a3a',
+                backgroundColor: '#1D1D1D',
+                fontFamily: 'DM Sans, sans-serif'
+              }}
               value={userInfo?.email || ""}
               readOnly
             />
-            <span className="text-xs text-gray-500 mt-1 inline-block">Email cannot be changed</span>
+            <span 
+              className="text-xs mt-1 inline-block"
+              style={{ color: '#888', fontFamily: 'DM Sans, sans-serif' }}
+            >
+              Email cannot be changed
+            </span>
           </div>
           {/* <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mobile Number</label>
@@ -204,7 +272,13 @@ const PersonalInfoTab = ({ userInfo }) => {
             <button 
               type="submit"
               disabled={isSubmitting}
-              className={`px-6 py-3 mt-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+              className={`px-6 py-3 mt-2 text-black rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+              style={{ 
+                backgroundColor: '#BDE958',
+                fontFamily: 'DM Sans, sans-serif'
+              }}
+              onMouseEnter={(e) => !isSubmitting && (e.target.style.opacity = '0.8')}
+              onMouseLeave={(e) => !isSubmitting && (e.target.style.opacity = '1')}
             >
               {isSubmitting ? 'Updating...' : 'Update Profile'}
             </button>

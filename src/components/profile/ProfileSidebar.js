@@ -76,8 +76,14 @@ const ProfileSidebar = ({
   };
 
   return (
-    <div className="w-full lg:w-64 border-r border-gray-200 dark:border-gray-700">
-      <div className="flex flex-col items-center p-6 border-b border-gray-200 dark:border-gray-700">
+    <div 
+      className="w-full lg:w-64 border-r"
+      style={{ borderColor: '#3a3a3a', backgroundColor: '#2d2d2d' }}
+    >
+      <div 
+        className="flex flex-col items-center p-6 border-b"
+        style={{ borderColor: '#3a3a3a' }}
+      >
         <div className="relative">
           <Avatar
             size="xl"
@@ -87,17 +93,20 @@ const ProfileSidebar = ({
           />
           <FaPencilAlt
             onClick={() => setShowModal(true)}
-            className="absolute bottom-0 right-0 bg-white dark:bg-gray-800 rounded-full p-1 text-gray-600 dark:text-white cursor-pointer text-2xl"
+            className="absolute bottom-0 right-0 rounded-full p-1 cursor-pointer text-2xl"
+            style={{ backgroundColor: '#3a3a3a', color: '#BDE958' }}
             title="Change Avatar"
           />
           {userInfo && (userInfo.accessLevel !== undefined && userInfo.accessLevel < 4) && (
-            <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-medium ${
-              userInfo.accessLevel === 0 ? "bg-yellow-100 text-yellow-600 dark:bg-yellow-500 dark:text-yellow-200" :
-              userInfo.accessLevel === 1 ? "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300" :
-              userInfo.accessLevel === 2 ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300" :
-              userInfo.accessLevel === 3 ? "bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-300" :
-              "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"
-            }`}>
+            <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-medium`}
+              style={{
+                backgroundColor: userInfo.accessLevel === 0 ? '#BDE958' :
+                  userInfo.accessLevel === 1 ? '#BDE958' :
+                  userInfo.accessLevel === 2 ? '#BDE958' :
+                  userInfo.accessLevel === 3 ? '#BDE958' : '#3a3a3a',
+                color: '#1D1D1D'
+              }}
+            >
               {(() => {
                 if (userInfo.accessLevel === 0) return "SuperAdmin";
                 if (userInfo.accessLevel === 1) return "CRMAdmin";
@@ -108,10 +117,16 @@ const ProfileSidebar = ({
             </div>
           )}
         </div>
-        <h5 className="text-xl font-medium text-gray-900 dark:text-white">
+        <h5 
+          className="text-xl font-medium text-white"
+          style={{ fontFamily: 'Sometype Mono, monospace' }}
+        >
           {userInfo?.name || "User"}
         </h5>
-        <span className="text-sm text-gray-500 dark:text-gray-400">
+        <span 
+          className="text-sm text-gray-400"
+          style={{ fontFamily: 'DM Sans, sans-serif' }}
+        >
           {userInfo?.email || ""}
         </span>
       </div>
@@ -142,17 +157,35 @@ const ProfileSidebar = ({
         ].map(({ key, label, icon, notificationCount }) => (
           <button
             key={key}
-            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200 ${
-              activeTab === key
-                ? "bg-blue-50 text-blue-700 dark:bg-gray-700 dark:text-blue-400"
-                : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
-            }`}
+            className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200`}
+            style={{
+              backgroundColor: activeTab === key ? '#3a3a3a' : 'transparent',
+              color: activeTab === key ? '#BDE958' : '#ffffff',
+              fontFamily: 'DM Sans, sans-serif'
+            }}
+            onMouseEnter={(e) => {
+              if (activeTab !== key) {
+                e.currentTarget.style.backgroundColor = '#3a3a3a';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (activeTab !== key) {
+                e.currentTarget.style.backgroundColor = 'transparent';
+              }
+            }}
             onClick={() => handleTabChange(key)}
           >
             {icon}
             <span className="flex-1 text-left">{label}</span>
             {notificationCount > 0 && (
-              <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full bg-red-100 text-red-800 dark:bg-red-800 dark:text-red-100">
+              <span 
+                className="inline-flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full"
+                style={{ 
+                  backgroundColor: '#BDE958',
+                  color: '#1D1D1D',
+                  fontFamily: 'DM Sans, sans-serif'
+                }}
+              >
                 {notificationCount}
               </span>
             )}
@@ -160,7 +193,13 @@ const ProfileSidebar = ({
         ))}
 
         <button
-          className="w-full flex items-center px-4 py-3 rounded-lg text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-gray-700 transition-colors duration-200"
+          className="w-full flex items-center px-4 py-3 rounded-lg transition-colors duration-200"
+          style={{ 
+            color: '#ff4444',
+            fontFamily: 'DM Sans, sans-serif'
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#3a3a3a'}
+          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
           onClick={handleLogout}
         >
           <HiOutlineLogout className="mr-3 h-5 w-5" />

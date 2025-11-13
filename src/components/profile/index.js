@@ -168,9 +168,15 @@ const ProfilePage = () => {
   return (
     <>
       <Navigation stay={true} />
-      <div className="bg-gray-50 dark:bg-gray-900 min-h-screen pt-28 px-4 sm:px-6 md:px-8 lg:px-16 pb-8 transition-colors duration-300">
+      <div 
+        className="min-h-screen pt-28 px-4 sm:px-6 md:px-8 lg:px-16 pb-8 transition-colors duration-300"
+        style={{ backgroundColor: '#1D1D1D' }}
+      >
         <div className="max-w-6xl mx-auto">
-          <Card className="overflow-hidden shadow-lg">
+          <Card 
+            className="overflow-hidden shadow-lg"
+            style={{ backgroundColor: '#2d2d2d', borderColor: '#3a3a3a' }}
+          >
             <div className="flex flex-col lg:flex-row">
               {/* Sidebar */}
               <ProfileSidebar 
@@ -182,7 +188,10 @@ const ProfilePage = () => {
               />
               
               {/* Content Area */}
-              <div className="flex-1 p-6">
+              <div 
+                className="flex-1 p-6"
+                style={{ backgroundColor: '#2d2d2d' }}
+              >
                 {activeTab === "personal-info" && (
                   <PersonalInfoTab userInfo={userInfo} />
                 )}

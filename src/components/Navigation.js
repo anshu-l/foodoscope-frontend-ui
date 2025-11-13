@@ -185,15 +185,32 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
               classNames="dropdown"
               unmountOnExit
             >
-              <div className="absolute right-0 mt-1 w-80 max-h-[80vh] rounded-lg shadow-xl bg-gray-800 ring-1 ring-gray-700 border border-gray-700 overflow-hidden z-50 dropdown-menu">
+              <div 
+                className="absolute right-0 mt-1 w-80 max-h-[80vh] rounded-lg shadow-xl ring-1 overflow-hidden z-50 dropdown-menu"
+                style={{ backgroundColor: '#2d2d2d', borderColor: '#3a3a3a' }}
+              >
                     {/* ... notification dropdown content ... */}
                     {/* Keep this block unchanged from your original code */}
-                <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-700 bg-gray-800">
-                  <h3 className="text-sm font-semibold text-white">Notifications</h3>
+                <div 
+                  className="flex items-center justify-between px-4 py-2.5 border-b"
+                  style={{ backgroundColor: '#1D1D1D', borderColor: '#3a3a3a' }}
+                >
+                  <h3 
+                    className="text-sm font-semibold text-white"
+                    style={{ fontFamily: 'Sometype Mono, monospace' }}
+                  >
+                    Notifications
+                  </h3>
                   {unreadCount > 0 && (
                     <button
                       onClick={markAllAsRead}
-                      className="text-xs font-medium text-green-400 hover:text-green-300 transition-colors"
+                      className="text-xs font-medium transition-colors"
+                      style={{ 
+                        color: '#BDE958',
+                        fontFamily: 'DM Sans, sans-serif'
+                      }}
+                      onMouseEnter={(e) => e.target.style.opacity = '0.8'}
+                      onMouseLeave={(e) => e.target.style.opacity = '1'}
                     >
                       Mark all as read
                     </button>
@@ -204,22 +221,34 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     notifications.map(notification => (
                       <div
                         key={notification.id}
-                        className={`relative px-4 py-3 border-b border-gray-700 last:border-0 hover:bg-gray-700 transition-colors ${notification.read ? 'opacity-75' : ''} notification-item cursor-pointer`}
+                        className={`relative px-4 py-3 border-b last:border-0 transition-colors ${notification.read ? 'opacity-75' : ''} notification-item cursor-pointer`}
+                        style={{ borderColor: '#3a3a3a' }}
+                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#3a3a3a'}
+                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                       >
                         <div className="flex items-start">
                           <div className="flex-shrink-0 mt-0.5">
                             {notification.type === 'warning' && (
-                              <div className="p-1 rounded-full bg-yellow-800/30 text-yellow-400">
+                              <div 
+                                className="p-1 rounded-full"
+                                style={{ backgroundColor: 'rgba(189, 233, 88, 0.2)', color: '#BDE958' }}
+                              >
                                 <HiExclamation className="h-4 w-4" />
                               </div>
                             )}
                             {notification.type === 'payment' && (
-                              <div className="p-1 rounded-full bg-blue-800/30 text-blue-400">
+                              <div 
+                                className="p-1 rounded-full"
+                                style={{ backgroundColor: 'rgba(189, 233, 88, 0.2)', color: '#BDE958' }}
+                              >
                                 <HiCreditCard className="h-4 w-4" />
                               </div>
                             )}
                             {notification.type === 'security' && (
-                              <div className="p-1 rounded-full bg-green-800/30 text-green-400">
+                              <div 
+                                className="p-1 rounded-full"
+                                style={{ backgroundColor: 'rgba(189, 233, 88, 0.2)', color: '#BDE958' }}
+                              >
                                 <HiCheck className="h-4 w-4" />
                               </div>
                             )}
@@ -228,16 +257,25 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                             className="ml-3 flex-1 cursor-pointer"
                             onClick={() => !notification.read && markAsRead(notification.id)}
                           >
-                            <p className="text-sm font-medium text-white flex items-center">
+                            <p 
+                              className="text-sm font-medium text-white flex items-center"
+                              style={{ fontFamily: 'DM Sans, sans-serif' }}
+                            >
                               {notification.title}
                               {!notification.read && (
                                 <span className="ml-2 notification-dot"></span>
                               )}
                             </p>
-                            <p className="mt-1 text-xs text-gray-400">
+                            <p 
+                              className="mt-1 text-xs text-gray-400"
+                              style={{ fontFamily: 'DM Sans, sans-serif' }}
+                            >
                               {notification.message}
                             </p>
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p 
+                              className="mt-1 text-xs text-gray-500"
+                              style={{ fontFamily: 'DM Sans, sans-serif' }}
+                            >
                               {notification.timestamp}
                             </p>
                           </div>
@@ -248,9 +286,12 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                                   e.stopPropagation();
                                   markAsRead(notification.id);
                                 }}
-                                className="text-gray-400 hover:text-green-400 hover:bg-green-800/30 transition-colors p-1 rounded-full cursor-pointer"
+                                className="text-gray-400 transition-colors p-1 rounded-full cursor-pointer"
                                 aria-label="Mark as read"
                                 title="Mark as read"
+                                style={{ color: '#BDE958' }}
+                                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(189, 233, 88, 0.2)'}
+                                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                               >
                                 <HiOutlineCheckCircle className="h-4 w-4" />
                               </button>
@@ -260,9 +301,17 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                                 e.stopPropagation();
                                 deleteNotification(notification.id);
                               }}
-                              className="text-gray-400 hover:text-gray-200 hover:bg-gray-700 transition-colors p-1 rounded-full cursor-pointer"
+                              className="text-gray-400 transition-colors p-1 rounded-full cursor-pointer"
                               aria-label="Delete notification"
                               title="Delete notification"
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.color = '#ffffff';
+                                e.currentTarget.style.backgroundColor = '#3a3a3a';
+                              }}
+                              onMouseLeave={(e) => {
+                                e.currentTarget.style.color = '#9ca3af';
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                              }}
                             >
                               <HiOutlineTrash className="h-4 w-4" />
                             </button>
@@ -272,21 +321,46 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     ))
                   ) : (
                     <div className="notification-empty-state">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: '#BDE958' }}>
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                       </svg>
-                      <p className="text-sm text-gray-400">No notifications yet</p>
-                      <p className="text-xs text-gray-500 mt-1">We'll notify you when something arrives</p>
+                      <p 
+                        className="text-sm text-gray-400"
+                        style={{ fontFamily: 'DM Sans, sans-serif' }}
+                      >
+                        No notifications yet
+                      </p>
+                      <p 
+                        className="text-xs text-gray-500 mt-1"
+                        style={{ fontFamily: 'DM Sans, sans-serif' }}
+                      >
+                        We'll notify you when something arrives
+                      </p>
                     </div>
                   )}
                 </div>
-                <div className="bg-gray-700/50 px-4 py-2.5 text-center border-t border-gray-700">
+                <div 
+                  className="px-4 py-2.5 text-center border-t"
+                  style={{ backgroundColor: '#1D1D1D', borderColor: '#3a3a3a' }}
+                >
                   <button
                     onClick={() => {
                       navigate('/profile?tab=notifications');
                       setNotificationDropdownOpen(false);
                     }}
-                    className="text-sm font-medium text-gray-300 hover:text-green-400 hover:bg-gray-600 transition-colors px-2 py-1 rounded-md cursor-pointer"
+                    className="text-sm font-medium transition-colors px-2 py-1 rounded-md cursor-pointer"
+                    style={{ 
+                      color: '#BDE958',
+                      fontFamily: 'DM Sans, sans-serif'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.target.style.backgroundColor = '#2d2d2d';
+                      e.target.style.opacity = '0.8';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.target.style.backgroundColor = 'transparent';
+                      e.target.style.opacity = '1';
+                    }}
                   >
                     View all notifications
                   </button>
