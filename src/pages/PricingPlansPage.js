@@ -266,7 +266,7 @@ export default function PricingPlansPage() {
                 Starter Plan
               </h3>
               <p className="text-sm text-[#0f2b20]/70 mb-4">Trial For Everyone</p>
-              <div className="text-4xl font-bold text-[#0f2b20] mb-1">$0</div>
+              <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹0</div>
             </div>
 
             <div className="text-center mb-4">
@@ -376,7 +376,7 @@ export default function PricingPlansPage() {
                 className="text-2xl font-semibold text-[#0f2b20] mb-2"
                 style={{ fontFamily: 'DM Sans, sans-serif' }}
               >
-                Enterprise Suite₹
+                Enterprise Suite
               </h3>
               <p className="text-sm text-[#0f2b20]/70 mb-4">For Businesses and Enterprises</p>
               <div className="text-4xl font-bold text-[#0f2b20] mb-1">₹XXXX</div>
