@@ -30,10 +30,14 @@ const TransactionsTab = () => {
   }, [getToken]);
 
   return (
-    <div className="animate-fadeIn">
+    <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
       <div
         className="rounded-lg shadow-sm overflow-hidden border"
-        style={{ backgroundColor: "#2d2d2d", borderColor: "#3a3a3a" }}
+        style={{
+          backgroundColor: "#2d2d2d",
+          borderColor: "#3a3a3a",
+          minHeight: "65vh",
+        }}
       >
         <div className="overflow-x-auto">
           <table
@@ -44,35 +48,35 @@ const TransactionsTab = () => {
               <tr>
                 <th
                   scope="col"
-                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  className="px-6 py-5 text-left text-xs font-medium uppercase tracking-wider"
                   style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
                 >
                   TRANSACTION ID
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  className="px-6 py-5 text-left text-xs font-medium uppercase tracking-wider"
                   style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
                 >
                   DATE
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  className="px-6 py-5 text-left text-xs font-medium uppercase tracking-wider"
                   style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
                 >
                   DESCRIPTION
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  className="px-6 py-5 text-left text-xs font-medium uppercase tracking-wider"
                   style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
                 >
                   AMOUNT
                 </th>
                 <th
                   scope="col"
-                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  className="px-6 py-5 text-left text-xs font-medium uppercase tracking-wider"
                   style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
                 >
                   STATUS
@@ -87,8 +91,13 @@ const TransactionsTab = () => {
                 <tr>
                   <td
                     colSpan="5"
-                    className="px-6 py-10 text-center text-sm"
-                    style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                    className="px-6 text-center text-sm"
+                    style={{
+                      color: "#888",
+                      fontFamily: "DM Sans, sans-serif",
+                      height: "55vh",
+                      verticalAlign: "middle",
+                    }}
                   >
                     Loading...
                   </td>
@@ -107,7 +116,7 @@ const TransactionsTab = () => {
                     }
                   >
                     <td
-                      className="px-6 py-4 whitespace-nowrap text-sm"
+                      className="px-6 py-5 whitespace-nowrap text-sm"
                       style={{
                         color: "#ffffff",
                         fontFamily: "DM Sans, sans-serif",
@@ -116,7 +125,7 @@ const TransactionsTab = () => {
                       {transaction.transactionId}
                     </td>
                     <td
-                      className="px-6 py-4 text-sm"
+                      className="px-6 py-5 text-sm"
                       style={{
                         color: "#b8b8b8",
                         fontFamily: "DM Sans, sans-serif",
@@ -130,7 +139,7 @@ const TransactionsTab = () => {
                       )}
                     </td>
                     <td
-                      className="px-6 py-4 whitespace-nowrap text-sm"
+                      className="px-6 py-5 whitespace-nowrap text-sm"
                       style={{
                         color: "#b8b8b8",
                         fontFamily: "DM Sans, sans-serif",
@@ -139,7 +148,7 @@ const TransactionsTab = () => {
                       {transaction.description}
                     </td>
                     <td
-                      className="px-6 py-4 whitespace-nowrap text-sm font-semibold"
+                      className="px-6 py-5 whitespace-nowrap text-sm font-semibold"
                       style={{
                         color: "#ffffff",
                         fontFamily: "DM Sans, sans-serif",
@@ -147,7 +156,7 @@ const TransactionsTab = () => {
                     >
                       {transaction.amount}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-6 py-5 whitespace-nowrap">
                       <span
                         className="text-xs font-medium"
                         style={{
@@ -169,8 +178,13 @@ const TransactionsTab = () => {
                 <tr>
                   <td
                     colSpan="5"
-                    className="px-6 py-10 text-center text-sm"
-                    style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                    className="px-6 text-center text-sm"
+                    style={{
+                      color: "#888",
+                      fontFamily: "DM Sans, sans-serif",
+                      height: "55vh",
+                      verticalAlign: "middle",
+                    }}
                   >
                     No payment transactions found
                   </td>

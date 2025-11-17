@@ -14,7 +14,7 @@ const SettingsTab = ({
   const [activeSettingsTab, setActiveSettingsTab] = useState("security");
 
   return (
-    <div className="animate-fadeIn">
+    <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
       {/* Tabs Navigation */}
       <div className="flex border-b mb-8" style={{ borderColor: "#3a3a3a" }}>
         <button
@@ -64,8 +64,8 @@ const SettingsTab = ({
 
       {/* Security Tab */}
       {activeSettingsTab === "security" && (
-        <div className="space-y-6">
-          <div className="space-y-3">
+        <div className="space-y-8 max-w-2xl">
+          <div className="space-y-4">
             <label
               className="block text-sm font-normal"
               style={{ color: "#b8b8b8", fontFamily: "DM Sans, sans-serif" }}
@@ -92,7 +92,9 @@ const SettingsTab = ({
               <input
                 type="password"
                 placeholder="••••••"
-                className="w-full pl-12 pr-12 py-3 rounded-lg focus:outline-none focus:ring-1"
+                readOnly
+                onClick={() => setIsPasswordModalOpen(true)}
+                className="w-full pl-12 pr-12 py-4 rounded-lg focus:outline-none focus:ring-1 cursor-pointer"
                 style={{
                   backgroundColor: "#3a3a3a",
                   borderColor: "#4a4a4a",
@@ -104,7 +106,7 @@ const SettingsTab = ({
                 onBlur={(e) => (e.target.style.borderColor = "#4a4a4a")}
               />
               <div className="absolute inset-y-0 right-0 pr-4 flex items-center">
-                <button style={{ color: "#666" }}>
+                <button style={{ color: "#666" }} type="button">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -129,7 +131,7 @@ const SettingsTab = ({
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <label
               className="block text-sm font-normal"
               style={{ color: "#b8b8b8", fontFamily: "DM Sans, sans-serif" }}
@@ -156,7 +158,9 @@ const SettingsTab = ({
               <input
                 type="password"
                 placeholder="••••••"
-                className="w-full pl-12 pr-12 py-3 rounded-lg focus:outline-none focus:ring-1"
+                readOnly
+                onClick={() => setIsPasswordModalOpen(true)}
+                className="w-full pl-12 pr-12 py-4 rounded-lg focus:outline-none focus:ring-1 cursor-pointer"
                 style={{
                   backgroundColor: "#3a3a3a",
                   borderColor: "#4a4a4a",
@@ -168,7 +172,7 @@ const SettingsTab = ({
                 onBlur={(e) => (e.target.style.borderColor = "#4a4a4a")}
               />
               <div className="absolute inset-y-0 right-0 pr-4 flex items-center">
-                <button style={{ color: "#666" }}>
+                <button style={{ color: "#666" }} type="button">
                   <svg
                     className="w-5 h-5"
                     fill="none"
@@ -193,14 +197,15 @@ const SettingsTab = ({
             </div>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-8">
             <button
-              className="px-8 py-2.5 rounded-md font-medium transition-colors"
+              onClick={() => setIsPasswordModalOpen(true)}
+              className="px-8 py-3 rounded-md font-medium transition-colors"
               style={{
                 backgroundColor: "#BDE958",
                 color: "#1D1D1D",
                 fontFamily: "DM Sans, sans-serif",
-                fontSize: "14px",
+                fontSize: "15px",
               }}
               onMouseEnter={(e) => (e.target.style.backgroundColor = "#a8d144")}
               onMouseLeave={(e) => (e.target.style.backgroundColor = "#BDE958")}
@@ -213,58 +218,134 @@ const SettingsTab = ({
 
       {/* Preferences Tab */}
       {activeSettingsTab === "preferences" && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between py-4">
-            <div>
-              <p className="font-medium text-gray-200">Account Updates</p>
-              <p className="text-sm text-gray-400 mt-1">
+        <div className="space-y-0 max-w-3xl">
+          <div
+            className="flex items-center justify-between py-8 border-b"
+            style={{ borderColor: "#2d2d2d" }}
+          >
+            <div className="flex-1">
+              <p
+                className="font-medium mb-2"
+                style={{
+                  color: "#ffffff",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: "16px",
+                }}
+              >
+                Account Updates
+              </p>
+              <p
+                className="text-sm"
+                style={{
+                  color: "#888",
+                  fontFamily: "DM Sans, sans-serif",
+                }}
+              >
                 Get notified when there are changes to your account
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer">
+            <label className="relative inline-flex items-center cursor-pointer ml-8">
               <input
                 type="checkbox"
                 value=""
                 className="sr-only peer"
                 defaultChecked
               />
-              <div className="w-11 h-6 bg-gray-700 rounded-full peer peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime-400/20 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime-400"></div>
+              <div
+                className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
+                style={{
+                  backgroundColor: "#3a3a3a",
+                }}
+              ></div>
             </label>
           </div>
 
-          <div className="flex items-center justify-between py-4">
-            <div>
-              <p className="font-medium text-gray-200">Token usage alerts</p>
-              <p className="text-sm text-gray-400 mt-1">
+          <div
+            className="flex items-center justify-between py-8 border-b"
+            style={{ borderColor: "#2d2d2d" }}
+          >
+            <div className="flex-1">
+              <p
+                className="font-medium mb-2"
+                style={{
+                  color: "#ffffff",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: "16px",
+                }}
+              >
+                Token usage alerts
+              </p>
+              <p
+                className="text-sm"
+                style={{
+                  color: "#888",
+                  fontFamily: "DM Sans, sans-serif",
+                }}
+              >
                 Receive alerts when your token usage is high
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer">
+            <label className="relative inline-flex items-center cursor-pointer ml-8">
               <input type="checkbox" value="" className="sr-only peer" />
-              <div className="w-11 h-6 bg-gray-700 rounded-full peer peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime-400/20 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime-400"></div>
+              <div
+                className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
+                style={{
+                  backgroundColor: "#3a3a3a",
+                }}
+              ></div>
             </label>
           </div>
 
-          <div className="flex items-center justify-between py-4">
-            <div>
-              <p className="font-medium text-gray-200">Marketing emails</p>
-              <p className="text-sm text-gray-400 mt-1">
+          <div className="flex items-center justify-between py-8">
+            <div className="flex-1">
+              <p
+                className="font-medium mb-2"
+                style={{
+                  color: "#ffffff",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontSize: "16px",
+                }}
+              >
+                Marketing emails
+              </p>
+              <p
+                className="text-sm"
+                style={{
+                  color: "#888",
+                  fontFamily: "DM Sans, sans-serif",
+                }}
+              >
                 Receive information about new features and offers
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer">
+            <label className="relative inline-flex items-center cursor-pointer ml-8">
               <input
                 type="checkbox"
                 value=""
                 className="sr-only peer"
                 defaultChecked
               />
-              <div className="w-11 h-6 bg-gray-700 rounded-full peer peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime-400/20 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime-400"></div>
+              <div
+                className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
+                style={{
+                  backgroundColor: "#3a3a3a",
+                }}
+              ></div>
             </label>
           </div>
 
-          <div className="pt-2">
-            <button className="px-8 py-3 bg-lime-400 text-gray-900 rounded-lg font-medium hover:bg-lime-500 transition-colors">
+          <div className="pt-8">
+            <button
+              className="px-10 py-3 rounded-md font-medium transition-colors"
+              style={{
+                backgroundColor: "#BDE958",
+                color: "#1D1D1D",
+                fontFamily: "DM Sans, sans-serif",
+                fontSize: "15px",
+              }}
+              onMouseEnter={(e) => (e.target.style.backgroundColor = "#a8d144")}
+              onMouseLeave={(e) => (e.target.style.backgroundColor = "#BDE958")}
+            >
               Save
             </button>
           </div>

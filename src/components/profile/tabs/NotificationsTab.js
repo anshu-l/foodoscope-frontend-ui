@@ -15,11 +15,11 @@ const NotificationsTab = ({
   deleteNotification,
 }) => {
   return (
-    <div className="animate-fadeIn">
+    <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
       <div className="flex items-center justify-between mb-6">
         <h2
           className="text-xl font-semibold text-white"
-          style={{ fontFamily: "Sometype Mono, monospace" }}
+          style={{ fontFamily: "DM Sans, sans-serif" }}
         >
           Notifications
         </h2>
@@ -40,10 +40,9 @@ const NotificationsTab = ({
 
       {notifications.length === 0 ? (
         <div
-          className="text-center py-12 rounded-lg border"
+          className="text-center py-12 rounded-lg"
           style={{
-            backgroundColor: "#3a3a3a",
-            borderColor: "#4a4a4a",
+            backgroundColor: "transparent",
           }}
         >
           <svg

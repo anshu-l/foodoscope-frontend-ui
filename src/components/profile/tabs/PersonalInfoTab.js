@@ -149,7 +149,7 @@ const PersonalInfoTab = ({ userInfo }) => {
   };
 
   return (
-    <div className="animate-fadeIn">
+    <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
       <h2
         className="text-lg font-medium mb-6"
         style={{
@@ -190,7 +190,7 @@ const PersonalInfoTab = ({ userInfo }) => {
       )}
 
       <form onSubmit={handleSubmit} className="mt-6">
-        <div className="space-y-6 max-w-md">
+        <div className="space-y-5 max-w-2xl">
           {/* Name Field */}
           <div>
             <label
@@ -202,7 +202,7 @@ const PersonalInfoTab = ({ userInfo }) => {
             <input
               type="text"
               name="fullName"
-              className="w-full px-4 py-3 rounded-md border focus:outline-none focus:ring-1"
+              className="w-full px-4 py-2.5 rounded-md border focus:outline-none focus:ring-1"
               style={{
                 borderColor: formErrors.fullName ? "#ff4444" : "#3a3a3a",
                 backgroundColor: "#2d2d2d",
@@ -245,7 +245,7 @@ const PersonalInfoTab = ({ userInfo }) => {
             <input
               type="tel"
               name="phone"
-              className="w-full px-4 py-3 rounded-md border focus:outline-none focus:ring-1"
+              className="w-full px-4 py-2.5 rounded-md border focus:outline-none focus:ring-1"
               style={{
                 borderColor: "#3a3a3a",
                 backgroundColor: "#2d2d2d",
@@ -282,7 +282,7 @@ const PersonalInfoTab = ({ userInfo }) => {
               </div>
               <input
                 type="email"
-                className="w-full pl-12 pr-4 py-3 rounded-md border"
+                className="w-full pl-12 pr-4 py-2.5 rounded-md border"
                 style={{
                   borderColor: "#3a3a3a",
                   backgroundColor: "#2d2d2d",
@@ -304,7 +304,7 @@ const PersonalInfoTab = ({ userInfo }) => {
           </div>
 
           {/* Save Button */}
-          <div className="pt-2">
+          <div className="pt-4">
             <button
               type="submit"
               disabled={isSubmitting}
@@ -316,7 +316,7 @@ const PersonalInfoTab = ({ userInfo }) => {
                 color: "#000000",
                 fontFamily: "DM Sans, sans-serif",
                 fontWeight: "500",
-                fontSize: "14px",
+                fontSize: "15px",
               }}
               onMouseEnter={(e) =>
                 !isSubmitting && (e.target.style.opacity = "0.85")

@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { Modal, Button } from "flowbite-react";
-import { 
-  ExclamationTriangleIcon, 
-  XCircleIcon, 
+import {
+  ExclamationTriangleIcon,
+  XCircleIcon,
   UserMinusIcon,
   LockClosedIcon,
   EyeIcon,
-  EyeSlashIcon
+  EyeSlashIcon,
 } from "@heroicons/react/24/outline";
 import { useAuth } from "../context/AuthContext";
 
@@ -25,7 +25,10 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
     e.preventDefault();
     setError("");
 
-    if (!showPasswordField && confirmText.toLowerCase() !== expectedConfirmation) {
+    if (
+      !showPasswordField &&
+      confirmText.toLowerCase() !== expectedConfirmation
+    ) {
       setError(`Please type "${expectedConfirmation}" to confirm deletion`);
       return;
     }
@@ -41,11 +44,11 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
     }
 
     setIsSubmitting(true);
-    
+
     try {
       console.log("Attempting to delete account");
       const response = await deleteAccount(password);
-      
+
       if (response && response.success) {
         console.log("Account deleted successfully");
         onDeleteAccount();
@@ -53,18 +56,23 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
         onClose();
       } else {
         console.error("Account deletion failed:", response);
-        setError(response?.message || "Failed to delete account. Please try again later.");
+        setError(
+          response?.message ||
+            "Failed to delete account. Please try again later."
+        );
         setIsSubmitting(false);
       }
     } catch (err) {
       console.error("Account deletion error:", err);
-      
+
       if (!err?.response) {
         setError("No response from server. Please try again later.");
       } else if (err.response?.status === 403) {
         setError("You don't have permission to delete this account.");
       } else if (err.response?.status === 401) {
-        setError("Incorrect password. Please check your password and try again.");
+        setError(
+          "Incorrect password. Please check your password and try again."
+        );
       } else {
         setError("Failed to delete account. Please try again later.");
       }
@@ -85,142 +93,190 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
   };
 
   return (
-    <Modal 
-      show={isOpen} 
-      onClose={closeModal} 
+    <Modal
+      show={isOpen}
+      onClose={closeModal}
       size="md"
-      className="rounded-xl overflow-hidden shadow-2xl"
+      className="rounded-xl overflow-hidden"
     >
-      <Modal.Header className="border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-red-50 to-orange-50 dark:from-gray-800 dark:to-gray-900 text-gray-800 dark:text-white">
+      {/* Lime Green Header */}
+      <div
+        className="px-6 py-4 flex items-center justify-between"
+        style={{
+          backgroundColor: "#BDE958",
+        }}
+      >
         <div className="flex items-center gap-3">
-          <UserMinusIcon className="h-6 w-6 text-red-600 dark:text-red-500" />
-          <h3 className="text-xl font-semibold">Delete Account</h3>
-        </div>
-      </Modal.Header>
-      <Modal.Body className="px-6 py-6 bg-white dark:bg-gray-900">
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="bg-red-100 dark:bg-red-900/30 p-3 rounded-full mb-4 animate-pulse">
-            <ExclamationTriangleIcon className="h-12 w-12 text-red-600 dark:text-red-500" />
-          </div>
-          <h3 className="text-xl font-medium text-gray-900 dark:text-white mb-3">
-            Are you sure you want to delete your account?
+          <UserMinusIcon className="h-6 w-6" style={{ color: "#1D1D1D" }} />
+          <h3
+            className="text-xl font-semibold"
+            style={{
+              color: "#1D1D1D",
+              fontFamily: "DM Sans, sans-serif",
+            }}
+          >
+            Delete account
           </h3>
-          <p className="text-gray-600 dark:text-gray-400 max-w-md">
-            This action is <span className="font-semibold text-red-600 dark:text-red-500">permanent</span> and cannot be undone. All your data, including your profile, tokens, and transaction history will be permanently deleted.
-          </p>
         </div>
+      </div>
 
-        {error && (
-          <div className="flex p-4 mb-5 text-red-800 bg-red-50 dark:bg-red-900/20 dark:text-red-400 border-l-4 border-red-500 rounded-lg shadow-sm">
-            <XCircleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {!showPasswordField ? (
-        <div className="bg-gray-50 dark:bg-gray-800 p-5 rounded-lg border border-gray-200 dark:border-gray-700 mb-5 shadow-sm">
-          <div className="flex items-start mb-4">
-            <LockClosedIcon className="h-6 w-6 mr-3 flex-shrink-0 text-amber-500 dark:text-amber-400" />
-            <p className="text-sm text-gray-700 dark:text-gray-300">
-              To confirm account deletion, please type <span className="font-medium text-red-600 dark:text-red-500 bg-red-100 dark:bg-red-900/30 px-1.5 py-0.5 rounded">delete my account</span> in the field below:
+      {/* White Content Box */}
+      <Modal.Body className="px-6 py-6" style={{ backgroundColor: "#3a3a3a" }}>
+        <div
+          className="rounded-lg p-6"
+          style={{
+            backgroundColor: "#e8e8e8",
+          }}
+        >
+          <div className="flex flex-col items-center text-center mb-4">
+            <div className="mb-4">
+              <ExclamationTriangleIcon
+                className="h-12 w-12"
+                style={{ color: "#1D1D1D" }}
+              />
+            </div>
+            <h3
+              className="text-lg font-semibold mb-4"
+              style={{
+                color: "#1D1D1D",
+                fontFamily: "DM Sans, sans-serif",
+              }}
+            >
+              Are you sure you want to delete your account?
+            </h3>
+            <p
+              className="text-sm mb-2"
+              style={{
+                color: "#1D1D1D",
+                fontFamily: "DM Sans, sans-serif",
+              }}
+            >
+              This action is{" "}
+              <span style={{ color: "#ef4444", fontWeight: "600" }}>
+                permanent
+              </span>{" "}
+              and cannot be undone. All your data including your profiles, token
+              and transaction will be deleted permanently
             </p>
           </div>
-          <div className="relative">
+
+          {error && (
+            <div
+              className="p-3 mb-4 rounded-lg text-sm"
+              style={{
+                backgroundColor: "rgba(239, 68, 68, 0.1)",
+                color: "#ef4444",
+                border: "1px solid #ef4444",
+                fontFamily: "DM Sans, sans-serif",
+              }}
+            >
+              {error}
+            </div>
+          )}
+
+          <div className="mb-4">
+            <p
+              className="text-sm mb-3"
+              style={{
+                color: "#1D1D1D",
+                fontFamily: "DM Sans, sans-serif",
+                fontWeight: "500",
+              }}
+            >
+              To confirm the deletion please type 'delete my account'
+            </p>
             <input
               type="text"
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
-              className={`w-full px-4 py-3 rounded-lg border ${
-                confirmText && confirmText.toLowerCase() !== expectedConfirmation && confirmText.length >= expectedConfirmation.length
-                ? "border-red-500 dark:border-red-500" 
-                : confirmText.toLowerCase() === expectedConfirmation
-                ? "border-green-500 dark:border-green-500" 
-                : "border-gray-300 dark:border-gray-700"
-              } bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 transition-all duration-300`}
-              placeholder="Type 'delete my account'"
+              className="w-full px-4 py-3 rounded-lg focus:outline-none"
+              style={{
+                backgroundColor: "#d8d8d8",
+                border: "1px solid #c8c8c8",
+                color: "#1D1D1D",
+                fontFamily: "DM Sans, sans-serif",
+              }}
+              placeholder="Type here..."
               autoComplete="off"
             />
-            {confirmText.toLowerCase() === expectedConfirmation && (
-              <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-500">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-              </div>
-            )}
           </div>
         </div>
-        ) : (
-          <div className="bg-gray-50 dark:bg-gray-800 p-5 rounded-lg border border-gray-200 dark:border-gray-700 mb-5 shadow-sm animate-fadeIn">
-            <div className="flex items-start mb-4">
-              <LockClosedIcon className="h-6 w-6 mr-3 flex-shrink-0 text-amber-500 dark:text-amber-400" />
-              <p className="text-sm text-gray-700 dark:text-gray-300">
-                For security, please enter your password to confirm account deletion:
-              </p>
-            </div>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500 transition-all duration-300"
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                autoFocus
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? 
-                  <EyeIcon className="h-5 w-5" /> : 
-                  <EyeSlashIcon className="h-5 w-5" />
-                }
-              </button>
-            </div>
-          </div>
-        )}
 
         {isSubmitting && (
-          <div className="flex justify-center items-center gap-2 text-sm text-gray-600 dark:text-gray-400 animate-pulse">
-            <div className="animate-spin h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full"></div>
+          <div
+            className="flex justify-center items-center gap-2 text-sm mt-4"
+            style={{ color: "#888" }}
+          >
+            <div className="animate-spin h-4 w-4 border-2 border-red-500 border-t-transparent rounded-full"></div>
             <span>Processing your request...</span>
           </div>
         )}
       </Modal.Body>
-      <Modal.Footer className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
-        <Button 
-          color="failure" 
-          onClick={handleSubmit} 
-          disabled={isSubmitting || (!showPasswordField && confirmText.toLowerCase() !== expectedConfirmation) || (showPasswordField && !password)}
-          className={`bg-red-600 hover:bg-red-700 transition-all duration-300 ${
-            isSubmitting || (!showPasswordField && confirmText.toLowerCase() !== expectedConfirmation) || (showPasswordField && !password)
-              ? "opacity-60 cursor-not-allowed" 
-              : "hover:shadow-lg"
-          }`}
+
+      {/* Lime Green Footer with Buttons */}
+      <div
+        className="px-6 py-4 flex gap-4"
+        style={{
+          backgroundColor: "#BDE958",
+        }}
+      >
+        <button
+          onClick={handleSubmit}
+          disabled={
+            isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+          }
+          className="flex-1 px-6 py-3 rounded-lg font-medium transition-all"
+          style={{
+            backgroundColor:
+              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+                ? "#ff9999"
+                : "#ef4444",
+            color: "#ffffff",
+            fontFamily: "DM Sans, sans-serif",
+            cursor:
+              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+                ? "not-allowed"
+                : "pointer",
+            opacity:
+              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+                ? 0.6
+                : 1,
+          }}
+          onMouseEnter={(e) => {
+            if (
+              !isSubmitting &&
+              confirmText.toLowerCase() === expectedConfirmation
+            ) {
+              e.target.style.backgroundColor = "#dc2626";
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (
+              !isSubmitting &&
+              confirmText.toLowerCase() === expectedConfirmation
+            ) {
+              e.target.style.backgroundColor = "#ef4444";
+            }
+          }}
         >
-          {isSubmitting ? (
-            <div className="flex items-center gap-2">
-              <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></div>
-              <span>Deleting...</span>
-            </div>
-          ) : showPasswordField ? (
-            <span>Confirm Deletion</span>
-          ) : (
-            <span>Continue</span>
-          )}
-        </Button>
-        <Button 
-          color="gray" 
+          {isSubmitting ? "Deleting..." : "Delete Account"}
+        </button>
+        <button
           onClick={closeModal}
-          className="hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-300"
+          className="flex-1 px-6 py-3 rounded-lg font-medium transition-all"
+          style={{
+            backgroundColor: "#e8e8e8",
+            color: "#1D1D1D",
+            fontFamily: "DM Sans, sans-serif",
+          }}
+          onMouseEnter={(e) => (e.target.style.backgroundColor = "#d8d8d8")}
+          onMouseLeave={(e) => (e.target.style.backgroundColor = "#e8e8e8")}
         >
           Cancel
-        </Button>
-      </Modal.Footer>
+        </button>
+      </div>
     </Modal>
   );
 };
 
-export default DeleteAccountModal; 
+export default DeleteAccountModal;

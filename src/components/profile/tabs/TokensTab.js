@@ -48,7 +48,7 @@ const TokensTab = ({ availableTokens, totalTokens }) => {
   };
 
   return (
-    <div className="animate-fadeIn">
+    <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
       <h2
         className="text-lg font-medium mb-8"
         style={{
