@@ -101,85 +101,132 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
           {/* Center: Menu */}
           <div className="flex-1 flex justify-center">
             <nav className="flex space-x-10">
-              <div>
-                {isHome ? (
-                  <SmoothLink
-                    to="explore"
-                    offset={-87}
-                    smooth={true}
-                    className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
-                  >
-                    APIs
-                  </SmoothLink>
-                ) : (
-                  <Link
-                    to="/"
-                    state={{ scrollTo: "explore" }}
-                    className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
-                  >
-                    APIs
-                  </Link>
-                )}
-              </div>
-              <div>
-                <Link
-                  to="/analytics"
-                  className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
-                >
-                  Analytics
-                </Link>
-              </div>
-              <div>
-                <Link
-                  to="/about"
-                  className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
-                >
-                  About
-                </Link>
-              </div>
-              <div>
-                {isHome ? (
-                  <SmoothLink
-                    to="faq"
-                    offset={-87}
-                    smooth={true}
-                    className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
-                  >
-                    FAQs
-                  </SmoothLink>
-                ) : (
-                  <Link
-                    to="/"
-                    state={{ scrollTo: "faq" }}
-                    className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
-                  >
-                    FAQs
-                  </Link>
-                )}
-              </div>
-              <div>
-                {isHome ? (
-                  <SmoothLink
-                    to="contact"
-                    offset={-38}
-                    smooth={true}
-                    className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
-                  >
-                    Contact
-                  </SmoothLink>
-                ) : (
-                  <Link
-                    to="/"
-                    state={{ scrollTo: "contact" }}
-                    className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
-                  >
-                    Contact
-                  </Link>
-                )}
-              </div>
+              {userInfo ? (
+                <>
+                  <div>
+                    <Link to="/" className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium">Home</Link>
+                  </div>
+                  <div>
+                    <Link to="/playground" className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium">Playground</Link>
+                  </div>
+                  <div>
+                    <Link to="/analytics" className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium">Analytics</Link>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div>
+                    {isHome ? (
+                      <SmoothLink
+                        to="explore"
+                        offset={-87}
+                        smooth={true}
+                        className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
+                      >
+                        APIs
+                      </SmoothLink>
+                    ) : (
+                      <Link
+                        to="/"
+                        state={{ scrollTo: "explore" }}
+                        className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
+                      >
+                        APIs
+                      </Link>
+                    )}
+                  </div>
+                  <div>
+                    <Link
+                      to="/analytics"
+                      className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
+                    >
+                      Analytics
+                    </Link>
+                  </div>
+                  <div>
+                    <Link
+                      to="/about"
+                      className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
+                    >
+                      About
+                    </Link>
+                  </div>
+                  <div>
+                    {isHome ? (
+                      <SmoothLink
+                        to="faq"
+                        offset={-87}
+                        smooth={true}
+                        className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
+                      >
+                        FAQs
+                      </SmoothLink>
+                    ) : (
+                      <Link
+                        to="/"
+                        state={{ scrollTo: "faq" }}
+                        className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
+                      >
+                        FAQs
+                      </Link>
+                    )}
+                  </div>
+                  <div>
+                    {isHome ? (
+                      <SmoothLink
+                        to="contact"
+                        offset={-38}
+                        smooth={true}
+                        className="hover:text-emerald-400 transition-colors duration-200 cursor-pointer text-base font-medium"
+                      >
+                        Contact
+                      </SmoothLink>
+                    ) : (
+                      <Link
+                        to="/"
+                        state={{ scrollTo: "contact" }}
+                        className="hover:text-emerald-400 transition-colors duration-200 text-base font-medium"
+                      >
+                        Contact
+                      </Link>
+                    )}
+                  </div>
+                </>
+              )}
             </nav>
           </div>
           {/* Right: Auth Buttons */}
+          <div className="flex items-center gap-4 min-w-[220px] justify-end">
+            {!userInfo && (
+              <>
+                <Link to='/login' className="text-emerald-400 hover:text-emerald-300 transition-colors text-base font-medium">
+                  Login
+                </Link>
+                <Link to="/signup">
+                  <Button pill={true} className="bg-emerald-500 text-white border-0 px-3 text-base font-medium shadow-none focus:ring-0">
+                    Sign Up
+                  </Button>
+                </Link>
+              </>
+            )}
+            {userInfo && (
+              <>
+                {userInfo.tokens !== undefined && (
+                  <AnimatedTokenDisplay value={userInfo.tokens} />
+                )}
+                <div className="relative" ref={notificationDropdownRef}>
+                  <button
+                    className="relative p-2 text-emerald-400 rounded-lg hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-700"
+                    onClick={() => setNotificationDropdownOpen(!notificationDropdownOpen)}
+                    aria-label="Notifications"
+                  >
+                    <HiOutlineBell className={`h-6 w-6 ${bellShake ? 'bell-shake' : ''}`} />
+                    {unreadCount > 0 && (
+                      <span className="absolute top-1 right-1.5 inline-flex items-center justify-center w-4 h-4 text-[10px] font-bold text-white bg-red-500 rounded-full notification-badge">
+                        {unreadCount > 9 ? '9+' : unreadCount}
+                      </span>
+                    )}
+                  </button>
           <div className="flex items-center gap-4 min-w-[220px] justify-end">
             {!userInfo && (
               <>
@@ -759,13 +806,86 @@ function NavigationMobile({ stay, userInfo, logout, linkDashboardTo }) {
           style={{ transitionProperty: "max-height, padding" }}
         >
           <nav className="flex flex-col items-center gap-2">
-            <Link
-              to="/"
-              className="py-2 w-full text-center hover:text-emerald-400"
-              onClick={() => setMenuOpen(false)}
-            >
-              Home
-            </Link>
+            {userInfo ? (
+              <>
+                <Link to="/" className="py-2 w-full text-center hover:text-emerald-400" onClick={() => setMenuOpen(false)}>Home</Link>
+                <Link to="/playground" className="py-2 w-full text-center hover:text-emerald-400" onClick={() => setMenuOpen(false)}>Playground</Link>
+                <Link to="/analytics" className="py-2 w-full text-center hover:text-emerald-400" onClick={() => setMenuOpen(false)}>Analytics</Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/"
+                  className="py-2 w-full text-center hover:text-emerald-400"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/about"
+                  className="py-2 w-full text-center hover:text-emerald-400"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/"
+                  state={{ scrollTo: "faq" }}
+                  className="py-2 w-full text-center hover:text-emerald-400"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  FAQs
+                </Link>
+                <Link
+                  to="/"
+                  state={{ scrollTo: "contact" }}
+                  className="py-2 w-full text-center hover:text-emerald-400"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Contact
+                </Link>
+              </>
+            )}
+          </nav>
+          <div className="flex flex-col items-center gap-2 mt-2">
+            {!userInfo ? (
+              <>
+                <Link
+                  to="/login"
+                  className="text-emerald-400 hover:text-emerald-300 transition-colors text-base font-medium w-full text-center"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className="w-full flex justify-center"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <Button
+                    pill={true}
+                    className="bg-emerald-500 hover:bg-emerald-600 text-white border-0 px-6 py-2 text-base font-medium shadow-none focus:ring-0 w-full"
+                  >
+                    Sign Up
+                  </Button>
+                </Link>
+              </>
+            ) : (
+              <>
+                {userInfo.tokens !== undefined && (
+                  <div className="w-full flex justify-center">
+                    <AnimatedTokenDisplay value={userInfo.tokens} />
+                  </div>
+                )}
+                <button
+                  onClick={handleLogout}
+                  className="w-full py-2 text-red-400 hover:text-red-600"
+                >
+                  Logout
+                </button>
+              </>
+            )}
+          </div>
             <Link
               to="/pricing"
               className="py-2 w-full text-center hover:text-emerald-400"
