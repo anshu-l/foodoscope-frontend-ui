@@ -3,7 +3,12 @@ import { useAuth } from "../context/AuthContext";
 import { Modal as ModalUI, Button, Alert } from "flowbite-react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import axios from "../api/axios";
-import { KeyIcon, CheckCircleIcon, ExclamationTriangleIcon, ArrowPathIcon } from "@heroicons/react/24/outline";
+import {
+  KeyIcon,
+  CheckCircleIcon,
+  ExclamationTriangleIcon,
+  ArrowPathIcon,
+} from "@heroicons/react/24/outline";
 
 export default function GenerateAPIKeyModal({ handleUpdates }) {
   const [showModal, setShowModal] = useState(false);
@@ -110,30 +115,53 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
   return (
     <div>
       {!hasGeneratedKey ? (
-        <Button
-          size="sm"
-          color="success"
-          className="flex items-center gap-2 px-4 py-2 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap"
+        <button
+          className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-md transition-all duration-200 whitespace-nowrap"
+          style={{
+            backgroundColor: "#BDE958",
+            color: "#1D1D1D",
+            fontFamily: "DM Sans, sans-serif",
+            fontSize: "15px",
+            fontWeight: "600",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#a8d144";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#BDE958";
+          }}
           onClick={() => {
             setShowModal(true);
             generateAPIKey();
           }}
         >
           <KeyIcon className="h-5 w-5" />
-          <span className="ml-2">Generate API Key</span>
-        </Button>
+          <span>Generate API Key</span>
+        </button>
       ) : (
-        <Button
-          size="sm"
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap"
+        <button
+          className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-md transition-all duration-200 whitespace-nowrap"
+          style={{
+            backgroundColor: "#BDE958",
+            color: "#1D1D1D",
+            fontFamily: "DM Sans, sans-serif",
+            fontSize: "15px",
+            fontWeight: "600",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#a8d144";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "#BDE958";
+          }}
           onClick={() => {
             setShowModal(true);
             setKey("");
           }}
         >
           <ArrowPathIcon className="h-5 w-5" />
-          <span className="ml-2">Regenerate API Key</span>
-        </Button>
+          <span>Regenerate API Key</span>
+        </button>
       )}
 
       <ModalUI
@@ -146,16 +174,20 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
           <div className="flex items-center gap-3">
             <KeyIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
             <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
-              {hasGeneratedKey && !key ? "Regenerate API Key" : "API Key Management"}
+              {hasGeneratedKey && !key
+                ? "Regenerate API Key"
+                : "API Key Management"}
             </h3>
           </div>
         </ModalUI.Header>
-        
+
         <ModalUI.Body className="bg-white dark:bg-gray-900 p-6">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-              <p className="mt-4 text-gray-600 dark:text-gray-300">Processing your request...</p>
+              <p className="mt-4 text-gray-600 dark:text-gray-300">
+                Processing your request...
+              </p>
             </div>
           ) : hasGeneratedKey && !key ? (
             <div className="mb-4 flex flex-col gap-4">
@@ -163,15 +195,20 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                 <ExclamationTriangleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
                 <div>
                   <div className="font-medium text-lg mb-1">Warning!</div>
-                  <p>
-                    Your previous API key will no longer be valid.
-                  </p>
+                  <p>Your previous API key will no longer be valid.</p>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2 mt-4 bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
-                <label htmlFor="confirm-regenerate" className="text-gray-700 dark:text-gray-300 font-medium">
-                  Type <span className="font-bold text-indigo-600 dark:text-indigo-400">Regenerate API Key</span> to confirm:
+                <label
+                  htmlFor="confirm-regenerate"
+                  className="text-gray-700 dark:text-gray-300 font-medium"
+                >
+                  Type{" "}
+                  <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                    Regenerate API Key
+                  </span>{" "}
+                  to confirm:
                 </label>
                 <input
                   id="confirm-regenerate"
@@ -188,8 +225,8 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                 color="success"
                 disabled={confirmText !== "Regenerate API Key"}
                 className={`mt-4 py-2.5 px-5 rounded-lg shadow-sm ${
-                  confirmText === "Regenerate API Key" 
-                    ? "bg-indigo-600 hover:bg-indigo-700 hover:shadow-md" 
+                  confirmText === "Regenerate API Key"
+                    ? "bg-indigo-600 hover:bg-indigo-700 hover:shadow-md"
                     : "bg-gray-300 dark:bg-gray-700 cursor-not-allowed"
                 } transition-all duration-300`}
                 onClick={handleRegenerate}
@@ -207,23 +244,28 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                 <div>
                   <div className="font-medium text-lg mb-1">Important!</div>
                   <p>
-                    This key will not be shown again. Copy and store it securely.
+                    This key will not be shown again. Copy and store it
+                    securely.
                   </p>
                 </div>
               </div>
-              
+
               <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 w-full shadow-sm">
-                <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">Your API Key:</div>
+                <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                  Your API Key:
+                </div>
                 <div className="flex gap-3 w-full items-center">
                   <div className="border border-gray-300 dark:border-gray-600 rounded-lg w-full bg-white dark:bg-gray-700 px-5 py-4 font-mono text-sm lg:text-base overflow-x-auto">
-                    <p className="text-gray-800 dark:text-gray-100 break-all select-all">{key}</p>
+                    <p className="text-gray-800 dark:text-gray-100 break-all select-all">
+                      {key}
+                    </p>
                   </div>
                   <CopyToClipboard text={key} onCopy={() => setCopied(true)}>
-                    <Button 
+                    <Button
                       color={copied ? "success" : "light"}
                       className={`min-w-24 h-12 rounded-lg shadow-sm ${
-                        copied 
-                          ? "bg-green-500 hover:bg-green-600 text-white" 
+                        copied
+                          ? "bg-green-500 hover:bg-green-600 text-white"
                           : "bg-white hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600"
                       } transition-all duration-300`}
                     >
@@ -231,8 +273,19 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                         {copied ? (
                           <CheckCircleIcon className="h-5 w-5" />
                         ) : (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                            />
                           </svg>
                         )}
                         <span>{copied ? "Copied!" : "Copy"}</span>
@@ -247,14 +300,13 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
               </div>
             </div>
           ) : (
-            !hasGeneratedKey && showError && (
+            !hasGeneratedKey &&
+            showError && (
               <div className="flex p-4 text-red-800 bg-red-50 border-l-4 border-red-500 rounded-lg shadow-sm mt-12">
                 <ExclamationTriangleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
                 <div>
                   <div className="font-medium text-lg mb-1">Error!</div>
-                  <p>
-                    Unable to generate API key. Please try again later.
-                  </p>
+                  <p>Unable to generate API key. Please try again later.</p>
                 </div>
               </div>
             )

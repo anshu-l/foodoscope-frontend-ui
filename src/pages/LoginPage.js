@@ -25,8 +25,8 @@ const LoginPage = () => {
   // Check for token in URL (from OAuth callback)
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
-    const token = searchParams.get('token');
-    
+    const token = searchParams.get("token");
+
     if (token) {
       const processToken = async () => {
         try {
@@ -44,9 +44,9 @@ const LoginPage = () => {
           setLoading(false);
         }
       };
-      
+
       processToken();
-      
+
       // Clean up URL
       window.history.replaceState({}, document.title, location.pathname);
     }
@@ -54,22 +54,26 @@ const LoginPage = () => {
 
   const navigateAccordingToRole = () => {
     const userInfo = getProfile();
-    
+
     // Check for the redirect flag
-    const shouldRedirectToAdmin = localStorage.getItem("redirectToAdmin") === "true";
+    const shouldRedirectToAdmin =
+      localStorage.getItem("redirectToAdmin") === "true";
     if (shouldRedirectToAdmin) {
       localStorage.removeItem("redirectToAdmin"); // Clear the flag
       navigate("/admin");
       return;
     }
-    
+
     // Fallback navigation based on role
     navigate(
       (() => {
-        if (userInfo && (userInfo.accessLevel === 0 || userInfo.accessLevel === 1)) {
+        if (
+          userInfo &&
+          (userInfo.accessLevel === 0 || userInfo.accessLevel === 1)
+        ) {
           return "/admin";
         }
-        return "/";
+        return "/profile";
       })()
     );
   };
@@ -123,11 +127,17 @@ const LoginPage = () => {
       {/* Left: Login Form */}
       <div className="w-full md:w-1/2 flex flex-col justify-center items-center bg-white py-12 px-4 md:px-8">
         <div className="max-w-lg w-full">
-          <h1 className="text-4xl md:text-3xl font-bold mb-10 text-center tracking-wider" style={{ fontFamily: 'monospace' }}>
+          <h1
+            className="text-4xl md:text-3xl font-bold mb-10 text-center tracking-wider"
+            style={{ fontFamily: "monospace" }}
+          >
             Login to Your Account
           </h1>
-          
-          <form className="space-y-6" onSubmit={handleSubmit(onSubmit, onError)}>
+
+          <form
+            className="space-y-6"
+            onSubmit={handleSubmit(onSubmit, onError)}
+          >
             {/* Email Field */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2 uppercase tracking-wide">
@@ -136,7 +146,9 @@ const LoginPage = () => {
               <input
                 type="email"
                 placeholder="Your email"
-                className={`w-full px-7 py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-lime-300 text-base bg-white placeholder-gray-400 ${errors.email ? 'border-red-500' : ''}`}
+                className={`w-full px-7 py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-lime-300 text-base bg-white placeholder-gray-400 ${
+                  errors.email ? "border-red-500" : ""
+                }`}
                 {...register("email", {
                   required: true,
                   pattern: /^[^@ ]+@[^@ ]+\.[^@ .]{2,}$/,
@@ -145,7 +157,9 @@ const LoginPage = () => {
               />
               {errors.email && (
                 <p className="text-red-500 text-sm mt-1">
-                  {errors.email.type === "required" ? "Email is required" : "Enter valid email ID"}
+                  {errors.email.type === "required"
+                    ? "Email is required"
+                    : "Enter valid email ID"}
                 </p>
               )}
             </div>
@@ -159,7 +173,9 @@ const LoginPage = () => {
                 <input
                   type={passwordVisible ? "text" : "password"}
                   placeholder="Your password"
-                  className={`w-full px-7 py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-lime-300 text-base bg-white placeholder-gray-400 pr-14 ${errors.password ? 'border-red-500' : ''}`}
+                  className={`w-full px-7 py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-lime-300 text-base bg-white placeholder-gray-400 pr-14 ${
+                    errors.password ? "border-red-500" : ""
+                  }`}
                   {...register("password", {
                     required: true,
                     minLength: 8,
@@ -168,18 +184,24 @@ const LoginPage = () => {
                 />
                 <button
                   type="button"
-                  aria-label={passwordVisible ? "Hide password" : "Show password"}
+                  aria-label={
+                    passwordVisible ? "Hide password" : "Show password"
+                  }
                   className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 focus:outline-none"
                   onClick={() => setPasswordVisible(!passwordVisible)}
                   tabIndex={0}
                 >
-                  {passwordVisible ? <FaEyeSlash size={22} /> : <FaEye size={22} />}
+                  {passwordVisible ? (
+                    <FaEyeSlash size={22} />
+                  ) : (
+                    <FaEye size={22} />
+                  )}
                 </button>
               </div>
               {errors.password && (
                 <p className="text-red-500 text-sm mt-1">
-                  {errors.password.type === "required" 
-                    ? "Password is required" 
+                  {errors.password.type === "required"
+                    ? "Password is required"
                     : "Password should be at least 8 characters long"}
                 </p>
               )}
@@ -197,7 +219,9 @@ const LoginPage = () => {
 
             {/* Submit Error */}
             {submitError && (
-              <div className="text-red-600 text-center text-sm mt-2">{submitError}</div>
+              <div className="text-red-600 text-center text-sm mt-2">
+                {submitError}
+              </div>
             )}
 
             {/* Submit Button and Google Auth */}
@@ -214,7 +238,11 @@ const LoginPage = () => {
                 onClick={handleGoogleLoginClick}
                 className="w-full md:w-auto flex items-center justify-center px-8 py-3 rounded-full border border-gray-200 bg-white hover:bg-gray-100 text-gray-700 font-medium text-base transition-colors duration-200 shadow focus:outline-none"
               >
-                <img src="/assets/google.svg" alt="Google" className="w-6 h-6 mr-2" />
+                <img
+                  src="/assets/google.svg"
+                  alt="Google"
+                  className="w-6 h-6 mr-2"
+                />
                 Continue with Google
               </button>
             </div>
@@ -229,8 +257,10 @@ const LoginPage = () => {
 
             {/* Sign up Link */}
             <div className="text-center text-sm mt-6">
-              Don't have an Account?{' '}
-              <Link to="/signup" className="text-green-500 hover:underline">Sign up</Link>
+              Don't have an Account?{" "}
+              <Link to="/signup" className="text-green-500 hover:underline">
+                Sign up
+              </Link>
             </div>
           </form>
         </div>
@@ -238,7 +268,11 @@ const LoginPage = () => {
 
       {/* Right: Branding Section */}
       <div className="hidden md:flex w-1/2 bg-[#222] flex-col justify-center items-center relative">
-        <img src="/assets/auth-assest01.svg" alt="Foodoscope Branding" className="w-[420px] max-w-[90%] h-auto" />
+        <img
+          src="/assets/auth-assest01.svg"
+          alt="Foodoscope Branding"
+          className="w-[420px] max-w-[90%] h-auto"
+        />
       </div>
     </div>
   );

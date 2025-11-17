@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useNotifications } from "../../context/NotificationsContext";
-import { Card, Spinner } from "flowbite-react";
+import { Spinner } from "flowbite-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navigation from "../Navigation";
 import axios from "../../api/axios";
@@ -16,8 +16,19 @@ import NotificationsTab from "./tabs/NotificationsTab";
 import SettingsTab from "./tabs/SettingsTab";
 
 const ProfilePage = () => {
-  const { getProfile, logout, getToken, PROFILE_UPDATE_EVENT, TOKEN_UPDATE_EVENT } = useAuth();
-  const { notifications, markAllAsRead: markAllNotificationsAsRead, markAsRead: markNotificationAsRead, deleteNotification } = useNotifications();
+  const {
+    getProfile,
+    logout,
+    getToken,
+    PROFILE_UPDATE_EVENT,
+    TOKEN_UPDATE_EVENT,
+  } = useAuth();
+  const {
+    notifications,
+    markAllAsRead: markAllNotificationsAsRead,
+    markAsRead: markNotificationAsRead,
+    deleteNotification,
+  } = useNotifications();
   const location = useLocation();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("personal-info");
@@ -28,8 +39,9 @@ const ProfilePage = () => {
   const [availableTokens, setAvailableTokens] = useState(0);
   const [totalTokens, setTotalTokens] = useState(1000); // Default total allocation
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
-  const [isDeleteAccountModalOpen, setIsDeleteAccountModalOpen] = useState(false);
-  
+  const [isDeleteAccountModalOpen, setIsDeleteAccountModalOpen] =
+    useState(false);
+
   // Add a useEffect to listen for profile updates
   useEffect(() => {
     const handleProfileUpdate = (event) => {
@@ -39,25 +51,35 @@ const ProfilePage = () => {
         setAvailableTokens(updatedProfile.tokens);
       }
     };
-    
+
     // Listen for both token and profile update events
     window.addEventListener(TOKEN_UPDATE_EVENT, handleProfileUpdate);
     window.addEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
-    
+
     return () => {
       window.removeEventListener(TOKEN_UPDATE_EVENT, handleProfileUpdate);
       window.removeEventListener(PROFILE_UPDATE_EVENT, handleProfileUpdate);
     };
   }, [getProfile, TOKEN_UPDATE_EVENT, PROFILE_UPDATE_EVENT]);
-  
+
   useEffect(() => {
     // Read tab from URL query parameter
     const params = new URLSearchParams(location.search);
-    const tabParam = params.get('tab');
-    if (tabParam && ['personal-info', 'api-key', 'tokens', 'transactions', 'notifications', 'settings'].includes(tabParam)) {
+    const tabParam = params.get("tab");
+    if (
+      tabParam &&
+      [
+        "personal-info",
+        "api-key",
+        "tokens",
+        "transactions",
+        "notifications",
+        "settings",
+      ].includes(tabParam)
+    ) {
       setActiveTab(tabParam);
     }
-    
+
     const fetchData = async () => {
       try {
         const profile = getProfile();
@@ -65,11 +87,11 @@ const ProfilePage = () => {
         if (profile?.tokens) {
           setAvailableTokens(profile.tokens);
         }
-        
+
         // For this example, we're setting a fixed total
         // In a real app, this would come from your backend
         setTotalTokens(1000);
-        
+
         // Check if user has API key
         const checkExistingKey = async () => {
           try {
@@ -87,7 +109,7 @@ const ProfilePage = () => {
             console.error("Error checking API key status:", error);
           }
         };
-        
+
         checkExistingKey();
       } catch (error) {
         console.error("Error fetching profile data:", error);
@@ -168,55 +190,53 @@ const ProfilePage = () => {
   return (
     <>
       <Navigation stay={true} />
-      <div 
+      <div
         className="min-h-screen pt-28 px-4 sm:px-6 md:px-8 lg:px-16 pb-8 transition-colors duration-300"
-        style={{ backgroundColor: '#1D1D1D' }}
+        style={{ backgroundColor: "#1D1D1D" }}
       >
         <div className="max-w-6xl mx-auto">
-          <Card 
-            className="overflow-hidden shadow-lg"
-            style={{ backgroundColor: '#2d2d2d', borderColor: '#3a3a3a' }}
+          <div
+            className="overflow-hidden shadow-lg rounded-lg border"
+            style={{ backgroundColor: "#2d2d2d", borderColor: "#3a3a3a" }}
           >
             <div className="flex flex-col lg:flex-row">
               {/* Sidebar */}
-              <ProfileSidebar 
+              <ProfileSidebar
                 userInfo={userInfo}
                 activeTab={activeTab}
                 handleTabChange={handleTabChange}
                 handleLogout={handleLogout}
                 notifications={notifications}
               />
-              
+
               {/* Content Area */}
-              <div 
+              <div
                 className="flex-1 p-6"
-                style={{ backgroundColor: '#2d2d2d' }}
+                style={{ backgroundColor: "#2d2d2d" }}
               >
                 {activeTab === "personal-info" && (
                   <PersonalInfoTab userInfo={userInfo} />
                 )}
-                
+
                 {activeTab === "api-key" && (
-                  <APIKeyTab 
-                    userInfo={userInfo} 
-                    hasGeneratedKey={hasGeneratedKey} 
-                    handleUpdates={handleUpdates} 
+                  <APIKeyTab
+                    userInfo={userInfo}
+                    hasGeneratedKey={hasGeneratedKey}
+                    handleUpdates={handleUpdates}
                   />
                 )}
-                
+
                 {activeTab === "tokens" && (
-                  <TokensTab 
+                  <TokensTab
                     availableTokens={availableTokens}
                     totalTokens={totalTokens}
                   />
                 )}
-                
-                {activeTab === "transactions" && (
-                  <TransactionsTab />
-                )}
+
+                {activeTab === "transactions" && <TransactionsTab />}
 
                 {activeTab === "notifications" && (
-                  <NotificationsTab 
+                  <NotificationsTab
                     notifications={notifications}
                     markAllNotificationsAsRead={markAllNotificationsAsRead}
                     markNotificationAsRead={markNotificationAsRead}
@@ -225,7 +245,7 @@ const ProfilePage = () => {
                 )}
 
                 {activeTab === "settings" && (
-                  <SettingsTab 
+                  <SettingsTab
                     isPasswordModalOpen={isPasswordModalOpen}
                     setIsPasswordModalOpen={setIsPasswordModalOpen}
                     isDeleteAccountModalOpen={isDeleteAccountModalOpen}
@@ -236,11 +256,11 @@ const ProfilePage = () => {
                 )}
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       </div>
     </>
   );
 };
 
-export default ProfilePage; 
+export default ProfilePage;

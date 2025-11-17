@@ -11,11 +11,14 @@ const TransactionsTab = () => {
     const fetchTransactions = async () => {
       try {
         const token = await getToken();
-        const response = await axios.get("https://api.foodoscope.com/payments/payment-history", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await axios.get(
+          "https://api.foodoscope.com/payments/payment-history",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
         setTransactions(response.data.data || []);
       } catch (error) {
         setTransactions([]);
@@ -28,64 +31,147 @@ const TransactionsTab = () => {
 
   return (
     <div className="animate-fadeIn">
-      <h2 className="text-xl font-semibold text-gray-800 dark:text-white mb-6">Payment History</h2>
-      <div className="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+      <div
+        className="rounded-lg shadow-sm overflow-hidden border"
+        style={{ backgroundColor: "#2d2d2d", borderColor: "#3a3a3a" }}
+      >
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead className="bg-gray-50 dark:bg-gray-900">
+          <table
+            className="min-w-full divide-y"
+            style={{ borderColor: "#3a3a3a" }}
+          >
+            <thead style={{ backgroundColor: "#2d2d2d" }}>
               <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Date</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Transaction ID</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Description</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Amount</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                <th
+                  scope="col"
+                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
+                  TRANSACTION ID
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
+                  DATE
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
+                  DESCRIPTION
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
+                  AMOUNT
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
+                  STATUS
+                </th>
               </tr>
             </thead>
-            <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+            <tbody
+              className="divide-y"
+              style={{ backgroundColor: "#2d2d2d", borderColor: "#3a3a3a" }}
+            >
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
+                  <td
+                    colSpan="5"
+                    className="px-6 py-10 text-center text-sm"
+                    style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                  >
                     Loading...
                   </td>
                 </tr>
               ) : transactions.length > 0 ? (
                 transactions.map((transaction, index) => (
-                  <tr key={index} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
-                      {transaction.date}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                  <tr
+                    key={index}
+                    className="transition-colors"
+                    style={{ backgroundColor: "#2d2d2d" }}
+                    onMouseEnter={(e) =>
+                      (e.currentTarget.style.backgroundColor = "#353535")
+                    }
+                    onMouseLeave={(e) =>
+                      (e.currentTarget.style.backgroundColor = "#2d2d2d")
+                    }
+                  >
+                    <td
+                      className="px-6 py-4 whitespace-nowrap text-sm"
+                      style={{
+                        color: "#ffffff",
+                        fontFamily: "DM Sans, sans-serif",
+                      }}
+                    >
                       {transaction.transactionId}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300">
+                    <td
+                      className="px-6 py-4 text-sm"
+                      style={{
+                        color: "#b8b8b8",
+                        fontFamily: "DM Sans, sans-serif",
+                      }}
+                    >
+                      <div>{transaction.date}</div>
+                      {transaction.time && (
+                        <div className="text-xs" style={{ color: "#888" }}>
+                          {transaction.time}
+                        </div>
+                      )}
+                    </td>
+                    <td
+                      className="px-6 py-4 whitespace-nowrap text-sm"
+                      style={{
+                        color: "#b8b8b8",
+                        fontFamily: "DM Sans, sans-serif",
+                      }}
+                    >
                       {transaction.description}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-white">
+                    <td
+                      className="px-6 py-4 whitespace-nowrap text-sm font-semibold"
+                      style={{
+                        color: "#ffffff",
+                        fontFamily: "DM Sans, sans-serif",
+                      }}
+                    >
                       {transaction.amount}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
-  className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full
-    ${
-      transaction.status === "Created"
-        ? "bg-yellow-100 dark:bg-yellow-800 text-yellow-800 dark:text-yellow-200"
-        : transaction.status === "Paid"
-        ? "bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-200"
-        : transaction.status === "Failed"
-        ? "bg-red-100 dark:bg-red-800 text-red-800 dark:text-red-200"
-        : ""
-    }
-  `}
->
-  {transaction.status}
-</span>
-
+                        className="text-xs font-medium"
+                        style={{
+                          color:
+                            transaction.status === "Paid"
+                              ? "#10b981"
+                              : transaction.status === "Pending"
+                              ? "#f59e0b"
+                              : "#ef4444",
+                          fontFamily: "DM Sans, sans-serif",
+                        }}
+                      >
+                        {transaction.status}
+                      </span>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
+                  <td
+                    colSpan="5"
+                    className="px-6 py-10 text-center text-sm"
+                    style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                  >
                     No payment transactions found
                   </td>
                 </tr>
@@ -93,32 +179,6 @@ const TransactionsTab = () => {
             </tbody>
           </table>
         </div>
-
-        <div className="px-6 py-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-gray-700 dark:text-gray-300">
-              {/* Showing <span className="font-medium">no</span> transaction */}
-            </div>
-            <div>
-              <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-                <button className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
-                  Previous
-                </button>
-                <button className="relative inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
-                  1
-                </button>
-                <button className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
-                  Next
-                </button>
-              </nav>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 text-sm text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-        <p>
-          This section shows your payment history. For questions about any transaction, please contact our support team.
-        </p>
       </div>
     </div>
   );

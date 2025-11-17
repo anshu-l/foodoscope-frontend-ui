@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { countryCodes } from "../common/constants";
 import PhoneNumberInput from "../common/PhoneNumberInput";
-import { isPossiblePhoneNumber } from 'react-phone-number-input';
+import { isPossiblePhoneNumber } from "react-phone-number-input";
 import { updateUserName } from "../../../api/profileService";
 import { useAuth } from "../../../context/AuthContext";
 
@@ -20,7 +20,7 @@ const PersonalInfoTab = ({ userInfo }) => {
   const [formData, setFormData] = useState({
     firstName: firstName,
     lastName: lastName,
-    phone: ""
+    phone: "",
   });
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,10 +29,10 @@ const PersonalInfoTab = ({ userInfo }) => {
   // Update formData if userInfo changes
   useEffect(() => {
     const { firstName, lastName } = splitName(userInfo?.name);
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       firstName: firstName,
-      lastName: lastName
+      lastName: lastName,
     }));
   }, [userInfo]);
 
@@ -40,7 +40,7 @@ const PersonalInfoTab = ({ userInfo }) => {
     const { name, value } = e.target;
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
   };
 
@@ -52,26 +52,27 @@ const PersonalInfoTab = ({ userInfo }) => {
 
   const handleNameInputChange = (e) => {
     const { name, value } = e.target;
-    
+
     // Validate input
-    if (value === '' || validateNameInput(value)) {
+    if (value === "" || validateNameInput(value)) {
       setFormData({
         ...formData,
-        [name]: value
+        [name]: value,
       });
-      
+
       // Clear error if it exists
       if (formErrors[name]) {
         setFormErrors({
           ...formErrors,
-          [name]: null
+          [name]: null,
         });
       }
     } else {
       // Set error message
       setFormErrors({
         ...formErrors,
-        [name]: "Only letters are allowed (no dots, spaces or special characters)"
+        [name]:
+          "Only letters are allowed (no dots, spaces or special characters)",
       });
     }
   };
@@ -80,25 +81,30 @@ const PersonalInfoTab = ({ userInfo }) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitSuccess(false);
-    
+
     // Get actual values (either from form or from existing data)
     const firstNameValue = formData.firstName;
     const lastNameValue = formData.lastName;
-    
-    console.log("Submitting profile update:", { firstName: firstNameValue, lastName: lastNameValue });
-    
+
+    console.log("Submitting profile update:", {
+      firstName: firstNameValue,
+      lastName: lastNameValue,
+    });
+
     // Validate form
     const errors = {};
     if (!firstNameValue.trim()) {
       errors.firstName = "First name is required";
     } else if (!validateNameInput(firstNameValue)) {
-      errors.firstName = "Only letters are allowed (no dots, spaces or special characters)";
+      errors.firstName =
+        "Only letters are allowed (no dots, spaces or special characters)";
     }
-    
+
     if (lastNameValue.trim() && !validateNameInput(lastNameValue)) {
-      errors.lastName = "Only letters are allowed (no dots, spaces or special characters)";
+      errors.lastName =
+        "Only letters are allowed (no dots, spaces or special characters)";
     }
-    
+
     /* Phone validation temporarily commented out as it's not used
     if (!phoneNumber) {
       errors.phone = "Phone number is required";
@@ -106,31 +112,35 @@ const PersonalInfoTab = ({ userInfo }) => {
       errors.phone = "Please enter a valid phone number";
     }
     */
-    
+
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
       setIsSubmitting(false);
       return;
     }
-    
+
     try {
       // Call the real API with the correct parameter names
       await updateUserName(firstNameValue, lastNameValue);
-      
+
       // Immediately fetch the updated profile to update UI
       await fetchProfile();
-      
+
       setSubmitSuccess(true);
       setFormErrors({});
     } catch (error) {
       console.error("Error updating profile:", error);
-      if (error.response && error.response.data && error.response.data.message) {
-        setFormErrors({ 
-          submit: error.response.data.message 
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        setFormErrors({
+          submit: error.response.data.message,
         });
       } else {
-        setFormErrors({ 
-          submit: "Failed to update profile. Please try again." 
+        setFormErrors({
+          submit: "Failed to update profile. Please try again.",
         });
       }
     } finally {
@@ -140,147 +150,182 @@ const PersonalInfoTab = ({ userInfo }) => {
 
   return (
     <div className="animate-fadeIn">
-      <h2 
-        className="text-xl font-semibold text-white mb-6"
-        style={{ fontFamily: 'Sometype Mono, monospace' }}
+      <h2
+        className="text-lg font-medium mb-6"
+        style={{
+          fontFamily: "DM Sans, sans-serif",
+          color: "#BDE958",
+          borderBottom: "2px solid #BDE958",
+          paddingBottom: "8px",
+          display: "inline-block",
+        }}
       >
         Personal Information
       </h2>
-      
+
       {submitSuccess && (
-        <div 
+        <div
           className="border px-4 py-3 rounded relative mb-4"
-          style={{ 
-            backgroundColor: 'rgba(189, 233, 88, 0.2)', 
-            borderColor: '#BDE958',
-            color: '#BDE958'
+          style={{
+            backgroundColor: "rgba(189, 233, 88, 0.2)",
+            borderColor: "#BDE958",
+            color: "#BDE958",
           }}
         >
           <span className="block sm:inline">Profile updated successfully!</span>
         </div>
       )}
-      
+
       {formErrors.submit && (
-        <div 
+        <div
           className="border px-4 py-3 rounded relative mb-4"
-          style={{ 
-            backgroundColor: 'rgba(255, 68, 68, 0.2)', 
-            borderColor: '#ff4444',
-            color: '#ff4444'
+          style={{
+            backgroundColor: "rgba(255, 68, 68, 0.2)",
+            borderColor: "#ff4444",
+            color: "#ff4444",
           }}
         >
           <span className="block sm:inline">{formErrors.submit}</span>
         </div>
       )}
-      
-      <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <form onSubmit={handleSubmit} className="mt-6">
+        <div className="space-y-6 max-w-md">
+          {/* Name Field */}
           <div>
-            <label 
-              className="block text-sm font-medium text-gray-300 mb-1"
-              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            <label
+              className="block text-sm font-normal mb-2"
+              style={{ fontFamily: "DM Sans, sans-serif", color: "#b8b8b8" }}
             >
-              First Name
+              Name
             </label>
             <input
               type="text"
-              name="firstName"
-              className={`w-full px-4 py-3 rounded-lg border text-white focus:outline-none focus:ring-2`}
+              name="fullName"
+              className="w-full px-4 py-3 rounded-md border focus:outline-none focus:ring-1"
               style={{
-                borderColor: formErrors.firstName ? '#ff4444' : '#3a3a3a',
-                backgroundColor: '#3a3a3a',
-                fontFamily: 'DM Sans, sans-serif'
+                borderColor: formErrors.fullName ? "#ff4444" : "#3a3a3a",
+                backgroundColor: "#2d2d2d",
+                color: "#ffffff",
+                fontFamily: "DM Sans, sans-serif",
+                focusRingColor: "#BDE958",
               }}
-              placeholder="Your first name"
-              value={formData.firstName}
-              onChange={handleNameInputChange}
+              placeholder="Ganesh Bagler"
+              value={`${formData.firstName}${
+                formData.lastName ? " " + formData.lastName : ""
+              }`}
+              onChange={(e) => {
+                const fullName = e.target.value;
+                const parts = fullName.trim().split(" ");
+                setFormData({
+                  ...formData,
+                  firstName: parts[0] || "",
+                  lastName: parts.slice(1).join(" ") || "",
+                });
+              }}
             />
-            {formErrors.firstName && (
-              <p 
+            {formErrors.fullName && (
+              <p
                 className="text-xs mt-1"
-                style={{ color: '#ff4444', fontFamily: 'DM Sans, sans-serif' }}
+                style={{ color: "#ff4444", fontFamily: "DM Sans, sans-serif" }}
               >
-                {formErrors.firstName}
+                {formErrors.fullName}
               </p>
             )}
           </div>
+
+          {/* Contact Number Field */}
           <div>
-            <label 
-              className="block text-sm font-medium text-gray-300 mb-1"
-              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            <label
+              className="block text-sm font-normal mb-2"
+              style={{ fontFamily: "DM Sans, sans-serif", color: "#b8b8b8" }}
             >
-              Last Name
+              Contact Number
             </label>
             <input
-              type="text"
-              name="lastName"
-              className={`w-full px-4 py-3 rounded-lg border text-white focus:outline-none focus:ring-2`}
+              type="tel"
+              name="phone"
+              className="w-full px-4 py-3 rounded-md border focus:outline-none focus:ring-1"
               style={{
-                borderColor: formErrors.lastName ? '#ff4444' : '#3a3a3a',
-                backgroundColor: '#3a3a3a',
-                fontFamily: 'DM Sans, sans-serif'
+                borderColor: "#3a3a3a",
+                backgroundColor: "#2d2d2d",
+                color: "#ffffff",
+                fontFamily: "DM Sans, sans-serif",
               }}
-              placeholder="Your last name"
-              value={formData.lastName}
-              onChange={handleNameInputChange}
+              placeholder="+91 7383XXXXXX"
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
             />
-            {formErrors.lastName && (
-              <p 
-                className="text-xs mt-1"
-                style={{ color: '#ff4444', fontFamily: 'DM Sans, sans-serif' }}
-              >
-                {formErrors.lastName}
-              </p>
-            )}
           </div>
+
+          {/* Email Field */}
           <div>
-            <label 
-              className="block text-sm font-medium text-gray-300 mb-1"
-              style={{ fontFamily: 'DM Sans, sans-serif' }}
+            <label
+              className="block text-sm font-normal mb-2"
+              style={{ fontFamily: "DM Sans, sans-serif", color: "#b8b8b8" }}
             >
-              Email Address
+              E-Mail
             </label>
-            <input
-              type="email"
-              className="w-full px-4 py-3 rounded-lg border text-gray-500"
-              style={{
-                borderColor: '#3a3a3a',
-                backgroundColor: '#1D1D1D',
-                fontFamily: 'DM Sans, sans-serif'
-              }}
-              value={userInfo?.email || ""}
-              readOnly
-            />
-            <span 
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#888"
+                  strokeWidth="2"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </div>
+              <input
+                type="email"
+                className="w-full pl-12 pr-4 py-3 rounded-md border"
+                style={{
+                  borderColor: "#3a3a3a",
+                  backgroundColor: "#2d2d2d",
+                  color: "#888",
+                  fontFamily: "DM Sans, sans-serif",
+                  cursor: "not-allowed",
+                }}
+                value={userInfo?.email || ""}
+                readOnly
+                disabled
+              />
+            </div>
+            <span
               className="text-xs mt-1 inline-block"
-              style={{ color: '#888', fontFamily: 'DM Sans, sans-serif' }}
+              style={{ color: "#666", fontFamily: "DM Sans, sans-serif" }}
             >
-              Email cannot be changed
+              E-Mail cannot be changed
             </span>
           </div>
-          {/* <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mobile Number</label>
-            <PhoneNumberInput 
-              value={phoneNumber}
-              onChange={setPhoneNumber}
-              defaultCountry="IN"
-              placeholder="Your mobile number"
-            />
-            {formErrors.phone && <p className="text-red-500 text-xs mt-1">{formErrors.phone}</p>}
-          </div> */}
-          <div className="md:col-span-2 flex justify-end">
-            <button 
+
+          {/* Save Button */}
+          <div className="pt-2">
+            <button
               type="submit"
               disabled={isSubmitting}
-              className={`px-6 py-3 mt-2 text-black rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-              style={{ 
-                backgroundColor: '#BDE958',
-                fontFamily: 'DM Sans, sans-serif'
+              className={`px-8 py-2.5 rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                isSubmitting ? "opacity-70 cursor-not-allowed" : ""
+              }`}
+              style={{
+                backgroundColor: "#BDE958",
+                color: "#000000",
+                fontFamily: "DM Sans, sans-serif",
+                fontWeight: "500",
+                fontSize: "14px",
               }}
-              onMouseEnter={(e) => !isSubmitting && (e.target.style.opacity = '0.8')}
-              onMouseLeave={(e) => !isSubmitting && (e.target.style.opacity = '1')}
+              onMouseEnter={(e) =>
+                !isSubmitting && (e.target.style.opacity = "0.85")
+              }
+              onMouseLeave={(e) =>
+                !isSubmitting && (e.target.style.opacity = "1")
+              }
             >
-              {isSubmitting ? 'Updating...' : 'Update Profile'}
+              {isSubmitting ? "Saving..." : "Save"}
             </button>
           </div>
         </div>
@@ -289,4 +334,4 @@ const PersonalInfoTab = ({ userInfo }) => {
   );
 };
 
-export default PersonalInfoTab; 
+export default PersonalInfoTab;
