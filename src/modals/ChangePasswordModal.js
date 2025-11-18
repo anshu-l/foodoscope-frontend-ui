@@ -179,20 +179,31 @@ const ChangePasswordModal = ({ isOpen, onClose, onPasswordChange }) => {
         },
       }}
     >
-      <Modal.Header
+      <div
+        className="flex items-center justify-between rounded-t-[28px] px-7 py-5"
         style={{
           backgroundColor: "#C8FF5A",
           borderBottom: "none",
-          borderTopLeftRadius: "28px",
-          borderTopRightRadius: "28px",
         }}
       >
         <div className="flex items-center gap-3">
           <ShieldCheckIcon className="h-6 w-6 text-black" />
           <h3 className="text-xl font-bold text-black">Change password</h3>
         </div>
-      </Modal.Header>
-      <Modal.Body
+        <button
+          onClick={onClose}
+          className="ml-auto inline-flex items-center rounded-lg bg-[#5A5A5A] p-2 text-sm text-white hover:bg-[#4A4A4A]"
+        >
+          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              fillRule="evenodd"
+              d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+              clipRule="evenodd"
+            />
+          </svg>
+        </button>
+      </div>
+      <div
         className="px-7 pt-6 pb-8"
         style={{
           backgroundColor: "#5A5A5A",
@@ -349,14 +360,12 @@ const ChangePasswordModal = ({ isOpen, onClose, onPasswordChange }) => {
             </form>
           </>
         )}
-      </Modal.Body>
-      <Modal.Footer
-        className="flex justify-center gap-4"
+      </div>
+      <div
+        className="flex justify-center gap-4 rounded-b-[28px] px-7 py-5"
         style={{
           backgroundColor: "#C8FF5A",
           borderTop: "none",
-          borderBottomLeftRadius: "28px",
-          borderBottomRightRadius: "28px",
         }}
       >
         {!showSuccess && (
@@ -405,7 +414,7 @@ const ChangePasswordModal = ({ isOpen, onClose, onPasswordChange }) => {
             </button>
           </>
         )}
-      </Modal.Footer>
+      </div>
     </Modal>
   );
 };
