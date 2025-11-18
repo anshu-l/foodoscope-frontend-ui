@@ -507,14 +507,14 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     className="flex items-center gap-2 px-4 py-2 rounded-full transition-all"
                     style={{
-                      backgroundColor: "#BDE958",
+                      backgroundColor: "#000000",
                       fontFamily: "DM Sans, sans-serif",
                     }}
                     onMouseEnter={(e) =>
-                      (e.currentTarget.style.backgroundColor = "#a8d144")
+                      (e.currentTarget.style.backgroundColor = "#0a0a0a")
                     }
                     onMouseLeave={(e) =>
-                      (e.currentTarget.style.backgroundColor = "#BDE958")
+                      (e.currentTarget.style.backgroundColor = "#000000")
                     }
                   >
                     <Avatar
@@ -530,15 +530,15 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     <span
                       className="font-medium"
                       style={{
-                        color: "#1D1D1D",
+                        color: "#FFFFFF",
                         fontSize: "14px",
                       }}
                     >
-                      {userInfo?.name || "User"}
+                      Profile
                     </span>
                     <svg
                       className="w-4 h-4"
-                      style={{ color: "#1D1D1D" }}
+                      style={{ color: "#FFFFFF" }}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -557,9 +557,9 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                     classNames="dropdown"
                     unmountOnExit
                   >
-                    <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-gray-800 ring-1 ring-gray-700 border border-gray-700 overflow-hidden z-50 dropdown-menu">
+                    <div className="absolute right-0 mt-2 w-56 rounded-xl shadow-xl bg-white ring-1 ring-gray-200 border border-gray-200 overflow-hidden z-50 dropdown-menu">
                       {/* ... profile dropdown content ... */}
-                      <div className="py-1 bg-gray-800">
+                      <div className="py-1 bg-white">
                         {(userInfo?.accessLevel === 0 ||
                           userInfo?.accessLevel === 1) && (
                           <button
@@ -567,11 +567,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                               navigate("/admin");
                               setDropdownOpen(false);
                             }}
-                            className="flex w-full items-center px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                            className="flex w-full items-center px-4 py-2.5 text-sm text-black hover:bg-gray-100 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
-                              className="h-5 w-5 text-gray-400 mr-2.5"
+                              className="h-5 w-5 text-black mr-2.5"
                               viewBox="0 0 20 20"
                               fill="currentColor"
                             >
@@ -589,9 +589,9 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                             navigate("/profile");
                             setDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-sm text-black hover:bg-gray-100 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                         >
-                          <HiOutlineUserCircle className="h-5 w-5 text-gray-400 mr-2.5" />
+                          <HiOutlineUserCircle className="h-5 w-5 text-black mr-2.5" />
                           <span>Profile</span>
                         </button>
                         <button
@@ -599,11 +599,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                             navigate("/profile?tab=api-key");
                             setDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-sm text-black hover:bg-gray-100 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 text-gray-400 mr-2.5"
+                            className="h-5 w-5 text-black mr-2.5"
                             viewBox="0 0 20 20"
                             fill="currentColor"
                           >
@@ -620,11 +620,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                             navigate("/profile?tab=tokens");
                             setDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-sm text-black hover:bg-gray-100 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 text-gray-400 mr-2.5"
+                            className="h-5 w-5 text-black mr-2.5"
                             viewBox="0 0 20 20"
                             fill="currentColor"
                           >
@@ -642,11 +642,11 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                             navigate("/profile?tab=settings");
                             setDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 transition-colors duration-200 profile-dropdown-item cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-sm text-black hover:bg-gray-100 transition-colors duration-200 profile-dropdown-item cursor-pointer"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-5 w-5 text-gray-400 mr-2.5"
+                            className="h-5 w-5 text-black mr-2.5"
                             viewBox="0 0 20 20"
                             fill="currentColor"
                           >
@@ -659,13 +659,13 @@ function NavigationLaptop({ stay, userInfo, logout, linkDashboardTo }) {
                           <span>Settings</span>
                         </button>
                       </div>
-                      <div className="border-t border-gray-700 bg-gray-800">
+                      <div className="border-t border-gray-200 bg-white">
                         <button
                           onClick={() => {
                             handleLogout();
                             setDropdownOpen(false);
                           }}
-                          className="flex w-full items-center px-4 py-2.5 text-sm text-red-400 hover:bg-red-900/50 transition-colors duration-200 group cursor-pointer"
+                          className="flex w-full items-center px-4 py-2.5 text-sm text-red-500 hover:bg-red-100 transition-colors duration-200 group cursor-pointer"
                         >
                           <HiOutlineLogout className="h-5 w-5 mr-2.5 group-hover:text-red-300" />
                           <span className="font-medium group-hover:text-red-300">
