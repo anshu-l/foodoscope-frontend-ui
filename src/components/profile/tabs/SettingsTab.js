@@ -12,6 +12,34 @@ const SettingsTab = ({
   handleAccountDeletion,
 }) => {
   const [activeSettingsTab, setActiveSettingsTab] = useState("security");
+  const [preferences, setPreferences] = useState({
+    accountUpdates: true,
+    tokenAlerts: false,
+    marketingEmails: true,
+  });
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+
+  const handlePreferenceChange = (key) => {
+    setPreferences((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
+
+  const handleSavePreferences = () => {
+    setIsSaving(true);
+    // Simulate API call - replace with actual API call when backend is ready
+    setTimeout(() => {
+      console.log("Saving preferences:", preferences);
+      // Here you would call your API endpoint
+      // await updateUserPreferences(preferences);
+
+      setIsSaving(false);
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 3000);
+    }, 500);
+  };
 
   return (
     <div className="animate-fadeIn" style={{ minHeight: "70vh" }}>
@@ -219,6 +247,21 @@ const SettingsTab = ({
       {/* Preferences Tab */}
       {activeSettingsTab === "preferences" && (
         <div className="space-y-0 max-w-3xl">
+          {saveSuccess && (
+            <div
+              className="mb-6 border px-4 py-3 rounded-lg"
+              style={{
+                backgroundColor: "rgba(189, 233, 88, 0.2)",
+                borderColor: "#BDE958",
+                color: "#BDE958",
+              }}
+            >
+              <span className="block sm:inline">
+                Preferences saved successfully!
+              </span>
+            </div>
+          )}
+
           <div
             className="flex items-center justify-between py-8 border-b"
             style={{ borderColor: "#2d2d2d" }}
@@ -247,9 +290,9 @@ const SettingsTab = ({
             <label className="relative inline-flex items-center cursor-pointer ml-8">
               <input
                 type="checkbox"
-                value=""
                 className="sr-only peer"
-                defaultChecked
+                checked={preferences.accountUpdates}
+                onChange={() => handlePreferenceChange("accountUpdates")}
               />
               <div
                 className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
@@ -286,7 +329,12 @@ const SettingsTab = ({
               </p>
             </div>
             <label className="relative inline-flex items-center cursor-pointer ml-8">
-              <input type="checkbox" value="" className="sr-only peer" />
+              <input
+                type="checkbox"
+                className="sr-only peer"
+                checked={preferences.tokenAlerts}
+                onChange={() => handlePreferenceChange("tokenAlerts")}
+              />
               <div
                 className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
                 style={{
@@ -321,9 +369,9 @@ const SettingsTab = ({
             <label className="relative inline-flex items-center cursor-pointer ml-8">
               <input
                 type="checkbox"
-                value=""
                 className="sr-only peer"
-                defaultChecked
+                checked={preferences.marketingEmails}
+                onChange={() => handlePreferenceChange("marketingEmails")}
               />
               <div
                 className="w-12 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#BDE958]"
@@ -336,17 +384,24 @@ const SettingsTab = ({
 
           <div className="pt-8">
             <button
+              onClick={handleSavePreferences}
+              disabled={isSaving}
               className="px-10 py-3 rounded-md font-medium transition-colors"
               style={{
-                backgroundColor: "#BDE958",
+                backgroundColor: isSaving ? "#888" : "#BDE958",
                 color: "#1D1D1D",
                 fontFamily: "DM Sans, sans-serif",
                 fontSize: "15px",
+                cursor: isSaving ? "not-allowed" : "pointer",
               }}
-              onMouseEnter={(e) => (e.target.style.backgroundColor = "#a8d144")}
-              onMouseLeave={(e) => (e.target.style.backgroundColor = "#BDE958")}
+              onMouseEnter={(e) => {
+                if (!isSaving) e.target.style.backgroundColor = "#a8d144";
+              }}
+              onMouseLeave={(e) => {
+                if (!isSaving) e.target.style.backgroundColor = "#BDE958";
+              }}
             >
-              Save
+              {isSaving ? "Saving..." : "Save"}
             </button>
           </div>
         </div>
