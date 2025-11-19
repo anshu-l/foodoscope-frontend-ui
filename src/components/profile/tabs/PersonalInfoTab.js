@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { updateUserName } from "../../../api/profileService";
+import { updateUserName, updatePhoneNumber } from "../../../api/profileService";
 import { useAuth } from "../../../context/AuthContext";
 
 const PersonalInfoTab = ({ userInfo }) => {
