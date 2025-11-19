@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext } from "react";
 
 const NotificationsContext = createContext();
 
@@ -6,40 +6,52 @@ export const useNotifications = () => useContext(NotificationsContext);
 
 export const NotificationsProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([
-    // {
-    //   id: 1,
-    //   title: "Payment Processed",
-    //   message: "Your Free Trial Subscription has been activated",
-    //   type: "payment",
-    //   read: false
-    // },
-    // {
-    //   id: 2,
-    //   title: "Token Updated",
-    //   message: "Your account has been credited with 1000 tokens",
-    //   type: "security",
-    //   read: false
-    // }
+    {
+      id: 1,
+      title: "Payment Processed",
+      message: "Your Free Trial Subscription has been activated",
+      type: "payment",
+      read: false,
+      timestamp: new Date().toLocaleString(),
+    },
+    {
+      id: 2,
+      title: "Token Updated",
+      message: "Your account has been credited with 1000 tokens",
+      type: "security",
+      read: false,
+      timestamp: new Date(Date.now() - 86400000).toLocaleString(), // 1 day ago
+    },
+    {
+      id: 3,
+      title: "API Key Generated",
+      message: "Your new API key has been successfully generated",
+      type: "security",
+      read: true,
+      timestamp: new Date(Date.now() - 172800000).toLocaleString(), // 2 days ago
+    },
   ]);
 
   const markAllAsRead = () => {
-    setNotifications(notifications.map(notification => ({
-      ...notification,
-      read: true
-    })));
+    setNotifications(
+      notifications.map((notification) => ({
+        ...notification,
+        read: true,
+      }))
+    );
   };
-  
+
   const markAsRead = (id) => {
     setNotifications(
-      notifications.map(notification => 
+      notifications.map((notification) =>
         notification.id === id ? { ...notification, read: true } : notification
       )
     );
   };
-  
+
   const deleteNotification = (id) => {
     setNotifications(
-      notifications.filter(notification => notification.id !== id)
+      notifications.filter((notification) => notification.id !== id)
     );
   };
 
@@ -48,7 +60,7 @@ export const NotificationsProvider = ({ children }) => {
     setNotifications,
     markAllAsRead,
     markAsRead,
-    deleteNotification
+    deleteNotification,
   };
 
   return (
@@ -58,4 +70,4 @@ export const NotificationsProvider = ({ children }) => {
   );
 };
 
-export default NotificationsContext; 
+export default NotificationsContext;

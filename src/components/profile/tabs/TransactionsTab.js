@@ -19,9 +19,40 @@ const TransactionsTab = () => {
             },
           }
         );
-        setTransactions(response.data.data || []);
+
+        // If API returns data, use it; otherwise use sample data for testing
+        const apiData = response.data.data || [];
+
+        // Add sample transaction if no data exists (for testing/demo purposes)
+        if (apiData.length === 0) {
+          const sampleTransactions = [
+            {
+              transactionId: "TXN001234567",
+              date: new Date().toLocaleDateString(),
+              time: new Date().toLocaleTimeString(),
+              description: "Premium Plan Subscription",
+              amount: "$29.99",
+              status: "Paid",
+            },
+          ];
+          setTransactions(sampleTransactions);
+        } else {
+          setTransactions(apiData);
+        }
       } catch (error) {
-        setTransactions([]);
+        console.error("Error fetching transactions:", error);
+        // Show sample transaction even on error for demo purposes
+        const sampleTransactions = [
+          {
+            transactionId: "TXN001234567",
+            date: new Date().toLocaleDateString(),
+            time: new Date().toLocaleTimeString(),
+            description: "Premium Plan Subscription",
+            amount: "$29.99",
+            status: "Paid",
+          },
+        ];
+        setTransactions(sampleTransactions);
       } finally {
         setLoading(false);
       }

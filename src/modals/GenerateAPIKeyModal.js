@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import { Modal as ModalUI, Button, Alert } from "flowbite-react";
+import { Modal as ModalUI } from "flowbite-react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import axios from "../api/axios";
 import {
@@ -39,7 +39,7 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
     };
 
     checkExistingKey();
-  }, []);
+  }, [getToken]);
 
   const generateAPIKey = async () => {
     setShowError(false);
@@ -170,42 +170,104 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
         onClose={closeModal}
         className="rounded-xl overflow-hidden shadow-2xl"
       >
-        <ModalUI.Header className="border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-gray-800 dark:to-gray-900">
+        <div
+          className="px-6 py-4 flex items-center justify-between"
+          style={{ backgroundColor: "#BDE958" }}
+        >
           <div className="flex items-center gap-3">
-            <KeyIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
-            <h3 className="text-xl font-semibold text-gray-800 dark:text-white">
+            <KeyIcon className="h-6 w-6" style={{ color: "#1D1D1D" }} />
+            <h3
+              className="text-xl font-semibold"
+              style={{ color: "#1D1D1D", fontFamily: "DM Sans, sans-serif" }}
+            >
               {hasGeneratedKey && !key
                 ? "Regenerate API Key"
                 : "API Key Management"}
             </h3>
           </div>
-        </ModalUI.Header>
+          <button
+            onClick={closeModal}
+            className="ml-auto inline-flex items-center rounded-lg p-1.5 text-sm transition-colors"
+            style={{ backgroundColor: "#5A5A5A", color: "#ffffff" }}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.backgroundColor = "#4A4A4A")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.backgroundColor = "#5A5A5A")
+            }
+          >
+            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fillRule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
 
-        <ModalUI.Body className="bg-white dark:bg-gray-900 p-6">
+        <div className="p-6" style={{ backgroundColor: "#5A5A5A" }}>
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-              <p className="mt-4 text-gray-600 dark:text-gray-300">
+              <div
+                className="animate-spin rounded-full h-12 w-12 border-b-2"
+                style={{ borderColor: "#BDE958" }}
+              ></div>
+              <p
+                className="mt-4"
+                style={{ color: "#b8b8b8", fontFamily: "DM Sans, sans-serif" }}
+              >
                 Processing your request...
               </p>
             </div>
           ) : hasGeneratedKey && !key ? (
             <div className="mb-4 flex flex-col gap-4">
-              <div className="flex p-4 text-amber-800 bg-amber-100 dark:bg-amber-200 border-l-4 border-amber-500 rounded-lg shadow-sm">
-                <ExclamationTriangleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
+              <div
+                className="flex p-4 rounded-lg shadow-sm"
+                style={{
+                  backgroundColor: "rgba(189, 233, 88, 0.2)",
+                  borderLeft: "4px solid #BDE958",
+                }}
+              >
+                <ExclamationTriangleIcon
+                  className="h-6 w-6 mr-3 flex-shrink-0"
+                  style={{ color: "#BDE958" }}
+                />
                 <div>
-                  <div className="font-medium text-lg mb-1">Warning!</div>
-                  <p>Your previous API key will no longer be valid.</p>
+                  <div
+                    className="font-medium text-lg mb-1"
+                    style={{
+                      color: "#BDE958",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
+                    Warning!
+                  </div>
+                  <p
+                    style={{
+                      color: "#b8b8b8",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
+                    Your previous API key will no longer be valid.
+                  </p>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 mt-4 bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
+              <div
+                className="flex flex-col gap-2 mt-4 p-4 rounded-lg"
+                style={{ backgroundColor: "#3a3a3a" }}
+              >
                 <label
                   htmlFor="confirm-regenerate"
-                  className="text-gray-700 dark:text-gray-300 font-medium"
+                  className="font-medium"
+                  style={{
+                    color: "#b8b8b8",
+                    fontFamily: "DM Sans, sans-serif",
+                  }}
                 >
                   Type{" "}
-                  <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                  <span className="font-bold" style={{ color: "#BDE958" }}>
                     Regenerate API Key
                   </span>{" "}
                   to confirm:
@@ -213,7 +275,15 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                 <input
                   id="confirm-regenerate"
                   type="text"
-                  className="border border-gray-300 dark:border-gray-600 px-4 py-3 rounded-lg w-full text-gray-800 dark:text-white bg-white dark:bg-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-300"
+                  className="px-4 py-3 rounded-lg w-full focus:outline-none focus:ring-1 transition-all duration-300"
+                  style={{
+                    border: "1px solid #4a4a4a",
+                    backgroundColor: "#2d2d2d",
+                    color: "#ffffff",
+                    fontFamily: "DM Sans, sans-serif",
+                  }}
+                  onFocus={(e) => (e.target.style.borderColor = "#BDE958")}
+                  onBlur={(e) => (e.target.style.borderColor = "#4a4a4a")}
                   placeholder="Type here to confirm..."
                   value={confirmText}
                   onChange={(e) => setConfirmText(e.target.value)}
@@ -221,53 +291,116 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                 />
               </div>
 
-              <Button
-                color="success"
+              <button
                 disabled={confirmText !== "Regenerate API Key"}
-                className={`mt-4 py-2.5 px-5 rounded-lg shadow-sm ${
-                  confirmText === "Regenerate API Key"
-                    ? "bg-indigo-600 hover:bg-indigo-700 hover:shadow-md"
-                    : "bg-gray-300 dark:bg-gray-700 cursor-not-allowed"
-                } transition-all duration-300`}
+                className="mt-4 py-3 px-6 rounded-lg font-medium transition-all duration-300"
+                style={{
+                  backgroundColor:
+                    confirmText === "Regenerate API Key"
+                      ? "#BDE958"
+                      : "#3a3a3a",
+                  color:
+                    confirmText === "Regenerate API Key" ? "#1D1D1D" : "#666",
+                  cursor:
+                    confirmText === "Regenerate API Key"
+                      ? "pointer"
+                      : "not-allowed",
+                  fontFamily: "DM Sans, sans-serif",
+                }}
+                onMouseEnter={(e) => {
+                  if (confirmText === "Regenerate API Key") {
+                    e.target.style.backgroundColor = "#a8d144";
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (confirmText === "Regenerate API Key") {
+                    e.target.style.backgroundColor = "#BDE958";
+                  }
+                }}
                 onClick={handleRegenerate}
               >
                 <div className="flex items-center justify-center gap-2">
                   <KeyIcon className="h-5 w-5" />
                   <span>Regenerate API Key</span>
                 </div>
-              </Button>
+              </button>
             </div>
           ) : key ? (
             <div className="w-full flex flex-col gap-6 items-center py-4">
-              <div className="flex p-4 text-red-800 bg-red-100 dark:bg-red-200 border-l-4 border-red-500 rounded-lg shadow-sm w-full">
-                <ExclamationTriangleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
+              <div
+                className="flex p-4 rounded-lg shadow-sm w-full"
+                style={{
+                  backgroundColor: "rgba(189, 233, 88, 0.2)",
+                  borderLeft: "4px solid #BDE958",
+                }}
+              >
+                <ExclamationTriangleIcon
+                  className="h-6 w-6 mr-3 flex-shrink-0"
+                  style={{ color: "#BDE958" }}
+                />
                 <div>
-                  <div className="font-medium text-lg mb-1">Important!</div>
-                  <p>
+                  <div
+                    className="font-medium text-lg mb-1"
+                    style={{
+                      color: "#BDE958",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
+                    Important!
+                  </div>
+                  <p
+                    style={{
+                      color: "#b8b8b8",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
                     This key will not be shown again. Copy and store it
                     securely.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 w-full shadow-sm">
-                <div className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+              <div
+                className="p-6 rounded-xl w-full shadow-sm"
+                style={{
+                  backgroundColor: "#3a3a3a",
+                  border: "1px solid #4a4a4a",
+                }}
+              >
+                <div
+                  className="text-sm mb-2"
+                  style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+                >
                   Your API Key:
                 </div>
                 <div className="flex gap-3 w-full items-center">
-                  <div className="border border-gray-300 dark:border-gray-600 rounded-lg w-full bg-white dark:bg-gray-700 px-5 py-4 font-mono text-sm lg:text-base overflow-x-auto">
-                    <p className="text-gray-800 dark:text-gray-100 break-all select-all">
+                  <div
+                    className="rounded-lg w-full px-5 py-4 font-mono text-sm lg:text-base overflow-x-auto"
+                    style={{
+                      border: "1px solid #4a4a4a",
+                      backgroundColor: "#2d2d2d",
+                    }}
+                  >
+                    <p
+                      className="break-all select-all"
+                      style={{ color: "#ffffff" }}
+                    >
                       {key}
                     </p>
                   </div>
                   <CopyToClipboard text={key} onCopy={() => setCopied(true)}>
-                    <Button
-                      color={copied ? "success" : "light"}
-                      className={`min-w-24 h-12 rounded-lg shadow-sm ${
-                        copied
-                          ? "bg-green-500 hover:bg-green-600 text-white"
-                          : "bg-white hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600"
-                      } transition-all duration-300`}
+                    <button
+                      className="min-w-24 h-12 rounded-lg shadow-sm transition-all duration-300 px-4"
+                      style={{
+                        backgroundColor: copied ? "#10b981" : "#BDE958",
+                        color: copied ? "#ffffff" : "#1D1D1D",
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!copied) e.target.style.backgroundColor = "#a8d144";
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!copied) e.target.style.backgroundColor = "#BDE958";
+                      }}
                     >
                       <div className="flex items-center justify-center gap-2">
                         {copied ? (
@@ -288,30 +421,59 @@ export default function GenerateAPIKeyModal({ handleUpdates }) {
                             />
                           </svg>
                         )}
-                        <span>{copied ? "Copied!" : "Copy"}</span>
+                        <span style={{ fontFamily: "DM Sans, sans-serif" }}>
+                          {copied ? "Copied!" : "Copy"}
+                        </span>
                       </div>
-                    </Button>
+                    </button>
                   </CopyToClipboard>
                 </div>
               </div>
 
-              <div className="text-center text-gray-600 dark:text-gray-300 text-sm mt-2">
+              <div
+                className="text-center text-sm mt-2"
+                style={{ color: "#888", fontFamily: "DM Sans, sans-serif" }}
+              >
                 Remember to keep this key secure and never share it publicly
               </div>
             </div>
           ) : (
             !hasGeneratedKey &&
             showError && (
-              <div className="flex p-4 text-red-800 bg-red-50 border-l-4 border-red-500 rounded-lg shadow-sm mt-12">
-                <ExclamationTriangleIcon className="h-6 w-6 mr-3 flex-shrink-0" />
+              <div
+                className="flex p-4 rounded-lg shadow-sm mt-12"
+                style={{
+                  backgroundColor: "rgba(239, 68, 68, 0.2)",
+                  borderLeft: "4px solid #ef4444",
+                }}
+              >
+                <ExclamationTriangleIcon
+                  className="h-6 w-6 mr-3 flex-shrink-0"
+                  style={{ color: "#ef4444" }}
+                />
                 <div>
-                  <div className="font-medium text-lg mb-1">Error!</div>
-                  <p>Unable to generate API key. Please try again later.</p>
+                  <div
+                    className="font-medium text-lg mb-1"
+                    style={{
+                      color: "#ef4444",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
+                    Error!
+                  </div>
+                  <p
+                    style={{
+                      color: "#b8b8b8",
+                      fontFamily: "DM Sans, sans-serif",
+                    }}
+                  >
+                    Unable to generate API key. Please try again later.
+                  </p>
                 </div>
               </div>
             )
           )}
-        </ModalUI.Body>
+        </div>
       </ModalUI>
     </div>
   );

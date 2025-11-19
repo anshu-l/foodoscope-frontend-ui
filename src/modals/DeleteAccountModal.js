@@ -121,7 +121,7 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
       </div>
 
       {/* White Content Box */}
-      <Modal.Body className="px-6 py-6" style={{ backgroundColor: "#3a3a3a" }}>
+      <div className="px-6 py-6" style={{ backgroundColor: "#3a3a3a" }}>
         <div
           className="rounded-lg p-6"
           style={{
@@ -211,7 +211,7 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
             <span>Processing your request...</span>
           </div>
         )}
-      </Modal.Body>
+      </div>
 
       {/* Lime Green Footer with Buttons */}
       <div

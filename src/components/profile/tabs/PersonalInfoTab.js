@@ -1,7 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { countryCodes } from "../common/constants";
-import PhoneNumberInput from "../common/PhoneNumberInput";
-import { isPossiblePhoneNumber } from "react-phone-number-input";
 import { updateUserName } from "../../../api/profileService";
 import { useAuth } from "../../../context/AuthContext";
 
@@ -122,6 +119,20 @@ const PersonalInfoTab = ({ userInfo }) => {
     try {
       // Call the real API with the correct parameter names
       await updateUserName(firstNameValue, lastNameValue);
+
+      // Update phone number if changed
+      if (phoneNumber && phoneNumber !== userInfo?.phone) {
+        try {
+          await updatePhoneNumber(phoneNumber);
+        } catch (phoneError) {
+          console.error("Error updating phone number:", phoneError);
+          // Don't fail the whole operation if phone update fails
+          setFormErrors({
+            submit:
+              "Profile updated but phone number update failed. Please try again.",
+          });
+        }
+      }
 
       // Immediately fetch the updated profile to update UI
       await fetchProfile();
