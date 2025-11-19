@@ -200,6 +200,36 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
               autoComplete="off"
             />
           </div>
+
+          {/* Password Field - Only show after confirmation text is entered */}
+          {showPasswordField && (
+            <div className="mb-4">
+              <p
+                className="text-sm mb-3"
+                style={{
+                  color: "#1D1D1D",
+                  fontFamily: "DM Sans, sans-serif",
+                  fontWeight: "500",
+                }}
+              >
+                Enter your password to confirm
+              </p>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3 rounded-lg focus:outline-none"
+                style={{
+                  backgroundColor: "#d8d8d8",
+                  border: "1px solid #c8c8c8",
+                  color: "#1D1D1D",
+                  fontFamily: "DM Sans, sans-serif",
+                }}
+                placeholder="Enter your password"
+                autoComplete="current-password"
+              />
+            </div>
+          )}
         </div>
 
         {isSubmitting && (
@@ -223,29 +253,38 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
         <button
           onClick={handleSubmit}
           disabled={
-            isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+            isSubmitting ||
+            confirmText.toLowerCase() !== expectedConfirmation ||
+            (showPasswordField && !password)
           }
           className="flex-1 px-6 py-3 rounded-lg font-medium transition-all"
           style={{
             backgroundColor:
-              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+              isSubmitting ||
+              confirmText.toLowerCase() !== expectedConfirmation ||
+              (showPasswordField && !password)
                 ? "#ff9999"
                 : "#ef4444",
             color: "#ffffff",
             fontFamily: "DM Sans, sans-serif",
             cursor:
-              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+              isSubmitting ||
+              confirmText.toLowerCase() !== expectedConfirmation ||
+              (showPasswordField && !password)
                 ? "not-allowed"
                 : "pointer",
             opacity:
-              isSubmitting || confirmText.toLowerCase() !== expectedConfirmation
+              isSubmitting ||
+              confirmText.toLowerCase() !== expectedConfirmation ||
+              (showPasswordField && !password)
                 ? 0.6
                 : 1,
           }}
           onMouseEnter={(e) => {
             if (
               !isSubmitting &&
-              confirmText.toLowerCase() === expectedConfirmation
+              confirmText.toLowerCase() === expectedConfirmation &&
+              !(showPasswordField && !password)
             ) {
               e.target.style.backgroundColor = "#dc2626";
             }
@@ -253,13 +292,18 @@ const DeleteAccountModal = ({ isOpen, onClose, onDeleteAccount }) => {
           onMouseLeave={(e) => {
             if (
               !isSubmitting &&
-              confirmText.toLowerCase() === expectedConfirmation
+              confirmText.toLowerCase() === expectedConfirmation &&
+              !(showPasswordField && !password)
             ) {
               e.target.style.backgroundColor = "#ef4444";
             }
           }}
         >
-          {isSubmitting ? "Deleting..." : "Delete Account"}
+          {isSubmitting
+            ? "Deleting..."
+            : showPasswordField
+            ? "Confirm Deletion"
+            : "Continue"}
         </button>
         <button
           onClick={closeModal}
