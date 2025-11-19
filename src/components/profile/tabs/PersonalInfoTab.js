@@ -202,45 +202,106 @@ const PersonalInfoTab = ({ userInfo }) => {
 
       <form onSubmit={handleSubmit} className="mt-6">
         <div className="space-y-5 max-w-2xl">
-          {/* Name Field */}
+          {/* First Name Field */}
           <div>
             <label
               className="block text-sm font-normal mb-2"
               style={{ fontFamily: "DM Sans, sans-serif", color: "#b8b8b8" }}
             >
-              Name
+              First Name
             </label>
             <input
               type="text"
-              name="fullName"
+              name="firstName"
               className="w-full px-4 py-2.5 rounded-md border focus:outline-none focus:ring-1"
               style={{
-                borderColor: formErrors.fullName ? "#ff4444" : "#3a3a3a",
+                borderColor: formErrors.firstName ? "#ff4444" : "#3a3a3a",
                 backgroundColor: "#2d2d2d",
                 color: "#ffffff",
                 fontFamily: "DM Sans, sans-serif",
                 focusRingColor: "#BDE958",
               }}
-              placeholder="Ganesh Bagler"
-              value={`${formData.firstName}${
-                formData.lastName ? " " + formData.lastName : ""
-              }`}
+              placeholder="Ganesh"
+              value={formData.firstName}
               onChange={(e) => {
-                const fullName = e.target.value;
-                const parts = fullName.trim().split(" ");
-                setFormData({
-                  ...formData,
-                  firstName: parts[0] || "",
-                  lastName: parts.slice(1).join(" ") || "",
-                });
+                const value = e.target.value;
+                if (value === "" || /^[A-Za-z]+$/.test(value)) {
+                  setFormData({
+                    ...formData,
+                    firstName: value,
+                  });
+                  if (formErrors.firstName) {
+                    setFormErrors({
+                      ...formErrors,
+                      firstName: null,
+                    });
+                  }
+                } else {
+                  setFormErrors({
+                    ...formErrors,
+                    firstName: "Only letters are allowed",
+                  });
+                }
               }}
             />
-            {formErrors.fullName && (
+            {formErrors.firstName && (
               <p
                 className="text-xs mt-1"
                 style={{ color: "#ff4444", fontFamily: "DM Sans, sans-serif" }}
               >
-                {formErrors.fullName}
+                {formErrors.firstName}
+              </p>
+            )}
+          </div>
+
+          {/* Last Name Field */}
+          <div>
+            <label
+              className="block text-sm font-normal mb-2"
+              style={{ fontFamily: "DM Sans, sans-serif", color: "#b8b8b8" }}
+            >
+              Last Name
+            </label>
+            <input
+              type="text"
+              name="lastName"
+              className="w-full px-4 py-2.5 rounded-md border focus:outline-none focus:ring-1"
+              style={{
+                borderColor: formErrors.lastName ? "#ff4444" : "#3a3a3a",
+                backgroundColor: "#2d2d2d",
+                color: "#ffffff",
+                fontFamily: "DM Sans, sans-serif",
+                focusRingColor: "#BDE958",
+              }}
+              placeholder="Bagler"
+              value={formData.lastName}
+              onChange={(e) => {
+                const value = e.target.value;
+                if (value === "" || /^[A-Za-z]+$/.test(value)) {
+                  setFormData({
+                    ...formData,
+                    lastName: value,
+                  });
+                  if (formErrors.lastName) {
+                    setFormErrors({
+                      ...formErrors,
+                      lastName: null,
+                    });
+                  }
+                } else {
+                  setFormErrors({
+                    ...formErrors,
+                    lastName: "Only letters are allowed",
+                  });
+                }
+              }}
+            />
+            {formErrors.lastName && (
+              <p
+                className="text-xs mt-1"
+                style={{ color: "#ff4444", fontFamily: "DM Sans, sans-serif" }}
+              >
+                {formErrors.lastName}
               </p>
             )}
           </div>

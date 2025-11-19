@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "flowbite-react";
 import ChangePasswordModal from "../../../modals/ChangePasswordModal";
 import DeleteAccountModal from "../../../modals/DeleteAccountModal";
@@ -12,13 +12,39 @@ const SettingsTab = ({
   handleAccountDeletion,
 }) => {
   const [activeSettingsTab, setActiveSettingsTab] = useState("security");
-  const [preferences, setPreferences] = useState({
-    accountUpdates: true,
-    tokenAlerts: false,
-    marketingEmails: true,
-  });
+
+  // Load preferences from localStorage or use defaults
+  const getInitialPreferences = () => {
+    const savedPreferences = localStorage.getItem("userPreferences");
+    if (savedPreferences) {
+      try {
+        return JSON.parse(savedPreferences);
+      } catch (e) {
+        console.error("Error parsing saved preferences:", e);
+      }
+    }
+    return {
+      accountUpdates: true,
+      tokenAlerts: false,
+      marketingEmails: true,
+    };
+  };
+
+  const [preferences, setPreferences] = useState(getInitialPreferences);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+
+  // Load preferences when component mounts
+  useEffect(() => {
+    const savedPreferences = localStorage.getItem("userPreferences");
+    if (savedPreferences) {
+      try {
+        setPreferences(JSON.parse(savedPreferences));
+      } catch (e) {
+        console.error("Error loading preferences:", e);
+      }
+    }
+  }, []);
 
   const handlePreferenceChange = (key) => {
     setPreferences((prev) => ({
@@ -32,7 +58,11 @@ const SettingsTab = ({
     // Simulate API call - replace with actual API call when backend is ready
     setTimeout(() => {
       console.log("Saving preferences:", preferences);
-      // Here you would call your API endpoint
+
+      // Save to localStorage
+      localStorage.setItem("userPreferences", JSON.stringify(preferences));
+
+      // Here you would call your API endpoint when backend is ready
       // await updateUserPreferences(preferences);
 
       setIsSaving(false);
