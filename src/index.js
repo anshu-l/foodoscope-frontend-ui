@@ -9,8 +9,7 @@ import { BrowserRouter } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 const initializeTheme = () => {
-  const theme = localStorage.getItem('theme') || 
-               (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const theme = localStorage.getItem('theme') || 'light';
   
   if (theme === 'dark') {
     document.documentElement.classList.add('dark');
