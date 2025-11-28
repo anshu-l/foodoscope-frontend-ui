@@ -10,11 +10,11 @@ import TryItPanel from '../../components/Playground/TryItPanel';
 import Navigation from '../../components/Navigation';
 import { categorizeEndpoints, filterEndpoints } from '../../utils/apiUtils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faBars, 
-  faTimes, 
-  faCode, 
-  faTerminal, 
+import {
+  faBars,
+  faTimes,
+  faCode,
+  faTerminal,
   faSyncAlt,
   faSearch,
   faX,
@@ -52,22 +52,22 @@ const ApiDocsPage = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [paramValues, setParamValues] = useState({});
   const searchInputRef = useRef(null);
-  
+
   const searchRef = useRef(null);
-  
+
   useOutsideClick(searchRef, () => {
     if (isSearchOpen) setIsSearchOpen(false);
   });
-  
+
   const getActiveEndpointDetails = useCallback(() => {
     if (!activeEndpoint || !apiSpec.paths[activeEndpoint.path]) return null;
-    
+
     const { path, method } = activeEndpoint;
     const endpointSpec = apiSpec.paths[path][method];
     const parameters = endpointSpec.parameters || [];
     const responses = endpointSpec.responses || {};
     const security = endpointSpec.security || apiSpec.security || [];
-    
+
     return {
       path,
       method,
@@ -78,23 +78,23 @@ const ApiDocsPage = () => {
       requiresAuth: security.length > 0
     };
   }, [activeEndpoint]);
-  
+
   useEffect(() => {
     const categorized = categorizeEndpoints(apiSpec);
     setGroupedEndpoints(categorized);
     setFilteredEndpoints(categorized);
-    
+
     window.onEndpointSelect = (path, method) => {
       handleEndpointSelect(path, method);
       setIsSearchOpen(false);
       setSearchQuery('');
     };
-    
+
     const savedApiKey = localStorage.getItem('api_portal_key');
     if (savedApiKey) {
       setApiKey(savedApiKey);
     }
-    
+
     const handleKeyDown = (e) => {
       if ((e.key === '/' || (e.ctrlKey && e.key === 'k')) && !isSearchOpen) {
         e.preventDefault();
@@ -103,14 +103,30 @@ const ApiDocsPage = () => {
         setIsSearchOpen(false);
       }
     };
-    
+
     document.addEventListener('keydown', handleKeyDown);
-    
+
     return () => {
       delete window.onEndpointSelect;
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [isSearchOpen]);
+
+  // Enforce light theme
+  useEffect(() => {
+    // Store the current theme state
+    const wasDark = document.documentElement.classList.contains('dark');
+
+    // Force remove dark mode
+    document.documentElement.classList.remove('dark');
+
+    // Cleanup: Restore theme state when leaving the page
+    return () => {
+      if (wasDark) {
+        document.documentElement.classList.add('dark');
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
@@ -131,21 +147,21 @@ const ApiDocsPage = () => {
   const handleEndpointSelect = (path, method) => {
     setActiveEndpoint({ path, method });
     setSidebarOpen(false);
-    
+
     if (isSearchOpen) {
       setIsSearchOpen(false);
       setSearchQuery('');
     }
-    
+
     setTimeout(() => {
       const selectedElement = document.getElementById(`endpoint-${path}-${method}`);
       if (selectedElement) {
         selectedElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
+
         selectedElement.classList.add('bg-indigo-100');
         selectedElement.classList.add('border-indigo-500');
         selectedElement.classList.add('border');
-        
+
         setTimeout(() => {
           selectedElement.classList.remove('bg-indigo-100');
           selectedElement.classList.remove('border-indigo-500');
@@ -162,57 +178,57 @@ const ApiDocsPage = () => {
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
   };
-  
+
   const toggleRightPanel = () => {
     setRightPanelOpen(!rightPanelOpen);
   };
-  
+
   const handleApiKeyChange = (value) => {
     setApiKey(value);
     localStorage.setItem('api_portal_key', value);
   };
-  
+
   const handleTryItOut = async (values) => {
     setParamValues(values);
     setIsLoading(true);
-    
+
     try {
       if (!activeEndpoint) {
         throw new Error("No endpoint selected");
       }
-      
+
       const { path, method } = activeEndpoint;
       const endpointDetails = getActiveEndpointDetails();
       if (!endpointDetails) {
         throw new Error("Invalid endpoint");
       }
-      
+
       let url = `${apiSpec.schemes[0]}://${apiSpec.host}${apiSpec.basePath}${path}`;
-      
+
       endpointDetails.parameters.filter(p => p.in === 'path').forEach(param => {
         url = url.replace(`{${param.name}}`, values[param.name] || '');
       });
-      
+
       const queryParams = endpointDetails.parameters
         .filter(p => p.in === 'query' && values[p.name])
         .map(p => `${p.name}=${encodeURIComponent(values[p.name])}`)
         .join('&');
-      
+
       if (queryParams) {
         url += `?${queryParams}`;
       }
-      
+
       const options = {
         method: method.toUpperCase(),
         headers: {
           'Content-Type': 'application/json',
         }
       };
-      
+
       if (endpointDetails.requiresAuth && apiKey) {
         options.headers['Authorization'] = `Bearer ${apiKey}`;
       }
-      
+
       const bodyParam = endpointDetails.parameters.find(p => p.in === 'body');
       if (bodyParam && values[bodyParam.name]) {
         try {
@@ -226,18 +242,18 @@ const ApiDocsPage = () => {
           return;
         }
       }
-      
+
       try {
         const response = await fetch(url, options);
         const contentType = response.headers.get('content-type');
-        
+
         let responseData;
         if (contentType && contentType.includes('application/json')) {
           responseData = await response.json();
         } else {
           responseData = await response.text();
         }
-        
+
         setApiResponse({
           status: response.ok ? 'success' : 'error',
           data: responseData,
@@ -245,13 +261,13 @@ const ApiDocsPage = () => {
           statusText: response.statusText
         });
       } catch (fetchError) {
-      setApiResponse({
+        setApiResponse({
           status: 'error',
           data: fetchError.message,
           message: 'Could not complete API request'
         });
       }
-      
+
       setIsLoading(false);
     } catch (error) {
       setApiResponse({
@@ -275,7 +291,7 @@ const ApiDocsPage = () => {
         <div className="bg-white dark:bg-gray-800 shadow-sm py-4 px-6 flex flex-col">
           <div className="flex justify-between items-center">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">FlavorDB Playground</h1>
-            
+
             <div className="relative w-64">
               <div className="relative" onClick={handleToggleSearch}>
                 <input
@@ -291,27 +307,27 @@ const ApiDocsPage = () => {
             </div>
           </div>
         </div>
-        
+
         <div className="flex flex-col flex-1 overflow-hidden">
-        <div className="flex flex-1 overflow-hidden">
+          <div className="flex flex-1 overflow-hidden">
             <div className="w-1/5 border-r border-gray-200 dark:border-gray-700 flex-shrink-0 h-full overflow-y-auto">
-            <ApiSidebar 
-              endpoints={filteredEndpoints} 
-              activeEndpoint={activeEndpoint}
-              onSelectEndpoint={handleEndpointSelect}
-            />
-          </div>
-          
+              <ApiSidebar
+                endpoints={filteredEndpoints}
+                activeEndpoint={activeEndpoint}
+                onSelectEndpoint={handleEndpointSelect}
+              />
+            </div>
+
             <div className="w-[45%] overflow-y-auto px-6 py-4 pb-6">
               {activeEndpointDetails ? (
-                    <ApiEndpoint 
-                      path={activeEndpoint.path}
-                      method={activeEndpoint.method}
-                      spec={apiSpec}
-                      apiKey={apiKey}
-                      onApiKeyChange={handleApiKeyChange}
-                      onTryItOut={handleTryItOut}
-                    />
+                <ApiEndpoint
+                  path={activeEndpoint.path}
+                  method={activeEndpoint.method}
+                  spec={apiSpec}
+                  apiKey={apiKey}
+                  onApiKeyChange={handleApiKeyChange}
+                  onTryItOut={handleTryItOut}
+                />
               ) : (
                 <div className="py-10 flex flex-col items-center justify-center text-center">
                   <div className="w-48 h-48 mb-6 opacity-70"></div>
@@ -321,23 +337,23 @@ const ApiDocsPage = () => {
                   </p>
                 </div>
               )}
-          </div>
-          
+            </div>
+
             <div className="w-[35%] border-l-0 bg-gray-800 dark:bg-gray-900 h-full overflow-hidden">
               {activeEndpointDetails ? (
-                    <CodeExamples 
-                      path={activeEndpoint.path}
-                      method={activeEndpoint.method}
-                      parameters={activeEndpointDetails.parameters.map(param => ({
-                        ...param,
-                        value: paramValues[param.name]
-                      }))}
-                      requiresAuth={activeEndpointDetails.requiresAuth}
-                      apiKey={apiKey}
-                      spec={apiSpec}
-                      apiResponse={apiResponse}
-                      isLoading={isLoading}
-                    />
+                <CodeExamples
+                  path={activeEndpoint.path}
+                  method={activeEndpoint.method}
+                  parameters={activeEndpointDetails.parameters.map(param => ({
+                    ...param,
+                    value: paramValues[param.name]
+                  }))}
+                  requiresAuth={activeEndpointDetails.requiresAuth}
+                  apiKey={apiKey}
+                  spec={apiSpec}
+                  apiResponse={apiResponse}
+                  isLoading={isLoading}
+                />
               ) : (
                 <div className="flex items-center justify-center h-full text-gray-400">
                   <p>Select an endpoint to view code examples</p>
@@ -345,11 +361,11 @@ const ApiDocsPage = () => {
               )}
             </div>
           </div>
-                  </div>
-                  
+        </div>
+
         {isSearchOpen && (
           <div className="fixed inset-0 bg-gray-900/70 backdrop-blur-sm z-50 flex items-start justify-center pt-32">
-            <div 
+            <div
               ref={searchRef}
               className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-xl overflow-hidden"
               style={{ maxHeight: '70vh' }}
@@ -369,8 +385,8 @@ const ApiDocsPage = () => {
                     <FontAwesomeIcon icon={faSearch} className="text-gray-500 dark:text-gray-400" />
                   </div>
                   {searchQuery && (
-                    <button 
-                      onClick={() => setSearchQuery('')} 
+                    <button
+                      onClick={() => setSearchQuery('')}
                       className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                     >
                       <FontAwesomeIcon icon={faTimes} />
@@ -378,7 +394,7 @@ const ApiDocsPage = () => {
                   )}
                 </div>
               </div>
-              
+
               <div className="overflow-y-auto" style={{ maxHeight: 'calc(70vh - 73px)' }}>
                 <ApiSearchBar
                   spec={apiSpec}
@@ -389,10 +405,10 @@ const ApiDocsPage = () => {
                   endpoints={groupedEndpoints}
                   overlay={true}
                 />
-                </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
       </div>
     </>
   );

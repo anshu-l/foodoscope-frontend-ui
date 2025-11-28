@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navigation from "../components/Navigation";
 import { Spinner } from "flowbite-react";
 import PlaygroundModal from "../modals/PlaygroundModal";
@@ -7,6 +8,21 @@ import sustainableDB_logo from "../assets/sustainableDB_logo.png";
 import dietRx_logo from "../assets/dietRx_logo.png";
 
 export default function Playground() {
+  useEffect(() => {
+    // Store the current theme state
+    const wasDark = document.documentElement.classList.contains('dark');
+    
+    // Force remove dark mode
+    document.documentElement.classList.remove('dark');
+    
+    // Cleanup: Restore theme state when leaving the page
+    return () => {
+      if (wasDark) {
+        document.documentElement.classList.add('dark');
+      }
+    };
+  }, []);
+
   const db_cards = {
     recipeDB: {
       name: "RecipeDB",
